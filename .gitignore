@@ -7,6 +7,9 @@ __pycache__/
 .pytest_cache/
 .pytest_tmp/
 .refactor/
+.hpc/
+hpc_work/
+hpc_state/
 # Ignore result contents by default
 result/*
 
@@ -52,7 +55,39 @@ result/engineering/**/*.pt
 result/pilot/**/*.pt
 result/formal2/**/*.pt
 result/instance/**/*.pt
+!/result/instance_epochs/
+!/result/instance_epochs/**
+/result/instance_epochs/**/*.pt
+/result/instance_epochs/**/raw/
 
 # The contested fixed benchmark (legacy cells byte-identical to data/instances/fixed)
 !/data/instances/fixed2/
 !/data/instances/fixed2/**
+!/data/instances/paired_paper/
+!/data/instances/paired_paper/**
+/data/instances/paired_paper/.lock*
+
+# Public paper results are tables, plots, case-level scores and provenance.
+# Full training bundles and site access materials stay in the local working copy.
+/dist/
+/cluster/
+/docs/hpc/
+/科研计算/
+/广州大学共享计算_用户使用报告*.docx
+/docs/paired-paper/formal/evidence.zip
+/docs/paired-search-comparison/evidence.zip
+/docs/paired-search-comparison/weights/*.npz
+/docs/price-comparison/evidence.zip
+/docs/drl-epoch-pilot/weights/*.npz
+/docs/drl-epoch-pilot/evidence/engineering/*.zip
+/result/engineering/*/
+!/result/engineering/accounting/
+/result/instance/*/runs/
+/result/instance/*/evaluations/
+/result/instance/*/execution/
+/result/instance/*/launches/
+/result/instance_epochs/*/runs/
+/result/instance_epochs/*/evaluations/
+/result/instance_epochs/*/execution/
+/result/instance_epochs/*/launches/
+/result/instance_epochs/*/progress/

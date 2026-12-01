@@ -1,0 +1,14 @@
+{
+  "round": 7, "name": "Counterfactual neural policy iteration with executable event search",
+  "architecture": "option_iteration", "encoder": "option_search", "feature_level": 7,
+  "width": 64, "epochs": 1500, "episodes_per_batch": 12, "optimizer_passes": 3, "minibatch": 192,
+  "learning_rate": 0.0004, "final_lr_fraction": 0.32, "gae_lambda": 0.96, "group_weight": 0.55,
+  "clip": 0.16, "value_weight": 0.14, "entropy": 0.015, "prior_init": 7.5, "prior_kl": 0.32,
+  "elite_weight": 0.62, "q_gain": 1.5, "distribution_weight": 0.2, "continuation_weight": 0.18,
+  "paired_weight": 0.13, "query_states": 6, "query_draws": 3, "query_replay": 20,
+  "demand_weight": 0.6, "correction_radius": 0.9, "continuation_lr": 0.003, "target_period": 10,
+  "model_episodes": 3, "fast_model_episodes": 3, "model_orders": [18,48], "model_teacher_states": 24,
+  "continuation_passes": 4, "restart_episodes": 2, "elite_bank": 6, "synthetic_weight": 1.0,
+  "portfolio_worlds": 6, "screen_worlds": 2, "proposal_std": 0.32,
+  "temperature_start": 1.45, "temperature_end": 0.8, "epsilon_start": 0.12, "epsilon_end": 0.02
+}

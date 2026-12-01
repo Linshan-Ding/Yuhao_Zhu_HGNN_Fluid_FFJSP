@@ -1,0 +1,9 @@
+{
+  "label": "formal-shape:dual_attention",
+  "pid": 23748,
+  "started": 1790406829.8994873,
+  "ended": 1790406839.5851042,
+  "closed": true,
+  "charged_upper_bound": 1024,
+  "committed": 1024
+}

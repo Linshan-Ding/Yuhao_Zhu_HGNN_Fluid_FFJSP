@@ -1,0 +1,9 @@
+{
+  "label": "worker:dual_attention_s1",
+  "pid": 36968,
+  "started": 1790406670.9817069,
+  "ended": 1790406673.0314102,
+  "closed": true,
+  "charged_upper_bound": 238,
+  "committed": 238
+}

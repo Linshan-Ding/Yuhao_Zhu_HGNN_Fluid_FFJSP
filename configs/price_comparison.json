@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "case_panel": 901,
+  "replicates_per_cell": 3,
+  "training_case": "CS24-R1.3-K1.5-r1",
+  "epochs_per_seed": 1500,
+  "training_seeds": [1, 2, 3],
+  "method_limit_including_main": 15,
+  "metric": "equal-case mean of on-time order fractions, first averaged over registered seeds",
+  "qualify": "strictly higher mean and more paired wins than losses against every external method",
+  "promotion": "highest mean among qualifying independently trained candidates; ties retain the full method, then registration order",
+  "methods": [
+    {"id":"capacity_ppo","role":"main","policy":"deep","label":"状态依赖产能价格演员–评论家"},
+    {"id":"fixed_mix_ppo","role":"ablation","policy":"uniform_prices","label":"固定价格组合的演员–评论家"},
+    {"id":"price_only_ppo","role":"ablation","policy":"prices_only","label":"仅学习产能价格的演员–评论家"},
+    {"id":"SPT","role":"rule","policy":"rule","label":"最短加工时间 SPT"},
+    {"id":"SPT-mixed","role":"rule","policy":"rule","label":"混合最短加工时间 SPT-mixed"},
+    {"id":"EDD","role":"rule","policy":"rule","label":"最早交期 EDD"},
+    {"id":"dqn","role":"other","policy":"fixed","label":"DQN"},
+    {"id":"ddqn","role":"other","policy":"fixed","label":"Double DQN"},
+    {"id":"a2c","role":"other","policy":"fixed","label":"A2C"},
+    {"id":"ppo","role":"other","policy":"fixed","label":"PPO"},
+    {"id":"hgnn","role":"other","policy":"fixed","label":"HGNN 策略"},
+    {"id":"dual_attention","role":"other","policy":"fixed","label":"双注意力策略"},
+    {"id":"full","role":"other","policy":"fixed","label":"原研究的完整 HGNN 策略"},
+    {"id":"legal_rollout","role":"other","policy":"planner","label":"合法事件前瞻规划器"},
+    {"id":"six_arrival","role":"other","policy":"native_six","label":"六单到达情景规划器"}
+  ]
+}

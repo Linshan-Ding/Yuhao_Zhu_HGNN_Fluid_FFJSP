@@ -1,0 +1,286 @@
+{
+  "scope": "Training-domain engineering evaluation, no official training seeds or confirmation cases.",
+  "cases": 90,
+  "cells": 18,
+  "eta": 0.7096231729399707,
+  "seed_eta": [
+    0.7102882230663486,
+    0.7099143586666806,
+    0.708666937086883
+  ],
+  "comparisons": {
+    "r5": {
+      "eta": 0.713941157342936,
+      "lead": -0.004317984402965311,
+      "paired_interval": [
+        -0.0076279123228612244,
+        -0.0010847643793669831
+      ],
+      "win_tie_loss": [
+        17,
+        38,
+        35
+      ]
+    },
+    "r8": {
+      "eta": 0.7130057406314703,
+      "lead": -0.003382567691499516,
+      "paired_interval": [
+        -0.0071935915100999484,
+        0.00032184397294395846
+      ],
+      "win_tie_loss": [
+        25,
+        32,
+        33
+      ]
+    },
+    "r9": {
+      "eta": 0.715075376615357,
+      "lead": -0.005452203675386311,
+      "paired_interval": [
+        -0.009546432503727413,
+        -0.001538481439459605
+      ],
+      "win_tie_loss": [
+        17,
+        36,
+        37
+      ]
+    },
+    "r10": {
+      "eta": 0.7148048360578648,
+      "lead": -0.005181663117894124,
+      "paired_interval": [
+        -0.008021939056310072,
+        -0.0024506243328629856
+      ],
+      "win_tie_loss": [
+        9,
+        47,
+        34
+      ]
+    },
+    "initial": {
+      "eta": 0.7154268076809084,
+      "lead": -0.005803634740937805,
+      "paired_interval": [
+        -0.009541592289778203,
+        -0.0021685601500337818
+      ],
+      "win_tie_loss": [
+        20,
+        33,
+        37
+      ]
+    },
+    "neutral1": {
+      "eta": 0.713301525305656,
+      "lead": -0.0036783523656853724,
+      "paired_interval": [
+        -0.007343699087457217,
+        -5.149812183668213e-05
+      ],
+      "win_tie_loss": [
+        17,
+        38,
+        35
+      ]
+    },
+    "neutral2": {
+      "eta": 0.7171402350250757,
+      "lead": -0.007517062085105102,
+      "paired_interval": [
+        -0.010740944559594519,
+        -0.0043853964045082955
+      ],
+      "win_tie_loss": [
+        12,
+        41,
+        37
+      ]
+    },
+    "neutral3": {
+      "eta": 0.7140640771912006,
+      "lead": -0.004440904251229891,
+      "paired_interval": [
+        -0.007541278518079513,
+        -0.0014598710974536393
+      ],
+      "win_tie_loss": [
+        15,
+        42,
+        33
+      ]
+    },
+    "graph1": {
+      "eta": 0.7102882230663486,
+      "lead": -0.0006650501263779449,
+      "paired_interval": [
+        -0.0028669880912254547,
+        0.0016058038296940646
+      ],
+      "win_tie_loss": [
+        21,
+        48,
+        21
+      ]
+    },
+    "graph2": {
+      "eta": 0.7099143586666806,
+      "lead": -0.00029118572670984905,
+      "paired_interval": [
+        -0.002576689936100137,
+        0.0017705694257210542
+      ],
+      "win_tie_loss": [
+        17,
+        49,
+        24
+      ]
+    },
+    "graph3": {
+      "eta": 0.708666937086883,
+      "lead": 0.0009562358530877996,
+      "paired_interval": [
+        -0.0006500961410369067,
+        0.0025804645497332366
+      ],
+      "win_tie_loss": [
+        19,
+        51,
+        20
+      ]
+    },
+    "without_graph": {
+      "eta": 0.713582070878657,
+      "lead": -0.003958897938686293,
+      "paired_interval": [
+        -0.007094282216399392,
+        -0.0008219220445901352
+      ],
+      "win_tie_loss": [
+        15,
+        42,
+        33
+      ]
+    },
+    "neutral_mean": {
+      "eta": 0.7148352791739776,
+      "lead": -0.0052121062340067985,
+      "paired_interval": [
+        -0.008081884417403292,
+        -0.0025179291354835145
+      ],
+      "win_tie_loss": [
+        18,
+        34,
+        38
+      ]
+    }
+  },
+  "recorded_synthetic_shops": 288,
+  "sampled_contests": 2304,
+  "action_interventions": 4409,
+  "training_win_tie_loss": [
+    268,
+    3134,
+    1007
+  ],
+  "baseline_steps": 42860,
+  "physical_branches": 242372,
+  "full_logical_branch_steps": 328321,
+  "independent_whole_replay_steps": 3280,
+  "case_shas": {
+    "case0000.json": "8078b123f6dcff60eeaa8a9cc36fc939e8e3079c9a9f22bbcbb6978a10febe60",
+    "case0001.json": "5d180cbd2425a2f6c6dba6bb19b259d859f525b05521c85e9599ff9d0e0853c9",
+    "case0002.json": "1d4221d374d71ef8e82158744febc9cf20d2742023a93794fc5073dcdc249f21",
+    "case0003.json": "2fbf4326fc2ae7e2656f8cf8f7bd53eb61d5a5fe280d866af725fd164e7e9832",
+    "case0004.json": "b7fec42c7f67d0e25ba5698e4917bf5cbd012f932fe0247d87ae65652da7e8a4",
+    "case0005.json": "004f7049c29ef10d1e1ea4c046024e600a47fe6290021f99af26f3022a559f1b",
+    "case0006.json": "c956ec67b7d1ac82bdc0ebb051bf00b401f17f39fa31fb473e7729ed20514c7b",
+    "case0007.json": "c7d017d29d56d15e8f22373f84b576a97eb9d04b97248c02981b6d7c9fb082d0",
+    "case0008.json": "ea80e04bf6af4bdc12ff9775165be9631b9555cba0d2ebd3c8c762f2ec1540cf",
+    "case0009.json": "bc1ad6fa949894c4315e8378000579aa7fdb582d68952151cd5758dc306363cd",
+    "case0010.json": "9738f1b0c1f62f1567e716ca825286f5a7434499c766430b8c3361a7764c2450",
+    "case0011.json": "8d8edba5452c75d843191c17b844d07f26d4c7cb5123129016f22113ecae37b2",
+    "case0012.json": "1447a435e44c2ee18797ffa931addb6336a7a96db9c129cdaff3e51407826799",
+    "case0013.json": "af5b67816b9221d9cef41c5e323f3e6ed86a369ca0502be410f5112c46013343",
+    "case0014.json": "ea2bfd92ca420cc6040364623951d006dddc44f40bf430aea795da404eb3ef44",
+    "case0015.json": "66c0f9bbc568ab6bc4d041d573083481e6de8036f8207e790127d19d714055c8",
+    "case0016.json": "05335813f71f88e5a0704b962e2e76c84561ae56337529f16769ed80cf12e1ef",
+    "case0017.json": "4d69c568bbb5c685b84e12a06f3ffc1b37e4de90fedb6b7fb0376548ec8e333b",
+    "case0018.json": "537d5acd1cbab3ea45fb2c55fc4e49d2654bc998b58cd509a7f1dd730986587d",
+    "case0019.json": "8fd9acfab4cf68a266fca991e33fab8f821cc9f40bbb2b7d43930a33db28ce32",
+    "case0020.json": "07eec74f385b1f42ef75821427224cd4a97bd1bf349a01adff2b2410e096166f",
+    "case0021.json": "bbb2b91cd7343287b9a0fd96e03a9ddb90674e350a5e544aff62ac7867eef2aa",
+    "case0022.json": "f288c830b0438b7205b1fae7f4a1676b2b1f0d698185ccefe31b1db69001089f",
+    "case0023.json": "c58e65b75836c36d5621c52df3b81373837025e5204a5e9a0447a901a21609dc",
+    "case0024.json": "7c11882f3013a0d68aeb3623ea6524123c7d5b651449a189e11f3cfe6c52c0f8",
+    "case0025.json": "cc14e653ff7c0dad022ea82c1b288d8b4a1dd3800fa3c4bfbf9c3a33d5a5e6dd",
+    "case0026.json": "5b998ca96184fa152ccbfd729927cf36eb12d41659fad677bba1004538863dc1",
+    "case0027.json": "5f9c8b275c585dbfbe57331b4a6d34c6ccd0674f128e78f7381213f4c785f182",
+    "case0028.json": "1d627c8ada53f83bd1188f54fdcf8b4453306f27e79efd3b872e1ab255eb802a",
+    "case0029.json": "0543d9e790f8f187d7729d03bb4bd26f256657a7ed23d048944972c7718368aa",
+    "case0030.json": "9ce81cb708b310cabd2087eb308661edf00fd827b43f9b3f4ca52f7eabad77b4",
+    "case0031.json": "6e784d705aa43b61178ea13e265db0ee183aa9194660f4ae7f2ddb7406ce9ba0",
+    "case0032.json": "2cd88bf59003d784c3742fdd032b38bb3c6d03580c8985e17416008f736a78ef",
+    "case0033.json": "79a4b7b0d8fea2f7e3b8b18fefa61f806d87fde2b8948c4d9162407e83abfc1a",
+    "case0034.json": "3d11f5cdacd2d8f9070806afdb1aeddb654968d20ec334d11510f8409a8d78d4",
+    "case0035.json": "2617ba0e02084bb3e84e0d7a1a2e4d869a88aa618be8ead03607877fa8297560",
+    "case0036.json": "8298d5eaee7ea37305b897dce8927e48bca4ea740426fc0d74f7c2c35bacc65c",
+    "case0037.json": "8ae372b37e7804658b22b801e9553e81c02c62784f2766e6f296880f1e2ecca2",
+    "case0038.json": "182a6eab0b566ea298f518a1368643e7417d6ba84615f34079bf044f338fe97d",
+    "case0039.json": "f37517bc7b7d23f36f11e8e96ad68915dbbfee6a49467514988d0caac1efec8b",
+    "case0040.json": "e581dfce2df07ad1df61f7585ad37bfd5ce8008bf6755b081e487337874a9301",
+    "case0041.json": "3e903f8754038d6f6205e6a92342a538e6d199263c9171633d2185de6a0773dc",
+    "case0042.json": "6777030227f99862f3932d4d5e4e56b1dd7cd1ac30843aff7d750b38f7675e9b",
+    "case0043.json": "152ef24ecf8f227b7e3328e350205c64486183937d90239ea1b11863d679a97b",
+    "case0044.json": "541100bb7d8c69e1681b8864d2c4f62b32834074cb45c53880827093b9b295f9",
+    "case0045.json": "24d6ed1bfcbf45d36d972fcf597b0c4c78d42b03f165426d3bce846ec4a349b2",
+    "case0046.json": "e1eff3c5b5bf57e75981052515e7eadc5c20d75826b3cdf7dc7a66d706b1082c",
+    "case0047.json": "a6985336e6c72c635f3a6569b990f878033054bbf8bfa0f108871751abb210ca",
+    "case0048.json": "667817bcabe4dd7a8e45555f5c204d3ffdafb6688f527db3679d7af85dd5e5cc",
+    "case0049.json": "bb56087fe89b2e25c744e86b05cf11fc1a75beffe1a173302d6e86d56148c051",
+    "case0050.json": "4a9e32bd52df276e05ec8c249114e94e67edbd95d531386364fd2d373e4b44aa",
+    "case0051.json": "916602620e6350341bf803c03d202038a411acaf37721e554d159bf26946e448",
+    "case0052.json": "4d5cc3bfc4a8b4b4a43b6bd5e59af8a2bd14a6eceacba73b6507f8be69f70644",
+    "case0053.json": "580552b18179648b5c8ae0a34f46f8a5a20d1a84bc41663e1719dbafe8de2375",
+    "case0054.json": "14279d5af81b38ed638df3a525816046a76eba4868c032f046191399645a1f09",
+    "case0055.json": "b9cf11232577e62b0debe1250af871b19a1d81e6f85dabfbf3b9691428111a3f",
+    "case0056.json": "38274dd4d30e251746c6855ddc932c25de1faebb9ed02ec958f5bed08044785f",
+    "case0057.json": "9b6c2b8a00ee664136eaee093edc55be64e4ebdcf96d0380c9a74d00d188c095",
+    "case0058.json": "c5cd46a8f3cd9daf7bc9bb5908bdd2192fb5153edacb9b75e8cc274cc96d261c",
+    "case0059.json": "6e6cb629aa855a1c21df87544c9cbc202914272a56d240366ae94b46984de652",
+    "case0060.json": "898aefc0393c105bfa8d77b5eb6c73bec98163a98bf946c8b83f80e313c7eae8",
+    "case0061.json": "9542042e0d396c008b3edf85a5e8f5811778522fae0b15e7023ed1828375f4e0",
+    "case0062.json": "74c448d43b37b8ff1e5d4ce8c573c704a0f4d2a75455d4b49585279a31c5efc7",
+    "case0063.json": "9b551b53547ea6b5f34edf1b7a3a16c23a9efe0d4525762cc5517ef7e5357fbe",
+    "case0064.json": "5aed58edffb5285caafcbbcbd6c0ef3685426d5d3600b01e1fc85d1c0bfd535c",
+    "case0065.json": "14182f493eda6a13fef8918db30e848a46c6e77f5688d68deb444d786ada44d0",
+    "case0066.json": "7748617c1758f4fbf641e193e39854ac220940b343ac519e03ebec96f71b8da6",
+    "case0067.json": "15d05242e22883cbfb2124dd9d25781c919cc45cac919b81f50bdfa4e0f52e03",
+    "case0068.json": "5b4c4dc3b483f01e92629f746370f544f1dd52c35a926a6bb023ac9164994d9d",
+    "case0069.json": "46439688c7682ca6d56130a5959e5c1af17e3e187bdbaafcb818bce8fb53e3f0",
+    "case0070.json": "12b549ef075a823fd9f1a935491b2be66042d1b4fb60d7cb3a87e3912957cd87",
+    "case0071.json": "8fa4726e32880022f5285214db0359bbd4722e1c5ff72965cf6a317b0f14aa99",
+    "case0072.json": "79a84221c44f92f34a19b44e74d885ff7f6518673d3ddbf8d967935cfa7d360d",
+    "case0073.json": "c677a787a9fd6f5b36a68b7254e91741f177d7bbb9abae71c6fdcde94dd86961",
+    "case0074.json": "b6dc222f6d714cad7bd8a11ce54ac531e0b367d94d1346fd457403ae0e0a89b7",
+    "case0075.json": "2dbeb06762aa9936960ed5c344a5956020ca53ef372a45c6bfffc292c2d144f1",
+    "case0076.json": "76dd406facc45ca565d7ef83e207b7f888d7b39a94b22d8b9094717cd63d94cd",
+    "case0077.json": "9cbd2c3c03b157a07c08367469df85d0badf3211686d8298468271b43d24b653",
+    "case0078.json": "cf95a35b50806d5910540fabda5f265ef3cf93db1f37dbd503f2ded4bf5c9a47",
+    "case0079.json": "26d866ddb7de35b03f3e4989d47a51f7c08a9873ab4ed4e951b82f74f6840916",
+    "case0080.json": "057dceeaec03232e214f6652bd9a7e35ddd7458fadd13409d74e0cd194856e21",
+    "case0081.json": "a26d72a6a35bff745995e72bccd4a2276640feba29495d442060f60df7fce4a0",
+    "case0082.json": "ffb5ffbcabc698324e30790777477b98c5aefc9b5ef59bff6ee158cd7441ed3c",
+    "case0083.json": "e4768f79b83d153be6c392ee7cd433a9c2f5799f2c053d4e2b53f9792777f7f1",
+    "case0084.json": "167b23145b138c1db17acd73f45f3764a7b0b1d2946aa90a05b6cada730bb001",
+    "case0085.json": "d9dc0f4cb8fdf230bdaa8ff0a52ad97156df35a3b3a5cd62b284ee60211ea9a9",
+    "case0086.json": "9f86785b79ff2f8853748996009651fc0c659fb002651780168d350caaa776fd",
+    "case0087.json": "32c304e79e124bd44194f7a926f91b115d2be6368544e445ee04a0772e91c240",
+    "case0088.json": "6d5f9ed7524bcd0f0c2c63064724c743be46a963e12b7d37fc36346bbf83c9b6",
+    "case0089.json": "daa2d2462045e39c5e15bbc76b1600a84611c083e3445e459824def64ea72412"
+  }
+}

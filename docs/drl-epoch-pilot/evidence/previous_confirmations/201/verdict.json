@@ -1,0 +1,122 @@
+{
+  "round": 7,
+  "panel": 201,
+  "passed": false,
+  "external_passed": true,
+  "learned_gain_passed": false,
+  "mechanisms": {
+    "prior_only": {
+      "family": "prior_only",
+      "method": "r07",
+      "seeds": 1,
+      "eta": 0.7193287037037038,
+      "lead": -0.004243827160493819,
+      "lo": -0.007908950617283946,
+      "hi": -0.0005787037037036954,
+      "wins": 15,
+      "ties": 9,
+      "losses": 30,
+      "cell_wins": 5,
+      "cs24": null
+    },
+    "shallow_prior": {
+      "family": "shallow_prior",
+      "method": "r07",
+      "seeds": 1,
+      "eta": 0.7177854938271605,
+      "lead": -0.0027006172839506076,
+      "lo": -0.006751543209876533,
+      "hi": 0.001414609053497962,
+      "wins": 19,
+      "ties": 9,
+      "losses": 26,
+      "cell_wins": 3,
+      "cs24": null
+    },
+    "initial": {
+      "family": "initial",
+      "method": "r07",
+      "seeds": 3,
+      "eta": 0.7163065843621398,
+      "lead": -0.0012217078189300254,
+      "lo": -0.004822530864197516,
+      "hi": 0.002314814814814829,
+      "wins": 19,
+      "ties": 10,
+      "losses": 25,
+      "cell_wins": 7,
+      "cs24": null
+    },
+    "reset_continuation": {
+      "family": "reset_continuation",
+      "method": "r07",
+      "seeds": 3,
+      "eta": 0.7155349794238682,
+      "lead": -0.0004501028806584161,
+      "lo": -0.0025077160493826864,
+      "hi": 0.0015432098765432332,
+      "wins": 14,
+      "ties": 23,
+      "losses": 17,
+      "cell_wins": 7,
+      "cs24": null
+    },
+    "neural_only": {
+      "family": "neural_only",
+      "method": "r07",
+      "seeds": 3,
+      "eta": 0.5034722222222222,
+      "lead": 0.2116126543209876,
+      "lo": 0.18627668467078184,
+      "hi": 0.2376543209876543,
+      "wins": 54,
+      "ties": 0,
+      "losses": 0,
+      "cell_wins": 18,
+      "cs24": null
+    }
+  },
+  "selected": {
+    "family": "deep",
+    "method": "r07",
+    "seeds": 3,
+    "eta": 0.7150848765432097,
+    "lead": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "wins": 0,
+    "ties": 54,
+    "losses": 0,
+    "cell_wins": 0,
+    "cs24": null
+  },
+  "strongest": {
+    "family": "planner",
+    "method": "legal_rollout",
+    "seeds": 1,
+    "eta": 0.7071759259259258,
+    "lead": 0.00790895061728397,
+    "lo": 0.0037294238683127706,
+    "hi": 0.0121527777777778,
+    "wins": 30,
+    "ties": 6,
+    "losses": 18,
+    "cell_wins": 12,
+    "cs24": null
+  },
+  "simultaneous": {
+    "wins": 16,
+    "ties": 9,
+    "losses": 29
+  },
+  "selection": "89e54c5a31114b3cdcb31e11b3a78bb4c62ee22536a0a7d8471c76d42f1598ed",
+  "files": {
+    "confirmation_seed_effects.csv": "8dfa89b5e8b7a23daeeb483c679e50dc0c2e05df2256b97528d3dd55d64a0f4e",
+    "panel_1_cells.csv": "91b90f87a7afb6d2b846354c03a2c511b94192e7b3a5391a29fab10577564697",
+    "panel_1_effects.csv": "b636fd3c4e22a2bae79cdd96797cb528edc8b54ac82e5a55c1530f59e5c0349a",
+    "panel_1_scores.csv": "47fef6ba44e10496bcbc15750f6fa8f158c2829f597421b52bea4eda7dc12e02",
+    "panel_201_cells.csv": "aecd3ddd44e0fd3547fdafc0027935fc1f2b0a0cea00b5c5d5eeb9f5dbc2101b",
+    "panel_201_effects.csv": "47c1f688cc9e9b1fbee11b04f77937919e9e2ba49c0ab8a97abd51741848e99b",
+    "panel_201_scores.csv": "22f21870f4933f33fa20d8cab5c66ad13b60d1ebfa4aec9d92384e905d0fc8a5"
+  }
+}

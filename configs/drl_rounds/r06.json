@@ -1,0 +1,14 @@
+{
+  "round": 6, "name": "Neural policy iteration with paired executable continuations",
+  "architecture": "neural_planning", "encoder": "policy_continuation", "feature_level": 6,
+  "width": 64, "epochs": 1500, "episodes_per_batch": 12, "optimizer_passes": 4, "minibatch": 192,
+  "learning_rate": 0.00032, "final_lr_fraction": 0.25, "gae_lambda": 0.96, "group_weight": 0.55,
+  "clip": 0.16, "value_weight": 0.12, "entropy": 0.012, "prior_init": 7.0, "prior_kl": 0.45,
+  "elite_weight": 0.55, "q_gain": 1.5, "distribution_weight": 0.20, "continuation_weight": 0.18,
+  "paired_weight": 0.13, "query_states": 6, "query_draws": 3, "imagined_roots": 3, "query_replay": 20,
+  "demand_weight": 0.6, "correction_radius": 1.15, "continuation_lr": 0.0025, "target_period": 10,
+  "model_episodes": 4, "fast_model_episodes": 4, "model_orders": [18,38], "model_teacher_states": 24, "continuation_passes": 4,
+  "restart_episodes": 3, "elite_bank": 6, "synthetic_weight": 1.2,
+  "transfer_weight": 1.1, "temperature_start": 1.65, "temperature_end": 0.82,
+  "epsilon_start": 0.13, "epsilon_end": 0.018
+}

@@ -1,0 +1,9 @@
+{
+  "label": "worker:sensitivity_w003_s1",
+  "pid": 43480,
+  "started": 1792728892.7297666,
+  "ended": 1792728899.2014687,
+  "closed": true,
+  "charged_upper_bound": 224,
+  "committed": 224
+}

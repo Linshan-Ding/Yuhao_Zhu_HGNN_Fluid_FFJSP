@@ -1,0 +1,11 @@
+{
+  "outputs": {
+    "instance": {
+      "file": "instance.csv",
+      "sha256": "38f628582da5a642c28e93674b52e933450667f4a6b165aa90109f333877e959",
+      "rows": 79
+    }
+  },
+  "data": "e0733a9f47c3e1d6714238e61ebe85773cf2774379d422f614cf9936d7b73d16",
+  "evaluation": "8f4256a1e9b1851250ce615836436ed2702ea28961ade952d776664902eb826c"
+}

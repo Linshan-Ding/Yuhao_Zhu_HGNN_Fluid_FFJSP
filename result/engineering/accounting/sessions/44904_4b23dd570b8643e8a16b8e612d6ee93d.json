@@ -1,0 +1,9 @@
+{
+  "label": "worker:full_s1",
+  "pid": 44904,
+  "started": 1795775295.3671978,
+  "ended": 1795775342.227662,
+  "closed": true,
+  "charged_upper_bound": 32,
+  "committed": 32
+}

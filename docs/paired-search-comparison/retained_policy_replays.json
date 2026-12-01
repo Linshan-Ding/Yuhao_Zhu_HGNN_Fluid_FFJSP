@@ -1,0 +1,83 @@
+[
+  {
+    "method": "paired_ppo",
+    "seed": 1,
+    "retained_batch": 75,
+    "orders": 24,
+    "completed": 16,
+    "steps": 70,
+    "trace_sha": "71763135c2976c8aa2374fa5b590938cc5cd04952331ced92835da612d03973d"
+  },
+  {
+    "method": "paired_ppo",
+    "seed": 2,
+    "retained_batch": 25,
+    "orders": 24,
+    "completed": 16,
+    "steps": 71,
+    "trace_sha": "4f2b0d2545b4f902954dc60fbef1f1f60512ea29eb7fe9db7eee6e8d55b7d019"
+  },
+  {
+    "method": "paired_ppo",
+    "seed": 3,
+    "retained_batch": 75,
+    "orders": 24,
+    "completed": 16,
+    "steps": 71,
+    "trace_sha": "4f2b0d2545b4f902954dc60fbef1f1f60512ea29eb7fe9db7eee6e8d55b7d019"
+  },
+  {
+    "method": "mean_return_ppo",
+    "seed": 1,
+    "retained_batch": 25,
+    "orders": 24,
+    "completed": 17,
+    "steps": 70,
+    "trace_sha": "51d46b6e3b475c4159ca7fab3b97ee5944e2263c99eaf24bccb58022c23c3b37"
+  },
+  {
+    "method": "mean_return_ppo",
+    "seed": 2,
+    "retained_batch": 25,
+    "orders": 24,
+    "completed": 17,
+    "steps": 70,
+    "trace_sha": "8aecdc9a542b7307217cbdd88b8b7d5662bd123afd752e5eb6d529a02ca94a86"
+  },
+  {
+    "method": "mean_return_ppo",
+    "seed": 3,
+    "retained_batch": 125,
+    "orders": 24,
+    "completed": 16,
+    "steps": 70,
+    "trace_sha": "24a7a63f0b5db1d8a85f5b24d58d7403ba57fa05def19928e675701826249ea4"
+  },
+  {
+    "method": "no_posterior_ppo",
+    "seed": 1,
+    "retained_batch": 100,
+    "orders": 24,
+    "completed": 16,
+    "steps": 70,
+    "trace_sha": "1774ea421adc174d89e602b171f53970dfbcf7fe385e4ace98c4082a8896471c"
+  },
+  {
+    "method": "no_posterior_ppo",
+    "seed": 2,
+    "retained_batch": 25,
+    "orders": 24,
+    "completed": 16,
+    "steps": 70,
+    "trace_sha": "1774ea421adc174d89e602b171f53970dfbcf7fe385e4ace98c4082a8896471c"
+  },
+  {
+    "method": "no_posterior_ppo",
+    "seed": 3,
+    "retained_batch": 25,
+    "orders": 24,
+    "completed": 16,
+    "steps": 70,
+    "trace_sha": "1774ea421adc174d89e602b171f53970dfbcf7fe385e4ace98c4082a8896471c"
+  }
+]

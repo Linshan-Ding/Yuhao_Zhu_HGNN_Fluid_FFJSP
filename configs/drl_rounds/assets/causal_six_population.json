@@ -1,0 +1,21 @@
+{
+  "model": "finite generated-shop order population",
+  "asset": "causal_six_population.npz",
+  "sha256": "821f51ea3c7e4c4ccb7fac2035a848acc7cdf72fddeac94084ffe1d61d5662b1",
+  "training_shops": 720,
+  "shops_per_cell": 40,
+  "independent_shop_seed": 72380419,
+  "mean_observed_size": 56.74444444444445,
+  "fitted_from": ["observed order counts", "arrival times", "product IDs", "due dates", "public processing tables"],
+  "contents": {
+    "rate": "48 normalized arrival intensities",
+    "rate_prior": "fitted population weights of those intensities",
+    "size": "finite-shop size distribution with smoothed tail",
+    "product": "pooled product frequencies",
+    "concentration": "Dirichlet prior concentration",
+    "half_width": "relative within-shop delivery allowance half-width",
+    "grid": "latent delivery allowance support",
+    "density": "population density on the support",
+    "average_size": "mean revealed orders per fit shop"
+  }
+}

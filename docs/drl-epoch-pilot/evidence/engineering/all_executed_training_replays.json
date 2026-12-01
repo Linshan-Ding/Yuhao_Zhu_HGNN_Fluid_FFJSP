@@ -1,0 +1,544 @@
+{
+  "through_round": 11,
+  "case": "CS24-R1.3-K1.5-r1",
+  "case_sha256": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc",
+  "jobs": 33,
+  "totals": {
+    "episodes": 49500,
+    "steps": 3459936,
+    "orders_resolved": 1188000,
+    "on_time_orders": 818340
+  },
+  "method": "Replay every recorded action in the original scheduling environment and require full terminal settlement.",
+  "audit_source_sha256": "c34d51ff39e5e1af6afc3a0d9988f33958d620a150c5e22cf8550048bf192f09",
+  "receipts": [
+    {
+      "identity": {
+        "round": 1,
+        "seed": 1,
+        "completion": "da2cd492adafdf688c90c52be923d484a93e733c712fc655e7c29878c3795715",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 97906,
+      "orders_resolved": 36000,
+      "on_time_orders": 24592,
+      "distinct_action_sequences": 1117,
+      "ordered_trace_hash": "1f72232088498ece76e8de7325b47f8a27ccdb398aaf79dcd3e377608e1881c5",
+      "elapsed_seconds": 25.724276799941435,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 1,
+        "seed": 2,
+        "completion": "77bc3f718726b15cbd1db364288dae751d327e711ec1613b4570ca265807a331",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 94831,
+      "orders_resolved": 36000,
+      "on_time_orders": 24720,
+      "distinct_action_sequences": 954,
+      "ordered_trace_hash": "c2032f746cadecad7d7cfd8883147f6ba64d0cfccf302a5fb3aff07c37170347",
+      "elapsed_seconds": 25.084413600037806,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 1,
+        "seed": 3,
+        "completion": "b50b9ff54ba52b3d1eba347e99a063ad144aae6bc858cf32b03b505149b3b6e9",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 95119,
+      "orders_resolved": 36000,
+      "on_time_orders": 24290,
+      "distinct_action_sequences": 1224,
+      "ordered_trace_hash": "21dd1980db1744c0acab9483378726dd792767623e74c83b72f34b48d4baaa87",
+      "elapsed_seconds": 25.291298200027086,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 2,
+        "seed": 1,
+        "completion": "84949433747975d8ec0a5bdabfbcfda1f0c267c0980c5d7dd3efb4a5e47e0ada",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 105648,
+      "orders_resolved": 36000,
+      "on_time_orders": 25073,
+      "distinct_action_sequences": 1500,
+      "ordered_trace_hash": "0beafc2fe26af2c416decdcdea9c2523d4a7d8535a96c711da02d0c7b3eb1f89",
+      "elapsed_seconds": 26.939981100033037,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 2,
+        "seed": 2,
+        "completion": "e48a582a5e6a84d53217cec8c83415e70758af6b0b8d54501d62b76315f7a742",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 104543,
+      "orders_resolved": 36000,
+      "on_time_orders": 24576,
+      "distinct_action_sequences": 1498,
+      "ordered_trace_hash": "7140e48eb47cdeeabed6834e3c2a0465baeddd448e923f223fc1abd82f208675",
+      "elapsed_seconds": 26.97400199994445,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 2,
+        "seed": 3,
+        "completion": "7ac65909692b4d558b5bf93ec278776fb2a43020807906492731b569fde73227",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 104817,
+      "orders_resolved": 36000,
+      "on_time_orders": 25091,
+      "distinct_action_sequences": 1499,
+      "ordered_trace_hash": "2c6d867509899043b101e147753bde0392f8782891d579321be20a6d90eb2fa5",
+      "elapsed_seconds": 26.660731999902055,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 3,
+        "seed": 1,
+        "completion": "c39e27211cf1f4e9a4546cd03b47054a2e2bffdcbdcdc486c25c250b08db8b9f",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 103689,
+      "orders_resolved": 36000,
+      "on_time_orders": 24305,
+      "distinct_action_sequences": 1499,
+      "ordered_trace_hash": "8253e1e096303e35396e5b46c07003a70d5dd955330c8977faba197b58d79dd1",
+      "elapsed_seconds": 25.972173100104555,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 3,
+        "seed": 2,
+        "completion": "202003433b15e00486d22246b2309709ffaad6d6690d49f9973408fde08e7922",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 105171,
+      "orders_resolved": 36000,
+      "on_time_orders": 24234,
+      "distinct_action_sequences": 1500,
+      "ordered_trace_hash": "3f65f7e4c78993066350893511d7653d76ee022b265ba4510181026cd0b12997",
+      "elapsed_seconds": 26.340715700061992,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 3,
+        "seed": 3,
+        "completion": "85e3f55fb7163451ea25852496848bf9e0e31dc745612f44f07ec7127a95455f",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 104723,
+      "orders_resolved": 36000,
+      "on_time_orders": 24307,
+      "distinct_action_sequences": 1500,
+      "ordered_trace_hash": "b2f011541cdb910b3a9eec516d10210dbbac3a525356c0a1586fb5de9547079f",
+      "elapsed_seconds": 26.414991699974053,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 4,
+        "seed": 1,
+        "completion": "df922de85bc24889fe9a2a3a254a4f4a98cfef5bee32446b402b5deab884a361",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 99297,
+      "orders_resolved": 36000,
+      "on_time_orders": 23235,
+      "distinct_action_sequences": 1500,
+      "ordered_trace_hash": "d99e1e650d742bf640c1cd65f09b61392c4e467a46a777eb2712c033f0716410",
+      "elapsed_seconds": 25.364333800040185,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 4,
+        "seed": 2,
+        "completion": "46a217c409cd20598422ff398f2de58538a9682829532cba496f332be0dd4ef8",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 100009,
+      "orders_resolved": 36000,
+      "on_time_orders": 23474,
+      "distinct_action_sequences": 1497,
+      "ordered_trace_hash": "326a0d6306c5fe52d9d66a0e331bcd10bc7aa70f6a7465b3b3e7e1d7943aa33f",
+      "elapsed_seconds": 25.474551299936138,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 4,
+        "seed": 3,
+        "completion": "fbf9aa5bce075b821331c978c0e5fc6a5b9dbd6bef097ed53bf0c49c1f7e8d6f",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 99553,
+      "orders_resolved": 36000,
+      "on_time_orders": 23510,
+      "distinct_action_sequences": 1496,
+      "ordered_trace_hash": "fb804eb3c61ab118d730808f3245a387ce8e328cf40df4d2715f77f178aa2256",
+      "elapsed_seconds": 25.249488500063308,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 5,
+        "seed": 1,
+        "completion": "a200f9bbc1f3ecd9a4f399653fde9463a90cbcdbc61cd6d2e00da676855cfea1",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 102612,
+      "orders_resolved": 36000,
+      "on_time_orders": 23857,
+      "distinct_action_sequences": 1500,
+      "ordered_trace_hash": "822f024eef243a3e3bc937b3ce471d005c873f4e48cfdfd6d46b48a8798fb6bc",
+      "elapsed_seconds": 24.60305159993004,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 5,
+        "seed": 2,
+        "completion": "b3a3cf969488e1479cb3d41823d7754c796c870b6a26be492d3f6b32c2b6e28f",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 101914,
+      "orders_resolved": 36000,
+      "on_time_orders": 24055,
+      "distinct_action_sequences": 1496,
+      "ordered_trace_hash": "38b9d1fb08e1dcd12985ba5295a13e36acb5536f180338ef12b500c5f6bc1180",
+      "elapsed_seconds": 24.796547800069675,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 5,
+        "seed": 3,
+        "completion": "f4c0f6bae072a1188416b965fc12f7cc38e4c23d64993b6027dffcebcac7563f",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 103484,
+      "orders_resolved": 36000,
+      "on_time_orders": 23879,
+      "distinct_action_sequences": 1497,
+      "ordered_trace_hash": "ebc8f706681bc53e066c2cbf6f9bd0f933279cb89f22fc97652f42e47cee16ba",
+      "elapsed_seconds": 24.872534699970856,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 6,
+        "seed": 1,
+        "completion": "9f080095a6c42d41cb5c0ff9ec28e9eafcf701182b6fc724bcf3fd2ba630ea86",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 104076,
+      "orders_resolved": 36000,
+      "on_time_orders": 24866,
+      "distinct_action_sequences": 1492,
+      "ordered_trace_hash": "36dd113d4d8c051906407bb6d5edbc9a32257740472d4b077addf1186faf3d03",
+      "elapsed_seconds": 25.300680199987255,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 6,
+        "seed": 2,
+        "completion": "ecb4e25601682d1bde0b5cd5cdc43e73ee21147500cb4f1763b593a41f181dba",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 102989,
+      "orders_resolved": 36000,
+      "on_time_orders": 24484,
+      "distinct_action_sequences": 1493,
+      "ordered_trace_hash": "28eeb225343437812043cda61c416c3a3a4bdde05704674b8d3b64f7da063dce",
+      "elapsed_seconds": 24.87652849999722,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 6,
+        "seed": 3,
+        "completion": "b2c905d0843200c35c20eb9007f6e5f6ddcd40148e6d76a3c058b222f39c1e6d",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 104163,
+      "orders_resolved": 36000,
+      "on_time_orders": 24484,
+      "distinct_action_sequences": 1494,
+      "ordered_trace_hash": "87d1c75eeb12223d9551cb61a97963c65eb4e29db268478e750a21600b68ed26",
+      "elapsed_seconds": 25.24183020007331,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 7,
+        "seed": 1,
+        "completion": "e1eb4dd588397a67362acce2dc3d1a425952cc6deb91e759035d033a40891053",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 108023,
+      "orders_resolved": 36000,
+      "on_time_orders": 25367,
+      "distinct_action_sequences": 1325,
+      "ordered_trace_hash": "2d5c0830ef8537fff54fd0982ce9b5a9e127f946bbe6ac49bea070307b30fd60",
+      "elapsed_seconds": 26.504463399993256,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 7,
+        "seed": 2,
+        "completion": "06dd7a4beb5f5cad0bdf8de6465a736923fa532cafce40d6eac4e8c32d07f6e1",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 111579,
+      "orders_resolved": 36000,
+      "on_time_orders": 25235,
+      "distinct_action_sequences": 1386,
+      "ordered_trace_hash": "659a289fe3c0b6213ffe065ff204213565f65be11ebc98421a23b02b61b8d0e4",
+      "elapsed_seconds": 27.351305899908766,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 7,
+        "seed": 3,
+        "completion": "ebc97dc86b08d5d76fa60dc02a2679093ab68d4d3e155b9d7bfd94c5c0699bd6",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 107941,
+      "orders_resolved": 36000,
+      "on_time_orders": 25449,
+      "distinct_action_sequences": 1390,
+      "ordered_trace_hash": "0babbba0114f91d9f2589b2a4884f0924bc4cc344cb599b78d3f5fd4d722241a",
+      "elapsed_seconds": 26.612437899922952,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 8,
+        "seed": 1,
+        "completion": "cd45fa590fec3a6a2e97cc05633a939de39ff257b7a5995c8a9cf0a06e1e1775",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 108547,
+      "orders_resolved": 36000,
+      "on_time_orders": 25535,
+      "distinct_action_sequences": 1292,
+      "ordered_trace_hash": "7d4f3b310bc45f695706c0b622f080d21aeb96ddf87752396f54545f42d80d97",
+      "elapsed_seconds": 27.052105200011283,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 8,
+        "seed": 2,
+        "completion": "2016046b6f6b83b90f95273dd161b290f1b96c2b0227ac678eab69b459028389",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 110941,
+      "orders_resolved": 36000,
+      "on_time_orders": 25832,
+      "distinct_action_sequences": 1270,
+      "ordered_trace_hash": "c6f49c3818904b96bb7e878b0d359d66d06ce544d0a16faa75dd3c73304a5559",
+      "elapsed_seconds": 27.09025470004417,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 8,
+        "seed": 3,
+        "completion": "b91bfbda73a3a6293a7d4ce6f5a7225df4f7c0b54aee30583af3753c21cb3cde",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 109834,
+      "orders_resolved": 36000,
+      "on_time_orders": 25542,
+      "distinct_action_sequences": 1292,
+      "ordered_trace_hash": "be390586599a9ebb34661de861a557010f1d00b12f05723d7a31ae3b9e9501a1",
+      "elapsed_seconds": 27.449089300003834,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 9,
+        "seed": 1,
+        "completion": "8b8d1e253f6ae8010738199fae4230600857ae4e88975f44ec9018f6c74c1ef1",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 110576,
+      "orders_resolved": 36000,
+      "on_time_orders": 25172,
+      "distinct_action_sequences": 1169,
+      "ordered_trace_hash": "5ae2a1c6f72345ae76cc82509f5e25f8e55c001d26bb481608cac9bc4461aac9",
+      "elapsed_seconds": 31.746696899994276,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 9,
+        "seed": 2,
+        "completion": "587f7974147a6f8eee78261ecaa0b04c147e8fe34a7d778d8355532d83df3232",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 111556,
+      "orders_resolved": 36000,
+      "on_time_orders": 25385,
+      "distinct_action_sequences": 1231,
+      "ordered_trace_hash": "f9cfa467c51fa19059fc9669a4de5a966a1682defb2bf9e17c911108698f659c",
+      "elapsed_seconds": 30.26918669999577,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 9,
+        "seed": 3,
+        "completion": "34fdf6ef77f09c6ca057234ea30704390318370ca4193767b1b9e92238fead81",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 108942,
+      "orders_resolved": 36000,
+      "on_time_orders": 25069,
+      "distinct_action_sequences": 1152,
+      "ordered_trace_hash": "c73a7f76ffb94e74b6dca2aeb0e07d93f8eeb6973a516441b21358055b7f60b5",
+      "elapsed_seconds": 27.578466700040735,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 10,
+        "seed": 1,
+        "completion": "99ff91b4b72067b4a5c1ae16f33fe9ca044412fd26e140565882ab45b0588eff",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 110234,
+      "orders_resolved": 36000,
+      "on_time_orders": 25742,
+      "distinct_action_sequences": 1106,
+      "ordered_trace_hash": "8a88363ff6d47d6b3841ea785e0ce36fa891437e0c51fd72a8bf76bee2027bd8",
+      "elapsed_seconds": 30.427349300007336,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 10,
+        "seed": 2,
+        "completion": "d10ffcdae2641f953ab133903d25ad58c97c0dfc5a827c7943a3b8cbac770e2f",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 108580,
+      "orders_resolved": 36000,
+      "on_time_orders": 25698,
+      "distinct_action_sequences": 1101,
+      "ordered_trace_hash": "bb2d90e546144dbca54a6faed18397269320a010b01bf4eb21371220e5ad6be7",
+      "elapsed_seconds": 31.10326309991069,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 10,
+        "seed": 3,
+        "completion": "eb35adf6cb9df5bcf6981d05a642800a6463ed9098e140598533931ab8dd73e6",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 110562,
+      "orders_resolved": 36000,
+      "on_time_orders": 25351,
+      "distinct_action_sequences": 1098,
+      "ordered_trace_hash": "09e601b0557fb220cac353645e3f4bd56754bcf052ff61adbaa97bdad3797654",
+      "elapsed_seconds": 30.33601450000424,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 11,
+        "seed": 1,
+        "completion": "b58e6bb25570add557971a7b983608ba8b6e09bcf2f02734b48eb4afd791b29b",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 102924,
+      "orders_resolved": 36000,
+      "on_time_orders": 25363,
+      "distinct_action_sequences": 695,
+      "ordered_trace_hash": "d44836508dddf7d09e95931268e5e33fa4d7ee76068266735e51dc3583fd5927",
+      "elapsed_seconds": 30.562569799949415,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 11,
+        "seed": 2,
+        "completion": "79df4688e6c0cfe3e027c364fda54e1798f40eeb9a3bd115d1feaac9169c0bb9",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 102382,
+      "orders_resolved": 36000,
+      "on_time_orders": 25302,
+      "distinct_action_sequences": 598,
+      "ordered_trace_hash": "13232870281049ab365a1ca57ca6827ff76067c2ddadacf2f77816ef880cd597",
+      "elapsed_seconds": 29.112931999959983,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    },
+    {
+      "identity": {
+        "round": 11,
+        "seed": 3,
+        "completion": "701e173056509c643d29141e796c3a9b50050aa59b78ef1c205c6a974c450211",
+        "case": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc"
+      },
+      "episodes": 1500,
+      "steps": 102771,
+      "orders_resolved": 36000,
+      "on_time_orders": 25266,
+      "distinct_action_sequences": 652,
+      "ordered_trace_hash": "a022735cada65a2e622f9e9058097e615b58ad341de51d399581f0b90ff33595",
+      "elapsed_seconds": 30.44563550001476,
+      "scope": "All 1,500 complete action sequences physically executed in the original simulator. Replay steps are additional audit work."
+    }
+  ]
+}

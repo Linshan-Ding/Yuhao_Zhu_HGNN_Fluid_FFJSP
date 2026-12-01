@@ -1,0 +1,19 @@
+{
+  "selected": "paired_ppo",
+  "eligible": [
+    "paired_ppo",
+    "mean_return_ppo",
+    "no_posterior_ppo"
+  ],
+  "passed": true,
+  "methods": 15,
+  "observations": 1890,
+  "cases": 54,
+  "selection": "30033dc3230c9b97e9cb5838a70bc483e2a66e2ffb9754715c84439030d97c57",
+  "files": {
+    "case_means.csv": "5b68afbe9c3a03dcda95f213312dde454e5860810151041e9456838a14f6bf8b",
+    "pairs.csv": "9afa13c7deec78b1ebc8ecb133aab2ce62b7b4deec1de7345d926347e0214b1e",
+    "ranking.csv": "c530715392a0456c59806c400550fce88c681b8b10080fe63d2fd3469b7fcde0",
+    "seed_scores.csv": "c47261c3d4497c3b8feff951607361cff75ff2ce0a7981f520fc970cc7d03e62"
+  }
+}

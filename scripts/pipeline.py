@@ -38,13 +38,13 @@ def paths(micro=False,jobs=1,study='formal'):
 def prepare_study(c,root,data,specs):
     root=Path(root);root.mkdir(parents=True,exist_ok=True);dataset=prepare(c,data)
     value=dict(format='study-freeze-2',training_source=source_hash(),
-        jobs=[dict(name=s.name,method=s.method,seed=s.seed,budget=s.budget,group=s.group,
+        jobs=[dict(name=s.name,method=s.method,seed=s.seed,budget=s.budget,epochs=s.epochs,group=s.group,
                    config_identity=identity(s.config)) for s in specs],data=dataset['fingerprint'])
     p=root/'freeze.json'
     if p.exists() and json.loads(p.read_text())!=value:
         if list((root/'runs').glob('*/checkpoint_*.pt')):raise ValueError('Frozen training configuration/source/data changed')
-    atomic_json(p,value);atomic_json(root/'matrix.json',dict(jobs=[s.record() for s in specs],total=sum(s.budget for s in specs),formal=c['purpose']=='formal'))
-    write_csv(root/'run_manifest.csv',[dict(run=s.name,method=s.method,group=s.group,seed=s.seed,budget=s.budget,
+    atomic_json(p,value);atomic_json(root/'matrix.json',dict(jobs=[s.record() for s in specs],total=None if any(s.epochs is not None for s in specs) else sum(s.budget for s in specs),total_epochs=sum(s.epochs or 0 for s in specs),formal=c['purpose']=='formal'))
+    write_csv(root/'run_manifest.csv',[dict(run=s.name,method=s.method,group=s.group,seed=s.seed,budget=s.budget,epochs=s.epochs,
         config_identity=identity(s.config),output=f'runs/{s.name}') for s in specs])
     return dataset
 
@@ -72,17 +72,18 @@ def _worker(spec,root,data):
     os.environ['OMP_NUM_THREADS']=str(threads);os.environ['MKL_NUM_THREADS']=str(threads);torch.set_num_threads(threads)
     run=Path(root)/'runs'/spec.name
     with run_lock(run):
-        final=run/f'checkpoint_{spec.budget}.pt';status=run/'status.json'
+        final=run/spec.final_checkpoint;status=run/'status.json'
         if status.exists() and json.loads(status.read_text()).get('status')=='complete':
             verify_job(run,spec)
-            return dict(run=spec.name,reused=True,status='complete',steps=spec.budget,pid=os.getpid())
+            saved=json.loads(status.read_text());return dict(run=spec.name,reused=True,status='complete',steps=saved['steps'],epochs=saved.get('epochs'),pid=os.getpid())
         started=time.time()
         atomic_json(status,dict(status='running',pid=os.getpid(),started=started,budget=spec.budget))
         start=time.perf_counter()
         try:
             with (run/'stdout.log').open('a',encoding='utf-8',buffering=1) as f,redirect_stdout(f),redirect_stderr(f):
                 result=train(spec.config,run,spec.seed,spec.budget,data,stop_requested=_STOP.is_set if _STOP is not None else None)
-            if result['status']!='complete' or result['steps']!=spec.budget or not final.exists():raise ValueError('Job did not reach its exact budget')
+            reached=result.get('epochs')==spec.epochs if spec.epochs is not None else result['steps']==spec.budget
+            if result['status']!='complete' or not reached or not final.exists():raise ValueError('Job did not reach its exact stopping target')
             verify(run/'raw');seal_job(run);verify_job(run,spec)
             result.update(run=spec.name,seconds=time.perf_counter()-start,reused=False,
                           pid=os.getpid(),started=started,ended=time.time(),threads=torch.get_num_threads())
@@ -98,18 +99,24 @@ def ledger(root,specs):
     for s in specs:
         p=root/'runs'/s.name/'budget.json';r=json.loads(p.read_text()) if p.exists() else {}
         status=root/'runs'/s.name/'status.json'
-        rows.append(dict(run=s.name,budget=s.budget,charged=r.get('charged_upper_bound',0),
+        rows.append(dict(run=s.name,budget=s.budget,target_epochs=s.epochs,completed_epochs=r.get('completed_epochs',0),charged=r.get('charged_upper_bound',0),
             committed=r.get('committed',0),status=json.loads(status.read_text())['status'] if status.exists() else 'not_started'))
-    if any(r['charged']>r['budget'] for r in rows):raise ValueError('Job budget exceeded')
-    atomic_json(root/'budget_ledger.json',dict(planned=sum(s.budget for s in specs),charged=sum(r['charged'] for r in rows),jobs=rows))
+    if any(r['budget'] is not None and r['charged']>r['budget'] for r in rows):raise ValueError('Job budget exceeded')
+    atomic_json(root/'budget_ledger.json',dict(planned=None if any(s.epochs is not None for s in specs) else sum(s.budget for s in specs),planned_epochs=sum(s.epochs or 0 for s in specs),charged=sum(r['charged'] for r in rows),jobs=rows))
 
 
 def execute(selected,root,data,jobs,all_specs):
     selected=list(selected);start=time.perf_counter();results=[];error=None
     try:
+        # A sibling can finish and free a process slot while another worker is
+        # still initializing. Reject an invalid recovery setting before dispatch.
+        for spec in selected:
+            keep=spec.config.get('recording',{}).get('keep_recovery_copies',1)
+            if int(keep)<1:
+                raise ValueError(f'{spec.name}: recording.keep_recovery_copies must be at least 1')
         if jobs==1:
             for s in selected:
-                print(f'[TRAIN] {s.name} budget={s.budget}',flush=True)
+                print(f'[TRAIN] {s.name} '+(f'epochs={s.epochs}' if s.epochs is not None else f'budget={s.budget}'),flush=True)
                 try:results.append(worker(s,root,data))
                 finally:ledger(root,all_specs)
         else:
@@ -151,7 +158,17 @@ def storage_preflight(root,c,specs):
     from configs.experiment import uses_demo
     q=ROOT/'result/engineering/complete.json';estimate=0;components={}
     if q.exists() and c['purpose']!='engineering-smoke':
-        proof=json.loads(q.read_text());micro_root=ROOT/proof['root'];small=config(True);planned=sum(s.budget for s in specs)
+        proof=json.loads(q.read_text());micro_root=ROOT/proof['root'];small=config(True)
+        # Epoch jobs have variable cost: project four decisions per order-stage (dispatch/wait/events),
+        # plus scenario allowance, then apply the existing storage headroom. This is an estimate,
+        # not a training cutoff; the recorder also checks free disk before writing each chunk.
+        from data.benchmark import instance_by_id
+        epoch_cost={}
+        for spec in specs:
+            if spec.epochs is not None and spec.instance not in epoch_cost:
+                inst=instance_by_id(c,ROOT/c['experiment']['data'],spec.instance)
+                epoch_cost[spec.instance]=4*inst.order_count*inst.stage_count
+        planned=sum(s.budget if s.budget is not None else int((s.epochs*epoch_cost[s.instance]+s.config['demonstration']['steps'])/(1-c['scenario']['budget_fraction'])) for s in specs)
         components['checkpoints_and_buffers']=0
         measurements=json.loads((micro_root/'probes/resources.json').read_text())['methods']
         components['trajectory']=max([proof['raw_bytes_per_interaction'],
@@ -195,8 +212,15 @@ def retire_stale_smoke_data(c,data):
             print(f'[DATA] smoke data configuration changed; previous set kept at {stale}',flush=True)
 
 
-def run(stage,jobs,micro=False,study='formal'):
+def run(stage,jobs,micro=False,study='formal',instance_id=None):
     c=config(micro);root,data=paths(micro,jobs,study)
+    if instance_id is not None:
+        if study!='instance':raise ValueError('Instance selection is only supported by the instance study')
+        # Validate against fixed IDs before using the selection as a directory name.
+        from result.instance import study_instances
+        c['instance_study']['selected_instance']=instance_id
+        study_instances(c,data)
+        root=root/instance_id
     if study!='formal' and not micro:c['purpose']=study
     if micro:retire_stale_smoke_data(c,data)
     with run_lock(root):
@@ -234,7 +258,7 @@ def run(stage,jobs,micro=False,study='formal'):
 def _run_instance_study(stage,jobs,micro,c,root,data):
     """Single-instance convergence study: each job trains on one fixed instance of instance_study.split (result/instance.py)."""
     from result import instance
-    ids=prepare(c,data)['splits'][c['instance_study']['split']];specs=matrix(c,'instance',ids)
+    ids=list(instance.study_instances(c,data));specs=matrix(c,'instance',ids)
     prepare_study(c,root,data,specs);ledger(root,specs)
     if stage in ('main','all'):
         storage_preflight(root,c,specs)
@@ -245,7 +269,7 @@ def _run_instance_study(stage,jobs,micro,c,root,data):
     if stage in ('statistics','all'):instance.aggregate(root,data,c,specs)
     if stage in ('export','all'):instance.export(root,data,c,specs)
     if stage=='all':
-        atomic_json(root/'complete.json',dict(purpose=c['purpose'],study='instance',training=sum(s.budget for s in specs),
+        atomic_json(root/'complete.json',dict(purpose=c['purpose'],study='instance',training=json.loads((root/'budget_ledger.json').read_text())['charged'],epochs=sum(s.epochs or 0 for s in specs),
             source=source_hash(),assets=digest(root/'paper_assets/manifest.json')))
 
 
@@ -312,10 +336,13 @@ def entry(stage,study='formal'):
     runtime=config()['runtime']
     parser=argparse.ArgumentParser(description=f'Fixed-cell scheduling study ({study}): {stage}')
     parser.add_argument('jobs',type=int,nargs='?',default=runtime['jobs'],
-                        help=f"concurrent CPU jobs; default and upper cap runtime.jobs={runtime['jobs']}");args=parser.parse_args()
+                        help=f"concurrent CPU jobs; default and upper cap runtime.jobs={runtime['jobs']}")
+    if study=='instance':
+        parser.add_argument('--instance',dest='instance_id',help='Train only this fixed instance; outputs go to the configured instance_study root/<ID>/')
+    args=parser.parse_args()
     if args.jobs<1:parser.error('concurrency must be a positive integer')
     jobs=min(args.jobs,runtime['jobs'],max(1,os.cpu_count() or 1))
     if jobs!=args.jobs:print(f"[RESOURCE] requested {args.jobs}; using {jobs} CPU jobs, {runtime['threads']} thread(s) each")
     if stage=='smoke':smoke(jobs);return
     if stage in ('main','comparators','sensitivity','all'):smoke(jobs)
-    run(stage,jobs,study=study)
+    run(stage,jobs,study=study,instance_id=getattr(args,'instance_id',None))

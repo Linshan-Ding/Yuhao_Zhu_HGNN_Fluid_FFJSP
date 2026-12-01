@@ -1,0 +1,15 @@
+{
+  "selected": null,
+  "eligible": [],
+  "passed": false,
+  "selection": "6a4ec47d47d841fb233491b2a000cea893fef1ef0eb8821edc6ef0f989ddaa67",
+  "cases": 54,
+  "methods": 15,
+  "observations": 1890,
+  "files": {
+    "seed_scores.csv": "7c5f684ab51c1bb09e5b23382dd77448a38b6e31e08d4a8c55fd4b83bce2e6cb",
+    "ranking.csv": "7d5734b74dfe8f4ea3194298b5a7206e9687e2329dcfe2ecf10750c7f00bb09a",
+    "pairs.csv": "f18f3fef4867723c62e2ec31d18e1c4041b14077926e33194d3dc9bc9eb3e79d",
+    "case_means.csv": "9db26533417b9f6816908dd94107e50d7c5582c5cd33c751034044dc37d5dd41"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "scope": "Four publicly sampled futures and four causal dispatch steps on 54 new full training-domain shops. Offline residual fit and deployment alternatives were specified before these runs.",
+  "cases": 54,
+  "cells": 18,
+  "effects": {
+    "r9": {
+      "eta": 0.6944822527124425,
+      "lead": -0.0009374634347618413,
+      "interval": [
+        -0.006694542647771829,
+        0.004750307776902183
+      ],
+      "win_tie_loss": [
+        20,
+        17,
+        17
+      ],
+      "changed": 0,
+      "preview_steps": 0,
+      "branches": 0,
+      "rejoins": 0
+    },
+    "r10": {
+      "eta": 0.6932643706631599,
+      "lead": 0.0002804186145206128,
+      "interval": [
+        -0.0038554340766298397,
+        0.004684882237620892
+      ],
+      "win_tie_loss": [
+        18,
+        18,
+        18
+      ],
+      "changed": 0,
+      "preview_steps": 0,
+      "branches": 0,
+      "rejoins": 0
+    },
+    "physical": {
+      "eta": 0.6949800895615794,
+      "lead": -0.0014353002838988719,
+      "interval": [
+        -0.006438607625643171,
+        0.0035650994253408584
+      ],
+      "win_tie_loss": [
+        13,
+        25,
+        16
+      ],
+      "changed": 423,
+      "preview_steps": 173184,
+      "branches": 43480,
+      "rejoins": 7642
+    },
+    "neural": {
+      "eta": 0.6935447892776806,
+      "lead": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "win_tie_loss": [
+        0,
+        54,
+        0
+      ],
+      "changed": 600,
+      "preview_steps": 172287,
+      "branches": 43268,
+      "rejoins": 7325
+    },
+    "no_direct": {
+      "eta": 0.6896842810795689,
+      "lead": 0.0038605081981117205,
+      "interval": [
+        -0.0004590019015384603,
+        0.008013536894527395
+      ],
+      "win_tie_loss": [
+        14,
+        36,
+        4
+      ],
+      "changed": 951,
+      "preview_steps": 172113,
+      "branches": 43232,
+      "rejoins": 7359
+    }
+  },
+  "paired_comparator": "neural minus other",
+  "raw_bundle_sha256": "bb9a2d57c4642682e4319cf91e211cdb0f141291a105651b4e9635e04826ca53",
+  "implementation_sha256": "3a9200af74f4c246c6459fad06030847e16d15eaaa5674e2e0eda114c14fc0ed"
+}

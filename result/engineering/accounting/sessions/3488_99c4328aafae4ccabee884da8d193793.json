@@ -1,0 +1,9 @@
+{
+  "label": "formal-shape:hgnn",
+  "pid": 3488,
+  "started": 1790406124.0110927,
+  "ended": 1790406131.9770298,
+  "closed": true,
+  "charged_upper_bound": 1024,
+  "committed": 1024
+}

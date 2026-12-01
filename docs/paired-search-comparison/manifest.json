@@ -1,0 +1,55 @@
+{
+  "outcome": {
+    "selected": "paired_ppo",
+    "eligible": [
+      "paired_ppo",
+      "mean_return_ppo",
+      "no_posterior_ppo"
+    ],
+    "passed": true
+  },
+  "files": {
+    "all_learning_curves.csv": "33b8a8a5ab0a75cadf2b0c82b54a8f5e198c33d4997365b77253fe6f07160ee4",
+    "all_learning_curves.png": "f5b886e526632c6cf64f64bfe40ae32fc27d3ea97dd849f4bab306a00e1dbbd5",
+    "all_learning_curves.svg": "134796fe489c9a0569994c4813444a0f503ebbdd103d94a16ecfb896a7b62ffd",
+    "calibration_reference.json": "b658f5d0f835ae0020a4550deee8eb8c8ec1293fae7c9d768a935e911e030f75",
+    "case_means.csv": "5b68afbe9c3a03dcda95f213312dde454e5860810151041e9456838a14f6bf8b",
+    "epochs.csv": "55b10fc52725d024e3741490a98b127b2522002f84623af4829d488b87bafbc9",
+    "evidence.zip": "dad02660460ce7ee2a7bdd896ef80e6cb12e6b365a71aef15c0d4ef4b0af1bbf",
+    "optimization.csv": "36da49ce9ff5ee354626d79aa49e5f0db90b0df6d18c60cee06008ba061748a7",
+    "optimization.png": "95d6959fdbbeb10e2a16f3e0bbf96ee60e2ab942b2438ca6e679f1c6b3a6fd47",
+    "optimization.svg": "a6a295bbd43d5278993415cd5dbd2d525285bd3777fa57b877b5144b26f691c5",
+    "pairs.csv": "9afa13c7deec78b1ebc8ecb133aab2ce62b7b4deec1de7345d926347e0214b1e",
+    "protocol.md": "69601a24a7369759d2cb54c8c996b1d76316a05ec3fd87ffc8fd27acfd59e03a",
+    "ranking.csv": "c530715392a0456c59806c400550fce88c681b8b10080fe63d2fd3469b7fcde0",
+    "regression.xml": "ff88ec7f2be06ab30a88bdd85ac90325e928ed54ec0cc24a80b832e571b03c8d",
+    "REPORT.md": "c3452a35fe462ba042416a9bb8591543229987914c389b91f8570fb5688b3d0f",
+    "retained_policy_replays.json": "bb31ff6ea616c4f4e25355fd0e1e7930fedb485190db7fbad42ed66d61ff100b",
+    "seed_scores.csv": "c47261c3d4497c3b8feff951607361cff75ff2ce0a7981f520fc970cc7d03e62",
+    "shared_training_inputs.json": "f0e2933de36d47eab2d1e7ad4bf64fec0e7a5e2048a5902f6eae3bf155f283c8",
+    "training.png": "39b16d1fa88f81902819ebaf8e1d332645ecdf0752be36faba3f4bf02c192300",
+    "training.svg": "7be2ce0ad224e6abbfec897f527565c238b46756dd4c52f33d9f0069f25250a9",
+    "training_audits.json": "23c094faf381a888861275db196d87d3ee5150144885ddfc52d409bec300e1e9",
+    "verdict.json": "72f31d4c598fe2c11d661d03993efe1d8b495bd0f65b0c7835ed437469c8de88"
+  },
+  "runtime": {
+    "python": "3.13.7",
+    "executable": "E:\\anaconda3\\envs\\python3.13\\python.exe",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "logical_cpus": 32,
+    "torch_threads": 1,
+    "cuda": true,
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "numpy": "2.3.3",
+      "scipy": "1.16.2",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.6",
+      "ortools": "9.15.6755",
+      "pytest": "9.1.1"
+    },
+    "git_commit": "c69df9eac9b928d7693f305e3cb99b92be1a0855"
+  },
+  "weights": "9425c4e369833f7db2a65698ae02bf5deec2bd7590053d098aab32d0fe58e596"
+}

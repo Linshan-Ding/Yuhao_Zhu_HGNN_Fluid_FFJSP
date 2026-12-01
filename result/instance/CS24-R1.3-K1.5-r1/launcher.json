@@ -1,0 +1,23 @@
+{
+  "pid": 9168,
+  "started_utc": "2026-10-22T10:37:12.3019545Z",
+  "interpreter": "E:\\anaconda3\\envs\\python3.13\\python.exe",
+  "arguments": [
+    "-u",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/run_instance_study.py",
+    "1",
+    "--instance",
+    "CS24-R1.3-K1.5-r1"
+  ],
+  "working_directory": "D:\\Python project\\Yuhao_Zhu_HGNN_Fluid_FFJSP",
+  "instance": "CS24-R1.3-K1.5-r1",
+  "jobs": 1,
+  "planned_runs": 18,
+  "planned_training_interactions": 1800000,
+  "stdout": "D:\\Python project\\Yuhao_Zhu_HGNN_Fluid_FFJSP\\result\\instance\\CS24-R1.3-K1.5-r1\\launches\\585b4558823646d0812810f396909557.stdout.log",
+  "stderr": "D:\\Python project\\Yuhao_Zhu_HGNN_Fluid_FFJSP\\result\\instance\\CS24-R1.3-K1.5-r1\\launches\\585b4558823646d0812810f396909557.stderr.log",
+  "smoke_proof": "result/engineering/complete.json"
+}

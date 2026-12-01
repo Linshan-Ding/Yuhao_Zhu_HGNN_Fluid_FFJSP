@@ -1,0 +1,16 @@
+{
+  "verified_at_unix": 1792665492.217675,
+  "pid": 9168,
+  "alive": true,
+  "instance": "CS24-R1.3-K1.5-r1",
+  "jobs": 18,
+  "concurrency": 1,
+  "planned_training_interactions": 1800000,
+  "current_run": "full_CS24-R1.3-K1.5-r1_s1",
+  "committed_steps": 11193,
+  "real_steps": 7159,
+  "demonstration_steps": 2000,
+  "effective_optimizer_steps": 24,
+  "regression_tests_passed": 60,
+  "engineering_acceptance": "result/engineering/complete.json"
+}

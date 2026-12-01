@@ -1,0 +1,8 @@
+{
+  "unique_complete_evaluations": 79,
+  "steps": 5023,
+  "failed_attempt_steps": 0,
+  "failed_attempts": [],
+  "seconds": 15.577577699790709,
+  "training_monitor_steps": 24703
+}

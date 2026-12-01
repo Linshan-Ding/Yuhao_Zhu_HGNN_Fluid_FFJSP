@@ -41,6 +41,13 @@ class TrainingInterrupted(RuntimeError):
 
 
 def _train(c,run,seed,budget,data,holders,stop_requested=None):
+    episode_limit=c['training'].get('episode_limit')
+    if episode_limit is not None:
+        if not c.get('instance') or budget is not None or isinstance(episode_limit,bool) or not isinstance(episode_limit,int) or episode_limit<1:
+            raise ValueError('Episode stopping requires a fixed instance, positive integer episode_limit and no interaction budget')
+    elif budget is None:
+        raise ValueError('Interaction stopping requires a budget')
+    ceiling=float('inf') if episode_limit is not None else budget
     run=Path(run);run.mkdir(parents=True,exist_ok=True);torch.set_num_threads(c['runtime']['threads'])
     if c['teacher']=='auto':raise ValueError('teacher must be resolved on the validation split before training (configs.experiment.resolve_teacher)')
     torch.manual_seed(seed);torch.use_deterministic_algorithms(True);sc=c['scenario']
@@ -57,7 +64,7 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
     # Single-instance study: every training episode and every monitor evaluation uses the same fixed instance.
     fixed=instance_by_id(c,data,c['instance']) if c.get('instance') else None
     history=[];monitor=[fixed] if fixed is not None else fixtures(c,data,'monitor');began=time.perf_counter();scenario_seconds=0.;best_checkpoint=None
-    episodes=0;best_episode=-1.;finished=[]   # training episodes completed (not truncated) and their fulfillment
+    episodes=0;best_episode=-1.;finished=[];episode_history=[]
     recorder_state=None
     if cp.exists():
         s=torch.load(cp,weights_only=False,map_location='cpu')
@@ -65,6 +72,7 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
         policy.load_state_dict(s['model']);optimizer.load_state_dict(s['optimizer']);demo_opt.load_state_dict(s['demo_optimizer'])
         target.load_state_dict(s['target']);frozen.load_state_dict(s['frozen_model'])
         real,branch,lost,epoch,demo_epoch,q_steps,eval_steps=[s[k] for k in ('real_steps','scenario_steps','lost_upper_bound','epoch','demo_epoch','q_steps','evaluation_steps')]
+        epoch=s.get('update',epoch);episode_history=s.get('episode_history',[])
         irng.bit_generator.state=s['instance_rng'];arng.bit_generator.state=s['action_rng'];ur.bit_generator.state=s['update_rng'];torch.set_rng_state(s['torch_rng'])
         demo=s['demonstrations'];demo_finished=s['demo_finished'];demo_env=SchedulingEnv.from_state_dict(s['demo_environment']) if s['demo_environment'] else None
         envs=[SchedulingEnv.from_state_dict(e) if e else None for e in s['environments']];next_obs=s['next_observations']
@@ -84,7 +92,7 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
         if best_path.exists():best_path.rename(run/f'uncommitted_{time.time_ns()}_{best_path.name}')
         if best_checkpoint is not None:atomic_torch_save(best_checkpoint,best_path)
         if log.exists():
-            lines=log.read_text(encoding='utf-8').splitlines();keep=[x for x in lines if json.loads(x)['epoch']<=epoch]
+            lines=log.read_text(encoding='utf-8').splitlines();keep=[x for x in lines if json.loads(x).get('update',json.loads(x)['epoch'])<=epoch]
             if len(keep)!=len(lines):
                 (run/f'log_recovery_{time.time_ns()}.jsonl').write_text('\n'.join(lines)+'\n',encoding='utf-8');log.write_text('\n'.join(keep)+'\n',encoding='utf-8')
     else:
@@ -103,17 +111,19 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
         return SchedulingEnv(inst,environment_config(c)).attach_recorder(recorder,kind=kind)
 
     def total():return real+branch+demo.steps+lost
-    def reserve(limit):atomic_json(ledger,dict(charged_upper_bound=limit,committed=total(),limit=budget))
+    def pending():return episodes<episode_limit if episode_limit is not None else total()<budget
+    def reserve(limit):atomic_json(ledger,dict(charged_upper_bound=limit,committed=total(),limit=budget,
+        stop_unit='completed_epochs' if episode_limit is not None else 'interactions',target_epochs=episode_limit,completed_epochs=episodes))
     def state():
         return dict(schema_version='schedule-data-1',cfg=c,model=policy.state_dict(),source_hash=code,identity=fp,seed=seed,steps=total(),
             optimizer=optimizer.state_dict(),demo_optimizer=demo_opt.state_dict(),target=target.state_dict(),frozen_model=frozen.state_dict(),
-            real_steps=real,scenario_steps=branch,lost_upper_bound=lost,epoch=epoch,demo_epoch=demo_epoch,q_steps=q_steps,evaluation_steps=eval_steps,
+            real_steps=real,scenario_steps=branch,lost_upper_bound=lost,epoch=episodes if episode_limit is not None else epoch,update=epoch,demo_epoch=demo_epoch,q_steps=q_steps,evaluation_steps=eval_steps,
             instance_rng=irng.bit_generator.state,action_rng=arng.bit_generator.state,update_rng=ur.bit_generator.state,torch_rng=torch.get_rng_state(),
             demonstrations=demo,demo_finished=demo_finished,demo_environment=demo_env.state_dict() if demo_env else None,
             environments=[e.state_dict() if e else None for e in envs],next_observations=next_obs,scenario_state=scenario.state_dict(),
             preferences=pref,replay=replay,elapsed_seconds=elapsed_offset+time.perf_counter()-began,best=best,best_checkpoint=best_checkpoint,next_eval=next_eval,labels=labels,
             failed_labels=failed,usable_labels=usable,next_scenario=next_scenario,frozen_version=frozen_version,next_frozen=next_frozen,history=history,scenario_seconds=scenario_seconds,
-            episodes=episodes,best_episode=best_episode,recorder=recorder.snapshot())
+            episodes=episodes,episode_history=episode_history,best_episode=best_episode,recorder=recorder.snapshot())
     keep=int(c['recording']['keep_recovery_copies'])
     if keep<1:raise ValueError('recording.keep_recovery_copies must be at least 1')
     copies=[cp]+[run/('checkpoint_previous.pt' if k==2 else f'checkpoint_previous_{k}.pt') for k in range(2,keep+1)]
@@ -124,13 +134,18 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
         for older,newer in zip(reversed(copies[:-1]),reversed(copies[1:])):
             if older.exists(): shutil.copy2(older,newer)
         atomic_torch_save(current,cp);recorder.commit(current['recorder']);reserve(total())
+        if episode_limit is not None:
+            atomic_json(run/'epochs.json',dict(target=episode_limit,rows=episode_history))
         if stop_requested is not None and stop_requested():
             raise TrainingInterrupted('Batch stopped; recovery checkpoint committed')
     def lightweight(path,**extra):
-        value=dict(schema_version='schedule-data-1',cfg=c,model=policy.state_dict(),seed=seed,steps=total(),source_hash=code,identity=fp,**extra)
+        value=dict(schema_version='schedule-data-1',cfg=c,model=policy.state_dict(),seed=seed,steps=total(),epoch=episodes if episode_limit is not None else epoch,update=epoch,source_hash=code,identity=fp,**extra)
         atomic_torch_save(value,path)
         return value
-    if total()>=budget and demo_finished:
+    if not pending() and demo_finished:
+        if episode_limit is not None:
+            lightweight(run/'checkpoint_final.pt');save()
+            return dict(status='complete',epochs=episodes,steps=total(),real=real,scenario=branch,demonstration=demo.steps,lost=lost)
         if total()>budget:raise ValueError('Recovered charge exceeds job budget')
         if not (run/f'checkpoint_{budget}.pt').exists():lightweight(run/f'checkpoint_{budget}.pt')
         save()
@@ -141,9 +156,9 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
     if not cp.exists():save()
     if not demo_finished:
         desired=c['demonstration']['steps'];policy.residual_enabled=False
-        while demo.steps<desired and total()<budget:
-            end=min(desired,demo.steps+256);reserve(min(budget,total()+end-demo.steps))
-            while demo.steps<end and total()<budget:
+        while demo.steps<desired and total()<ceiling:
+            end=min(desired,demo.steps+256);reserve(min(ceiling,total()+end-demo.steps))
+            while demo.steps<end and total()<ceiling:
                 while demo_env is None or demo_env.done:demo_env=make_env('demonstration')
                 o=observe(demo_env);a=RulePolicy(c['teacher']).act(o)[0]
                 demo.observations.append(o);demo.actions.append(a);demo_env.step(o.actions.actions[a]);demo.steps+=1
@@ -157,30 +172,39 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
                 demo_opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(policy.parameters(),c['demonstration']['max_grad_norm']);demo_opt.step();losses.append(float(loss.detach()))
             demo_epoch+=1;save();print(f'demo epoch={demo_epoch} loss={np.mean(losses):.4f}',flush=True)
         policy.residual_enabled=True;demo_finished=True;frozen.load_state_dict(policy.state_dict());target.load_state_dict(policy.state_dict())
-        values=evaluate(policy,monitor,c,recorder,'initialization');eval_steps+=sum(v['steps'] for v in values)
-        atomic_json(run/'initialization_evaluation.json',dict(steps=demo.steps,rows=values));lightweight(run/'checkpoint_initialization.pt')
+        if episode_limit is None:
+            values=evaluate(policy,monitor,c,recorder,'initialization');eval_steps+=sum(v['steps'] for v in values)
+            atomic_json(run/'initialization_evaluation.json',dict(steps=demo.steps,rows=values))
+        lightweight(run/'checkpoint_initialization.pt')
         # Demonstrations remain a separately archived artifact, not continually replayed by PPO.
         atomic_torch_save(demo,run/'demonstrations.pt');demo.observations=[];demo.actions=[];demo_env=None;save()
         if total() in c['training']['milestones'] and not (run/f'checkpoint_{total()}.pt').exists():lightweight(run/f'checkpoint_{total()}.pt')
     policy.residual_enabled=True
-    while total()<budget:
-        milestone=min([x for x in c['training']['milestones'] if x>total()]+[budget]);limit=min(budget,milestone)
+    while pending():
+        milestone=min([x for x in c['training']['milestones'] if x>total()]+[ceiling]);limit=min(ceiling,milestone)
         rollout=c['classic']['a2c_rollout'] if c['method']=='a2c' else c['training']['rollout_steps']
         end=min(limit,total()+rollout+(max(sc['reservation_floor'],sc['reservation_multiplier']*scenario.last_cost) if uses_scenario(c['method']) else 0))
         reserve(end);records=[];metrics={};is_q=c['method'] in ('dqn','ddqn')
         # Reservation covers every simulator call, including unfinished scenario branches.
-        while len(records)<rollout and total()<end:
+        while len(records)<rollout and total()<end and pending():
             count=min(len(envs),end-total(),rollout-len(records));obs=[]
-            for i in range(count):
+            streams=[]
+            for i in range(len(envs)):
+                if len(streams)>=count:break
+                if episode_limit is not None and (envs[i] is None or envs[i].done):
+                    active=sum(e is not None and not e.done for e in envs)
+                    if episodes+active>=episode_limit:continue
                 while envs[i] is None or envs[i].done:
-                    if envs[i] is not None:
+                    if envs[i] is not None and episode_limit is None:
                         episodes+=1
                         if not envs[i].truncated:finished.append(envs[i].eta);best_episode=max(best_episode,envs[i].eta)
                     envs[i]=make_env('real');next_obs[i]=None
+                    if episode_limit is not None and envs[i].done:raise ValueError('Fixed case has no trainable decisions')
                 obs.append(next_obs[i] if next_obs[i] is not None else observe(envs[i]));next_obs[i]=None
+                streams.append(i)
             epsilon=max(c['classic']['epsilon_final'],1-(1-c['classic']['epsilon_final'])*real/c['classic']['epsilon_steps'])
             choices,probabilities=policy.act_many(obs,arng,epsilon,return_probabilities=True)
-            for i,(o,(a,lp,val)) in enumerate(zip(obs,choices)):
+            for batch_index,(i,o,(a,lp,val)) in enumerate(zip(streams,obs,choices)):
                 if total()>=end:break
                 env=envs[i]
                 if uses_scenario(c['method']) and real>=next_frozen:
@@ -190,7 +214,7 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
                 if uses_scenario(c['method']) and real>=sc['warmup_real_steps'] and real>=next_scenario and allowance>=minimum and end-total()>minimum:
                     # Queries are issued only at contested states; an uncontested state leaves the next step eligible.
                     label=scenario.evaluate(env.public_state(),o,frozen,min(allowance,end-total()-1),c['teacher'],frozen_version,
-                                            probabilities=probabilities[i],candidate_policy=policy)
+                                            probabilities=probabilities[batch_index],candidate_policy=policy)
                     if label is not None:
                         next_scenario=real+sc['interval']
                         branch+=label.steps;scenario_seconds+=label.seconds;pref.add(o,label);labels+=int(label.complete);failed+=int(not label.complete)
@@ -199,6 +223,12 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
                 recorder.annotate(env,action_index=a,log_probability=lp,value=val,candidates=len(o.candidate),
                     orders_visible=len(o.order),operations_visible=len(o.operation),machines=len(o.machine))
                 reward,done,info=env.step(o.actions.actions[a]);real+=1
+                if episode_limit is not None and done:
+                    if env.truncated or not info['terminated']:
+                        raise RuntimeError('Fixed-case epoch truncated; all orders must resolve before it can count')
+                    episodes+=1;finished.append(env.eta);best_episode=max(best_episode,env.eta)
+                    episode_history.append(dict(epoch=episodes,episode_id=env._record_id,eta=env.eta,
+                        real_steps=real,total_steps=total(),update=epoch+1))
                 rec=dict(obs=o,action=a,logp=lp,value=val,reward=reward,stream=i,terminated=info['terminated'],truncated=info['truncated'],boundary=done,scenario=None)
                 if env.truncated:
                     query=SchedulingEnv.from_state_dict(env.state_dict());query.done=False;query.truncated=False
@@ -214,7 +244,8 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
         if not records:raise RuntimeError('training made no progress')
         if not is_q:
             boot={i:0. for i in range(len(envs))};active=[i for i,e in enumerate(envs) if e and not e.done]
-            for i,x in zip(active,policy.act_many([observe(envs[i]) for i in active])):boot[i]=x[2]
+            if active:
+                for i,x in zip(active,policy.act_many([observe(envs[i]) for i in active])):boot[i]=x[2]
             update_start=time.perf_counter();metrics=on_policy(policy,optimizer,records,boot,c,ur)
             metrics['on_policy_seconds']=time.perf_counter()-update_start
             if 'wait_probability' in metrics: metrics['wait_probability_before_preference']=metrics.pop('wait_probability')
@@ -222,26 +253,30 @@ def _train(c,run,seed,budget,data,holders,stop_requested=None):
                 update_start=time.perf_counter();metrics.update(preference_update(policy,optimizer,pref,c,ur,frozen_version));metrics['preference_seconds']=time.perf_counter()-update_start
             recorder.emit('updates',dict(kind='on_policy',real_steps=real,epoch=epoch+1,**metrics))
         epoch+=1;eta=None
-        if total()>=next_eval or total() in c['training']['milestones'] or total()>=budget:
+        if episode_limit is None and (total()>=next_eval or total() in c['training']['milestones'] or total()>=budget):
             values=evaluate(policy,monitor,c,recorder,'monitor');eval_steps+=sum(v['steps'] for v in values);eta=float(np.mean([v['eta'] for v in values]));next_eval=total()+c['training']['evaluate_every']
             atomic_json(run/f'monitor_{total()}.json',dict(rows=values))
             if eta>best:
                 best=eta;best_checkpoint=deepcopy(lightweight(run/'checkpoint_best.pt',eta_validation=eta))
-        row=dict(epoch=epoch,total_steps=total(),real_steps=real,scenario_steps=branch,demonstration_steps=demo.steps,lost_upper_bound=lost,
+        row=dict(epoch=episodes if episode_limit is not None else epoch,update=epoch,total_steps=total(),real_steps=real,scenario_steps=branch,demonstration_steps=demo.steps,lost_upper_bound=lost,
             eta_validation=eta,labels=labels,failed_labels=failed,usable_labels=usable,contested_checks=scenario.checks if uses_scenario(c['method']) else 0,
             frozen_version=frozen_version,evaluation_steps=eval_steps,episodes=episodes,best_episode_eta=best_episode if best_episode>=0 else None,
             epoch_episode_eta=float(np.mean(finished)) if finished else None,
             elapsed_seconds=elapsed_offset+time.perf_counter()-began,scenario_seconds=scenario_seconds,recording_seconds=recorder.io_seconds,**metrics)
         history.append(row);finished=[]
         with log.open('a',encoding='utf-8') as f:f.write(json.dumps(row)+'\n')
-        if total() in c['training']['milestones'] or total()>=budget:lightweight(run/f'checkpoint_{total()}.pt')
-        if not is_q or epoch%8==0 or eta is not None or total()>=budget:save()
+        if episode_limit is None and (total() in c['training']['milestones'] or total()>=budget):lightweight(run/f'checkpoint_{total()}.pt')
+        if not is_q or epoch%8==0 or eta is not None or not pending():save()
+        if episode_limit is not None:print(f"[{c['method']} s{seed}] epoch={episodes}/{episode_limit} updates={epoch} real={real} branch={branch}",flush=True)
         if eta is not None:print(f"[{c['method']} s{seed}] {total()}/{budget} eta={eta:.4f} labels={labels} real={real} branch={branch}",flush=True)
     for e in envs:
         if e is not None and not e.done: recorder.outcomes(e,'training_budget_end')
-    if not (run/f'checkpoint_{budget}.pt').exists():lightweight(run/f'checkpoint_{budget}.pt')  # budget reached without an update loop
+    if episode_limit is not None:
+        if episodes!=episode_limit or any(e is not None and not e.done for e in envs):raise ValueError('Incomplete epoch termination')
+        lightweight(run/'checkpoint_final.pt')
+    elif not (run/f'checkpoint_{budget}.pt').exists():lightweight(run/f'checkpoint_{budget}.pt')
     save()
-    return dict(status='complete',steps=total(),real=real,scenario=branch,demonstration=demo.steps,lost=lost)
+    return dict(status='complete',epochs=episodes,steps=total(),real=real,scenario=branch,demonstration=demo.steps,lost=lost)
 
 
 def train(c,run,seed,budget,data,stop_requested=None):

@@ -1,0 +1,40 @@
+{
+  "round": 15,
+  "final": true,
+  "source": "f28687e1827d95ebfe812682134c48cb504e878e93f441c8916f999e7f58adbd",
+  "seeds": [
+    {
+      "seed": 1,
+      "epochs": 1500,
+      "fixed": 19,
+      "calibration_eta": "415/576",
+      "earliest_maximum_epoch": 432,
+      "reported_sha": "22720715ad80f82e8c2e9bb1f1e26457b135d55a11e9785fe15bc0c476a6c510",
+      "earliest_exact_sha": "22720715ad80f82e8c2e9bb1f1e26457b135d55a11e9785fe15bc0c476a6c510",
+      "same_retained_weights": true,
+      "roundoff_ties": []
+    },
+    {
+      "seed": 2,
+      "epochs": 1500,
+      "fixed": 19,
+      "calibration_eta": "23/32",
+      "earliest_maximum_epoch": 900,
+      "reported_sha": "4277aad991aa0f2e48671b84d79932ac6a883c43574e7345e83e48fd392859be",
+      "earliest_exact_sha": "4277aad991aa0f2e48671b84d79932ac6a883c43574e7345e83e48fd392859be",
+      "same_retained_weights": true,
+      "roundoff_ties": []
+    },
+    {
+      "seed": 3,
+      "epochs": 1500,
+      "fixed": 19,
+      "calibration_eta": "1249/1728",
+      "earliest_maximum_epoch": 600,
+      "reported_sha": "9981e0888fb45f6570b644858fd1f49aee217b6fd34f7aa74c66eeeba5b84d6d",
+      "earliest_exact_sha": "9981e0888fb45f6570b644858fd1f49aee217b6fd34f7aa74c66eeeba5b84d6d",
+      "same_retained_weights": true,
+      "roundoff_ties": []
+    }
+  ]
+}

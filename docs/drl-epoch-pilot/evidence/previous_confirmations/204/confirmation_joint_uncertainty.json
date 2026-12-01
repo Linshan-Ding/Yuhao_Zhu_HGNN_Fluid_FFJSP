@@ -1,0 +1,27 @@
+{
+  "draws": 5000,
+  "seed": 20112026,
+  "cases": 54,
+  "training_seeds": 3,
+  "strata": 18,
+  "groups": {
+    "mechanism": {
+      "comparisons": 8,
+      "lo": -0.01041666666666663,
+      "hi": 0.0007716049382716639,
+      "all_positive_fraction": 0.0482
+    },
+    "external": {
+      "comparisons": 31,
+      "lo": 0.000643004115226331,
+      "hi": 0.013117283950617065,
+      "all_positive_fraction": 0.984
+    },
+    "all": {
+      "comparisons": 39,
+      "lo": -0.01041666666666663,
+      "hi": 0.0007716049382716639,
+      "all_positive_fraction": 0.0482
+    }
+  }
+}

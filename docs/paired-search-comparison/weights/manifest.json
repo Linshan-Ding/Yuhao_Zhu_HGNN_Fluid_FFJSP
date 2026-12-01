@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "method_id": "paired_ppo",
+  "round": 17,
+  "epoch": 1500,
+  "default_seed": 1,
+  "plan": "1849efdb9656c2bf70f7ec39116d86c002dcb3b54a92bb3a8ae0edf45bed3c48",
+  "selection": "30033dc3230c9b97e9cb5838a70bc483e2a66e2ffb9754715c84439030d97c57",
+  "spec": {
+    "round": 17,
+    "name": "配对后验回报演员–评论家",
+    "architecture": "paired_dispatch",
+    "epochs": 1500,
+    "episodes_per_batch": 12,
+    "width": 64,
+    "prefit_steps": 750,
+    "prefit_learning_rate": 0.00065,
+    "learning_rate": 0.00022,
+    "update_steps": 8,
+    "generated_domain": 28413017,
+    "calibration_domain": 93487103,
+    "calibration_shops": 18,
+    "forecast_offers": 12,
+    "integration_seed": 867913,
+    "max_arrival_gaps": 9,
+    "lookahead_service_times": 2.8,
+    "known_width": 16,
+    "known_depth": 5,
+    "queried_actions": 5,
+    "gain_scale": 3.8,
+    "neural_scale": 2.5,
+    "anchor_bonus": 0.095,
+    "prior_weight": 0.16,
+    "policy": "paired_dispatch"
+  },
+  "weights": {
+    "1": {
+      "sha256": "a9a96312b8d0697c7c8cc9fc08656ae7220b1a5afcb0f7bf53a3b7758f857303",
+      "network_sha256": "aa09e6d81e38fd3164c536cdf3fe72555f69aa9fb6e60683bb15eaa33da6f2b9",
+      "checkpoint_sha256": "ccf70287d1ae46ad781d93df5753bf9aca1eef019289108298a4f18f14769755"
+    },
+    "2": {
+      "sha256": "0c4f8425cea421b499680cceb763fc63fde4037973156dcdc790cee715cb7145",
+      "network_sha256": "8b7f9f29286905274da93b34a9db51556a9b816aa6e829500c1b45acdb14bafc",
+      "checkpoint_sha256": "a4cabc7d439a8c7046972637330e03a1ae00f13edc0c4fd3db60f99390ab415a"
+    },
+    "3": {
+      "sha256": "a91e7ec0f0332e19493e670d37510275a057677cad277227d63350f477df5292",
+      "network_sha256": "bdb5211bbbf25195eec563e811d54c4b7596ec0dcd536f9d042c86529bac619e",
+      "checkpoint_sha256": "a1661d3515e846b72f23a2fe576adff51c8a2dfd07afecf2db43af179c446956"
+    }
+  }
+}

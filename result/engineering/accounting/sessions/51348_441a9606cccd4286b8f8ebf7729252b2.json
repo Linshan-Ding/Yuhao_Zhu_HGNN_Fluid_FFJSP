@@ -1,0 +1,9 @@
+{
+  "label": "fault-injection:terminated-child",
+  "pid": 51348,
+  "started": 1795776466.741832,
+  "ended": null,
+  "closed": false,
+  "charged_upper_bound": 0,
+  "committed": 0
+}

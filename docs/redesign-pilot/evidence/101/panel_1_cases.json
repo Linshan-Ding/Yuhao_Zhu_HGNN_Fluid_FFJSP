@@ -1,0 +1,173 @@
+[
+  {
+    "case": "p1-c00-r0",
+    "file": "p1-c00-r0.csv",
+    "sha": "0ae49cb6a62db7399e9bef8a13cca1b270c18549153e88a2a33b791039f9c9ef",
+    "cell": 0,
+    "orders": 24,
+    "rho": 1.0,
+    "due": 1.5
+  },
+  {
+    "case": "p1-c01-r0",
+    "file": "p1-c01-r0.csv",
+    "sha": "a81026c27a8984bc38a1c34ab16f345af74f1f7bc0c2a3401eb0b8bf97231640",
+    "cell": 1,
+    "orders": 24,
+    "rho": 1.0,
+    "due": 2.0
+  },
+  {
+    "case": "p1-c02-r0",
+    "file": "p1-c02-r0.csv",
+    "sha": "e89eca7189e904c999018222a69b6d003c4d003ac47c92fd5a3be65cd37c4f04",
+    "cell": 2,
+    "orders": 24,
+    "rho": 1.3,
+    "due": 1.5
+  },
+  {
+    "case": "p1-c03-r0",
+    "file": "p1-c03-r0.csv",
+    "sha": "f80217cc16d56db024c9bb2b7d6ad0a9af100360f64aaceb58fb342e3565048c",
+    "cell": 3,
+    "orders": 24,
+    "rho": 1.3,
+    "due": 2.0
+  },
+  {
+    "case": "p1-c04-r0",
+    "file": "p1-c04-r0.csv",
+    "sha": "247f5b7eef8c6123e967700baa6636342defff2309b3ddbe645ade54febafbda",
+    "cell": 4,
+    "orders": 24,
+    "rho": 1.6,
+    "due": 1.5
+  },
+  {
+    "case": "p1-c05-r0",
+    "file": "p1-c05-r0.csv",
+    "sha": "60115f4be7d45e61dfe566fc5aaba249c616a43225c24a57d6c575507bad5b96",
+    "cell": 5,
+    "orders": 24,
+    "rho": 1.6,
+    "due": 2.0
+  },
+  {
+    "case": "p1-c06-r0",
+    "file": "p1-c06-r0.csv",
+    "sha": "71992b6af7cafb39fa742b2a86f0eb1acd8b6ead62ca96ef07e505a90c71ccbc",
+    "cell": 6,
+    "orders": 48,
+    "rho": 1.0,
+    "due": 1.5
+  },
+  {
+    "case": "p1-c07-r0",
+    "file": "p1-c07-r0.csv",
+    "sha": "f056bc5987955061d4e8f468335cca77bf91bd311907c55ee1990ab6f4833a4d",
+    "cell": 7,
+    "orders": 48,
+    "rho": 1.0,
+    "due": 2.0
+  },
+  {
+    "case": "p1-c08-r0",
+    "file": "p1-c08-r0.csv",
+    "sha": "926ade018fa3dda2e8ea6afbb43ef6496d641b9c5c9a2dd4f67ed6413d33268c",
+    "cell": 8,
+    "orders": 48,
+    "rho": 1.3,
+    "due": 1.5
+  },
+  {
+    "case": "p1-c09-r0",
+    "file": "p1-c09-r0.csv",
+    "sha": "50f22e64c3f308263fdcc23eb38e45b3e84c46021e516f5e0862fa89d387f355",
+    "cell": 9,
+    "orders": 48,
+    "rho": 1.3,
+    "due": 2.0
+  },
+  {
+    "case": "p1-c10-r0",
+    "file": "p1-c10-r0.csv",
+    "sha": "fe626275783e797dcf6c06803087292ebee65e0c39f5a0a4c6c553d31ab8368e",
+    "cell": 10,
+    "orders": 48,
+    "rho": 1.6,
+    "due": 1.5
+  },
+  {
+    "case": "p1-c11-r0",
+    "file": "p1-c11-r0.csv",
+    "sha": "4f848ed89d4ba1cdeaf121ffe449d83d13b7a3cb4e1fc813ed1ebcd873ec1b92",
+    "cell": 11,
+    "orders": 48,
+    "rho": 1.6,
+    "due": 2.0
+  },
+  {
+    "case": "p1-c12-r0",
+    "file": "p1-c12-r0.csv",
+    "sha": "620ab01cdc361c723a909e50016ec9aef5be9c4ad19354dab3a58498d12302a3",
+    "cell": 12,
+    "orders": 96,
+    "rho": 1.0,
+    "due": 1.5
+  },
+  {
+    "case": "p1-c13-r0",
+    "file": "p1-c13-r0.csv",
+    "sha": "bb1d5e0d691942a6fe6030a466e175f445397f1d9a8f0139b640d57aee1c3152",
+    "cell": 13,
+    "orders": 96,
+    "rho": 1.0,
+    "due": 2.0
+  },
+  {
+    "case": "p1-c14-r0",
+    "file": "p1-c14-r0.csv",
+    "sha": "2760a2f0e74fd32eb31a04acae69412ab98f899e3fb59a95202fb41bcc4b434c",
+    "cell": 14,
+    "orders": 96,
+    "rho": 1.3,
+    "due": 1.5
+  },
+  {
+    "case": "p1-c15-r0",
+    "file": "p1-c15-r0.csv",
+    "sha": "844312c914b2e2d1760da7d60d0228065a984efc9a2a3512b1bab0aadf2a9564",
+    "cell": 15,
+    "orders": 96,
+    "rho": 1.3,
+    "due": 2.0
+  },
+  {
+    "case": "p1-c16-r0",
+    "file": "p1-c16-r0.csv",
+    "sha": "249a87dee3ae685b6cbf56e1904022d88bc3f2f1b389fd7863c76d8aed8c68b7",
+    "cell": 16,
+    "orders": 96,
+    "rho": 1.6,
+    "due": 1.5
+  },
+  {
+    "case": "p1-c17-r0",
+    "file": "p1-c17-r0.csv",
+    "sha": "ee2f5c9179f82febef5ba1344190d1a0f85aec6ae873bb4d795bb1987a4808f9",
+    "cell": 17,
+    "orders": 96,
+    "rho": 1.6,
+    "due": 2.0
+  },
+  {
+    "case": "CS24-R1.3-K1.5-r1",
+    "file": "CS24-R1.3-K1.5-r1.csv",
+    "sha": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc",
+    "cell": -1,
+    "orders": 24,
+    "rho": 1.3,
+    "due": 1.5
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "mode": "formal",
+  "methods": 15,
+  "cases": 118,
+  "training_epochs": 45000,
+  "replayed_episodes": 4130,
+  "replayed_decisions": 661579,
+  "settled_orders": 261240,
+  "timing_samples": 31500,
+  "offline_cases": 8,
+  "assets": "a5c27c42a1d5ae2b30e66ab2ecbe2d3ea347d6648df42aa39ab636a9630a4c81"
+}

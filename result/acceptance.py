@@ -14,7 +14,7 @@ def seal_job(run):
     files = [*run.glob('checkpoint_*.pt'), *run.glob('monitor_*.json')]
     files += [run/name for name in ('budget.json','config.yaml','manifest.json','source.zip',
                                    'raw/manifest.json','log.jsonl','demonstrations.pt',
-                                   'initialization_evaluation.json') if (run/name).exists()]
+                                   'initialization_evaluation.json','epochs.json') if (run/name).exists()]
     atomic_json(run/'completion_manifest.json', dict(files={p.relative_to(run).as_posix():digest(p) for p in files}))
 
 
@@ -30,6 +30,8 @@ def verify_files(root, inventory):
 
 def verify_job(run, spec):
     run = Path(run)
+    if spec.epochs is not None:
+        return verify_epoch_job(run,spec)
     files = json.loads((run/'completion_manifest.json').read_text(encoding='utf-8'))['files']
     required = {f'checkpoint_{spec.budget}.pt','checkpoint_last.pt','checkpoint_best.pt',
                 'raw/manifest.json','budget.json','manifest.json','source.zip','config.yaml','log.jsonl'}
@@ -53,6 +55,33 @@ def verify_job(run, spec):
     budget=json.loads((run/'budget.json').read_text())
     if budget['charged_upper_bound']!=spec.budget or budget['committed']!=spec.budget:
         raise ValueError('Completed budget is not committed')
+    verify(run/'raw')
+
+
+def verify_epoch_job(run,spec):
+    files=json.loads((run/'completion_manifest.json').read_text())['files']
+    required={'checkpoint_final.pt','checkpoint_last.pt','epochs.json','log.jsonl','budget.json',
+              'manifest.json','config.yaml','source.zip','raw/manifest.json'}
+    if uses_demo(spec.method):required.update(('checkpoint_initialization.pt','demonstrations.pt'))
+    if not required.issubset(files):raise ValueError('Incomplete epoch job artifacts')
+    verify_files(run,files)
+    last=torch.load(run/'checkpoint_last.pt',weights_only=False,map_location='cpu')
+    final=torch.load(run/'checkpoint_final.pt',weights_only=False,map_location='cpu')
+    for state in (last,final):
+        if (state['source_hash'],state['identity'],state['seed'],state['epoch'])!=(source_hash(),identity(spec.config),spec.seed,spec.epochs):
+            raise ValueError('Completed epoch job identity mismatch')
+    if state_hash(last['model'])!=state_hash(final['model']) or last['steps']!=final['steps']:
+        raise ValueError('Final model and recovery checkpoint differ')
+    charge=sum((last['real_steps'],last['scenario_steps'],last['demonstrations'].steps,last['lost_upper_bound']))
+    budget=json.loads((run/'budget.json').read_text())
+    epochs=json.loads((run/'epochs.json').read_text())
+    if (budget['limit'],budget['committed'],budget['charged_upper_bound'],budget['completed_epochs'])!=(None,charge,charge,spec.epochs) or charge!=last['steps']:
+        raise ValueError('Epoch job interaction accounting mismatch')
+    if epochs['target']!=spec.epochs or epochs['rows']!=last['episode_history'] or [r['epoch'] for r in epochs['rows']]!=list(range(1,spec.epochs+1)):
+        raise ValueError('Incomplete epoch history')
+    if last['episodes']!=spec.epochs or any(e and not e['dynamic']['done'] for e in last['environments']):
+        raise ValueError('Unfinished training environments')
+    if last['evaluation_steps']!=0:raise ValueError('Unexpected periodic evaluation in epoch study')
     verify(run/'raw')
 
 

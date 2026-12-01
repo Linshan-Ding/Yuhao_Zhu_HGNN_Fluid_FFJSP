@@ -1,0 +1,24 @@
+{
+  "round": 15,
+  "name": "Capacity-price distributional actor–critic",
+  "architecture": "resource_price",
+  "epochs": 1500,
+  "episodes_per_batch": 12,
+  "width": 64,
+  "price_prior": [0.04, 0.035, 0.015, 0.045, 0.065, 0.095, 0.125, 0.015, 0.565],
+  "score_scale": 5.5,
+  "prefit_steps": 750,
+  "prefit_learning_rate": 0.00065,
+  "update_steps": 8,
+  "learning_rate": 0.00022,
+  "generated_domain": 38274091,
+  "calibration_domain": 93487103,
+  "calibration_shops": 18,
+  "additional_sources": [
+    "agent/causal_six.py", "agent/resource_prices.py", "agent/price_actor.py", "agent/experience_graph.py",
+    "scripts/experience_graph_learning.py", "scripts/pack_experience_graph.py", "scripts/build_tree_corpus.py",
+    "scripts/resource_price_learning.py", "scripts/train_resource_prices.py", "scripts/pack_resource_price_returns.py",
+    "scripts/train_tree_policy.py", "configs/drl_rounds/assets/price_returns.npz",
+    "configs/drl_rounds/assets/price_returns.json", "docs/drl-epoch-pilot/resource-price-check.md"
+  ]
+}

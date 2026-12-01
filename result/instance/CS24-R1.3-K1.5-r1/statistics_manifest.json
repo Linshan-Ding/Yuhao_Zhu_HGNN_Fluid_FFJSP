@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "instance.csv": "38f628582da5a642c28e93674b52e933450667f4a6b165aa90109f333877e959",
+    "exact.csv": "e28d1d74c0c37f42407a1a56494b126908e589e9b33b960f7b7e4a6d0e6879ea"
+  },
+  "outputs": {
+    "exact_schedule.csv": "08a6b029637dbdcb4e672034755881e91a90ce453b650ae3e1d97dc416bca86b",
+    "instance_curves.csv": "d84dbd972487766fbfcc870207c504d534338038269c1b987270d5c00a74a3b3",
+    "instance_effects.csv": "06fe42a4494bfa8252569c135c8e742fae9cfa5209f49e01855e2d1f718f3840",
+    "instance_final.csv": "e8b91bdb7f5a7924896448a21aea5d8e74271a7d870ef94d294c8b60e02e6947",
+    "instance_per_instance.csv": "5294676c30c10cf55675dad7d9fe04f8395dec5ecd86b5c1a02cdbdd7dcafbec",
+    "instance_summary.csv": "0ca1ddefc79ffd2bec9a6f91d73fa7d5570124106c95ba1bea8d9880787d3c7b",
+    "run_manifest.csv": "680439476d70a5695f7f0dcd2c8a103ae3494907f12993ed22a3a65fc688e70b",
+    "trace_audit.csv": "ff624e89bdc2db44bde90cb27369070b2b73993617c8e135cb2a04b7c73fb91c"
+  },
+  "seed": 5691001,
+  "bootstrap": "resample whole training-seed vectors over the fixed instances of the study",
+  "primary": "greedy fulfillment of the final checkpoint on the training instance; best training episode as the optimization view"
+}

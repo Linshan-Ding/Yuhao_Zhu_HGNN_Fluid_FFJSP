@@ -1,0 +1,8 @@
+{
+  "purpose": "instance",
+  "study": "instance",
+  "training": 1958520,
+  "epochs": 27000,
+  "source": "61b6e9f27c1d8fcc51dc0fd1e3b3e7332d869775bc1043e708da9acc21c010d7",
+  "assets": "6810c083d770dedf8f16a8492ca7ffa2a277924e78364fc88702f3d34b1d37ea"
+}

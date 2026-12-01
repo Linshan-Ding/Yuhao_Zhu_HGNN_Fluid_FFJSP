@@ -1,0 +1,14 @@
+{
+  "missing_report_manifest_entry": {
+    "rejected": true,
+    "error": "Incomplete report artifact manifest"
+  },
+  "damaged_numeric_weights": {
+    "rejected": true,
+    "error": "Completed artifact changed: D:\\Python project\\Yuhao_Zhu_HGNN_Fluid_FFJSP\\.refactor\\paired_paper_negative_checks\\policies\\paired_ppo\\s71\\weights.npz"
+  },
+  "changed_physical_event": {
+    "rejected": true,
+    "error": "Different event on main-00-r1 at step 1"
+  }
+}

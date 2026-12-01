@@ -1,0 +1,9 @@
+{
+  "label": "worker:a2c_s1",
+  "pid": 49708,
+  "started": 1792664858.9275842,
+  "ended": 1792664864.2336333,
+  "closed": true,
+  "charged_upper_bound": 230,
+  "committed": 230
+}

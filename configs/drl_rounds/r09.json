@@ -1,0 +1,16 @@
+{
+  "round": 9, "name": "Constrained actor–critic for counterfactual dispatch interventions",
+  "architecture": "intervention_actor", "encoder": "closed_return", "feature_level": 9,
+  "width": 64, "epochs": 1500, "episodes_per_batch": 12, "optimizer_passes": 3, "minibatch": 192,
+  "learning_rate": 0.00033, "final_lr_fraction": 0.35, "gae_lambda": 0.96, "group_weight": 0.55,
+  "clip": 0.16, "value_weight": 0.14, "entropy": 0.016, "prior_init": 6.3, "prior_kl": 0.55,
+  "elite_weight": 0.30, "q_gain": 1.2, "distribution_weight": 0.18, "continuation_weight": 0.12,
+  "paired_weight": 0.30, "query_states": 5, "query_replay": 28, "posterior_updates": 4,
+  "posterior_gain": 5.0, "correction_radius": 1.0, "initial_price": 0.80,
+  "minimum_price": 0.20, "maximum_price": 2.8, "intervention_rate": 0.09, "dual_rate": 0.85,
+  "demand_weight": 0.6, "closed_width": 4, "closed_depth": 3, "closed_gap": 1.0,
+  "synthetic_weight": 2.5, "model_episodes": 2, "model_shops_per_batch": 2, "portfolio_worlds": 18,
+  "portfolio_max_intervention_rate": 0.16, "corpus_pairs": 64, "restart_episodes": 2, "elite_bank": 8,
+  "proposal_std": 0.36, "proposal_learning_rate": 0.001, "proposal_updates": 4, "proposal_retention": 4.0,
+  "temperature_start": 1.4, "temperature_end": 0.73, "epsilon_start": 0.12, "epsilon_end": 0.018
+}

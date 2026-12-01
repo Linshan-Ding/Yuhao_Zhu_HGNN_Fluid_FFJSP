@@ -1,0 +1,169 @@
+{
+  "format": "study-freeze-2",
+  "training_source": "61b6e9f27c1d8fcc51dc0fd1e3b3e7332d869775bc1043e708da9acc21c010d7",
+  "jobs": [
+    {
+      "name": "full_CS24-R1.3-K1.5-r1_s1",
+      "method": "full",
+      "seed": 1,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "a97c411fefef94c5602dfb741913bdff99d3ed1b0dcd4113fc624ed23841f54f"
+    },
+    {
+      "name": "full_CS24-R1.3-K1.5-r1_s2",
+      "method": "full",
+      "seed": 2,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "a97c411fefef94c5602dfb741913bdff99d3ed1b0dcd4113fc624ed23841f54f"
+    },
+    {
+      "name": "full_CS24-R1.3-K1.5-r1_s3",
+      "method": "full",
+      "seed": 3,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "a97c411fefef94c5602dfb741913bdff99d3ed1b0dcd4113fc624ed23841f54f"
+    },
+    {
+      "name": "no_graph_CS24-R1.3-K1.5-r1_s1",
+      "method": "no_graph",
+      "seed": 1,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "a141b791c3c4479ba440eafeed305974bbd1b5a5ca09590ae9029fbf89b3028c"
+    },
+    {
+      "name": "no_graph_CS24-R1.3-K1.5-r1_s2",
+      "method": "no_graph",
+      "seed": 2,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "a141b791c3c4479ba440eafeed305974bbd1b5a5ca09590ae9029fbf89b3028c"
+    },
+    {
+      "name": "no_graph_CS24-R1.3-K1.5-r1_s3",
+      "method": "no_graph",
+      "seed": 3,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "a141b791c3c4479ba440eafeed305974bbd1b5a5ca09590ae9029fbf89b3028c"
+    },
+    {
+      "name": "no_scenario_CS24-R1.3-K1.5-r1_s1",
+      "method": "no_scenario",
+      "seed": 1,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "3e005f8b8135178e59bd2d605a6036c0d715f694e6db50a43ffc73df6e1f3453"
+    },
+    {
+      "name": "no_scenario_CS24-R1.3-K1.5-r1_s2",
+      "method": "no_scenario",
+      "seed": 2,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "3e005f8b8135178e59bd2d605a6036c0d715f694e6db50a43ffc73df6e1f3453"
+    },
+    {
+      "name": "no_scenario_CS24-R1.3-K1.5-r1_s3",
+      "method": "no_scenario",
+      "seed": 3,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "3e005f8b8135178e59bd2d605a6036c0d715f694e6db50a43ffc73df6e1f3453"
+    },
+    {
+      "name": "no_demo_CS24-R1.3-K1.5-r1_s1",
+      "method": "no_demo",
+      "seed": 1,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "032f70e45bdc7563b0b1995300d7747f490c213adb29c2678407aa1d5920de1c"
+    },
+    {
+      "name": "no_demo_CS24-R1.3-K1.5-r1_s2",
+      "method": "no_demo",
+      "seed": 2,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "032f70e45bdc7563b0b1995300d7747f490c213adb29c2678407aa1d5920de1c"
+    },
+    {
+      "name": "no_demo_CS24-R1.3-K1.5-r1_s3",
+      "method": "no_demo",
+      "seed": 3,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "032f70e45bdc7563b0b1995300d7747f490c213adb29c2678407aa1d5920de1c"
+    },
+    {
+      "name": "hgnn_CS24-R1.3-K1.5-r1_s1",
+      "method": "hgnn",
+      "seed": 1,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "9bb4f94bdd2f1b9048ddf8974692bea6afb57d3e7d2d764f6d61d425ecf92bc3"
+    },
+    {
+      "name": "hgnn_CS24-R1.3-K1.5-r1_s2",
+      "method": "hgnn",
+      "seed": 2,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "9bb4f94bdd2f1b9048ddf8974692bea6afb57d3e7d2d764f6d61d425ecf92bc3"
+    },
+    {
+      "name": "hgnn_CS24-R1.3-K1.5-r1_s3",
+      "method": "hgnn",
+      "seed": 3,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "9bb4f94bdd2f1b9048ddf8974692bea6afb57d3e7d2d764f6d61d425ecf92bc3"
+    },
+    {
+      "name": "ppo_CS24-R1.3-K1.5-r1_s1",
+      "method": "ppo",
+      "seed": 1,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "29de3c9772209b7373b0b175e3ad245bf2d32372d0c0a4c64ea2cb093a521758"
+    },
+    {
+      "name": "ppo_CS24-R1.3-K1.5-r1_s2",
+      "method": "ppo",
+      "seed": 2,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "29de3c9772209b7373b0b175e3ad245bf2d32372d0c0a4c64ea2cb093a521758"
+    },
+    {
+      "name": "ppo_CS24-R1.3-K1.5-r1_s3",
+      "method": "ppo",
+      "seed": 3,
+      "budget": null,
+      "epochs": 1500,
+      "group": "instance",
+      "config_identity": "29de3c9772209b7373b0b175e3ad245bf2d32372d0c0a4c64ea2cb093a521758"
+    }
+  ],
+  "data": "ba76da8ca987c41ebaf4ee05be26c8878c9eec86a512fc96440c0647ed6356e8"
+}

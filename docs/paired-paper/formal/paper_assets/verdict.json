@@ -1,0 +1,12 @@
+{
+  "main": "paired_ppo",
+  "mode": "formal",
+  "cases": 118,
+  "methods": 15,
+  "training_jobs": 30,
+  "epochs": 45000,
+  "episodes": 4130,
+  "externals_met": 12,
+  "externals": 12,
+  "meets_aggregate_criterion": true
+}

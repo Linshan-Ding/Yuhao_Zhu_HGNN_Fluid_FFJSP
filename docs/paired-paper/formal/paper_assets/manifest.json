@@ -1,0 +1,24 @@
+{
+  "models": "ec95034de33789d3edbda04a30f282e6a50874785783b5a5f04b6eb01ff1d50f",
+  "files": {
+    "ranking.csv": "f559117ff89ff73de7fb24ba17c0e0140f31f0a05fcebd5105e8c60630354e2e",
+    "paired_effects.csv": "5a526debdafa8f9101a04b8f2289dfd65167ed4097526d3803238514a142ad76",
+    "case_means.csv": "0c962c0edc0135b571ced07548615e8813c46e3f3c7567fb1cc3fb89a7b4db6b",
+    "conditions.csv": "1d438a9b78136dcc91324ea0b96cc3421441fc809ee6e343e2d6865fb1d037b4",
+    "seed_scores.csv": "108d5d112a5ccf16235503db559b9be46165c0b841c2fb8dcf5e3717212b6729",
+    "training_epochs.csv": "22bdf92fbd24d8ae6592a55226a14fb0255998323cc5b1edca52d8c1c6c3e794",
+    "optimization.csv": "f8aee361abcbe2957e477c8025e769fb3f3efb0175d250743dc9db3b46aee6d9",
+    "training_costs.csv": "f5f84377aeec37477b97de083ef150bb4a2952fa71b0b41eee756d4dd9021907",
+    "latency_samples.csv": "a740c86951f158f46e37e4d54ac6d4e0a098bc13c22aba17bb85b3c06decaa79",
+    "latency.csv": "d0d9227ec3356702da0a7d26fd51d01716a8869fc2c9368c25ba7900239de491",
+    "offline_gaps.csv": "5fe07ef21662c0df703f4e738005c41397bec2f6092c99b3e7f0679fe852a5f8",
+    "ranking.png": "a32be0f938870fcf7176c0122316e9df6297498a59c7dc375ce8c223bc287c5b",
+    "ranking.svg": "e1588ae5396ef83c58986a4655f933f42d1fe86859d062946c789949ea959efe",
+    "training.png": "8d66dc0be4da217f80343115d2d859eaaefd2ae6be72cf0bdcda459dfe08196f",
+    "training.svg": "a0384d76f92846114b87ccf772e2a17cdec1be8c35b8e358289c1f0996a71948",
+    "optimization.png": "b83a93ce8632d5f4e0e614c312f826ae51bb89ffb7717631d2d535c193b5acc3",
+    "optimization.svg": "38d2c3521c6cbe5ce0bc9a6e0f8eb7ee2c5757a56dfcdde662d9a31abc7a2e9c",
+    "REPORT.md": "00a67cf877602c250a012e0610aebe66eea428264adf163fd56c2c9a9ab76c95",
+    "verdict.json": "ba88c20935c837671779ebae11423246c12e6cd6fcb9216399a140216260c61e"
+  }
+}

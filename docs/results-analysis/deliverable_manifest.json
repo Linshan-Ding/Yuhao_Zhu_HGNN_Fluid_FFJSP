@@ -1,0 +1,27 @@
+{
+  "analysis_date": "2026-10-13",
+  "relative_links_checked": 50,
+  "figures_visually_checked": [
+    "01_main_comparison",
+    "02_generalization",
+    "03_learning_and_stability",
+    "04_sensitivity"
+  ],
+  "hash_convention": "Raw bytes SHA-256 of deliverables; source audit uses repository normalization.",
+  "files": {
+    "RESULTS_ANALYSIS.md": "01a70787b1d159ea825fb6b7b26c5c3caffaa22fd379760317bb9b42e8b9b0c6",
+    "RESULTS_ANALYSIS.html": "0b6bc4634adfcc7e6329d31eeb7f17f0205a559ce90dc598d3876b5009f57200",
+    "results-analysis/01_main_comparison.png": "0d8e0e79d7fbe6f60979d69e1948311babea0883bd4a65a9157866981cabe56b",
+    "results-analysis/01_main_comparison.svg": "79ecf285ae3c62155d04122d7b42711707009563666784eb7f713648dcaaa62b",
+    "results-analysis/02_generalization.png": "f97f77c4914549142f3c39f0fd39d7ac48b7799ab5f62fabef1281d6e7599baf",
+    "results-analysis/02_generalization.svg": "19945adf00c9fd8329a0cd4e0c18af8f81c1f860e89cf57faf28cf7f6b4efca9",
+    "results-analysis/03_learning_and_stability.png": "9a4fe4ec649a3716030f70edd7e6b27cd51e92d40a0cb037848ae05c2c582675",
+    "results-analysis/03_learning_and_stability.svg": "936a3242eeb2a91bcdab333e8cb3c36f5e24b4b76bf84da2850d0c5b49635f08",
+    "results-analysis/04_sensitivity.png": "51a0a3159b27d7cf43d8ef32c45d97da361c43b561632208265d4b49f4043f46",
+    "results-analysis/04_sensitivity.svg": "440237b7182211c3309cf2b7dae4ac97efe1aeff29a919868837062e58d21dd5",
+    "results-analysis/analyze.py": "350be8fbc1a727ae0f5d483f500be19ae8f5699334619882e27c91bd3cd706f3",
+    "results-analysis/audit.json": "f415804b4848df851530bd22cf8c5dbd15cf8ca6b63c96440fa29e2610e1b32f",
+    "results-analysis/metrics.json": "20b01965a2a9e86ed05ee9fdfaa3b1f7f3ad61abb4386519fbed3c18f0f01680",
+    "results-analysis/render_report.py": "456fdbc64839e71931b3b79f64f16b0f69de6bcf9832951d635c702efde2cfc3"
+  }
+}

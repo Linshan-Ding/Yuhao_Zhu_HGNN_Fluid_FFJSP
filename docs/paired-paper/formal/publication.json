@@ -1,0 +1,48 @@
+{
+  "study": "7543ce1200c643cf0d2e02eafc7bf00dbc86bfac59741fc12eb477814ac03671",
+  "evidence_members": 4353,
+  "files": {
+    "evidence.zip": "b6ca722627913590475d2b508a5d2279cabe5c47a18615e5e0bb66809a8e106c",
+    "freeze.json": "0988971b5266e2de0c4b9063b70a25ad65dca818b354a076e13fbe98a213dabc",
+    "matrix.csv": "67839a1e251deab372cbd829de8bf817c81bbf3ec8dc38f9332a5ab84fa91873",
+    "models.json": "ec95034de33789d3edbda04a30f282e6a50874785783b5a5f04b6eb01ff1d50f",
+    "paper_assets/case_means.csv": "0c962c0edc0135b571ced07548615e8813c46e3f3c7567fb1cc3fb89a7b4db6b",
+    "paper_assets/conditions.csv": "1d438a9b78136dcc91324ea0b96cc3421441fc809ee6e343e2d6865fb1d037b4",
+    "paper_assets/latency.csv": "d0d9227ec3356702da0a7d26fd51d01716a8869fc2c9368c25ba7900239de491",
+    "paper_assets/latency_samples.csv": "a740c86951f158f46e37e4d54ac6d4e0a098bc13c22aba17bb85b3c06decaa79",
+    "paper_assets/manifest.json": "a5c27c42a1d5ae2b30e66ab2ecbe2d3ea347d6648df42aa39ab636a9630a4c81",
+    "paper_assets/offline_gaps.csv": "5fe07ef21662c0df703f4e738005c41397bec2f6092c99b3e7f0679fe852a5f8",
+    "paper_assets/optimization.csv": "f8aee361abcbe2957e477c8025e769fb3f3efb0175d250743dc9db3b46aee6d9",
+    "paper_assets/optimization.png": "b83a93ce8632d5f4e0e614c312f826ae51bb89ffb7717631d2d535c193b5acc3",
+    "paper_assets/optimization.svg": "38d2c3521c6cbe5ce0bc9a6e0f8eb7ee2c5757a56dfcdde662d9a31abc7a2e9c",
+    "paper_assets/paired_effects.csv": "5a526debdafa8f9101a04b8f2289dfd65167ed4097526d3803238514a142ad76",
+    "paper_assets/ranking.csv": "f559117ff89ff73de7fb24ba17c0e0140f31f0a05fcebd5105e8c60630354e2e",
+    "paper_assets/ranking.png": "a32be0f938870fcf7176c0122316e9df6297498a59c7dc375ce8c223bc287c5b",
+    "paper_assets/ranking.svg": "e1588ae5396ef83c58986a4655f933f42d1fe86859d062946c789949ea959efe",
+    "paper_assets/REPORT.md": "00a67cf877602c250a012e0610aebe66eea428264adf163fd56c2c9a9ab76c95",
+    "paper_assets/seed_scores.csv": "108d5d112a5ccf16235503db559b9be46165c0b841c2fb8dcf5e3717212b6729",
+    "paper_assets/training.png": "8d66dc0be4da217f80343115d2d859eaaefd2ae6be72cf0bdcda459dfe08196f",
+    "paper_assets/training.svg": "a0384d76f92846114b87ccf772e2a17cdec1be8c35b8e358289c1f0996a71948",
+    "paper_assets/training_costs.csv": "f5f84377aeec37477b97de083ef150bb4a2952fa71b0b41eee756d4dd9021907",
+    "paper_assets/training_epochs.csv": "22bdf92fbd24d8ae6592a55226a14fb0255998323cc5b1edca52d8c1c6c3e794",
+    "paper_assets/verdict.json": "ba88c20935c837671779ebae11423246c12e6cd6fcb9216399a140216260c61e",
+    "verified.json": "1d232d504d6cc46f8bdfb8cdbef522381ce783c5e4fb19a111f01d4574ea0f02"
+  },
+  "runtime": {
+    "python": "3.11.13",
+    "os": "Linux-3.10.0-1062.el7.x86_64-x86_64-with-glibc2.17",
+    "cpu": "x86_64",
+    "torch_threads": 1,
+    "cuda": false,
+    "packages": {
+      "torch": "2.6.0+cpu",
+      "numpy": "2.2.6",
+      "scipy": "1.16.3",
+      "PyYAML": "6.0.4",
+      "matplotlib": "3.11.2",
+      "ortools": "9.11.4210",
+      "pytest": "9.2.0"
+    }
+  },
+  "original_runtime_sha256": "1bbf248dd09a8e7a36ad70fd105ab0ee3c83ea9385cf9a4b7afb70698d1fb872"
+}

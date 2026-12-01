@@ -1,0 +1,169 @@
+{
+  "planned": null,
+  "planned_epochs": 27000,
+  "charged": 1958520,
+  "jobs": [
+    {
+      "run": "full_CS24-R1.3-K1.5-r1_s1",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 114053,
+      "committed": 114053,
+      "status": "complete"
+    },
+    {
+      "run": "full_CS24-R1.3-K1.5-r1_s2",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 118264,
+      "committed": 118264,
+      "status": "complete"
+    },
+    {
+      "run": "full_CS24-R1.3-K1.5-r1_s3",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 131480,
+      "committed": 131480,
+      "status": "complete"
+    },
+    {
+      "run": "no_graph_CS24-R1.3-K1.5-r1_s1",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 118124,
+      "committed": 118124,
+      "status": "complete"
+    },
+    {
+      "run": "no_graph_CS24-R1.3-K1.5-r1_s2",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 123429,
+      "committed": 123429,
+      "status": "complete"
+    },
+    {
+      "run": "no_graph_CS24-R1.3-K1.5-r1_s3",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 128626,
+      "committed": 128626,
+      "status": "complete"
+    },
+    {
+      "run": "no_scenario_CS24-R1.3-K1.5-r1_s1",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 91298,
+      "committed": 91298,
+      "status": "complete"
+    },
+    {
+      "run": "no_scenario_CS24-R1.3-K1.5-r1_s2",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 91626,
+      "committed": 91626,
+      "status": "complete"
+    },
+    {
+      "run": "no_scenario_CS24-R1.3-K1.5-r1_s3",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 99208,
+      "committed": 99208,
+      "status": "complete"
+    },
+    {
+      "run": "no_demo_CS24-R1.3-K1.5-r1_s1",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 121232,
+      "committed": 121232,
+      "status": "complete"
+    },
+    {
+      "run": "no_demo_CS24-R1.3-K1.5-r1_s2",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 121050,
+      "committed": 121050,
+      "status": "complete"
+    },
+    {
+      "run": "no_demo_CS24-R1.3-K1.5-r1_s3",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 120630,
+      "committed": 120630,
+      "status": "complete"
+    },
+    {
+      "run": "hgnn_CS24-R1.3-K1.5-r1_s1",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 97607,
+      "committed": 97607,
+      "status": "complete"
+    },
+    {
+      "run": "hgnn_CS24-R1.3-K1.5-r1_s2",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 98632,
+      "committed": 98632,
+      "status": "complete"
+    },
+    {
+      "run": "hgnn_CS24-R1.3-K1.5-r1_s3",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 95571,
+      "committed": 95571,
+      "status": "complete"
+    },
+    {
+      "run": "ppo_CS24-R1.3-K1.5-r1_s1",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 96726,
+      "committed": 96726,
+      "status": "complete"
+    },
+    {
+      "run": "ppo_CS24-R1.3-K1.5-r1_s2",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 97438,
+      "committed": 97438,
+      "status": "complete"
+    },
+    {
+      "run": "ppo_CS24-R1.3-K1.5-r1_s3",
+      "budget": null,
+      "target_epochs": 1500,
+      "completed_epochs": 1500,
+      "charged": 93526,
+      "committed": 93526,
+      "status": "complete"
+    }
+  ]
+}

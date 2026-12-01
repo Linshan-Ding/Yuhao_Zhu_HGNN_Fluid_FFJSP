@@ -1,0 +1,71 @@
+{
+  "schema": "closed-terminal-corpus-1",
+  "source_sha256": "edb5dfc905bcd2a43bba4e6299b92c1f98c94e2b659c7e632510c7b72973dc5e",
+  "asset_sha256": "53c71caac2db92950a7197f843b5eee07f47cf0a54e1369f804d912debd74d27",
+  "code_sha256": {
+    "agent/closed_return.py": "d55ec3463c1b60bb133374a548e3f8fa84f7c7d4a85651d605d1ee6b095bd662",
+    "agent/closed_return_kernel.cpp": "faa566073f0a03fe9f73b9a2b912a3552499fb785b8d1710361cb3fc7fc5229f",
+    "agent/intervention_frame.py": "708deb2d865ae8d0dc2eca5ff18105e2faea277a2f8e32c00dea9fc7195504f7",
+    "scripts/build_closed_corpus.py": "59897d197b48079e23322bcc8a77a9627e0e8af65b61e09c14b3b0ec960f9cfd"
+  },
+  "selection": "Original engineering training partition only. SHA-256 sorting of anonymous training-shop groups reserves 24 of 120 for internal calibration; both orientations of each state stay with its group.",
+  "orientations": "x[0] uses draws 0..7; target_draws[0] uses 8..15. x[1] uses the reverse. The public corpus_frames loader allows the swapped orientation only for training.",
+  "labels": "Signed extra on-time completions relative to the unique R5 root, under the same causal W4D3 closed continuation. target_mask is true for the anchor and queried alternatives only.",
+  "shaping": "No shaped reward, no private order records, no online trajectory or decision label from any evaluation panel.",
+  "counts": {
+    "train": {
+      "shops": 96,
+      "states": 262,
+      "queried_alternatives": 373
+    },
+    "calibration": {
+      "shops": 24,
+      "states": 61,
+      "queried_alternatives": 91
+    }
+  },
+  "feature_names": [
+    "is_wait",
+    "stage_progress",
+    "remaining_fast_time",
+    "processing_time",
+    "extra_processing_time",
+    "order_age",
+    "due_window",
+    "projected_slack",
+    "completion_regret",
+    "idle_choice_share",
+    "machine_load_price",
+    "priced_processing_time",
+    "rival_newly_late",
+    "rival_delayed",
+    "rival_mean_delay",
+    "rival_viability_loss",
+    "projected_viable_share",
+    "projected_mean_slack",
+    "earliest_release",
+    "busy_share",
+    "log_active_orders",
+    "arrival_pressure",
+    "stage_queue_work",
+    "eligible_machine_share",
+    "protected_progress",
+    "occupied_capacity",
+    "ready_order_share",
+    "wait_until_event",
+    "centered_r5_prior",
+    "r5_margin_to_anchor",
+    "query_role_0_other_1_alternative_2_anchor",
+    "first_scramble_mean_count_margin",
+    "second_scramble_mean_count_margin",
+    "mean_count_margin",
+    "scramble_standard_error",
+    "positive_draw_share",
+    "negative_draw_share",
+    "fixed_local_logit_margin",
+    "worst_scramble_mean_count_margin",
+    "best_scramble_mean_count_margin"
+  ],
+  "closed_gap": 1.0,
+  "work_scope": "Original model-step evidence covers all 16 draws and all originally recorded proposals per retained source state; online calls meter their own actual work."
+}

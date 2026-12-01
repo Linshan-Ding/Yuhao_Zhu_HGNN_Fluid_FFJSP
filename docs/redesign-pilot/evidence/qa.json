@@ -1,0 +1,92 @@
+{
+  "clean_suite": {
+    "tests": 80,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 121.124,
+    "failed_items": [],
+    "xml_sha": "ff8de664f5890d61e617d23341142b23e2e2b66522453edb8e94f42d81f4a154"
+  },
+  "original_suite": {
+    "tests": 80,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1224.122,
+    "failed_items": [
+      {
+        "test": "test_real_process_lock_conflict_and_terminated_training_recovery",
+        "message": "assert False\n +  where False = wait(30)\n +    where wait = <Event at 0x263c71f6c40 unset>.wait"
+      }
+    ],
+    "xml_sha": "260703b62b5de21eed25f5ca6a119b087a27fa541bb648227d5fe818e03bc9bf"
+  },
+  "original_timed_retry": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 37.378,
+    "failed_items": [
+      {
+        "test": "test_real_process_lock_conflict_and_terminated_training_recovery",
+        "message": "assert False\n +  where False = wait(30)\n +    where wait = <Event at 0x1dc72ded6d0 unset>.wait"
+      }
+    ],
+    "xml_sha": "9142cbf9cd6fc9492fdef92f57480e8ec1ecfc692016d833d2fe178205f7b911"
+  },
+  "verified_copy_inputs": 265,
+  "key_input_digests": {
+    "agent\\dispatch_redesign.py": "210bb6d40c2ba35bfcfbfabf9bef151d3a343e984e8049fd5de69eb4583de251",
+    "tests\\test_dispatch_redesign.py": "2b32e3d58ea59d13dfba57df74db01b79aac3a0b92a27e51846c085e59a9e441",
+    "tests\\test_dispatch_rollout_replay.py": "1330ceeb1ceea33731f243221005117f341b8b3b5148730e6696785f652cde3f",
+    "tests\\test_acceptance.py": "c4b1bf1ae7fb29f6c2a3d046aa135fda22530311a5b5330959f12062f1743f37",
+    "scripts\\compare_redesign_pilot.py": "8a0689e676968bea6fea35679b4159291665c820d206269bee18851c66a025fc",
+    "scripts\\run_redesign_pilot.py": "f48458b82f0a05c0c63c238d7cbcf1f8bbcaac74a36c7cc6379bb263494ded3b"
+  },
+  "source_manifest_sha": "525810ee68a796ef1d0be7d89449e5005d448bca797c83c91cb53173c498cbad",
+  "cold_recovery": {
+    "worker_ready_seconds": 48.37147730006836,
+    "timeout_seconds": 120,
+    "committed_before_termination": 32,
+    "reserved_before_termination": 64,
+    "recovered_final_steps": 128,
+    "reconciled_lost_upper_bound": 32,
+    "raw_manifest": "786c13e093a916d20043d68040e0b01b809d5d0b650396bfb9b379b7daeb46f3"
+  },
+  "identical_replays": [
+    {
+      "model": "hgnn_s3",
+      "cases": 19,
+      "old_actions": "6ad775fb8f0a58a4bfccc197c22bf43253fac8b9639b8f0bd901afd1e576d4e3",
+      "replayed_actions": "6ad775fb8f0a58a4bfccc197c22bf43253fac8b9639b8f0bd901afd1e576d4e3"
+    },
+    {
+      "model": "ppo_s1",
+      "cases": 19,
+      "old_actions": "d858815953f4989fe801c3bf73dffb5195a1f4537570b49041eed74dbede6d8c",
+      "replayed_actions": "d858815953f4989fe801c3bf73dffb5195a1f4537570b49041eed74dbede6d8c"
+    },
+    {
+      "model": "ppo_s2",
+      "cases": 19,
+      "old_actions": "fb89fdc5683dc1e0dc0a45c1fb246ca7e777e9297094d46987888b93388a58a0",
+      "replayed_actions": "fb89fdc5683dc1e0dc0a45c1fb246ca7e777e9297094d46987888b93388a58a0"
+    },
+    {
+      "model": "ppo_s3",
+      "cases": 19,
+      "old_actions": "698801c3cf107128c4e9885f07fb92ac01fdde8b2cebcca906210f0283fedac5",
+      "replayed_actions": "698801c3cf107128c4e9885f07fb92ac01fdde8b2cebcca906210f0283fedac5"
+    }
+  ],
+  "synthetic_replay_evidence_sha": "5209100275a61bb9ee273adb408a4b34fbbb1bfb0e416b9c1a478f60f606f34d",
+  "final_method_regression": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 1.943,
+    "xml_sha": "55752f0849cace739ece53b1dd362d197893c2d08a5752f9ba341de22edcb2dd"
+  }
+}

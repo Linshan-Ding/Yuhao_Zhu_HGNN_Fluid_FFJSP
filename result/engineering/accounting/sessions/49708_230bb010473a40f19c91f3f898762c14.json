@@ -1,0 +1,9 @@
+{
+  "label": "worker:hgnn_s1",
+  "pid": 49708,
+  "started": 1792665065.4633508,
+  "ended": 1792665071.8371835,
+  "closed": true,
+  "charged_upper_bound": 230,
+  "committed": 230
+}

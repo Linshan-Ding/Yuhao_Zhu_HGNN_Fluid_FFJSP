@@ -1,0 +1,567 @@
+{
+  "sha256": "1a60316c1ac7b293c019e383ce4e51f45fa7d4f6aef17e9a9f3243a76bce55fa",
+  "shops": [
+    {
+      "shop": 0,
+      "stream": "2f4bf7182a5009704c3479f3a29988861b7da792b40ac06fe5c3b9f466d306cd",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1736,
+      "replay_steps": 1736,
+      "rows": "a55ad86e251fe7c795631b23332fbb073e4b5a90a6ee39826dba08c4701880c3"
+    },
+    {
+      "shop": 1,
+      "stream": "224cc5079cf233838f497921913481891256cb6f816029461f3b3a5912b9c7cd",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 2268,
+      "replay_steps": 2268,
+      "rows": "6e10cd663d91cdeeea38fd3b1a57ef82a3ee9704de14d599ed36137913a403b0"
+    },
+    {
+      "shop": 2,
+      "stream": "c300c65f6f40917081c5fb7373170e647dcf329119f584376ad28062fd405cb1",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1418,
+      "replay_steps": 1418,
+      "rows": "9dfebb699dbf75624f1187dd61f311b29e7b8e4e015ab701f17f5479ad5b0fc2"
+    },
+    {
+      "shop": 3,
+      "stream": "4d1bd927011f7b468dfe24ad3025403070c6f5c9b0cb8746e176a54bfab7a056",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 2521,
+      "replay_steps": 2521,
+      "rows": "7968ab1b13ed1dd44f8ec363a06076fdd8e4b79f9d3cc5dafe327f8ea513adf0"
+    },
+    {
+      "shop": 4,
+      "stream": "7d9f458585b0205f81623a0cfda8953f89afc804a0c3b60583d0b002e5df92e0",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1621,
+      "replay_steps": 1621,
+      "rows": "e858a0b229a056cfb74b2965a4bbd5a5794287afafedd5da6d6ae6d23ec333bb"
+    },
+    {
+      "shop": 5,
+      "stream": "12233c1e8b14ca17aafba65a1b19cd75cb2fbd67266d81256e41ceb7db30601d",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 63,
+      "trajectory_steps": 2337,
+      "replay_steps": 2337,
+      "rows": "0264026795f9c64f31a95c6a56cf65506a0d9c053fb974f275bba927235bac7b"
+    },
+    {
+      "shop": 6,
+      "stream": "8e6e4ebd85ab51f80e012908a6cb6214ff5d0716110bc3cf3bf2558e37f10ef9",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 3251,
+      "replay_steps": 3251,
+      "rows": "826a0a265dcf483e394b4ce3fe9fe89aaf092f7cd0f211d89144a755978e4b51"
+    },
+    {
+      "shop": 7,
+      "stream": "88ef441ad3ae1fc6e9da10ddc5f7083c31b155e43377613e330744fcc78053d6",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 3231,
+      "replay_steps": 3231,
+      "rows": "7e36860e6becd4506f1c303db12017b424d7cd62909cce524a5ae4eda212c3eb"
+    },
+    {
+      "shop": 8,
+      "stream": "7cadf662b710f3b94dae5118daea6a4ea4b9815c9249bb1a838531e543690eb8",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 2764,
+      "replay_steps": 2764,
+      "rows": "cf12bf16f15264496e7ac7d022ec147839800f39178111b318233d0cf99c46fd"
+    },
+    {
+      "shop": 9,
+      "stream": "0a856f8ef81e210c32f6cebc157b4329ff74e143f510596e6a75abe03e3b717e",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 3569,
+      "replay_steps": 3569,
+      "rows": "bc2dd187165891fccbf6e3c51e732ddd5c2d5e3560b97b8d4f7f9cd0963d73f5"
+    },
+    {
+      "shop": 10,
+      "stream": "2bab100cfbb433f94be69c1df556edd2a0fd773637c8ffa577d88175b6a5e160",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 3033,
+      "replay_steps": 3033,
+      "rows": "19ef4bb60354fade831d8508c3642bd935c48c7f3ca5d6351d35997bc721678a"
+    },
+    {
+      "shop": 11,
+      "stream": "680132eacb9539eac67139434454ca68fe65e58424351ba5485f54f367bebbd8",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 3290,
+      "replay_steps": 3290,
+      "rows": "5099afbf09edae2fa3dc5ea3e2cdc86d4cfb44cdaff294d0e918f413bc33345e"
+    },
+    {
+      "shop": 12,
+      "stream": "13f23b5825123f771e759a1f3c5b7feb4b0457e34eb7838904f45c6d84a7caf0",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 8269,
+      "replay_steps": 8269,
+      "rows": "6b0abb85b70ac49cd4c26d7a633ce739ec22ba1b09eb851a6b82b201c84078c6"
+    },
+    {
+      "shop": 13,
+      "stream": "22dc0d51c1e2cb2ef11c195d936c86f6cf338b749330d3f96e6acf80b1ab91f7",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 8842,
+      "replay_steps": 8842,
+      "rows": "281d7f4f58f1f4782c3a3b6b2c855fb0c12d1f576cdfda21ae263a1277b42130"
+    },
+    {
+      "shop": 14,
+      "stream": "601b6a31391f800595491df1f9d750721bd13f712803b65a83fcc1be27d4d440",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 5201,
+      "replay_steps": 5201,
+      "rows": "5ffb2895caded4660655a0005981b127b2fc1a0bdd3dae568c564c33340f936f"
+    },
+    {
+      "shop": 15,
+      "stream": "158ee5957616f58faa0fc0f54055e9cbcffa22588555e7548f93efd938f24f12",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 63,
+      "trajectory_steps": 7240,
+      "replay_steps": 7240,
+      "rows": "fe4de9c7a05a99f6755b80470fb563fc3b865852f0fc51df52b8a84762fc4150"
+    },
+    {
+      "shop": 16,
+      "stream": "05507cbc175d49e60160ea4da9f330431b3c26003d8d5bfa8e21f7d9c2060913",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 5559,
+      "replay_steps": 5559,
+      "rows": "a60834ddc85eae4ec290262af4d39fcf5df7a5635182d77cf430a7e8751b8c0d"
+    },
+    {
+      "shop": 17,
+      "stream": "3d9e3ee2fe64f563cc204a90262b2d43b83c32b4c2cf58976a7776faebc371b9",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 63,
+      "trajectory_steps": 6945,
+      "replay_steps": 6945,
+      "rows": "3345be1ba47dcf2dc85a44e4e84a1794d8c10f90bb31a7ccd2afeada16b62332"
+    },
+    {
+      "shop": 18,
+      "stream": "1192c206904e41b26f9271a23385cc2431423f1f6c86d9e2e25a7091c641b998",
+      "orders": 33,
+      "roots": 3,
+      "complete_pairs": 63,
+      "trajectory_steps": 3402,
+      "replay_steps": 3402,
+      "rows": "3449772c6c8ddb3242b4de097ef279d842efabad1f27ec707e66d43b3f54cac3"
+    },
+    {
+      "shop": 19,
+      "stream": "dda4c84260a2fbdfb2ffd85dcf2e8d5fce81d12c185307400d6d5864d538ac3d",
+      "orders": 33,
+      "roots": 3,
+      "complete_pairs": 72,
+      "trajectory_steps": 2992,
+      "replay_steps": 2992,
+      "rows": "6a4ae659c717871c095aa688927470208e070160dea63c129f9aa433aa1fef8f"
+    },
+    {
+      "shop": 20,
+      "stream": "4957a116d7c7d09ce4e46fe6837ca41e2251d6a40d745883e46fe5429bdcc647",
+      "orders": 23,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1688,
+      "replay_steps": 1688,
+      "rows": "81c8801c02351f3949ec0a721888ac8178681a8648e7cc96159298b3b0f65293"
+    },
+    {
+      "shop": 21,
+      "stream": "426a66eca6ca167886f7f4127944bc08eb8fd67ec5008afb5a9235447f364aa8",
+      "orders": 23,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1451,
+      "replay_steps": 1451,
+      "rows": "807ee3582e2bdd254149e397b47e503ee5db6b046bc3339762adf34239fb9ad5"
+    },
+    {
+      "shop": 22,
+      "stream": "5402346e2f5065a9eed5205f444115d2fa6eafa5cf2181cad8a8ad37257ce79b",
+      "orders": 33,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1383,
+      "replay_steps": 1383,
+      "rows": "31ec590be6ccf5e9acdcebfa04d3106f12586234a8a98983192fc2d74ba536ea"
+    },
+    {
+      "shop": 23,
+      "stream": "33f5c9ba2ebee58a92949c3ab2936f9a8c40d20e4c3d7e1364ac5768728fe929",
+      "orders": 23,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1912,
+      "replay_steps": 1912,
+      "rows": "5039665b94ff2e99bf9f13288adedeea9f2ba767974788027c8f789e5e1b2450"
+    },
+    {
+      "shop": 24,
+      "stream": "f87f4addd97f68f82d01e5a4a7128fe3b9c527b202041edd06e58b7692024caf",
+      "orders": 52,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 4186,
+      "replay_steps": 4186,
+      "rows": "eeac0091a782aff0161c2cfbd6934a89c277f6783245567f36d864f01ef620bf"
+    },
+    {
+      "shop": 25,
+      "stream": "06c945e1bc791f19641e01eff10b1b2f19095f267780a71f16c347e770ccd564",
+      "orders": 52,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 3255,
+      "replay_steps": 3255,
+      "rows": "c7c89e3792745a839560dba0ed5e75e6ba1b2dcbe8e47ca0d7a31d518be5b80d"
+    },
+    {
+      "shop": 26,
+      "stream": "2f58ae395ae3f3e71eb58b581ee2eb4969cd3a611b4f1950fc17939d1b65e1be",
+      "orders": 45,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 2426,
+      "replay_steps": 2426,
+      "rows": "6a03eca85ef2642ab25035b92486cf38548eb97da8049d8dd727fc0b3924920e"
+    },
+    {
+      "shop": 27,
+      "stream": "3d04ffd85fd6f6261afee6c313904db241ade5b00d5966d0e63ef7e0a74b2f3c",
+      "orders": 45,
+      "roots": 3,
+      "complete_pairs": 63,
+      "trajectory_steps": 3726,
+      "replay_steps": 3726,
+      "rows": "52130cc5b5f3954a2c433ead4d996a9cbabb7f89a22ad9c5bab937dbbe749135"
+    },
+    {
+      "shop": 28,
+      "stream": "fabb011dcfa1f9736dd7eb0c039ad2f6319c38e21261c8e89e7d28082d8aedc4",
+      "orders": 50,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 2522,
+      "replay_steps": 2522,
+      "rows": "68eb57b040c08573968ac3a34ed823c4eda960bfe1a387bbdc22f616ac9ee8c4"
+    },
+    {
+      "shop": 29,
+      "stream": "f78bc49aad4a6076f7411c81d3f828950ed749528d7f23e2402782d384ecddd7",
+      "orders": 58,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 3863,
+      "replay_steps": 3863,
+      "rows": "47cb2c340d122483be3c068b474deb08bd627801fe67415676ede80127e053a3"
+    },
+    {
+      "shop": 30,
+      "stream": "13d64f6aa5f5864081a08b665e9f8704f1e3d53f269d53b7184f4c7d737284fd",
+      "orders": 81,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 6106,
+      "replay_steps": 6106,
+      "rows": "de71ccf1f024efd625cd788af95893f4bb5af5470328d1ec9db167f32d9ab615"
+    },
+    {
+      "shop": 31,
+      "stream": "278117642e8a45f6c871bbdfbe3bb80951361e26a85f5db10ae93e3177a47b4c",
+      "orders": 92,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 6954,
+      "replay_steps": 6954,
+      "rows": "86b6fc928ee0847b103fa3766e4922133215e40b9accbeedd13217cace437715"
+    },
+    {
+      "shop": 32,
+      "stream": "c775fdd89e11a54172d3b420ec1161e109ee897341bfb6ec282fddcb4c6bfaaf",
+      "orders": 76,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 4374,
+      "replay_steps": 4374,
+      "rows": "78645eeba1fb1b6b7183b1ed85651e3733f6ea60883f953013a2620594f6bc86"
+    },
+    {
+      "shop": 33,
+      "stream": "dbf5daf7b44e5050043dba51abc4e453ec6694e0d90ecb06fd807d3e4136124c",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 8980,
+      "replay_steps": 8980,
+      "rows": "590097acc984a3a5a009fed74bfd948096f2820d2b87ae52ac5b92219b51190f"
+    },
+    {
+      "shop": 34,
+      "stream": "0fba8f20a002442016434dadc8a2aa762a7ba2a5aee6bc9f24b5b22858952f63",
+      "orders": 76,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 4614,
+      "replay_steps": 4614,
+      "rows": "25b390dc34bec48465c2987c380a644e69f019754c87384d0f32025537490b7a"
+    },
+    {
+      "shop": 35,
+      "stream": "c89d92e7460540692ceb2ab7e50b428df922248e18eeafd9e7b16c6c344b3790",
+      "orders": 90,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 4147,
+      "replay_steps": 4147,
+      "rows": "17e7418acf2540ba2030097d73b92798e681fb04cb2436166fc47779619a1003"
+    },
+    {
+      "shop": 36,
+      "stream": "5ad791eaa9fa5f09e12653e55c3390d3be63b92c368b91a73dd4904879de7b55",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1308,
+      "replay_steps": 1308,
+      "rows": "4216d5c6f96d7516e3cb311f6b23ec8cc00b1cd2d1a21a72f60e5d5f609a631e"
+    },
+    {
+      "shop": 37,
+      "stream": "2ee63e96423707b979b79f8f37038218b7b90ada65f9999f04aafee6fcc9158b",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 2259,
+      "replay_steps": 2259,
+      "rows": "b724b713477a30cef4c049dd80bfd72d8abb3231032b9854a7f5fdc1e2265121"
+    },
+    {
+      "shop": 38,
+      "stream": "8c9ee99560a7018fb2c0fac32e3f960c184ce036f7f4778773e63215e6caef28",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1862,
+      "replay_steps": 1862,
+      "rows": "40386d77d32f91fa22dc0995184b74273cf5497a4578694be1caba2c96d9ac59"
+    },
+    {
+      "shop": 39,
+      "stream": "dec2d1e50a08604725456fbc43b2dd4c2e2653ec35df386b99f883e9398464b7",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1608,
+      "replay_steps": 1608,
+      "rows": "c117d3ef6b31f8795d2e3611ba24a68d16d5ce0b36144adeaa4339e7d4d1f0a6"
+    },
+    {
+      "shop": 40,
+      "stream": "a146503eb4c574ebf93d998718039686982204d0c5117eab9c23204cf15d28e4",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 1255,
+      "replay_steps": 1255,
+      "rows": "5c6ed2db8ecc44e72c17aca4e1a219fe9d8b1e2ba883c2e7f5c3257cb9c3aba7"
+    },
+    {
+      "shop": 41,
+      "stream": "e9c67e048cac338073346e1d2dce9c38b01de7e90df13a25ecc173546a25e6d4",
+      "orders": 24,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 2068,
+      "replay_steps": 2068,
+      "rows": "8b1acc4dd56ee047e5fc21b9fb8979174b0fb80402c22d5427aa48bdf21852db"
+    },
+    {
+      "shop": 42,
+      "stream": "dc572de3650a529038a984b9d2bc6d4f2d79aef3cefc0000d6d1c4ec59ea0360",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 3693,
+      "replay_steps": 3693,
+      "rows": "527e406ee76815f669de2cfb69583f9c0724d4de4a372a72f2397027701fa3fa"
+    },
+    {
+      "shop": 43,
+      "stream": "e1dd2b062f573c1e505495a678e89df2236e4cbcaa652468802c38dec3b1e778",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 4516,
+      "replay_steps": 4516,
+      "rows": "0cc9a0d0462f86189552537639c84684b9e9884121f42b73c61b91aafc7c2011"
+    },
+    {
+      "shop": 44,
+      "stream": "4f6993beda1d2e8e3bf712cf7a138179f1929a52e80cded80a07645700070c78",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 63,
+      "trajectory_steps": 3600,
+      "replay_steps": 3600,
+      "rows": "3ace065588783407cdb406a49bd39b5b69d8b0557462809e98817ea356005df0"
+    },
+    {
+      "shop": 45,
+      "stream": "dc018084c01a6e4c910a3cae0ac652dc0e4e1241a72b3b035706cabaa1b11b97",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 4670,
+      "replay_steps": 4670,
+      "rows": "274122acc403540b62109f9dcb46bbb40fedeeaf96a58c7954973e77c1ddd430"
+    },
+    {
+      "shop": 46,
+      "stream": "3e0952c5d68775abe9698b2f8e0279f299b29eb3f24ca61da8fc05c53eae24ff",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 63,
+      "trajectory_steps": 3646,
+      "replay_steps": 3646,
+      "rows": "c6c71466198b74cc8f76cdd70ccf84010a4bda374763afaa7adffa0a4cebf124"
+    },
+    {
+      "shop": 47,
+      "stream": "5c4a2417695e0ebbd486d15406f37c685d730b5ddc296b68b95e7a42d7ae900d",
+      "orders": 48,
+      "roots": 3,
+      "complete_pairs": 63,
+      "trajectory_steps": 3136,
+      "replay_steps": 3136,
+      "rows": "d21603e9554444b28a5f6b27a930b9a56ca8902141a8d571fb61131b13306243"
+    },
+    {
+      "shop": 48,
+      "stream": "462bef67d8353c5ac4ce08648b94e529f080d548c804caa8cc33186b8e5ef961",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 7291,
+      "replay_steps": 7291,
+      "rows": "7b8d6d78097888a2a3a14605a22ff1c0bc82dd53ac2de68ea55482a30752d67d"
+    },
+    {
+      "shop": 49,
+      "stream": "d04e65f4e3223267767e77d0c629ec85a3dbf1331f979968368e5ef4ee0c1a5f",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 9223,
+      "replay_steps": 9223,
+      "rows": "dc7eb28b756f005a7f1dd799de492d4ea96bea9c6efa9f35a7d73964fa72f2d4"
+    },
+    {
+      "shop": 50,
+      "stream": "8d85477beb3904cf58181c2c368632c7251145cb2f3f7035677ca82edb3aa85e",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 6916,
+      "replay_steps": 6916,
+      "rows": "a49ee1ca2b051e75815b4e7c107f8897de99da69ff890bc6046ec12963530c85"
+    },
+    {
+      "shop": 51,
+      "stream": "d807f614c79ba5afc5b6dcefd6a2e4b718af3fcf1f1ea3bbce7d79e3ef453885",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 63,
+      "trajectory_steps": 8490,
+      "replay_steps": 8490,
+      "rows": "6dde45360403ff9efd6ed71fd7491a9b3b2ceec5cfedd0635941c7bab5419201"
+    },
+    {
+      "shop": 52,
+      "stream": "cad199a4d7d9f2f4f38774d0cea8ac4b999ce87513c1ac1c3915699e93628108",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 6373,
+      "replay_steps": 6373,
+      "rows": "b26f5c3ae0b5a328a06e4c4bb7d2adf8cf8537090b064b0e9854ee42e6416c4a"
+    },
+    {
+      "shop": 53,
+      "stream": "e823095bfecbf44bc8333cb3552b91a611b9b37d9c30abd2fc0f2bcd6ab75a86",
+      "orders": 96,
+      "roots": 3,
+      "complete_pairs": 54,
+      "trajectory_steps": 5806,
+      "replay_steps": 5806,
+      "rows": "676c66f8e8c01fabe91372a8d0203c97603283d2ba89a2181a36a71c666cf4bc"
+    }
+  ],
+  "summary": {
+    "shops": 54,
+    "roots": 162,
+    "conditional_futures": 3,
+    "total_rollouts": 3015,
+    "trajectory_steps": 218796,
+    "means": {
+      "expected_then_best": -0.018518518518518517,
+      "hindsight_then_expected": -0.01646090534979424,
+      "two_world_agreement": 0.00411522633744856,
+      "first_action_contribution": -0.0102880658436214,
+      "expected_penalty": 0.051440329218107
+    }
+  },
+  "nodes": 162,
+  "packer": "cb831918d1342b4a2069644a5a80e7c6d25b03d87881f2231ada6e99bc1c85fc",
+  "options": [
+    "six",
+    "deadline",
+    "low"
+  ],
+  "source": "54de3195594ab03bda26ab4dd5e82efa990ced3641c4e580f37badc5eea02c3e"
+}

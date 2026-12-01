@@ -182,3 +182,52 @@ def test_single_instance_training_uses_one_fixed_instance_and_tracks_episodes(tm
     assert [r['instance_id'] for r in monitor]==[target]
     state=torch.load(tmp_path/'run/checkpoint_last.pt',weights_only=False)
     assert state['episodes']==last['episodes'] and state['best_episode']==last['best_episode_eta']
+
+
+def test_selected_instance_isolates_matrix_and_output(monkeypatch,tmp_path):
+    from types import SimpleNamespace
+    from result import instance
+    from scripts import pipeline
+    c=config();c['teacher']='SPT';names=['CS24-R1.3-K1.5-r1','CS24-R1.3-K1.5-r2']
+    monkeypatch.setattr(instance,'fixtures',lambda *args:[SimpleNamespace(instance_id=n) for n in names])
+    assert list(instance.study_instances(c,tmp_path))==names
+    monkeypatch.setattr(pipeline,'config',lambda *args:c)
+    monkeypatch.setattr(pipeline,'paths',lambda *args:(tmp_path/'study',tmp_path/'data'))
+    monkeypatch.setattr(pipeline,'resolve_teacher',lambda c,data:c)
+    observed={}
+    def capture(c,root,data,specs):observed.update(root=root,specs=specs)
+    monkeypatch.setattr(pipeline,'prepare_study',capture)
+    monkeypatch.setattr(pipeline,'ledger',lambda *args:None)
+    pipeline.run('prepare',1,study='instance',instance_id=names[0])
+    assert observed['root']==tmp_path/'study'/names[0]
+    assert len(observed['specs'])==18 and sum(s.epochs for s in observed['specs'])==27000
+    assert {s.instance for s in observed['specs']}=={names[0]}
+    import pytest
+    with pytest.raises(ValueError,match='Unknown instance'):
+        pipeline.run('prepare',1,study='instance',instance_id='../escape')
+    assert not (tmp_path/'escape').exists()
+
+
+def test_selected_instance_limits_rules_and_offline_reference(monkeypatch,tmp_path):
+    from types import SimpleNamespace
+    from result import instance,offline
+    from result.storage import read_csv
+    import pytest
+    c=config(True);c['instance_study']['selected_instance']='A';names=['A','B']
+    objects=[SimpleNamespace(instance_id=n) for n in names]
+    monkeypatch.setattr(instance,'fixtures',lambda *args:objects)
+    # evaluate() obtains its rule instances through the same selected collection.
+    assert list(instance.study_instances(c,tmp_path))==['A']
+    monkeypatch.setattr(offline,'prepare',lambda *args:dict(cases=[dict(instance_id=n,sha256=n) for n in names]))
+    monkeypatch.setattr(offline,'fixtures',lambda *args:objects)
+    visited=[]
+    def reference(root,inst,*args):
+        visited.append(inst.instance_id)
+        return dict(instance_id=inst.instance_id,status='OPTIMAL',eta=1.,upper=1.,assignment=[])
+    monkeypatch.setattr(offline,'reference',reference)
+    instance.exact(tmp_path/'result',tmp_path/'data',c)
+    assert visited==['A']
+    assert [r['instance_id'] for r in read_csv(tmp_path/'result/exact.csv')]==['A']
+    with pytest.raises(ValueError,match='selection'):
+        offline.evaluate(tmp_path/'bad',tmp_path/'data',c,instance_ids=['unknown'])
+    assert visited==['A']

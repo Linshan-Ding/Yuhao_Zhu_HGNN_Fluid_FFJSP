@@ -1,0 +1,91 @@
+{
+  "through_panel": 204,
+  "fixed_training_and_evaluation_match": true,
+  "counts": {
+    "fixed_training": 1,
+    "demand_prior_fit": 720,
+    "first_return_fit": 180,
+    "first_return_tune": 36,
+    "second_return_fit": 144,
+    "second_return_tune": 36,
+    "policy_iteration_seed_1": 36,
+    "policy_iteration_seed_2": 36,
+    "policy_iteration_seed_3": 36,
+    "development": 18,
+    "confirmation_201": 54,
+    "confirmation_202": 54,
+    "confirmation_203": 54,
+    "confirmation_204": 54
+  },
+  "totals": {
+    "catalog": {
+      "shops": 1459,
+      "distinct": 1459,
+      "repeats": 0
+    },
+    "arrival_and_deadline_stream": {
+      "shops": 1459,
+      "distinct": 1459,
+      "repeats": 0
+    },
+    "physical_shop": {
+      "shops": 1459,
+      "distinct": 1459,
+      "repeats": 0
+    }
+  },
+  "group_sha256": {
+    "catalog": {
+      "fixed_training": "e9bd2aa820d70dbf679eeee0b0a738dd3877fa166e24542ce58f0fedbcb16a4e",
+      "demand_prior_fit": "d608b88ee503d538d87ee84898dc3dde31d01edd20a941475dfa53936fd4de84",
+      "first_return_fit": "a0a6d3734fb43bd1449e440255e9bfa89c84452fb4647e76f29ed6e456582d7c",
+      "first_return_tune": "2a8d364e2ac6a683b36edc71f7d29aa266a3861b1eaecb6d09336210c6f033d7",
+      "second_return_fit": "5e72c8714d5e28d420c5d0e498a375aa4349eea4b6e0e444acbb109717d3a6d5",
+      "second_return_tune": "6853e65878c14a607608e9fa4074ff66f16fc43e3fc0f7e0022fcabe18c59623",
+      "policy_iteration_seed_1": "92960ad3bca66b30a4973283f50da66e1ba8e86229b49a28b6a3b6c683c3a919",
+      "policy_iteration_seed_2": "41fc1d1629a6a77fadd5171f10261d79dfa5c41e23677987e11d20cb530176cd",
+      "policy_iteration_seed_3": "ecdeb9a48f779a8a665785005adfec00b4dcff3edcbb2a750bb18b2bbc4f448c",
+      "development": "5bcd5b8d9f5f0a7af0beae68ae800c8488b87766e690568f4694329930d921a8",
+      "confirmation_201": "4b977e4415b85153f9aa92fcdc3d7a891651adbb9366695857a05791bcb63521",
+      "confirmation_202": "7066704b75666c9b662586d2c4480ec0fb34fa5cb82e39810b0dd1e526b44b84",
+      "confirmation_203": "3f30bc600ee4d010f1f18e48f5bc34f21b81fb92b9518f48d1cea8af5dbf3eb7",
+      "confirmation_204": "1889f76d648ccede826024c23159ec6b301431b35a9d91cd50d930844b1c71b7"
+    },
+    "arrival_and_deadline_stream": {
+      "fixed_training": "fa8fcc748db1336fd1087119ce5f0eac74477f44f96281de1c9a3d9a0a646939",
+      "demand_prior_fit": "f0eae1a009ec3256f42cda2ec3c1d32555fee16bf00d944899a479ba44966a1e",
+      "first_return_fit": "97787e126db22ba5ed12951159777d3f250166693005c818c008c8aa5bd68741",
+      "first_return_tune": "73e82084193b90c6d748411c14a2195a201bd92c80c6e3c81f8010d62dfc055c",
+      "second_return_fit": "34eb2346fe505132afaef9d03d7a37620f277602f5b8578fa552141d202d3147",
+      "second_return_tune": "876256fb51f0e2bc216a2561a65ffb2bbebb90496b8ac36d0ad6e92818cd9205",
+      "policy_iteration_seed_1": "e5b535f55fb2efddbdba1460006dcc468bed4b34ebf3d0fa6c0d7acf3f1a8d21",
+      "policy_iteration_seed_2": "8b6d3672621985c40ac85790405a38619f61c367f4f59d41a6a7e057a4f40899",
+      "policy_iteration_seed_3": "ee4cf28a680ef90fc1ced901f3c1348f5bd7c952685725297380ee018c1e9819",
+      "development": "a3ae3f2442e19eb9736dec15233089ee65f33b9672231e2ae22cf35a48d1a673",
+      "confirmation_201": "3c0cc7cd84a851b58ed8cbfe56ea7835215023bbcebe8d811f5fc0bfb79b91ab",
+      "confirmation_202": "f6325b8f332ae7a2d751676d8e6f4d1329d3bc3728f18217a00aad203cf3a629",
+      "confirmation_203": "91ef23ce6a60852d276f6ac1ea89806a71b884991c7cc8743a936a93d731f81e",
+      "confirmation_204": "7a76fdd60ee4c4489a8bdb6a88bcec1a61a3a1370847a88a6714c130af28c35b"
+    },
+    "physical_shop": {
+      "fixed_training": "18976abfe7eb7f928fc56aa6e411c246a8c0b0b052542dc0dd468a1650c807cf",
+      "demand_prior_fit": "bc3e53d3eb980b32e28aa668e7d57e5b1e44ce1725ab37908c8502834876f662",
+      "first_return_fit": "6ace4f9edfc99e5834f151d06b84c507f76bc755126014b79053d37576c229a1",
+      "first_return_tune": "d16fe4f941b781a4b98dd800c039e14b4c3c0d72bbeb4eea7cd94ccb89c9fe93",
+      "second_return_fit": "77454c122f069bbbf77afb2596cd44d9b2ce4a5255666619519471790c500135",
+      "second_return_tune": "d12632dc3a2025299187ecd7644924df309cfc1f3fd61bef60f9c78abc6eac8f",
+      "policy_iteration_seed_1": "4b7f1ecea162559379855057bcad51314a23c520a0dd500efccc1a5f4ca80b32",
+      "policy_iteration_seed_2": "26114c7660d1c6e51192e0c91f04bda24d37903eb16c5fce4e599864dcbe9c12",
+      "policy_iteration_seed_3": "cd23752326e68232ca820e86d8da214a565e8a0f21083cb9bbe3bd7622e0dd0d",
+      "development": "2bd1d708223e6ef3e2f124b67e813b265faf31208535189ccf08cdbe60d36ce6",
+      "confirmation_201": "74b43aa96b8c4bbab2830396160e4113f4c87d6557aa176b626ce3e9b45a29de",
+      "confirmation_202": "a0800c24d10187059064727e2737121168f88e20a8cbeb698850b2079e16017f",
+      "confirmation_203": "a131da3a89d4dbd4a076667859d9b9b4ffc6510933ee191554280aed2e5c99ae",
+      "confirmation_204": "7667e002dc0bb99dff5e7fb924d0fb56a45eecd6728609b33d791a24f86233f3"
+    }
+  },
+  "time_resolution": 1e-08,
+  "audit_source": "24fdce07af3012007ebb44df70f044731e533fa27081a716ba95d9008c8ff5d9",
+  "demand_prior_seed": 72380419,
+  "scope": "R12 demand prior, both return estimators, all three training portfolios, CS24, 18 development shops and only completed independent panels. Catalogs and order streams ignore IDs and absolute time origins."
+}

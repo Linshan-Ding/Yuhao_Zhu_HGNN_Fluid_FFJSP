@@ -1,4 +1,8 @@
-# 运行矩阵（v2）
+# 实验运行矩阵
+
+配对后验回报 PPO 正式矩阵已完成。30 个学习作业合计 45,000 个完整 epoch，连同 5 个确定性策略共 35 个部署单元，每个部署单元评估 118 例。逐行矩阵、逐作业成本和完成凭证可直接下载。[35 行正式矩阵](paired-paper/formal/matrix.csv) · [30 个学习作业的成本](paired-paper/formal/paper_assets/training_costs.csv) · [结果与裁决](claim-verdicts.md)
+
+## 历史 HGNN 研究（v2）
 
 第一轮正式矩阵（73 作业）已于 2026-10 完成并发布在 `result/formal/`（标签 `paper2-v1-formal`）。下表为 v2 的矩阵：先预注册试点，通过后启动正式 v2（`result/formal2/`）。动态状态以各根目录的 budget_ledger.json 和各作业 status.json 为准。
 
@@ -27,9 +31,11 @@
 
 共 18 作业，900 万交互；七条规则零训练。通过门槛与裁决见 preregistration-v2.md。
 
-## 单算例收敛研究（result/instance，入口 scripts/run_instance_study.py）
+## 单算例收敛研究（result/instance_epochs，入口 scripts/run_instance_study.py）
 
-12 个争用离线参照算例（CS24/CS36-R1.3-K1.5|2.0-r1..3）× 6 配置（full、no_graph、no_scenario、no_demo、hgnn、ppo）× 3 种子，每作业 100000 交互，作业名 `<方法>_<算例>_s<种子>`（如 `full_CS24-R1.3-K1.5-r1_s1`），共 216 作业、2160 万交互；七条规则零训练。无通过门槛，见 preregistration-v2.md 第 8 节。
+当前协议每作业训练 1,500 个完整调度回合，六方法和三种子不变。一个所选算例是 18 作业、27,000 epoch；不带 `--instance` 时覆盖 12 例，共 216 作业、324,000 epoch。交互数按实际消耗记录，不再为该研究设固定交互截止。示范 2,000 步、情景分支、评测均不计回合；正式 v2 的 6,400 万交互预算不变。
+
+历史 `result/instance/` 保存原每作业 100,000 交互协议，已完成的 CS24 18 作业仍为 180 万交互。它与新协议结果不合并；新训练尚未启动。具体定义见 [epoch 协议](instance-study/EPOCH_PROTOCOL.md)。
 
 ## 正式 v2（result/formal2）
 

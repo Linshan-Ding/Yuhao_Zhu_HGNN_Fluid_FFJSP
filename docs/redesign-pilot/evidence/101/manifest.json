@@ -1,0 +1,27 @@
+{
+  "round": 2,
+  "confirmation_panel": 101,
+  "selected_source": "210bb6d40c2ba35bfcfbfabf9bef151d3a343e984e8049fd5de69eb4583de251",
+  "files": {
+    "comparison.png": "9ccd7ef93dea6451f8e2efa912a70db2f3800f76be34eb56e9c9e2738f8562da",
+    "panel_101_cases.json": "ca00be3aee998c0b7e27a429252c2758e44b39a3fd5a61c39fd46dd0aeba9441",
+    "panel_101_effects.csv": "b8c17e0fbc6e524e3d5fa91e586357f690a592670101f748cb33d32b5208eb83",
+    "panel_101_scores.csv": "33c3d244e93ec4bae92524f250fe3c2c2e1977e68d6abc5fd23af50967ac2520",
+    "panel_1_cases.json": "e64b120a0bd4df6d2dd7a71af77169d44efec718239d0b2e928d14eb1e85539c",
+    "panel_1_effects.csv": "1dc061d296e0bbf8376fd6065489a262f789e3a182eb8f17596d46dd7e6cce3b",
+    "panel_1_scores.csv": "93b24e8e953438249198c4c665f0065d1d759c25a10121d08db6bbf58f78ff8a",
+    "runtime.json": "b336f917cb6b83a00a19374a9715c84c3a552d8296fee560169effb43a2b57c8",
+    "selection.json": "6c26effc52fd01a37a66eaa8e3163ae32d23853d9c18331d40bf524fb1c84049",
+    "shared_latency.csv": "20d70beb4502ab80f45c740ea42e39ed166ca5d098094bcbfdd4f15b084f27f2",
+    "shared_latency.json": "6e3c117fcec5c626280bfc51628f56a31f145f796b3002a43a77c56e2766ef09",
+    "summary.json": "b9a3e398a1d37fe4dd1b7fbd76a39a81c1eba003bcbd3dac979895617e626dc3",
+    "training.csv": "6419dd3f850509f9ed398e041db89f412d9296101fed689f80395258a3d7ae5b"
+  },
+  "sources": {
+    "publish_redesign_pilot.py": "f105d0ad781ae8d5b98c4fd8d30ae039acf54d42f169fe7a7bbc5775a317984b",
+    "compare_redesign_pilot.py": "8a0689e676968bea6fea35679b4159291665c820d206269bee18851c66a025fc",
+    "run_redesign_pilot.py": "f48458b82f0a05c0c63c238d7cbcf1f8bbcaac74a36c7cc6379bb263494ded3b",
+    "train_redesign_controls.py": "567539833ee5d227ca1687b2893d3dfd77197301ed0f31e7532e1aa0ccf9c066",
+    "protocol.md": "680fe972caab38fd92bde2a56b7ed336fa3fc2b898cc9e37797d94877143053e"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "worker:sensitivity_kmax16_s1",
+  "pid": 52344,
+  "started": 1792728886.2375863,
+  "ended": 1792728892.5732176,
+  "closed": true,
+  "charged_upper_bound": 224,
+  "committed": 224
+}

@@ -1,0 +1,86 @@
+{
+  "source": "61b6e9f27c1d8fcc51dc0fd1e3b3e7332d869775bc1043e708da9acc21c010d7",
+  "runtime": {
+    "python": "3.13.7",
+    "executable": "E:\\anaconda3\\envs\\python3.13\\python.exe",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "logical_cpus": 32,
+    "torch_threads": 1,
+    "cuda": true,
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "numpy": "2.3.3",
+      "scipy": "1.16.2",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.6",
+      "ortools": "9.15.6755",
+      "pytest": "9.1.1"
+    },
+    "git_commit": "c69df9eac9b928d7693f305e3cb99b92be1a0855"
+  },
+  "root": "result/engineering/epoch_protocol/61b6e9f27c1d",
+  "seconds": 12.654187300009653,
+  "interactions": 0,
+  "reuse_interactions": 0,
+  "jobs": [
+    {
+      "run": "full_CS4-R1.3-K1.5-r1_s1",
+      "reused": true,
+      "status": "complete",
+      "steps": 77,
+      "epochs": 4,
+      "pid": 56044
+    },
+    {
+      "run": "ppo_CS4-R1.3-K1.5-r1_s1",
+      "reused": true,
+      "status": "complete",
+      "steps": 45,
+      "epochs": 4,
+      "pid": 48728
+    }
+  ],
+  "real_process_overlap": null,
+  "assets": "a02baf9a7a5facab6a08460a5048ab6db3f9bd643dbc34c2a595e006664e073e",
+  "new_full_training_started": false,
+  "first_execution": {
+    "jobs": [
+      {
+        "status": "complete",
+        "epochs": 4,
+        "steps": 45,
+        "real": 45,
+        "scenario": 0,
+        "demonstration": 0,
+        "lost": 0,
+        "run": "ppo_CS4-R1.3-K1.5-r1_s1",
+        "seconds": 11.245562500029337,
+        "reused": false,
+        "pid": 37856,
+        "started": 1792726935.498028,
+        "ended": 1792726946.7484324,
+        "threads": 1
+      },
+      {
+        "status": "complete",
+        "epochs": 4,
+        "steps": 77,
+        "real": 45,
+        "scenario": 0,
+        "demonstration": 32,
+        "lost": 0,
+        "run": "full_CS4-R1.3-K1.5-r1_s1",
+        "seconds": 11.376193000003695,
+        "reused": false,
+        "pid": 28000,
+        "started": 1792726935.3745193,
+        "ended": 1792726946.7563405,
+        "threads": 1
+      }
+    ],
+    "seconds": 27.634624199999962,
+    "interactions": 245,
+    "real_process_overlap": true
+  }
+}

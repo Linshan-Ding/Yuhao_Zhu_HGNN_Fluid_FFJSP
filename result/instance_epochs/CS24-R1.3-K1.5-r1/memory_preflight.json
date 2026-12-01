@@ -1,0 +1,7 @@
+{
+  "jobs": 2,
+  "available_bytes": 14081732608,
+  "required_bytes": 8520278016,
+  "per_worker_bytes": 2112655360,
+  "recommended_jobs": 4
+}

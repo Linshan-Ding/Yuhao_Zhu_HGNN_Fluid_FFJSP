@@ -1,0 +1,25 @@
+{
+  "study": "7543ce1200c643cf0d2e02eafc7bf00dbc86bfac59741fc12eb477814ac03671",
+  "formal_receipt": "1d232d504d6cc46f8bdfb8cdbef522381ce783c5e4fb19a111f01d4574ea0f02",
+  "publication_manifest": "5263650ec76de52784352503f0d5d11a31b68510a6e11a0aa731d0ea1df27dd6",
+  "full_local_replay_command": "python scripts/run_paper.py verify --output <isolated copy of formal run>",
+  "local_replay_seconds": 224.12,
+  "local_python": "3.13.7",
+  "local_replay_matches_cluster": true,
+  "logical_slurm_stages_completed": 22,
+  "training_jobs": 30,
+  "epochs_per_job": 1500,
+  "unique_online_units": 4130,
+  "independently_checked_weights": 30,
+  "common_timing_states": 180,
+  "timing_repetitions": 5,
+  "unique_timing_samples": 31500,
+  "rows_verified": {
+    "ranking": 60,
+    "paired_effects": 56,
+    "case_means": 1770,
+    "conditions": 855
+  },
+  "optimal_offline_cases": 8,
+  "portable_evidence_members": 4353
+}

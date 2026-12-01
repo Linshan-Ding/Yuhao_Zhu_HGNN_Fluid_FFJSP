@@ -34,7 +34,7 @@ def config(micro=False):
                                evaluate_milestones_from=b // 2, latency_warmup=1, latency_repeats=2)
         c['experiment']['exact'].update(wall_seconds=2, deterministic_seconds=1)
         c['pilot'].update(seeds=[1], budget=b)
-        c['instance_study'].update(methods=['full', 'ppo'], seeds=[1], budget=b, evaluate_every=b // 2, milestones=[b // 2, b], demonstration_steps=32)
+        c['instance_study'].update(methods=['full', 'ppo'], seeds=[1], epochs=4, budget=b, evaluate_every=b // 2, milestones=[b // 2, b], demonstration_steps=32)
         c['teacher'] = 'SPT'   # engineering smoke uses a fixed rule; the selection itself is exercised separately
     return c
 
@@ -93,13 +93,21 @@ class RunSpec:
     name: str
     method: str
     seed: int
-    budget: int
+    budget: int | None
     group: str
     config: dict
     instance: str = None   # single-instance study: the fixed instance this job trains and is evaluated on
 
     def record(self):
         return asdict(self)
+
+    @property
+    def epochs(self):
+        return self.config['training'].get('episode_limit')
+
+    @property
+    def final_checkpoint(self):
+        return 'checkpoint_final.pt' if self.epochs is not None else f'checkpoint_{self.budget}.pt'
 
 
 def job(c, method, seed, budget, group):
@@ -128,9 +136,15 @@ def matrix(c, study='formal', instances=None):
                     d = deepcopy(c); d['method'] = method; d['instance'] = instance
                     if method in CLASSIC:
                         d['training']['learning_rate'] = c['classic']['learning_rates'][method]
-                    d['training'].update(evaluate_every=s['evaluate_every'], milestones=[x for x in s['milestones'] if x <= s['budget']])
+                    epochs = s.get('epochs')
+                    if epochs is not None:
+                        if isinstance(epochs, bool) or not isinstance(epochs, int) or epochs < 1:
+                            raise ValueError('instance_study.epochs must be a positive integer')
+                        d['training'].update(episode_limit=epochs, milestones=[])
+                    else:
+                        d['training'].update(evaluate_every=s['evaluate_every'], milestones=[x for x in s['milestones'] if x <= s['budget']])
                     d['demonstration']['steps'] = s['demonstration_steps']
-                    jobs.append(RunSpec(f'{method}_{instance}_s{seed}', method, seed, s['budget'], 'instance', d, instance))
+                    jobs.append(RunSpec(f'{method}_{instance}_s{seed}', method, seed, None if epochs is not None else s['budget'], 'instance', d, instance))
         return jobs
     if study == 'pilot':
         p = c['pilot']

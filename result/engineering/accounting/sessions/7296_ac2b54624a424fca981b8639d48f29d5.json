@@ -1,0 +1,9 @@
+{
+  "label": "single-instance-selection-check",
+  "pid": 7296,
+  "started": 1792665077.4163127,
+  "ended": 1792665096.2918496,
+  "closed": true,
+  "charged_upper_bound": 148,
+  "committed": 148
+}

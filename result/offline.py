@@ -43,13 +43,17 @@ def reference(root,inst,instance_sha,c,split,reuse=()):
     record=dict(identity=ident,**solve_case(inst,params,c,split));atomic_json(p,record);return record
 
 
-def evaluate(root,data,c,splits=None,reuse=()):
+def evaluate(root,data,c,splits=None,reuse=(),instance_ids=None):
     root=Path(root);cases={r['instance_id']:r for r in prepare(c,data)['cases']};rows=[];schedules=[]
-    for split in splits or c['experiment']['exact_splits']:
-        for inst in fixtures(c,data,split):
-            record=reference(root,inst,cases[inst.instance_id]['sha256'],c,split,reuse)
-            rows.append({k:v for k,v in record.items() if k not in ('assignment','replay','parameters','metadata')})
-            schedules.extend(dict(instance_id=inst.instance_id,**r) for r in record['assignment'])
+    selected=None if instance_ids is None else set(instance_ids)
+    instances=[(split,inst) for split in splits or c['experiment']['exact_splits'] for inst in fixtures(c,data,split)]
+    if selected is not None and (not selected or not selected <= {inst.instance_id for _,inst in instances}):
+        raise ValueError('Offline instance selection is empty or outside the requested splits')
+    for split,inst in instances:
+        if selected is not None and inst.instance_id not in selected:continue
+        record=reference(root,inst,cases[inst.instance_id]['sha256'],c,split,reuse)
+        rows.append({k:v for k,v in record.items() if k not in ('assignment','replay','parameters','metadata')})
+        schedules.extend(dict(instance_id=inst.instance_id,**r) for r in record['assignment'])
     write_csv(root/'exact.csv',rows);write_csv(root/'exact_schedule.csv',schedules,
         ['instance_id','order','stage','machine','start','end'])
     atomic_json(root/'exact_manifest.json',dict(cases={p.name:digest(p) for p in (root/'exact').glob('*.json')},

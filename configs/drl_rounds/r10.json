@@ -1,0 +1,14 @@
+{
+  "round": 10, "architecture": "forecast_actor", "name": "Attainable-return actor–critic with return-verified policy projection",
+  "epochs": 1500, "episodes_per_batch": 12, "width": 48, "projection_width": 384,
+  "projection_frequency": 0.84, "fisher_damping": 0.0008, "dual_cap": 250.0,
+  "trajectory_margin": 0.035, "pair_margin": 0.24, "projection_background": 250,
+  "attainable_weight": 0.25, "logit_scale": 6.0, "ppo_radius": 0.55,
+  "optimizer_passes": 3, "minibatch": 192, "learning_rate": 0.00045, "final_lr_fraction": 0.36,
+  "clip": 0.16, "value_weight": 0.17, "entropy": 0.018, "prior_kl": 0.22, "paired_weight": 0.16,
+  "gae_lambda": 0.96, "group_weight": 0.5, "synthetic_weight": 2.0,
+  "temperature_start": 1.35, "temperature_end": 0.71, "epsilon_start": 0.10, "epsilon_end": 0.018,
+  "posterior_batches": 60, "posterior_steps": 16, "posterior_batchsize": 48,
+  "portfolio_worlds": 36, "fixed_gain_allowance": 0.0035, "real_elites": 8,
+  "query_seed": 312581, "demand_weight": 0.6
+}

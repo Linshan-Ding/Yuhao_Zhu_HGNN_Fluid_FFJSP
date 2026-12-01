@@ -28,6 +28,11 @@ def _hold_lock(root, ready, release):
         ready.set();release.wait(20)
 
 
+def _interrupted_training_config():
+    c=config(True);c['method']='hgnn';c['training']['milestones']=[32,64,128]
+    return c
+
+
 def _train_until_reserved(run,data,ready):
     import agent.training as training
     from result.engineering import counted
@@ -37,9 +42,8 @@ def _train_until_reserved(run,data,ready):
         if str(path).endswith('budget.json') and value['committed']>=32 and value['charged_upper_bound']>value['committed']:
             ready.set();time.sleep(60)
     training.atomic_json=intercept
-    c=config(True);c['method']='hgnn';c['training']['milestones']=[32,64,128]
     with counted('fault-injection:terminated-child'):
-        training.train(c,run,9,128,data)
+        training.train(_interrupted_training_config(),run,9,128,data)
 
 
 def test_unlimited_accounting_preserves_history_and_counts_spawn(tmp_path):
@@ -164,6 +168,7 @@ def test_spawn_failure_stops_submission_and_can_resume(tmp_path):
 
 def test_real_process_lock_conflict_and_terminated_training_recovery(tmp_path):
     from agent.training import train
+    from result.provenance import snapshot
     from result.recording import verify
     ctx=mp.get_context('spawn');ready=ctx.Event();release=ctx.Event()
     child=ctx.Process(target=_hold_lock,args=(tmp_path/'lock',ready,release));child.start()
@@ -176,6 +181,11 @@ def test_real_process_lock_conflict_and_terminated_training_recovery(tmp_path):
         if child.is_alive():child.terminate();child.join(10)
     assert child.exitcode==0
     ready=ctx.Event();run=tmp_path/'run';data=tmp_path/'data'
+    # Archive the actual source before timing the worker's reservation handshake.
+    # Its filesystem walk depends on how many prior studies exist in this checkout.
+    run.mkdir()
+    c=_interrupted_training_config()
+    snapshot(run,c)
     child=ctx.Process(target=_train_until_reserved,args=(run,data,ready));child.start()
     try:
         assert ready.wait(30)
@@ -184,7 +194,6 @@ def test_real_process_lock_conflict_and_terminated_training_recovery(tmp_path):
     reservation=json.loads((run/'budget.json').read_text())
     prior=torch.load(run/'checkpoint_last.pt',weights_only=False)
     assert reservation['charged_upper_bound']>prior['steps']
-    c=config(True);c['method']='hgnn';c['training']['milestones']=[32,64,128]
     out=train(c,run,9,128,data)
     last=torch.load(run/'checkpoint_last.pt',weights_only=False)
     assert out['steps']==last['steps']==128

@@ -1,0 +1,9 @@
+{
+  "label": "worker:dqn_s1",
+  "pid": 28148,
+  "started": 1795978061.5057929,
+  "ended": 1795978089.4998257,
+  "closed": true,
+  "charged_upper_bound": 221,
+  "committed": 221
+}

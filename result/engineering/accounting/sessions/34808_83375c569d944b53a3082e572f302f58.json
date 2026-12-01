@@ -1,0 +1,9 @@
+{
+  "label": "formal-shape:impact_only",
+  "pid": 34808,
+  "started": 1790406197.4694695,
+  "ended": 1790406212.634037,
+  "closed": true,
+  "charged_upper_bound": 1024,
+  "committed": 1024
+}

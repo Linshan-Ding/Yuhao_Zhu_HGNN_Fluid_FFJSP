@@ -1,0 +1,114 @@
+{
+  "shops": 108,
+  "snapshots": 2148,
+  "scope": "Each fifth competitive decision along a complete R5 public trajectory; all future labels are offline diagnostics on new training-domain shops.",
+  "overall": {
+    "old": {
+      "empty_brier": 0.1328637048478998,
+      "empty_forecast": 0.11448488904899647,
+      "empty_observed": 0.1527001862197393,
+      "count_mse": 2.8377796741336514,
+      "mean_count": 2.278437751579921,
+      "observed_count": 2.303072625698324,
+      "type_nll": 1.1108100229055793,
+      "due_crps": 0.06342049980449539,
+      "due_80": 0.7331995987963892
+    },
+    "new": {
+      "empty_brier": 0.11118012419777822,
+      "empty_forecast": 0.15145293051445105,
+      "empty_observed": 0.1527001862197393,
+      "count_mse": 2.564485378443751,
+      "mean_count": 2.3011235401527657,
+      "observed_count": 2.303072625698324,
+      "type_nll": 1.0987102045055508,
+      "due_crps": 0.05965949656139195,
+      "due_80": 0.8079237713139418
+    }
+  },
+  "first_ten": {
+    "old": {
+      "empty_brier": 0.08092555632304732,
+      "empty_forecast": 0.1602942199704398,
+      "empty_observed": 0.0821917808219178,
+      "count_mse": 3.261566328041744,
+      "mean_count": 1.883632792880848,
+      "observed_count": 2.5547945205479454,
+      "type_nll": 1.1079246471771933,
+      "due_crps": 0.07934781953485483,
+      "due_80": 0.5376712328767124
+    },
+    "new": {
+      "empty_brier": 0.07406659562336744,
+      "empty_forecast": 0.09014114201339649,
+      "empty_observed": 0.0821917808219178,
+      "count_mse": 2.705708038587761,
+      "mean_count": 2.5109078857776073,
+      "observed_count": 2.5547945205479454,
+      "type_nll": 1.098370122679053,
+      "due_crps": 0.0657832430999268,
+      "due_80": 0.7465753424657534
+    }
+  },
+  "after_final": {
+    "old": {
+      "empty_brier": 0.8090760313718303,
+      "empty_forecast": 0.1019119860966935,
+      "empty_observed": 1.0,
+      "count_mse": 5.943222848215031,
+      "mean_count": 2.386707379603151,
+      "observed_count": 0.0,
+      "type_nll": null,
+      "due_crps": null,
+      "due_80": null
+    },
+    "new": {
+      "empty_brier": 0.4116140238842745,
+      "empty_forecast": 0.4288961456506766,
+      "empty_observed": 1.0,
+      "count_mse": 2.930285422992386,
+      "mean_count": 1.49727324751093,
+      "observed_count": 0.0,
+      "type_nll": null,
+      "due_crps": null,
+      "due_80": null
+    }
+  },
+  "per_shop_empty_brier": {
+    "mean": -0.027807087563207468,
+    "stratified_95": [
+      -0.03473482159572973,
+      -0.021386734920791316
+    ],
+    "win_tie_loss": [
+      23,
+      0,
+      85
+    ]
+  },
+  "highest_stop_decile": {
+    "old": {
+      "empty_brier": 0.3712388980192928,
+      "empty_forecast": 0.10263786592293904,
+      "empty_observed": 0.4511627906976744,
+      "count_mse": 3.632003871806046,
+      "mean_count": 2.391948079956272,
+      "observed_count": 1.4232558139534883,
+      "type_nll": 1.135539978377288,
+      "due_crps": 0.05981352542350318,
+      "due_80": 0.7777777777777778
+    },
+    "new": {
+      "empty_brier": 0.18729651805496086,
+      "empty_forecast": 0.47696612235151464,
+      "empty_observed": 0.4511627906976744,
+      "count_mse": 2.087091902928343,
+      "mean_count": 1.3517097592761917,
+      "observed_count": 1.4232558139534883,
+      "type_nll": 1.0993065971387235,
+      "due_crps": 0.06003157654393402,
+      "due_80": 0.8174603174603174
+    }
+  },
+  "wall": 33.584434299962595
+}

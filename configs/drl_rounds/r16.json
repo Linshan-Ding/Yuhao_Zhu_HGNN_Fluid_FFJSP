@@ -1,0 +1,22 @@
+{
+  "round": 16,
+  "name": "Policy-conditioned distributional double Q-learning",
+  "architecture": "option_quantile_q",
+  "epochs": 1500,
+  "episodes_per_batch": 12,
+  "width": 64,
+  "prior_scale": 0.85,
+  "prefit_steps": 480,
+  "prefit_learning_rate": 0.00055,
+  "update_steps": 8,
+  "learning_rate": 0.00024,
+  "target_rate": 0.08,
+  "generated_domain": 34869703,
+  "calibration_domain": 89067139,
+  "calibration_shops": 18,
+  "additional_sources": [
+    "agent/option_quantiles.py", "scripts/option_q_learning.py", "scripts/train_option_q.py",
+    "scripts/pack_option_returns.py", "configs/drl_rounds/assets/option_returns.npz",
+    "configs/drl_rounds/assets/option_returns.json", "docs/drl-epoch-pilot/option-q-check.md"
+  ]
+}

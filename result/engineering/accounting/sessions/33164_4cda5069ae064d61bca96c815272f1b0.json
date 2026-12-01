@@ -1,0 +1,9 @@
+{
+  "label": "epoch-protocol:parent",
+  "pid": 33164,
+  "started": 1792726931.738136,
+  "ended": 1792726953.1774366,
+  "closed": true,
+  "charged_upper_bound": 123,
+  "committed": 123
+}

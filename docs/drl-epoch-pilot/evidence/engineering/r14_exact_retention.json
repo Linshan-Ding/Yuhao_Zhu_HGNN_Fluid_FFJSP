@@ -1,0 +1,48 @@
+{
+  "round": 14,
+  "final": true,
+  "source": "f28687e1827d95ebfe812682134c48cb504e878e93f441c8916f999e7f58adbd",
+  "seeds": [
+    {
+      "seed": 1,
+      "epochs": 1500,
+      "fixed": 19,
+      "calibration_eta": "619/864",
+      "earliest_maximum_epoch": 684,
+      "reported_sha": "24ae01af6c62710d7fb6b8515506b6bfc6af426a7dadaa6ce423b96c925ddffb",
+      "earliest_exact_sha": "24ae01af6c62710d7fb6b8515506b6bfc6af426a7dadaa6ce423b96c925ddffb",
+      "same_retained_weights": true,
+      "roundoff_ties": [
+        {
+          "epoch": 480,
+          "previous_exact_epoch": 276,
+          "orders": 18,
+          "exact_return": "77/108",
+          "floating_change": 1.1102230246251565e-16
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "epochs": 1500,
+      "fixed": 19,
+      "calibration_eta": "1229/1728",
+      "earliest_maximum_epoch": 1440,
+      "reported_sha": "ab8402b7e121eca01d1228ed99610219027850069eb6643c77f651d565ef4986",
+      "earliest_exact_sha": "ab8402b7e121eca01d1228ed99610219027850069eb6643c77f651d565ef4986",
+      "same_retained_weights": true,
+      "roundoff_ties": []
+    },
+    {
+      "seed": 3,
+      "epochs": 1500,
+      "fixed": 19,
+      "calibration_eta": "307/432",
+      "earliest_maximum_epoch": 1476,
+      "reported_sha": "b07457e9896099ee597ff3536271d0b727e425fc1d63b1dd9979e2f484e7d509",
+      "earliest_exact_sha": "b07457e9896099ee597ff3536271d0b727e425fc1d63b1dd9979e2f484e7d509",
+      "same_retained_weights": true,
+      "roundoff_ties": []
+    }
+  ]
+}

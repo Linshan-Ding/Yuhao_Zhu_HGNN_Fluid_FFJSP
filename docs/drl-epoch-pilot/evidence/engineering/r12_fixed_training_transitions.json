@@ -1,0 +1,269 @@
+{
+  "round": 12,
+  "case": "CS24-R1.3-K1.5-r1",
+  "case_sha256": "eb92b6a17b269a577c5f0fe8b2cb8d0657132f896f76d0e1e4f1469f30df85dc",
+  "source_sha256": "9d61be7cf6c8e58846a783897bdb7f2da408d670f442068a0429e3ea53325cf2",
+  "criterion": "first accepted candidate reaching 19 on-time orders within each training seed",
+  "indexing": "Printed orders, products, stages, and machines are one-based.",
+  "transitions": [
+    {
+      "seed": 2,
+      "input": "result/drl_epoch_pilot/rounds/r12/seed2/batches/0007.json",
+      "input_sha256": "1a5c3764680cfd8b0634096079209d09a59616532ddbb20179cee189a1999ba9",
+      "reference_epoch": 81,
+      "candidate_epoch": 83,
+      "proposal_role": "tree_projection",
+      "retained_sha256": "ee8c2267b6f6ad652b61320d146d824ad1a19d313573eafce556eb87d088fbdc",
+      "previous_completed": 17,
+      "trained_completed": 19,
+      "previous_steps": 69,
+      "trained_steps": 74,
+      "previous_trace": "4b320203f87a5d29feec4b6b2eca6fe13f4ad8761f265c89e82b793ab1ae1f01",
+      "trained_trace": "fda77e89052b426ccac08c279136715520c17e4f193dde867ee72c1a5fb19d13",
+      "source_witness": "fda77e89052b426ccac08c279136715520c17e4f193dde867ee72c1a5fb19d13",
+      "reproduces_witness": true,
+      "shared_prefix_decisions": 1,
+      "time_at_first_difference": 6.0,
+      "orders_visible": 1,
+      "legal_actions": 2,
+      "previous_first_choice": {
+        "kind": "dispatch",
+        "order": 1,
+        "product": 3,
+        "stage": 2,
+        "machine": 3
+      },
+      "trained_first_choice": {
+        "kind": "dispatch",
+        "order": 1,
+        "product": 3,
+        "stage": 2,
+        "machine": 4
+      },
+      "net_orders": 2,
+      "changed_orders": [
+        {
+          "order": 10,
+          "product": 1,
+          "arrival": 94.24412708173173,
+          "due": 162.3037927182757,
+          "visible_at_first_difference": false,
+          "previous": 0,
+          "trained": 1
+        },
+        {
+          "order": 11,
+          "product": 1,
+          "arrival": 100.54355713534623,
+          "due": 181.05568748194233,
+          "visible_at_first_difference": false,
+          "previous": 1,
+          "trained": 0
+        },
+        {
+          "order": 12,
+          "product": 3,
+          "arrival": 110.91895551568938,
+          "due": 159.78351615376866,
+          "visible_at_first_difference": false,
+          "previous": 0,
+          "trained": 1
+        },
+        {
+          "order": 18,
+          "product": 1,
+          "arrival": 196.39503769011324,
+          "due": 273.6131670187751,
+          "visible_at_first_difference": false,
+          "previous": 1,
+          "trained": 0
+        },
+        {
+          "order": 22,
+          "product": 3,
+          "arrival": 208.21789235036601,
+          "due": 251.91144754459285,
+          "visible_at_first_difference": false,
+          "previous": 0,
+          "trained": 1
+        },
+        {
+          "order": 23,
+          "product": 3,
+          "arrival": 212.27787954103383,
+          "due": 259.0840877853463,
+          "visible_at_first_difference": false,
+          "previous": 0,
+          "trained": 1
+        }
+      ],
+      "isolated_first_dispatch": {
+        "continuation": "same conservative 16-scenario public policy for both arms",
+        "previous": {
+          "completed": 16,
+          "fulfilled": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            24
+          ],
+          "trace_sha256": "04e0231b8f0439da8442a5ea37e3d9e920b8ee7981df53de812f8525d6101a40",
+          "suffix_steps": 69
+        },
+        "trained": {
+          "completed": 17,
+          "fulfilled": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            19,
+            24
+          ],
+          "trace_sha256": "3df02094510da181ff1f443a5c39ef1a5a8997055e965fbd8879b5b04e9f3e7d",
+          "suffix_steps": 70
+        },
+        "native_steps": 22710508,
+        "net_orders": 1
+      }
+    },
+    {
+      "seed": 3,
+      "input": "result/drl_epoch_pilot/rounds/r12/seed3/batches/0083.json",
+      "input_sha256": "5d4c280427ea60367d2a0c83398a4f67d4afc229f67dc2112e410c927497267d",
+      "reference_epoch": 993,
+      "candidate_epoch": 995,
+      "proposal_role": "tree_projection",
+      "retained_sha256": "7619913366da550af04f6661f78945341b25f1c3184b9419fa6e01d8dd21126b",
+      "previous_completed": 18,
+      "trained_completed": 19,
+      "previous_steps": 71,
+      "trained_steps": 74,
+      "previous_trace": "ee6f471b10989ca9ef767522714746c5e23c2338d3bd1b1b8dce8a9a12be48cc",
+      "trained_trace": "42034f8a2525726bb0582ba7526f60611d32071bf7642717f430e8af7a38f8bc",
+      "source_witness": "42034f8a2525726bb0582ba7526f60611d32071bf7642717f430e8af7a38f8bc",
+      "reproduces_witness": true,
+      "shared_prefix_decisions": 14,
+      "time_at_first_difference": 46.80546751048829,
+      "orders_visible": 5,
+      "legal_actions": 3,
+      "previous_first_choice": {
+        "kind": "dispatch",
+        "order": 5,
+        "product": 2,
+        "stage": 2,
+        "machine": 4
+      },
+      "trained_first_choice": {
+        "kind": "wait"
+      },
+      "net_orders": 1,
+      "changed_orders": [
+        {
+          "order": 11,
+          "product": 1,
+          "arrival": 100.54355713534623,
+          "due": 181.05568748194233,
+          "visible_at_first_difference": false,
+          "previous": 1,
+          "trained": 0
+        },
+        {
+          "order": 14,
+          "product": 3,
+          "arrival": 128.82124493462055,
+          "due": 178.03631390974704,
+          "visible_at_first_difference": false,
+          "previous": 0,
+          "trained": 1
+        },
+        {
+          "order": 15,
+          "product": 1,
+          "arrival": 131.28043752692577,
+          "due": 200.64231820774694,
+          "visible_at_first_difference": false,
+          "previous": 0,
+          "trained": 1
+        }
+      ],
+      "isolated_first_dispatch": {
+        "continuation": "same conservative 16-scenario public policy for both arms",
+        "previous": {
+          "completed": 17,
+          "fulfilled": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            19,
+            24
+          ],
+          "trace_sha256": "0bf891013ad82e54b1c5d1725c886ea96640600124a105ebe448773c7bfbcec3",
+          "suffix_steps": 59
+        },
+        "trained": {
+          "completed": 17,
+          "fulfilled": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            24
+          ],
+          "trace_sha256": "34f94675d25f611caf1e7c5e1c2ce7f2952662eae903e819be49c514de3b954c",
+          "suffix_steps": 58
+        },
+        "native_steps": 15704612,
+        "net_orders": 0
+      }
+    }
+  ],
+  "scope": "Matched complete realized training schedules on one fixed shop. Changes reflect the entire sequence of decisions after the first disagreement."
+}

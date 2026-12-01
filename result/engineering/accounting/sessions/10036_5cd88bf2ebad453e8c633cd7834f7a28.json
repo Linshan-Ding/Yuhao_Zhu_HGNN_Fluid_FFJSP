@@ -1,0 +1,9 @@
+{
+  "label": "worker:no_graph_s1",
+  "pid": 10036,
+  "started": 1790405891.3305051,
+  "ended": 1790405906.1938345,
+  "closed": true,
+  "charged_upper_bound": 182,
+  "committed": 182
+}

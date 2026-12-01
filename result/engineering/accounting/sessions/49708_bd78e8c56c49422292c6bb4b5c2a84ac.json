@@ -1,0 +1,9 @@
+{
+  "label": "worker:ppo_s1",
+  "pid": 49708,
+  "started": 1792664864.30657,
+  "ended": 1792664869.590194,
+  "closed": true,
+  "charged_upper_bound": 230,
+  "committed": 230
+}

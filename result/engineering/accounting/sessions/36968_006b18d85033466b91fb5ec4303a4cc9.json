@@ -1,0 +1,9 @@
+{
+  "label": "worker:no_demo_s1",
+  "pid": 36968,
+  "started": 1790406677.4113007,
+  "ended": 1790406679.732251,
+  "closed": true,
+  "charged_upper_bound": 247,
+  "committed": 247
+}

@@ -1,0 +1,554 @@
+{
+  "round": 10,
+  "panel": 1,
+  "baseline": "prior_only",
+  "summary": {
+    "fixed": {
+      "cases": 1,
+      "seeds": 3,
+      "trajectories": 3,
+      "changed_actions": 56,
+      "steps": 226,
+      "counterfactual_steps": 1451,
+      "changes_by_kind": {
+        "dispatch_instead_of_wait": {
+          "gain": 1,
+          "net_orders": 1,
+          "tie": 4
+        },
+        "machine_for_same_order": {
+          "loss": 3,
+          "net_orders": 4,
+          "gain": 7,
+          "tie": 6
+        },
+        "order_and_machine": {
+          "tie": 20,
+          "net_orders": 0
+        },
+        "order_on_same_machine": {
+          "tie": 4,
+          "net_orders": 1,
+          "gain": 1
+        },
+        "wait_instead_of_dispatch": {
+          "tie": 10,
+          "net_orders": 0
+        }
+      },
+      "loss": 3,
+      "positive_orders": 9,
+      "lost_orders": 3,
+      "gain": 9,
+      "tie": 44,
+      "equal_case_gap": 0.08333333333333333,
+      "by_case": [
+        {
+          "seed": 1,
+          "case": "CS24-R1.3-K1.5-r1",
+          "orders": 24,
+          "gain": 2,
+          "changed": 22,
+          "hash": "f6c7a5a51d85dfd83b60c02cce6917f391e865eaaa7d2da40164fd63d018017b"
+        },
+        {
+          "seed": 2,
+          "case": "CS24-R1.3-K1.5-r1",
+          "orders": 24,
+          "gain": 2,
+          "changed": 16,
+          "hash": "dc51f8c02f6ac566030acbc45eecaa572f3da4e5b7ab7d419bf096fcac5047ab"
+        },
+        {
+          "seed": 3,
+          "case": "CS24-R1.3-K1.5-r1",
+          "orders": 24,
+          "gain": 2,
+          "changed": 18,
+          "hash": "8ddafd2ce511ecd7850294a02b97726d2c0683c616f1f7f28eb672fdd079569c"
+        }
+      ]
+    },
+    "panel": {
+      "cases": 18,
+      "seeds": 3,
+      "trajectories": 54,
+      "changed_actions": 1609,
+      "steps": 7592,
+      "counterfactual_steps": 83180,
+      "changes_by_kind": {
+        "dispatch_instead_of_wait": {
+          "tie": 90,
+          "net_orders": 9,
+          "loss": 6,
+          "gain": 15
+        },
+        "machine_for_same_order": {
+          "tie": 112,
+          "net_orders": -12,
+          "loss": 13,
+          "gain": 2
+        },
+        "order_and_machine": {
+          "tie": 743,
+          "net_orders": -15,
+          "loss": 15,
+          "gain": 3
+        },
+        "order_on_same_machine": {
+          "tie": 270,
+          "net_orders": -4,
+          "loss": 33,
+          "gain": 31
+        },
+        "wait_instead_of_dispatch": {
+          "tie": 231,
+          "net_orders": 0,
+          "gain": 22,
+          "loss": 23
+        }
+      },
+      "tie": 1446,
+      "positive_orders": 79,
+      "lost_orders": 101,
+      "loss": 90,
+      "gain": 73,
+      "equal_case_gap": -0.009837962962962962,
+      "by_case": [
+        {
+          "seed": 1,
+          "case": "p1-c00-r0",
+          "orders": 24,
+          "gain": -1,
+          "changed": 16,
+          "hash": "7cb2a099416e772180b344a9d1f8751f3ffd83638e322db37d82faf053682e0d"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c01-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 10,
+          "hash": "3b34276528a9529f52e9e5f4ccd09a181c5f6f7e0028e9e184a4c32a7a95e10a"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c02-r0",
+          "orders": 24,
+          "gain": 1,
+          "changed": 11,
+          "hash": "88af1faa9e2f1f2cfb35656e5b13022cbbc442529345b22b2e54ae58c7fe7e12"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c03-r0",
+          "orders": 24,
+          "gain": -1,
+          "changed": 16,
+          "hash": "bcafb5f2037fdaf9d0035a74ac5d78ba6cddd009e54a21dbc95cfef7228cd7e6"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c04-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 12,
+          "hash": "2a7f04adee88149d1447e0ccdb2129ea3720acab49bfd47944b7dd72716227b2"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c05-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 9,
+          "hash": "a29f20cb6ccfbbebc475e412c94bfdfef9ba2a4fb40edc3b99ec766d26bbbc67"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c06-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 41,
+          "hash": "199648afebd35918c8bb694f048ee7a8d0d85955e1e4d777500814273e8b3682"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c07-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 42,
+          "hash": "be9824f8e9c5ad92fc1c18046cc0828c08234e350b6c8b1c326614cafdfc29af"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c08-r0",
+          "orders": 48,
+          "gain": 1,
+          "changed": 19,
+          "hash": "2f387c88cd51b4cbe07308f4c01e1a36c9993df862199dfb87444b058e6f6667"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c09-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 23,
+          "hash": "d7ac912384f474cdc72f35897d710a6cb6724fd0052260798b6f442281f420d9"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c10-r0",
+          "orders": 48,
+          "gain": 1,
+          "changed": 19,
+          "hash": "aefe97e7dfe368da3ed67b152ef0ab3816667632ab22a23ae3810eec131137ad"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c11-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 16,
+          "hash": "17663ffdd8b62022b3d1c8f196dde788cdf319f531234b781091797273537836"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c12-r0",
+          "orders": 96,
+          "gain": -1,
+          "changed": 46,
+          "hash": "aa41af17effa1e601154f46a625a2a9b52bf5b40e2d2ff227f41fb571ba793ad"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c13-r0",
+          "orders": 96,
+          "gain": 1,
+          "changed": 78,
+          "hash": "5db6417d76b29518c0bca0b563ae59a9c4393098b6e2af434de0ed5531b79e9d"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c14-r0",
+          "orders": 96,
+          "gain": -3,
+          "changed": 38,
+          "hash": "395e907f575dc38016533908d9ea06d6545684a8a9dbaebcfbe59074dcb5be3b"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c15-r0",
+          "orders": 96,
+          "gain": 1,
+          "changed": 61,
+          "hash": "ddc2a43d80005753a31701154c0e60608c318a4cb63b8b6c619cd0cd4c3f511a"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c16-r0",
+          "orders": 96,
+          "gain": 0,
+          "changed": 39,
+          "hash": "91c8415c65f8eb2b184cdce8f20077b7b12e155c9ecf0bea57b5757965e53565"
+        },
+        {
+          "seed": 1,
+          "case": "p1-c17-r0",
+          "orders": 96,
+          "gain": 0,
+          "changed": 43,
+          "hash": "d9a28eefc89031f97552afbaf20b2cea6392fde2f8971b524dd26747fe32d7ee"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c00-r0",
+          "orders": 24,
+          "gain": -2,
+          "changed": 15,
+          "hash": "3c04a568d6e55d0133b075d71329d486c9886a1c6fb4eadec039e1cf672fbcf8"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c01-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 11,
+          "hash": "f055a8839084e7c2294d8c04454bdfa710f91309d73d9be6b64955494f27f0eb"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c02-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 13,
+          "hash": "c1fe9e8d0d4ff6a99d77e00e9d737e034431639e779a35a0fdebe0465e649952"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c03-r0",
+          "orders": 24,
+          "gain": -1,
+          "changed": 21,
+          "hash": "3aea1e78bf4420b025f22146f6c767b02f334b1dbc7488ebdbba50bf5894ef38"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c04-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 9,
+          "hash": "22390383cad85aea4c7faa59d61aac672a62d02b60160da8ce83b71eb1873788"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c05-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 15,
+          "hash": "f502ad3188658ec56c8391903432c9014668c6c4f8787e1b63a401f14a89bbc2"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c06-r0",
+          "orders": 48,
+          "gain": -2,
+          "changed": 31,
+          "hash": "d78a2b091119125e50a58f1035b5a495d2448dab49ec3cc3dfdf584213a9bee0"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c07-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 39,
+          "hash": "abd5f69d18166ccc6a66a584ddaa1847ad73d709944ce1cdc0bffe73f67bbb06"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c08-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 20,
+          "hash": "3d48446b6af3fe55b39ca652d3b06defc2e01b4083a8302622979e8a879042af"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c09-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 28,
+          "hash": "71f4e9a9c4167278580d23b5a325f465944c660e1e232b150ef067c0af88a15d"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c10-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 21,
+          "hash": "248f55aa9ac8480fae0b5d7adecaa92b1cce296f2d7513ac8d68e549c1275d79"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c11-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 17,
+          "hash": "f1871f44bee353cbb845f41760f734a1215fda34649a8c41c51e4b5c1802d243"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c12-r0",
+          "orders": 96,
+          "gain": -1,
+          "changed": 52,
+          "hash": "b778b41cb53ab1357b012373f5f698e5d142546975994cfb80bba6288885d2c6"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c13-r0",
+          "orders": 96,
+          "gain": 1,
+          "changed": 76,
+          "hash": "242a334686e45788d10455ea3195c22f66dc288324e001c09ec5d2c4cb2b6e70"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c14-r0",
+          "orders": 96,
+          "gain": -1,
+          "changed": 25,
+          "hash": "c1e0eba235f68391c2873ccdee94fc9a73bb0273b3379db3b8e020969a3d48e6"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c15-r0",
+          "orders": 96,
+          "gain": -1,
+          "changed": 69,
+          "hash": "92079bc81a09b2b48b33bb6f9af7f55dd6db93ed0f619b356e8b23cceab7c99c"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c16-r0",
+          "orders": 96,
+          "gain": 0,
+          "changed": 45,
+          "hash": "e87c1aeaeb9fc9342538c68eee6dfdd931cd7f041c1c5ac312e87cd3dccafbe0"
+        },
+        {
+          "seed": 2,
+          "case": "p1-c17-r0",
+          "orders": 96,
+          "gain": -1,
+          "changed": 51,
+          "hash": "952c81fee805275db3eda046f348efeb60415292ef128cffc6277aa121f5569d"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c00-r0",
+          "orders": 24,
+          "gain": -1,
+          "changed": 12,
+          "hash": "48d637190dc250b6f8af8ee4e422415a10218bb1f4431344d60c4df387c9dc21"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c01-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 7,
+          "hash": "4b0f457e161fe4896bdb8c087697ddd49b080043097f3ceb8a7a8134cffa7c98"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c02-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 10,
+          "hash": "858cc12676d39beb385700b0b852db02db9befe6116393f99edf0619725a6da1"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c03-r0",
+          "orders": 24,
+          "gain": -2,
+          "changed": 14,
+          "hash": "929e94716bce54984fbe166f57acb2a8d46e716dd394097122397dfc8c630e0c"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c04-r0",
+          "orders": 24,
+          "gain": 0,
+          "changed": 10,
+          "hash": "a1cafb3777d4dee8d988449ae78a041c4b4e33664af7db37789e3b62b21342d2"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c05-r0",
+          "orders": 24,
+          "gain": -1,
+          "changed": 15,
+          "hash": "01c193476367bf6a60094eebc6279747ffea1be168d80430c583c6b8636c2053"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c06-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 23,
+          "hash": "dda0b51aba7d42aba337b7664c258bfad4a79249b153edc1bd824422e5fe8826"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c07-r0",
+          "orders": 48,
+          "gain": 1,
+          "changed": 29,
+          "hash": "a24eb8f6ed5c4bd996fc689e016ea1253bde87b6bc99ac504b888b03f43884d7"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c08-r0",
+          "orders": 48,
+          "gain": 0,
+          "changed": 18,
+          "hash": "b3e3dda3aef01bbeb582dc31f123eec9a9482c1f177894702b85e0ff8d41611e"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c09-r0",
+          "orders": 48,
+          "gain": -2,
+          "changed": 27,
+          "hash": "42507feff335f273ad853f535145338b185b29e98bc21f357ff682fd147be03d"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c10-r0",
+          "orders": 48,
+          "gain": -1,
+          "changed": 19,
+          "hash": "f23fbc4cb7f769077dfea617de6112f392b8b6820c72782e92c7acceac031045"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c11-r0",
+          "orders": 48,
+          "gain": -3,
+          "changed": 27,
+          "hash": "79e4ce3d1c959b853d7bdf692ba2e61941bcc0331c3651552d48f6e978cbe834"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c12-r0",
+          "orders": 96,
+          "gain": -2,
+          "changed": 66,
+          "hash": "0ae8ad06fcc639e9877122f044fdadeaa96bb7b0ef41380610667529e52b1cf6"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c13-r0",
+          "orders": 96,
+          "gain": 0,
+          "changed": 66,
+          "hash": "a27ff08116e5464fcb2d81a1086f37ceae6fc17ef36de059e6e3027366cf3b9d"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c14-r0",
+          "orders": 96,
+          "gain": -1,
+          "changed": 33,
+          "hash": "e6ce819475e14ef4ce28e223680e1b5c551b5cd3067ef2c2339c38c2aef87721"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c15-r0",
+          "orders": 96,
+          "gain": 0,
+          "changed": 46,
+          "hash": "3a3bb346c206f2de31fc20628333fe0d8a0afbe491d17ec75c62db896cd10482"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c16-r0",
+          "orders": 96,
+          "gain": 0,
+          "changed": 43,
+          "hash": "87fed823d2966de908567d66e740f35cf06fd50b4b27c8a2b399c3c16bf24cb7"
+        },
+        {
+          "seed": 3,
+          "case": "p1-c17-r0",
+          "orders": 96,
+          "gain": -1,
+          "changed": 47,
+          "hash": "e9a3bbb1120e5e667bda815233684fa5d9ccfe8ecf4d2c5b65660eaa2e1c32dc"
+        }
+      ]
+    }
+  },
+  "interpretation": "Successive prefixes use one additional learned dispatch, followed by a causal baseline on the same real stream. Only terminal fulfilment differences are counted. Attribution is order-dependent."
+}

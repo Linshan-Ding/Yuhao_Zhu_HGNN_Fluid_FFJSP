@@ -78,12 +78,20 @@
 
 ## 8. 单算例收敛研究（描述性证据，不设通过门槛）
 
+**2026-10-22 用户授权的协议修订：** 新研究采用每方法、每种子 **1,500 个完整调度回合**作为停止信号。训练一直使用指定固定算例；一个 epoch 要求所有订单都有最终结果且环境正常终止，截断不计入。主曲线直接记录训练采样回合的履约率，不做周期性贪心评测；结束后评测一次最终贪心模型。PPO 原采样批量、内部优化轮数及情景机制保持不变，更新次数另记。
+
+新结果保存于 `result/instance_epochs/`。选定首个 CS24 时是 6 方法 × 3 种子 = 18 作业、27,000 epoch；全 12 例是 216 作业、324,000 epoch。保留 2,000 步示范，示范/情景/评测不算 epoch。等回合不等于等交互或等成本。主图为 `instance_convergence_epoch`，每回合原始点见 `instance_epoch_seeds`，优化诊断另图。详见 [协议与验收](instance-study/EPOCH_PROTOCOL.md)。本次不自动启动新研究；原试点与正式 v2 的预算/门槛不改。
+
+以下原协议及已完成 CS24 结果保留为历史，不能将其解释为新停止条件下的结果：
+
+### 原交互预算协议（仅用于历史结果解释）
+
 - 目的：在同一个小规模固定算例上反复训练并评测，展示各方法的收敛过程与最终目标值，并与 CP‑SAT 参照、规则对照同图同表；回答"方法能否在单一工况上逼近最优"，不回答泛化问题。
 - 算例：争用离线参照 12 例（CS24/CS36 × ρ=1.3 × κ∈{1.5,2.0} × r1–r3）。
 - 配置：full、no_graph、no_scenario、no_demo、hgnn、ppo 各 3 种子（1,2,3），每作业 10 万交互（示范步数改为 2000，占预算 2%），共 216 作业、2,160 万交互；七条规则零训练；CP‑SAT 记录若与试点根下同身份则复用。
 - 曲线：横坐标为已计费交互（附 epoch、real_steps），每 5,000 交互与里程碑（1 万/3 万/5 万/10 万）用贪心策略在该算例上评测得到主曲线；辅曲线为训练采样回合中到目前为止的最佳履约率。
 - 最终目标值：最终检查点的贪心履约率（主）与训练中最佳回合履约率（辅）；报告对 CP‑SAT 可行解与上界的差距、规则对照、按方法的 12 例均值与种子向量自助区间、full 相对各对照的配对效应（逐例胜/平/负）。
-- 入口：`python scripts/run_instance_study.py <并发数>`，产物在 `result/instance/`（`instance_curves.csv`、`instance_final.csv`、`instance_summary.csv`、`paper_assets/instance_convergence.pdf`）。
+- 入口：`python scripts/run_instance_study.py <并发数>`，产物在 `result/instance/`（`instance_curves.csv`、`instance_final.csv`、`instance_summary.csv`、`paper_assets/instance_convergence_epoch.pdf`（现从原始回合重绘））。
 
 ## 9. 复现
 

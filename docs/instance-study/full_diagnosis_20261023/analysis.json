@@ -1,0 +1,1926 @@
+{
+  "time": "2026-10-23T06:00:30.296486+00:00",
+  "source_hash": "61b6e9f27c1d8fcc51dc0fd1e3b3e7332d869775bc1043e708da9acc21c010d7",
+  "runs": [
+    {
+      "method": "full",
+      "seed": 1,
+      "epochs": 1500,
+      "real": 89332,
+      "scenario": 22721,
+      "updates": 88,
+      "phases": {
+        "early": {
+          "entropy": 0.0465871276265817,
+          "value_loss": 0.0024482899562927843,
+          "ppo_gradient_norm": 0.34035538524040015,
+          "preference_gradient": null,
+          "kl": 0.0026167269173432337,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.003491433522507729,
+          "epoch_eta": 0.5960416666666666
+        },
+        "middle": {
+          "entropy": 0.0796215578549258,
+          "value_loss": 0.0002647380979924228,
+          "ppo_gradient_norm": 0.48089569665329607,
+          "preference_gradient": 0.008301042030368643,
+          "kl": 0.0027107517563980882,
+          "preference_kl": 1.2918604771324941e-06,
+          "wait_probability_before_preference": 0.0002755747175469211,
+          "epoch_eta": 0.6244791666666667
+        },
+        "late": {
+          "entropy": 0.0628667239410182,
+          "value_loss": 0.00013797412686518585,
+          "ppo_gradient_norm": 0.5474525922491478,
+          "preference_gradient": 0.07597548564752707,
+          "kl": 0.007310701010283083,
+          "preference_kl": 3.250567001836876e-05,
+          "wait_probability_before_preference": 0.0003486849145346582,
+          "epoch_eta": 0.6239583333333334
+        }
+      },
+      "last50": 0.625,
+      "first50": 0.5841666666666667,
+      "complete_labels": 135,
+      "failed_labels": 64,
+      "label_winners": {
+        "anchor": 67,
+        "tie": 63,
+        "challenger": 5
+      },
+      "usable_labels": 2,
+      "usable_summary": [
+        {
+          "epoch": 25,
+          "real_steps": 24796,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 3
+        },
+        {
+          "epoch": 71,
+          "real_steps": 72476,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 8
+        }
+      ],
+      "accepted_preference_steps": 198,
+      "label_reuses": 199,
+      "max_usable_in_replay": 1,
+      "ppo_optimizer_steps": 2088,
+      "ppo_rejections": 2,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 1,
+      "last_real_rollout": 244,
+      "max_accepted_ppo_kl": 0.02277860790491104,
+      "usable_two_samples": 2,
+      "queries_after_actual_last_arrival": 6,
+      "usable_queries_after_actual_last_arrival": 0,
+      "query_count": 199,
+      "mean_synthetic_future_orders": 8.358288770053475,
+      "residual_on_query_states": {
+        "states": 199,
+        "argmax_changed": 0,
+        "correction": {
+          "n": 199,
+          "mean": 1.1017331841902518,
+          "min": 0.0,
+          "max": 2.5071401596069336
+        },
+        "base_span": {
+          "n": 199,
+          "mean": 18.356238830029664,
+          "min": 0.009693145751953125,
+          "max": 29.869325637817383
+        },
+        "gate": {
+          "n": 199,
+          "mean": 0.31656907172816945,
+          "min": 5.38310305273626e-05,
+          "max": 0.9988259673118591
+        },
+        "wait_probability": {
+          "n": 85,
+          "mean": 0.005854184835773574,
+          "min": 1.2723570027434183e-12,
+          "max": 0.4975767433643341
+        },
+        "base_wait_probability": {
+          "n": 85,
+          "mean": 0.005854225759428948,
+          "min": 1.0663911702464557e-13,
+          "max": 0.4975767731666565
+        }
+      }
+    },
+    {
+      "method": "full",
+      "seed": 2,
+      "epochs": 1500,
+      "real": 92741,
+      "scenario": 23523,
+      "updates": 91,
+      "phases": {
+        "early": {
+          "entropy": 0.07590072257171686,
+          "value_loss": 0.0038069468844494415,
+          "ppo_gradient_norm": 0.44226674252820525,
+          "preference_gradient": null,
+          "kl": 0.006397800980266766,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.007792252427104056,
+          "epoch_eta": 0.6039583333333333
+        },
+        "middle": {
+          "entropy": 0.09525346309658038,
+          "value_loss": 0.0005957907718715837,
+          "ppo_gradient_norm": 0.6123543150192644,
+          "preference_gradient": 0.5051719634472344,
+          "kl": 0.00604986247344641,
+          "preference_kl": 0.0012049009353821323,
+          "wait_probability_before_preference": 0.032039756838154666,
+          "epoch_eta": 0.6457291666666667
+        },
+        "late": {
+          "entropy": 0.19512155478881613,
+          "value_loss": 0.0004992200402103087,
+          "ppo_gradient_norm": 0.764614999500332,
+          "preference_gradient": 0.7937731516475861,
+          "kl": 0.00761439385286604,
+          "preference_kl": 0.0006439316930482164,
+          "wait_probability_before_preference": 0.08789555327250408,
+          "epoch_eta": 0.6414583333333335
+        }
+      },
+      "last50": 0.6466666666666667,
+      "first50": 0.5883333333333334,
+      "complete_labels": 115,
+      "failed_labels": 54,
+      "label_winners": {
+        "anchor": 56,
+        "tie": 52,
+        "challenger": 7
+      },
+      "usable_labels": 4,
+      "usable_summary": [
+        {
+          "epoch": 31,
+          "real_steps": 31150,
+          "mean": 0.7142857313156128,
+          "standard_error": 0.28571428102828156,
+          "reliability": 0.571428579409567,
+          "k_used": 7,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 3
+        },
+        {
+          "epoch": 35,
+          "real_steps": 34849,
+          "mean": 0.75,
+          "standard_error": 0.25,
+          "reliability": 0.6,
+          "k_used": 4,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 4
+        },
+        {
+          "epoch": 67,
+          "real_steps": 68604,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 8
+        },
+        {
+          "epoch": 80,
+          "real_steps": 81841,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 9
+        }
+      ],
+      "accepted_preference_steps": 236,
+      "label_reuses": 372,
+      "max_usable_in_replay": 2,
+      "ppo_optimizer_steps": 2115,
+      "ppo_rejections": 7,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 581,
+      "max_accepted_ppo_kl": 0.029960310086607933,
+      "usable_two_samples": 2,
+      "queries_after_actual_last_arrival": 12,
+      "usable_queries_after_actual_last_arrival": 1,
+      "query_count": 169,
+      "mean_synthetic_future_orders": 8.523715415019764,
+      "residual_on_query_states": {
+        "states": 169,
+        "argmax_changed": 0,
+        "correction": {
+          "n": 169,
+          "mean": 0.03828143156491793,
+          "min": 0.0,
+          "max": 0.07277059555053711
+        },
+        "base_span": {
+          "n": 169,
+          "mean": 4.128353353788161,
+          "min": 0.09517455101013184,
+          "max": 11.637418746948242
+        },
+        "gate": {
+          "n": 169,
+          "mean": 0.1546383645583892,
+          "min": 0.1275007128715515,
+          "max": 0.1765749305486679
+        },
+        "wait_probability": {
+          "n": 60,
+          "mean": 0.44533952864585447,
+          "min": 0.0006813322543166578,
+          "max": 0.9953356385231018
+        },
+        "base_wait_probability": {
+          "n": 60,
+          "mean": 0.44095681787002833,
+          "min": 0.0007001188350841403,
+          "max": 0.9949853420257568
+        }
+      }
+    },
+    {
+      "method": "full",
+      "seed": 3,
+      "epochs": 1500,
+      "real": 103561,
+      "scenario": 25919,
+      "updates": 102,
+      "phases": {
+        "early": {
+          "entropy": 0.07195853730892036,
+          "value_loss": 0.003431748429989,
+          "ppo_gradient_norm": 0.5132951491882259,
+          "preference_gradient": 4.443199668611799,
+          "kl": 0.010477327598437114,
+          "preference_kl": 0.0007705836986805095,
+          "wait_probability_before_preference": 0.03542869654731259,
+          "epoch_eta": 0.5745833333333333
+        },
+        "middle": {
+          "entropy": 0.22737546741873735,
+          "value_loss": 0.000642865702979006,
+          "ppo_gradient_norm": 1.156792711023064,
+          "preference_gradient": 0.44829950548176256,
+          "kl": 0.006827650886927066,
+          "preference_kl": 0.00042111251942904867,
+          "wait_probability_before_preference": 0.17392005398869514,
+          "epoch_eta": 0.6525
+        },
+        "late": {
+          "entropy": 0.1900326353903764,
+          "value_loss": 0.00034531448022750977,
+          "ppo_gradient_norm": 1.293270034912942,
+          "preference_gradient": 0.8261792972683907,
+          "kl": 0.008354873489588499,
+          "preference_kl": 0.0007252745893007765,
+          "wait_probability_before_preference": 0.14033214151859283,
+          "epoch_eta": 0.67625
+        }
+      },
+      "last50": 0.6700000000000002,
+      "first50": 0.5833333333333334,
+      "complete_labels": 115,
+      "failed_labels": 54,
+      "label_winners": {
+        "anchor": 54,
+        "tie": 45,
+        "challenger": 16
+      },
+      "usable_labels": 12,
+      "usable_summary": [
+        {
+          "epoch": 6,
+          "real_steps": 5920,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 0
+        },
+        {
+          "epoch": 20,
+          "real_steps": 20343,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            3,
+            2
+          ],
+          "version": 2
+        },
+        {
+          "epoch": 24,
+          "real_steps": 24200,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 2
+        },
+        {
+          "epoch": 30,
+          "real_steps": 30328,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 3
+        },
+        {
+          "epoch": 35,
+          "real_steps": 35705,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            3,
+            2
+          ],
+          "version": 4
+        },
+        {
+          "epoch": 53,
+          "real_steps": 53964,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            6,
+            7
+          ],
+          "version": 6
+        },
+        {
+          "epoch": 57,
+          "real_steps": 57596,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            1,
+            2
+          ],
+          "version": 7
+        },
+        {
+          "epoch": 79,
+          "real_steps": 80252,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            2,
+            1
+          ],
+          "version": 9
+        },
+        {
+          "epoch": 79,
+          "real_steps": 80454,
+          "mean": 1.5,
+          "standard_error": 0.64549720287323,
+          "reliability": 0.6261748075517917,
+          "k_used": 4,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 9
+        },
+        {
+          "epoch": 97,
+          "real_steps": 98818,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            3,
+            0
+          ],
+          "version": 12
+        },
+        {
+          "epoch": 97,
+          "real_steps": 98883,
+          "mean": 2.0,
+          "standard_error": 0.0,
+          "reliability": 0.8888888888888888,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 12
+        },
+        {
+          "epoch": 98,
+          "real_steps": 99529,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            1,
+            2
+          ],
+          "version": 12
+        }
+      ],
+      "accepted_preference_steps": 388,
+      "label_reuses": 1052,
+      "max_usable_in_replay": 5,
+      "ppo_optimizer_steps": 2370,
+      "ppo_rejections": 8,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 137,
+      "max_accepted_ppo_kl": 0.028386417776346207,
+      "usable_two_samples": 11,
+      "queries_after_actual_last_arrival": 19,
+      "usable_queries_after_actual_last_arrival": 2,
+      "query_count": 169,
+      "mean_synthetic_future_orders": 8.038461538461538,
+      "residual_on_query_states": {
+        "states": 169,
+        "argmax_changed": 0,
+        "correction": {
+          "n": 169,
+          "mean": 0.0834871840900218,
+          "min": 0.0,
+          "max": 2.072021484375
+        },
+        "base_span": {
+          "n": 169,
+          "mean": 6.101057481483595,
+          "min": 0.01102447509765625,
+          "max": 24.217056274414062
+        },
+        "gate": {
+          "n": 169,
+          "mean": 0.048419951706108744,
+          "min": 8.582275768276304e-06,
+          "max": 0.5075696706771851
+        },
+        "wait_probability": {
+          "n": 85,
+          "mean": 0.294131189183309,
+          "min": 2.4944896148682005e-10,
+          "max": 0.9990459084510803
+        },
+        "base_wait_probability": {
+          "n": 85,
+          "mean": 0.29372230440507885,
+          "min": 1.9808390483433413e-09,
+          "max": 0.9990459084510803
+        }
+      }
+    },
+    {
+      "method": "no_graph",
+      "seed": 1,
+      "epochs": 1500,
+      "real": 92684,
+      "scenario": 23440,
+      "updates": 91,
+      "phases": {
+        "early": {
+          "entropy": 0.04074827754662794,
+          "value_loss": 0.0025374515587625666,
+          "ppo_gradient_norm": 0.4499829228993298,
+          "preference_gradient": null,
+          "kl": 0.0032731088119059373,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.006398586535245461,
+          "epoch_eta": 0.5977083333333333
+        },
+        "middle": {
+          "entropy": 0.0953080522476871,
+          "value_loss": 0.0005404213626088281,
+          "ppo_gradient_norm": 0.632564491464122,
+          "preference_gradient": 0.10265721574061266,
+          "kl": 0.0037029463235977228,
+          "preference_kl": 4.608404044673712e-05,
+          "wait_probability_before_preference": 0.0031978267016889413,
+          "epoch_eta": 0.6553125
+        },
+        "late": {
+          "entropy": 0.1052104537665016,
+          "value_loss": 0.0003188337633764604,
+          "ppo_gradient_norm": 0.8370215148954754,
+          "preference_gradient": 0.005871736750123091,
+          "kl": 0.004583424962280939,
+          "preference_kl": 9.038397668822048e-07,
+          "wait_probability_before_preference": 0.17188256680965425,
+          "epoch_eta": 0.6960416666666666
+        }
+      },
+      "last50": 0.6916666666666668,
+      "first50": 0.5841666666666667,
+      "complete_labels": 124,
+      "failed_labels": 57,
+      "label_winners": {
+        "anchor": 67,
+        "tie": 53,
+        "challenger": 4
+      },
+      "usable_labels": 3,
+      "usable_summary": [
+        {
+          "epoch": 29,
+          "real_steps": 29326,
+          "mean": 0.5,
+          "standard_error": 0.22360680613684406,
+          "reliability": 0.5135543392346861,
+          "k_used": 6,
+          "actions": [
+            2,
+            0
+          ],
+          "version": 3
+        },
+        {
+          "epoch": 37,
+          "real_steps": 37568,
+          "mean": 2.0,
+          "standard_error": 0.0,
+          "reliability": 0.8888888888888888,
+          "k_used": 2,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 4
+        },
+        {
+          "epoch": 59,
+          "real_steps": 59551,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 7
+        }
+      ],
+      "accepted_preference_steps": 240,
+      "label_reuses": 344,
+      "max_usable_in_replay": 2,
+      "ppo_optimizer_steps": 2175,
+      "ppo_rejections": 0,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 524,
+      "max_accepted_ppo_kl": 0.021365508437156677,
+      "usable_two_samples": 2,
+      "queries_after_actual_last_arrival": 19,
+      "usable_queries_after_actual_last_arrival": 0,
+      "query_count": 181,
+      "mean_synthetic_future_orders": 7.961397058823529
+    },
+    {
+      "method": "no_graph",
+      "seed": 2,
+      "epochs": 1500,
+      "real": 96785,
+      "scenario": 24644,
+      "updates": 95,
+      "phases": {
+        "early": {
+          "entropy": 0.07433480821817576,
+          "value_loss": 0.003974984301297832,
+          "ppo_gradient_norm": 0.3532137748463628,
+          "preference_gradient": 12.933096885681152,
+          "kl": 0.006841138201404344,
+          "preference_kl": 1.1221706586184155e-07,
+          "wait_probability_before_preference": 0.0034704638581691447,
+          "epoch_eta": 0.6014583333333333
+        },
+        "middle": {
+          "entropy": 0.15557516327438256,
+          "value_loss": 0.0007806805722591687,
+          "ppo_gradient_norm": 0.7161111713697513,
+          "preference_gradient": 0.3389294783895214,
+          "kl": 0.003315356880193576,
+          "preference_kl": 0.000941862120650209,
+          "wait_probability_before_preference": 0.0436701278667897,
+          "epoch_eta": 0.6353125
+        },
+        "late": {
+          "entropy": 0.09784552518981322,
+          "value_loss": 0.0006302024102588914,
+          "ppo_gradient_norm": 1.3632150937829286,
+          "preference_gradient": 2.7448243140708657,
+          "kl": 0.017048663614938658,
+          "preference_kl": 0.0011676580603307229,
+          "wait_probability_before_preference": 0.14193414151668549,
+          "epoch_eta": 0.721875
+        }
+      },
+      "last50": 0.7216666666666667,
+      "first50": 0.5883333333333334,
+      "complete_labels": 131,
+      "failed_labels": 59,
+      "label_winners": {
+        "anchor": 70,
+        "tie": 52,
+        "challenger": 9
+      },
+      "usable_labels": 7,
+      "usable_summary": [
+        {
+          "epoch": 12,
+          "real_steps": 11999,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 1
+        },
+        {
+          "epoch": 30,
+          "real_steps": 29853,
+          "mean": 0.6000000238418579,
+          "standard_error": 0.24494895680966067,
+          "reliability": 0.5479707588611523,
+          "k_used": 5,
+          "actions": [
+            2,
+            3
+          ],
+          "version": 3
+        },
+        {
+          "epoch": 35,
+          "real_steps": 35352,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            1,
+            2
+          ],
+          "version": 4
+        },
+        {
+          "epoch": 36,
+          "real_steps": 36581,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            2,
+            0
+          ],
+          "version": 4
+        },
+        {
+          "epoch": 54,
+          "real_steps": 54472,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 6
+        },
+        {
+          "epoch": 58,
+          "real_steps": 58510,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            1,
+            2
+          ],
+          "version": 7
+        },
+        {
+          "epoch": 94,
+          "real_steps": 95800,
+          "mean": 1.0,
+          "standard_error": 0.40824830532073975,
+          "reliability": 0.6030459954587918,
+          "k_used": 4,
+          "actions": [
+            2,
+            1
+          ],
+          "version": 11
+        }
+      ],
+      "accepted_preference_steps": 311,
+      "label_reuses": 698,
+      "max_usable_in_replay": 4,
+      "ppo_optimizer_steps": 2106,
+      "ppo_rejections": 15,
+      "ppo_rollbacks": 4,
+      "preference_rejections": 3,
+      "last_real_rollout": 529,
+      "max_accepted_ppo_kl": 0.028377601876854897,
+      "usable_two_samples": 5,
+      "queries_after_actual_last_arrival": 19,
+      "usable_queries_after_actual_last_arrival": 1,
+      "query_count": 190,
+      "mean_synthetic_future_orders": 8.160377358490566
+    },
+    {
+      "method": "no_graph",
+      "seed": 3,
+      "epochs": 1500,
+      "real": 101189,
+      "scenario": 25437,
+      "updates": 99,
+      "phases": {
+        "early": {
+          "entropy": 0.06877447197959823,
+          "value_loss": 0.0034383244698920346,
+          "ppo_gradient_norm": 0.524089324080266,
+          "preference_gradient": 5.577846552644457,
+          "kl": 0.013395265715795782,
+          "preference_kl": 0.0005771047161055824,
+          "wait_probability_before_preference": 0.02013114253283484,
+          "epoch_eta": 0.5825
+        },
+        "middle": {
+          "entropy": 0.16169875648875648,
+          "value_loss": 0.0007012626657599005,
+          "ppo_gradient_norm": 0.9108984720869324,
+          "preference_gradient": 0.1388667851764088,
+          "kl": 0.005531753883517992,
+          "preference_kl": 0.00011544443695280886,
+          "wait_probability_before_preference": 0.11223139341634053,
+          "epoch_eta": 0.6788541666666665
+        },
+        "late": {
+          "entropy": 0.09946177665335246,
+          "value_loss": 0.0002827659219455643,
+          "ppo_gradient_norm": 0.8604798940279872,
+          "preference_gradient": 0.2699310885599026,
+          "kl": 0.007312022373438454,
+          "preference_kl": 0.000948693101043738,
+          "wait_probability_before_preference": 0.0873896462412981,
+          "epoch_eta": 0.6968749999999999
+        }
+      },
+      "last50": 0.7033333333333335,
+      "first50": 0.5833333333333334,
+      "complete_labels": 94,
+      "failed_labels": 44,
+      "label_winners": {
+        "anchor": 47,
+        "tie": 35,
+        "challenger": 12
+      },
+      "usable_labels": 8,
+      "usable_summary": [
+        {
+          "epoch": 6,
+          "real_steps": 5920,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 0
+        },
+        {
+          "epoch": 12,
+          "real_steps": 11711,
+          "mean": 0.6000000238418579,
+          "standard_error": 0.24494895680966067,
+          "reliability": 0.5479707588611523,
+          "k_used": 5,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 1
+        },
+        {
+          "epoch": 21,
+          "real_steps": 20685,
+          "mean": 1.5,
+          "standard_error": 0.49999999144286444,
+          "reliability": 0.6666666692021143,
+          "k_used": 2,
+          "actions": [
+            2,
+            1
+          ],
+          "version": 2
+        },
+        {
+          "epoch": 24,
+          "real_steps": 23628,
+          "mean": 0.75,
+          "standard_error": 0.25,
+          "reliability": 0.6,
+          "k_used": 4,
+          "actions": [
+            4,
+            5
+          ],
+          "version": 2
+        },
+        {
+          "epoch": 26,
+          "real_steps": 26180,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            2,
+            1
+          ],
+          "version": 3
+        },
+        {
+          "epoch": 27,
+          "real_steps": 27246,
+          "mean": 0.75,
+          "standard_error": 0.25,
+          "reliability": 0.6,
+          "k_used": 4,
+          "actions": [
+            5,
+            3
+          ],
+          "version": 3
+        },
+        {
+          "epoch": 37,
+          "real_steps": 37078,
+          "mean": 1.25,
+          "standard_error": 0.4787135720252991,
+          "reliability": 0.6317235691270722,
+          "k_used": 4,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 4
+        },
+        {
+          "epoch": 74,
+          "real_steps": 75565,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            5,
+            2
+          ],
+          "version": 9
+        }
+      ],
+      "accepted_preference_steps": 334,
+      "label_reuses": 893,
+      "max_usable_in_replay": 6,
+      "ppo_optimizer_steps": 2309,
+      "ppo_rejections": 9,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 3,
+      "last_real_rollout": 837,
+      "max_accepted_ppo_kl": 0.028280247002840042,
+      "usable_two_samples": 4,
+      "queries_after_actual_last_arrival": 11,
+      "usable_queries_after_actual_last_arrival": 1,
+      "query_count": 138,
+      "mean_synthetic_future_orders": 8.160896130346233
+    },
+    {
+      "method": "no_scenario",
+      "seed": 1,
+      "epochs": 1500,
+      "real": 89298,
+      "scenario": 0,
+      "updates": 88,
+      "phases": {
+        "early": {
+          "entropy": 0.0465871276265817,
+          "value_loss": 0.0024482899562927843,
+          "ppo_gradient_norm": 0.34035538524040015,
+          "preference_gradient": null,
+          "kl": 0.0026167269173432337,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.003491433522507729,
+          "epoch_eta": 0.5960416666666666
+        },
+        "middle": {
+          "entropy": 0.12469752959610113,
+          "value_loss": 0.0003835587066387761,
+          "ppo_gradient_norm": 0.3713330867821756,
+          "preference_gradient": null,
+          "kl": 0.002512997411110479,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.001117178581995651,
+          "epoch_eta": 0.633125
+        },
+        "late": {
+          "entropy": 0.08101391748119241,
+          "value_loss": 0.00018491517599054182,
+          "ppo_gradient_norm": 0.3746871152080787,
+          "preference_gradient": null,
+          "kl": 0.0023895446703625987,
+          "preference_kl": null,
+          "wait_probability_before_preference": 8.359484556028726e-05,
+          "epoch_eta": 0.665625
+        }
+      },
+      "last50": 0.6658333333333332,
+      "first50": 0.5841666666666667,
+      "complete_labels": 0,
+      "failed_labels": 0,
+      "label_winners": {},
+      "usable_labels": 0,
+      "usable_summary": [],
+      "accepted_preference_steps": 0,
+      "label_reuses": 0,
+      "max_usable_in_replay": 0,
+      "ppo_optimizer_steps": 2094,
+      "ppo_rejections": 0,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 210,
+      "max_accepted_ppo_kl": 0.008524227887392044,
+      "usable_two_samples": 0
+    },
+    {
+      "method": "no_scenario",
+      "seed": 2,
+      "epochs": 1500,
+      "real": 89626,
+      "scenario": 0,
+      "updates": 88,
+      "phases": {
+        "early": {
+          "entropy": 0.07590072257171686,
+          "value_loss": 0.0038069468844494415,
+          "ppo_gradient_norm": 0.44226674252820525,
+          "preference_gradient": null,
+          "kl": 0.006397800980266766,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.007792252427104056,
+          "epoch_eta": 0.6039583333333333
+        },
+        "middle": {
+          "entropy": 0.07752271671779455,
+          "value_loss": 0.0003434010601610509,
+          "ppo_gradient_norm": 0.3056154020056399,
+          "preference_gradient": null,
+          "kl": 0.0028588678687810898,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.0010336224107126545,
+          "epoch_eta": 0.6234375
+        },
+        "late": {
+          "entropy": 0.0956767310000335,
+          "value_loss": 0.000174978141457258,
+          "ppo_gradient_norm": 0.4501488605358948,
+          "preference_gradient": null,
+          "kl": 0.002775666221471814,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.00260325748846905,
+          "epoch_eta": 0.6222916666666667
+        }
+      },
+      "last50": 0.625,
+      "first50": 0.5883333333333334,
+      "complete_labels": 0,
+      "failed_labels": 0,
+      "label_winners": {},
+      "usable_labels": 0,
+      "usable_summary": [],
+      "accepted_preference_steps": 0,
+      "label_reuses": 0,
+      "max_usable_in_replay": 0,
+      "ppo_optimizer_steps": 2071,
+      "ppo_rejections": 3,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 538,
+      "max_accepted_ppo_kl": 0.027113184332847595,
+      "usable_two_samples": 0
+    },
+    {
+      "method": "no_scenario",
+      "seed": 3,
+      "epochs": 1500,
+      "real": 97208,
+      "scenario": 0,
+      "updates": 95,
+      "phases": {
+        "early": {
+          "entropy": 0.00841783631683534,
+          "value_loss": 0.00353946129794039,
+          "ppo_gradient_norm": 0.1272945728714807,
+          "preference_gradient": null,
+          "kl": 0.007944516442545468,
+          "preference_kl": null,
+          "wait_probability_before_preference": 5.2634173542448984e-05,
+          "epoch_eta": 0.5852083333333333
+        },
+        "middle": {
+          "entropy": 0.1725654178840064,
+          "value_loss": 0.0005705669739732651,
+          "ppo_gradient_norm": 0.9819544119494301,
+          "preference_gradient": null,
+          "kl": 0.005818737074732781,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.07812999606132508,
+          "epoch_eta": 0.6375
+        },
+        "late": {
+          "entropy": 0.11935543035138017,
+          "value_loss": 0.0004616164152529174,
+          "ppo_gradient_norm": 1.2690817327935526,
+          "preference_gradient": null,
+          "kl": 0.009190696141948658,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.15283588958638056,
+          "epoch_eta": 0.7233333333333334
+        }
+      },
+      "last50": 0.7200000000000002,
+      "first50": 0.5833333333333334,
+      "complete_labels": 0,
+      "failed_labels": 0,
+      "label_winners": {},
+      "usable_labels": 0,
+      "usable_summary": [],
+      "accepted_preference_steps": 0,
+      "label_reuses": 0,
+      "max_usable_in_replay": 0,
+      "ppo_optimizer_steps": 2188,
+      "ppo_rejections": 12,
+      "ppo_rollbacks": 1,
+      "preference_rejections": 0,
+      "last_real_rollout": 952,
+      "max_accepted_ppo_kl": 0.02930641546845436,
+      "usable_two_samples": 0
+    },
+    {
+      "method": "no_demo",
+      "seed": 1,
+      "epochs": 1500,
+      "real": 97342,
+      "scenario": 23890,
+      "updates": 96,
+      "phases": {
+        "early": {
+          "entropy": 0.5087401605013645,
+          "value_loss": 0.0017200176829867296,
+          "ppo_gradient_norm": 0.10627342905905662,
+          "preference_gradient": 0.09453850172992263,
+          "kl": 0.003141815393079965,
+          "preference_kl": 6.396284775941499e-05,
+          "wait_probability_before_preference": 0.08982790938832542,
+          "epoch_eta": 0.4829166666666667
+        },
+        "middle": {
+          "entropy": 0.18940276756882668,
+          "value_loss": 0.00044766495351116945,
+          "ppo_gradient_norm": 0.7054534861321251,
+          "preference_gradient": 2.1425991699927383,
+          "kl": 0.007494173077866435,
+          "preference_kl": 0.0012933422541310494,
+          "wait_probability_before_preference": 0.09655051037669182,
+          "epoch_eta": 0.6740625
+        },
+        "late": {
+          "entropy": 0.2633281469079,
+          "value_loss": 0.00034047239744159887,
+          "ppo_gradient_norm": 0.978186879058679,
+          "preference_gradient": 3.6843727976083755,
+          "kl": 0.009438362538016267,
+          "preference_kl": 0.0015558384017952318,
+          "wait_probability_before_preference": 0.12568531025733268,
+          "epoch_eta": 0.6752083333333334
+        }
+      },
+      "last50": 0.6808333333333333,
+      "first50": 0.47166666666666673,
+      "complete_labels": 101,
+      "failed_labels": 46,
+      "label_winners": {
+        "anchor": 51,
+        "tie": 41,
+        "challenger": 9
+      },
+      "usable_labels": 8,
+      "usable_summary": [
+        {
+          "epoch": 5,
+          "real_steps": 4551,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 0
+        },
+        {
+          "epoch": 8,
+          "real_steps": 8188,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 0
+        },
+        {
+          "epoch": 13,
+          "real_steps": 13120,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            2
+          ],
+          "version": 1
+        },
+        {
+          "epoch": 48,
+          "real_steps": 48954,
+          "mean": 0.6000000238418579,
+          "standard_error": 0.24494895680966067,
+          "reliability": 0.5479707588611523,
+          "k_used": 5,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 5
+        },
+        {
+          "epoch": 48,
+          "real_steps": 49106,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 5
+        },
+        {
+          "epoch": 59,
+          "real_steps": 60285,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            2
+          ],
+          "version": 7
+        },
+        {
+          "epoch": 62,
+          "real_steps": 63278,
+          "mean": 0.75,
+          "standard_error": 0.3133915743535458,
+          "reliability": 0.5710406665043147,
+          "k_used": 8,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 7
+        },
+        {
+          "epoch": 77,
+          "real_steps": 78339,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 9
+        }
+      ],
+      "accepted_preference_steps": 332,
+      "label_reuses": 817,
+      "max_usable_in_replay": 4,
+      "ppo_optimizer_steps": 2252,
+      "ppo_rejections": 2,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 3,
+      "last_real_rollout": 62,
+      "max_accepted_ppo_kl": 0.027853017672896385,
+      "usable_two_samples": 6,
+      "queries_after_actual_last_arrival": 14,
+      "usable_queries_after_actual_last_arrival": 0,
+      "query_count": 147,
+      "mean_synthetic_future_orders": 8.279826464208243
+    },
+    {
+      "method": "no_demo",
+      "seed": 2,
+      "epochs": 1500,
+      "real": 97114,
+      "scenario": 23936,
+      "updates": 95,
+      "phases": {
+        "early": {
+          "entropy": 0.49267241178136884,
+          "value_loss": 0.0018640709489718022,
+          "ppo_gradient_norm": 0.10618006467297109,
+          "preference_gradient": 0.09101526164967152,
+          "kl": 0.0018247388184549477,
+          "preference_kl": 6.392228695201791e-05,
+          "wait_probability_before_preference": 0.07192278179255399,
+          "epoch_eta": 0.47875
+        },
+        "middle": {
+          "entropy": 0.0823903986885666,
+          "value_loss": 0.00023016215710669762,
+          "ppo_gradient_norm": 0.42924891151965433,
+          "preference_gradient": null,
+          "kl": 0.003683251803382658,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.09789695103581135,
+          "epoch_eta": 0.7036458333333333
+        },
+        "late": {
+          "entropy": 0.12498886734532308,
+          "value_loss": 0.00022739946693420065,
+          "ppo_gradient_norm": 0.5481298680505937,
+          "preference_gradient": null,
+          "kl": 0.005638387561443129,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.11052172684243747,
+          "epoch_eta": 0.6991666666666667
+        }
+      },
+      "last50": 0.7008333333333334,
+      "first50": 0.4625000000000001,
+      "complete_labels": 119,
+      "failed_labels": 59,
+      "label_winners": {
+        "challenger": 2,
+        "anchor": 82,
+        "tie": 35
+      },
+      "usable_labels": 2,
+      "usable_summary": [
+        {
+          "epoch": 3,
+          "real_steps": 2052,
+          "mean": 0.625,
+          "standard_error": 0.3749999830454362,
+          "reliability": 0.5000000067818255,
+          "k_used": 8,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 0
+        },
+        {
+          "epoch": 7,
+          "real_steps": 6245,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            1
+          ],
+          "version": 0
+        }
+      ],
+      "accepted_preference_steps": 120,
+      "label_reuses": 224,
+      "max_usable_in_replay": 2,
+      "ppo_optimizer_steps": 2277,
+      "ppo_rejections": 0,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 858,
+      "max_accepted_ppo_kl": 0.01699242554605007,
+      "usable_two_samples": 1,
+      "queries_after_actual_last_arrival": 10,
+      "usable_queries_after_actual_last_arrival": 0,
+      "query_count": 178,
+      "mean_synthetic_future_orders": 8.245322245322246
+    },
+    {
+      "method": "no_demo",
+      "seed": 3,
+      "epochs": 1500,
+      "real": 96657,
+      "scenario": 23973,
+      "updates": 95,
+      "phases": {
+        "early": {
+          "entropy": 0.5127399107723526,
+          "value_loss": 0.0017245774965197074,
+          "ppo_gradient_norm": 0.06439258466531156,
+          "preference_gradient": 0.02719053436885588,
+          "kl": 5.2470437292516756e-05,
+          "preference_kl": 7.626553610862175e-08,
+          "wait_probability_before_preference": 0.08286573128266768,
+          "epoch_eta": 0.4597916666666667
+        },
+        "middle": {
+          "entropy": 0.14154116201713898,
+          "value_loss": 0.0003364250152652317,
+          "ppo_gradient_norm": 0.6154959822651268,
+          "preference_gradient": null,
+          "kl": 0.004903199240798131,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.0888085587322712,
+          "epoch_eta": 0.6898958333333334
+        },
+        "late": {
+          "entropy": 0.2094978948848115,
+          "value_loss": 0.00041354774726237844,
+          "ppo_gradient_norm": 1.1130730804055928,
+          "preference_gradient": 0.6939727882751161,
+          "kl": 0.010738719161599875,
+          "preference_kl": 0.0019614548267175755,
+          "wait_probability_before_preference": 0.1816430926322937,
+          "epoch_eta": 0.6735416666666666
+        }
+      },
+      "last50": 0.69,
+      "first50": 0.4708333333333334,
+      "complete_labels": 90,
+      "failed_labels": 42,
+      "label_winners": {
+        "challenger": 4,
+        "anchor": 42,
+        "tie": 44
+      },
+      "usable_labels": 2,
+      "usable_summary": [
+        {
+          "epoch": 4,
+          "real_steps": 3346,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            1,
+            0
+          ],
+          "version": 0
+        },
+        {
+          "epoch": 74,
+          "real_steps": 74992,
+          "mean": 1.0,
+          "standard_error": 0.0,
+          "reliability": 0.8,
+          "k_used": 2,
+          "actions": [
+            0,
+            2
+          ],
+          "version": 9
+        }
+      ],
+      "accepted_preference_steps": 198,
+      "label_reuses": 201,
+      "max_usable_in_replay": 1,
+      "ppo_optimizer_steps": 2231,
+      "ppo_rejections": 4,
+      "ppo_rollbacks": 1,
+      "preference_rejections": 3,
+      "last_real_rollout": 401,
+      "max_accepted_ppo_kl": 0.02307477965950966,
+      "usable_two_samples": 2,
+      "queries_after_actual_last_arrival": 16,
+      "usable_queries_after_actual_last_arrival": 0,
+      "query_count": 132,
+      "mean_synthetic_future_orders": 8.30188679245283
+    },
+    {
+      "method": "hgnn",
+      "seed": 1,
+      "epochs": 1500,
+      "real": 97607,
+      "scenario": 0,
+      "updates": 96,
+      "phases": {
+        "early": {
+          "entropy": 0.4911518313667991,
+          "value_loss": 0.0016198335039062483,
+          "ppo_gradient_norm": 0.10800487017893995,
+          "preference_gradient": null,
+          "kl": 0.0027947373159707663,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.0781863931227814,
+          "epoch_eta": 0.4875
+        },
+        "middle": {
+          "entropy": 0.10947777502859629,
+          "value_loss": 0.00023007035995154486,
+          "ppo_gradient_norm": 0.549649068377912,
+          "preference_gradient": null,
+          "kl": 0.0043274079822003845,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.10210850387811661,
+          "epoch_eta": 0.7008333333333333
+        },
+        "late": {
+          "entropy": 0.12399036707060915,
+          "value_loss": 0.00015892487992517538,
+          "ppo_gradient_norm": 0.7500630315792348,
+          "preference_gradient": null,
+          "kl": 0.0031152922934519927,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.12479511222669057,
+          "epoch_eta": 0.7031249999999999
+        }
+      },
+      "last50": 0.7050000000000002,
+      "first50": 0.4716666666666666,
+      "complete_labels": 0,
+      "failed_labels": 0,
+      "label_winners": {},
+      "usable_labels": 0,
+      "usable_summary": [],
+      "accepted_preference_steps": 0,
+      "label_reuses": 0,
+      "max_usable_in_replay": 0,
+      "ppo_optimizer_steps": 2289,
+      "ppo_rejections": 0,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 327,
+      "max_accepted_ppo_kl": 0.01586649939417839,
+      "usable_two_samples": 0
+    },
+    {
+      "method": "hgnn",
+      "seed": 2,
+      "epochs": 1500,
+      "real": 98632,
+      "scenario": 0,
+      "updates": 97,
+      "phases": {
+        "early": {
+          "entropy": 0.4930370739012053,
+          "value_loss": 0.0019116774809927765,
+          "ppo_gradient_norm": 0.0986550371021484,
+          "preference_gradient": null,
+          "kl": 0.0012539875550265317,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.07140353931622072,
+          "epoch_eta": 0.47395833333333337
+        },
+        "middle": {
+          "entropy": 0.1476009725831831,
+          "value_loss": 0.00036648004054138885,
+          "ppo_gradient_norm": 0.542462075379892,
+          "preference_gradient": null,
+          "kl": 0.0035137749957637144,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.10986521295630015,
+          "epoch_eta": 0.6973958333333333
+        },
+        "late": {
+          "entropy": 0.1464594383896501,
+          "value_loss": 0.00028651222478570323,
+          "ppo_gradient_norm": 0.6010333220715877,
+          "preference_gradient": null,
+          "kl": 0.005019681885217627,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.15199387073516846,
+          "epoch_eta": 0.7025
+        }
+      },
+      "last50": 0.7041666666666668,
+      "first50": 0.4625000000000001,
+      "complete_labels": 0,
+      "failed_labels": 0,
+      "label_winners": {},
+      "usable_labels": 0,
+      "usable_summary": [],
+      "accepted_preference_steps": 0,
+      "label_reuses": 0,
+      "max_usable_in_replay": 0,
+      "ppo_optimizer_steps": 2313,
+      "ppo_rejections": 0,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 328,
+      "max_accepted_ppo_kl": 0.015823042020201683,
+      "usable_two_samples": 0
+    },
+    {
+      "method": "hgnn",
+      "seed": 3,
+      "epochs": 1500,
+      "real": 95571,
+      "scenario": 0,
+      "updates": 94,
+      "phases": {
+        "early": {
+          "entropy": 0.505623246684219,
+          "value_loss": 0.0018012704531429338,
+          "ppo_gradient_norm": 0.08328121298020989,
+          "preference_gradient": null,
+          "kl": 0.0009125889000920686,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.07410722090439363,
+          "epoch_eta": 0.46354166666666674
+        },
+        "middle": {
+          "entropy": 0.18534930006194955,
+          "value_loss": 0.00037577546036351495,
+          "ppo_gradient_norm": 0.5780468555644919,
+          "preference_gradient": null,
+          "kl": 0.0043332434680241234,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.09037241683556484,
+          "epoch_eta": 0.685625
+        },
+        "late": {
+          "entropy": 0.08989331019150776,
+          "value_loss": 0.00010993279959379874,
+          "ppo_gradient_norm": 0.5696897765991683,
+          "preference_gradient": null,
+          "kl": 0.0027477026854355177,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.0811108465378101,
+          "epoch_eta": 0.7039583333333335
+        }
+      },
+      "last50": 0.7075000000000001,
+      "first50": 0.4708333333333334,
+      "complete_labels": 0,
+      "failed_labels": 0,
+      "label_winners": {},
+      "usable_labels": 0,
+      "usable_summary": [],
+      "accepted_preference_steps": 0,
+      "label_reuses": 0,
+      "max_usable_in_replay": 0,
+      "ppo_optimizer_steps": 2237,
+      "ppo_rejections": 1,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 339,
+      "max_accepted_ppo_kl": 0.0234366562217474,
+      "usable_two_samples": 0
+    },
+    {
+      "method": "ppo",
+      "seed": 1,
+      "epochs": 1500,
+      "real": 96726,
+      "scenario": 0,
+      "updates": 95,
+      "phases": {
+        "early": {
+          "entropy": 0.5052655974798129,
+          "value_loss": 0.0024994526267453857,
+          "ppo_gradient_norm": 0.05753071889612881,
+          "preference_gradient": null,
+          "kl": 0.000649225827802721,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.07130391658707098,
+          "epoch_eta": 0.4645833333333333
+        },
+        "middle": {
+          "entropy": 0.1336650119151156,
+          "value_loss": 0.0004650666991297979,
+          "ppo_gradient_norm": 0.23033914753558257,
+          "preference_gradient": null,
+          "kl": 0.0031361597144635967,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.0980029057424802,
+          "epoch_eta": 0.6936458333333334
+        },
+        "late": {
+          "entropy": 0.0954232957724127,
+          "value_loss": 0.00013338541204921923,
+          "ppo_gradient_norm": 0.25288326251098797,
+          "preference_gradient": null,
+          "kl": 0.002920421842385882,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.12927994451352529,
+          "epoch_eta": 0.7064583333333332
+        }
+      },
+      "last50": 0.7066666666666669,
+      "first50": 0.4725,
+      "complete_labels": 0,
+      "failed_labels": 0,
+      "label_winners": {},
+      "usable_labels": 0,
+      "usable_summary": [],
+      "accepted_preference_steps": 0,
+      "label_reuses": 0,
+      "max_usable_in_replay": 0,
+      "ppo_optimizer_steps": 2268,
+      "ppo_rejections": 0,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 470,
+      "max_accepted_ppo_kl": 0.01082693226635456,
+      "usable_two_samples": 0
+    },
+    {
+      "method": "ppo",
+      "seed": 2,
+      "epochs": 1500,
+      "real": 97438,
+      "scenario": 0,
+      "updates": 96,
+      "phases": {
+        "early": {
+          "entropy": 0.4962476278570566,
+          "value_loss": 0.0029033268021356144,
+          "ppo_gradient_norm": 0.04756841743558955,
+          "preference_gradient": null,
+          "kl": 0.0011162753567536367,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.06757089190862396,
+          "epoch_eta": 0.47104166666666664
+        },
+        "middle": {
+          "entropy": 0.1894158478706884,
+          "value_loss": 0.0006827555269596931,
+          "ppo_gradient_norm": 0.22912152158096435,
+          "preference_gradient": null,
+          "kl": 0.0018189214718474362,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.1121469300526839,
+          "epoch_eta": 0.6708333333333333
+        },
+        "late": {
+          "entropy": 0.06959555300159587,
+          "value_loss": 0.00016029378180569943,
+          "ppo_gradient_norm": 0.23567522048122352,
+          "preference_gradient": null,
+          "kl": 0.0014706493626969557,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.16142873962720236,
+          "epoch_eta": 0.705625
+        }
+      },
+      "last50": 0.7050000000000002,
+      "first50": 0.4566666666666667,
+      "complete_labels": 0,
+      "failed_labels": 0,
+      "label_winners": {},
+      "usable_labels": 0,
+      "usable_summary": [],
+      "accepted_preference_steps": 0,
+      "label_reuses": 0,
+      "max_usable_in_replay": 0,
+      "ppo_optimizer_steps": 2286,
+      "ppo_rejections": 0,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 158,
+      "max_accepted_ppo_kl": 0.009731614030897617,
+      "usable_two_samples": 0
+    },
+    {
+      "method": "ppo",
+      "seed": 3,
+      "epochs": 1500,
+      "real": 93526,
+      "scenario": 0,
+      "updates": 92,
+      "phases": {
+        "early": {
+          "entropy": 0.5121974903299953,
+          "value_loss": 0.0028060225551157737,
+          "ppo_gradient_norm": 0.02478787910447202,
+          "preference_gradient": null,
+          "kl": 1.00302317543372e-05,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.08202215961434624,
+          "epoch_eta": 0.4610416666666666
+        },
+        "middle": {
+          "entropy": 0.067985957118993,
+          "value_loss": 0.0004996505247011858,
+          "ppo_gradient_norm": 0.06150101328811918,
+          "preference_gradient": null,
+          "kl": 0.0007054530213281395,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.07040326073765754,
+          "epoch_eta": 0.6916666666666665
+        },
+        "late": {
+          "entropy": 0.029068326314863488,
+          "value_loss": 0.00011033273082060848,
+          "ppo_gradient_norm": 0.08919975002227615,
+          "preference_gradient": null,
+          "kl": 0.0008179934575309744,
+          "preference_kl": null,
+          "wait_probability_before_preference": 0.07967066420958592,
+          "epoch_eta": 0.7045833333333331
+        }
+      },
+      "last50": 0.7058333333333334,
+      "first50": 0.4716666666666666,
+      "complete_labels": 0,
+      "failed_labels": 0,
+      "label_winners": {},
+      "usable_labels": 0,
+      "usable_summary": [],
+      "accepted_preference_steps": 0,
+      "label_reuses": 0,
+      "max_usable_in_replay": 0,
+      "ppo_optimizer_steps": 2193,
+      "ppo_rejections": 0,
+      "ppo_rollbacks": 0,
+      "preference_rejections": 0,
+      "last_real_rollout": 342,
+      "max_accepted_ppo_kl": 0.01286330446600914,
+      "usable_two_samples": 0
+    }
+  ],
+  "initialization": [
+    {
+      "seed": 1,
+      "demonstration_steps": 2000,
+      "unique_demonstration_states": 59,
+      "teacher_probability": {
+        "n": 59,
+        "mean": 0.9999931181891489,
+        "min": 0.999874472618103,
+        "max": 1.0
+      },
+      "entropy": {
+        "n": 59,
+        "mean": 7.407903232137285e-05,
+        "min": -0.0,
+        "max": 0.0012535739224404097
+      },
+      "common_parameters_bitwise_equal": {
+        "no_graph": true,
+        "no_scenario": true
+      }
+    },
+    {
+      "seed": 2,
+      "demonstration_steps": 2000,
+      "unique_demonstration_states": 59,
+      "teacher_probability": {
+        "n": 59,
+        "mean": 0.9999954700469971,
+        "min": 0.9999427795410156,
+        "max": 1.0
+      },
+      "entropy": {
+        "n": 59,
+        "mean": 5.194534750577962e-05,
+        "min": -0.0,
+        "max": 0.0006166064413264394
+      },
+      "common_parameters_bitwise_equal": {
+        "no_graph": true,
+        "no_scenario": true
+      }
+    },
+    {
+      "seed": 3,
+      "demonstration_steps": 2000,
+      "unique_demonstration_states": 59,
+      "teacher_probability": {
+        "n": 59,
+        "mean": 0.999993752625029,
+        "min": 0.9998714923858643,
+        "max": 1.0
+      },
+      "entropy": {
+        "n": 59,
+        "mean": 6.830456973447825e-05,
+        "min": -0.0,
+        "max": 0.0012797823874279857
+      },
+      "common_parameters_bitwise_equal": {
+        "no_graph": true,
+        "no_scenario": true
+      }
+    }
+  ],
+  "inputs": {
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\full_CS24-R1.3-K1.5-r1_s1\\checkpoint_last.pt": "7e266721bb0974ef67afd03fe87b182add482ff48b33f8302e1637c76e696805",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\full_CS24-R1.3-K1.5-r1_s2\\checkpoint_last.pt": "c2d0ed739d07c2d7ee3ca7c4656992ade3ab41960aecd4b3c7e2146fe504368e",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\full_CS24-R1.3-K1.5-r1_s3\\checkpoint_last.pt": "a009bca2e264f8b93c2f5f6f3b98b36435c2aece34c4ab9560373c562cac6902",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\no_graph_CS24-R1.3-K1.5-r1_s1\\checkpoint_last.pt": "b0d7563c4c3d778435dd156c277deffd5a00c8cce8f715226cd34a1a8cd55e16",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\no_graph_CS24-R1.3-K1.5-r1_s2\\checkpoint_last.pt": "07b73e9d07adda7f4d88e581051e5e090e073c1d6bb0053d9036edd8a71ae1d9",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\no_graph_CS24-R1.3-K1.5-r1_s3\\checkpoint_last.pt": "c7a3ca09d99f9f296560f98a37bc326756c2524038d999b9ac1cdf511daa8e4f",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\no_scenario_CS24-R1.3-K1.5-r1_s1\\checkpoint_last.pt": "78e1e50e32ec3cb75ea0a7543a734816d279aa197bd3d1e1214b611099cad529",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\no_scenario_CS24-R1.3-K1.5-r1_s2\\checkpoint_last.pt": "819f1023afdc145ed62766ec9625b647a95e1e5ea10d8ca84f7f84247e47f83c",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\no_scenario_CS24-R1.3-K1.5-r1_s3\\checkpoint_last.pt": "e2eaeb0f6cde38936e24ece71707f092fd548a367b6d719d24129d294927506c",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\no_demo_CS24-R1.3-K1.5-r1_s1\\checkpoint_last.pt": "0c3dc574c310e4acd103e0cb8a40d02ef0eddfaaadd7385f5c17ed672335435f",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\no_demo_CS24-R1.3-K1.5-r1_s2\\checkpoint_last.pt": "296369f99cad51804a8e18876f6368d54d955af06081366ce2e7c7015cd12e4d",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\no_demo_CS24-R1.3-K1.5-r1_s3\\checkpoint_last.pt": "336645d55a9b2036b708a98edab9c1780995edc550ccca354730d391c5373ef9",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\hgnn_CS24-R1.3-K1.5-r1_s1\\checkpoint_last.pt": "1aa529cc0a33a6625ea09ed25b144553e461303451a395814ebebddf9bb519f9",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\hgnn_CS24-R1.3-K1.5-r1_s2\\checkpoint_last.pt": "14d2440bfc20eadfc3068c138b1903ed1de8f65cf003eb9595d6a581ca1281a2",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\hgnn_CS24-R1.3-K1.5-r1_s3\\checkpoint_last.pt": "be6a2757ca1d9936e7fb749c1310c2c62263b3a0cba0d59c22ce5fe2900fe20b",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\ppo_CS24-R1.3-K1.5-r1_s1\\checkpoint_last.pt": "f2dddf3a671c71972faa7d326a261294280f46d7fa004054b3c638e2a8e12803",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\ppo_CS24-R1.3-K1.5-r1_s2\\checkpoint_last.pt": "adaa9deabc1c3026af44136cdbb9e7fe5c91753678654c206bb2ace373f302a1",
+    "result\\instance_epochs\\CS24-R1.3-K1.5-r1\\runs\\ppo_CS24-R1.3-K1.5-r1_s3\\checkpoint_last.pt": "1ede77ce6dcfb8b60bce06660cc0397315f939fdcb34451cb21d381a090802a5"
+  },
+  "all_18_verified": true,
+  "simulator_steps": 0
+}

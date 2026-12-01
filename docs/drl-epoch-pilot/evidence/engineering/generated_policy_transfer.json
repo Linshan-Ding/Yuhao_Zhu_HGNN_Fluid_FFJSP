@@ -1,0 +1,477 @@
+{
+  "scope": "Four prospectively executed engineering ablations, each on its own generated balanced case set; none is a 1,500-epoch candidate confirmation.",
+  "studies": {
+    "dense": {
+      "shops": 72,
+      "cells": 18,
+      "interval": "5,000 paired within-cell case resamples, conditional on these model weights",
+      "means": {
+        "order_full": 0.7225572521323941,
+        "order_known": 0.7215556299729761,
+        "order_no_direct": 0.7169546614269926,
+        "physical": 0.724003038757268,
+        "r10": 0.7239379644403493,
+        "r9": 0.72169093756563,
+        "scalar": 0.7256907969342596
+      },
+      "paired": [
+        {
+          "target": "order_full",
+          "comparator": "physical",
+          "lead": -0.0014457866248740459,
+          "interval": [
+            -0.006252032932572997,
+            0.003106854976130771
+          ],
+          "win": 19,
+          "tie": 36,
+          "loss": 17,
+          "net_orders_on_72": 2.0
+        },
+        {
+          "target": "order_full",
+          "comparator": "r10",
+          "lead": -0.0013807123079553295,
+          "interval": [
+            -0.005475839799495112,
+            0.0025710727728575707
+          ],
+          "win": 19,
+          "tie": 34,
+          "loss": 19,
+          "net_orders_on_72": 3.0
+        },
+        {
+          "target": "order_full",
+          "comparator": "r9",
+          "lead": 0.0008663145667640045,
+          "interval": [
+            -0.004578812644195142,
+            0.0063922078365944174
+          ],
+          "win": 22,
+          "tie": 30,
+          "loss": 20,
+          "net_orders_on_72": 7.0
+        },
+        {
+          "target": "order_full",
+          "comparator": "scalar",
+          "lead": -0.0031335448018655157,
+          "interval": [
+            -0.007708267844083583,
+            0.001336900391652682
+          ],
+          "win": 15,
+          "tie": 38,
+          "loss": 19,
+          "net_orders_on_72": -2.0
+        },
+        {
+          "target": "order_known",
+          "comparator": "physical",
+          "lead": -0.002447408784291983,
+          "interval": [
+            -0.006386166486119543,
+            0.0013407721633123583
+          ],
+          "win": 12,
+          "tie": 43,
+          "loss": 17,
+          "net_orders_on_72": -12.0
+        },
+        {
+          "target": "order_known",
+          "comparator": "r10",
+          "lead": -0.0023823344673732667,
+          "interval": [
+            -0.0063100579580071675,
+            0.0013858538864855855
+          ],
+          "win": 13,
+          "tie": 42,
+          "loss": 17,
+          "net_orders_on_72": -11.0
+        },
+        {
+          "target": "order_known",
+          "comparator": "r9",
+          "lead": -0.0001353075926539325,
+          "interval": [
+            -0.004953288574658949,
+            0.0048871137781661
+          ],
+          "win": 21,
+          "tie": 27,
+          "loss": 24,
+          "net_orders_on_72": -7.0
+        },
+        {
+          "target": "order_known",
+          "comparator": "scalar",
+          "lead": -0.004135166961283453,
+          "interval": [
+            -0.00819770632827672,
+            -0.00015970699659431133
+          ],
+          "win": 13,
+          "tie": 34,
+          "loss": 25,
+          "net_orders_on_72": -16.0
+        }
+      ],
+      "original_hash": "b8543e067dabe5ec17d737e1d3cddb8f79d19d533125bb92aa13305c2607ebe6",
+      "code_hash": "7fdf1949c548f15c95a3b05b2ad4510146f364885ef871c7f6e7dbf52fb48afb"
+    },
+    "options": {
+      "shops": 72,
+      "cells": 18,
+      "interval": "5,000 paired within-cell case resamples, conditional on these model weights",
+      "means": {
+        "closed": 0.7118625500090877,
+        "forced_learned": 0.7120034495588666,
+        "forecast": 0.7086194525554222,
+        "learned": 0.7120034495588666,
+        "paired": 0.7058227206386495
+      },
+      "paired": [
+        {
+          "target": "learned",
+          "comparator": "closed",
+          "lead": 0.000140899549779,
+          "interval": [
+            -0.001902276988189205,
+            0.002389037997110913
+          ],
+          "win": 6,
+          "tie": 59,
+          "loss": 7,
+          "net_orders_on_72": 1.0
+        },
+        {
+          "target": "learned",
+          "comparator": "forecast",
+          "lead": 0.0033839970034444233,
+          "interval": [
+            0.00032198221517920226,
+            0.006741357445715354
+          ],
+          "win": 17,
+          "tie": 41,
+          "loss": 14,
+          "net_orders_on_72": 10.0
+        },
+        {
+          "target": "learned",
+          "comparator": "paired",
+          "lead": 0.0061807289202171775,
+          "interval": [
+            0.0012929656466482498,
+            0.011513706023017507
+          ],
+          "win": 25,
+          "tie": 34,
+          "loss": 13,
+          "net_orders_on_72": 23.0
+        }
+      ],
+      "original_hash": "f9fce77413087934edb4e1fbcfa22f0a091ef316cf24b18d13ba1f92c3a1ef72",
+      "code_hash": "ad4365aa441ec07bd36f65c7d325ac1ee13cce8e1c06793aa797659f3b571826"
+    },
+    "verified": {
+      "shops": 72,
+      "cells": 18,
+      "interval": "5,000 paired within-cell case resamples, conditional on these model weights",
+      "means": {
+        "opportunity_verify": 0.7092492684270482,
+        "physics_verify": 0.7094944252393248,
+        "r10": 0.7032145612071936,
+        "r9": 0.7097343439963983,
+        "unverified_value": 0.6887520948521991,
+        "value_verify": 0.7091222818284797
+      },
+      "paired": [
+        {
+          "target": "value_verify",
+          "comparator": "physics_verify",
+          "lead": -0.0003721434108452274,
+          "interval": [
+            -0.002659992364065899,
+            0.0018064838066996567
+          ],
+          "win": 7,
+          "tie": 60,
+          "loss": 5,
+          "net_orders_on_72": 1.0
+        },
+        {
+          "target": "value_verify",
+          "comparator": "r10",
+          "lead": 0.005907720621285959,
+          "interval": [
+            0.002392766907668631,
+            0.009596821569406453
+          ],
+          "win": 20,
+          "tie": 48,
+          "loss": 4,
+          "net_orders_on_72": 28.0
+        },
+        {
+          "target": "value_verify",
+          "comparator": "r9",
+          "lead": -0.0006120621679188019,
+          "interval": [
+            -0.004753737676102901,
+            0.0034420955253370014
+          ],
+          "win": 18,
+          "tie": 40,
+          "loss": 14,
+          "net_orders_on_72": 0.0
+        },
+        {
+          "target": "value_verify",
+          "comparator": "unverified_value",
+          "lead": 0.02037018697628046,
+          "interval": [
+            0.014319023492750204,
+            0.026585856642407375
+          ],
+          "win": 46,
+          "tie": 21,
+          "loss": 5,
+          "net_orders_on_72": 91.0
+        },
+        {
+          "target": "opportunity_verify",
+          "comparator": "physics_verify",
+          "lead": -0.00024515681227671525,
+          "interval": [
+            -0.003748669547793522,
+            0.0031868515102211744
+          ],
+          "win": 8,
+          "tie": 58,
+          "loss": 6,
+          "net_orders_on_72": 2.0
+        },
+        {
+          "target": "opportunity_verify",
+          "comparator": "r10",
+          "lead": 0.006034707219854472,
+          "interval": [
+            0.0027016427784202534,
+            0.009370434831163208
+          ],
+          "win": 21,
+          "tie": 47,
+          "loss": 4,
+          "net_orders_on_72": 29.0
+        },
+        {
+          "target": "opportunity_verify",
+          "comparator": "r9",
+          "lead": -0.00048507556935028986,
+          "interval": [
+            -0.004626151467545323,
+            0.003294848627402529
+          ],
+          "win": 17,
+          "tie": 43,
+          "loss": 12,
+          "net_orders_on_72": 1.0
+        },
+        {
+          "target": "opportunity_verify",
+          "comparator": "unverified_value",
+          "lead": 0.020497173574848974,
+          "interval": [
+            0.015205731278898123,
+            0.025858892171376033
+          ],
+          "win": 46,
+          "tie": 21,
+          "loss": 5,
+          "net_orders_on_72": 92.0
+        }
+      ],
+      "original_hash": "b454c2f30f338c2c4a22965b3f2825c369351d398f97c09b19007022e7a70e6c",
+      "code_hash": "44745b83a72bbda363c9d2613453aad921783ac4a8fe2fedb4b827e71dc8e2a7"
+    },
+    "factors": {
+      "shops": 72,
+      "cells": 18,
+      "interval": "5,000 paired within-cell case resamples, conditional on these model weights",
+      "means": {
+        "commit": 0.6985898235326378,
+        "full": 0.6963450608051718,
+        "prior": 0.699570916903388,
+        "r9": 0.70195679262319,
+        "supported_assignment": 0.6987841564852303,
+        "timing": 0.6985413189914481,
+        "within_machine": 0.697452809399549
+      },
+      "paired": [
+        {
+          "target": "timing",
+          "comparator": "full",
+          "lead": 0.002196258186276462,
+          "interval": [
+            -0.000642374014984241,
+            0.005004064277709379
+          ],
+          "win": 35,
+          "tie": 20,
+          "loss": 17,
+          "net_orders_on_72": 10.666666666666693
+        },
+        {
+          "target": "timing",
+          "comparator": "prior",
+          "lead": -0.0010295979119399102,
+          "interval": [
+            -0.0037058751356908366,
+            0.0017621258616205063
+          ],
+          "win": 22,
+          "tie": 24,
+          "loss": 26,
+          "net_orders_on_72": -10.333333333333323
+        },
+        {
+          "target": "timing",
+          "comparator": "r9",
+          "lead": -0.003415473631741885,
+          "interval": [
+            -0.008219408879737402,
+            0.0011455502571080954
+          ],
+          "win": 23,
+          "tie": 19,
+          "loss": 30,
+          "net_orders_on_72": -18.33333333333332
+        },
+        {
+          "target": "supported_assignment",
+          "comparator": "full",
+          "lead": 0.0024390956800585803,
+          "interval": [
+            -0.00010337290686199266,
+            0.004911308113621037
+          ],
+          "win": 37,
+          "tie": 15,
+          "loss": 20,
+          "net_orders_on_72": 12.000000000000025
+        },
+        {
+          "target": "supported_assignment",
+          "comparator": "prior",
+          "lead": -0.0007867604181577921,
+          "interval": [
+            -0.003663780191139661,
+            0.002220291763677488
+          ],
+          "win": 18,
+          "tie": 26,
+          "loss": 28,
+          "net_orders_on_72": -8.999999999999991
+        },
+        {
+          "target": "supported_assignment",
+          "comparator": "r9",
+          "lead": -0.0031726361379597664,
+          "interval": [
+            -0.007707170309047856,
+            0.0012499121736804614
+          ],
+          "win": 21,
+          "tie": 23,
+          "loss": 28,
+          "net_orders_on_72": -16.999999999999993
+        },
+        {
+          "target": "commit",
+          "comparator": "full",
+          "lead": 0.0022447627274661103,
+          "interval": [
+            -0.0011764296667691498,
+            0.00570092677240464
+          ],
+          "win": 37,
+          "tie": 16,
+          "loss": 19,
+          "net_orders_on_72": 16.00000000000001
+        },
+        {
+          "target": "commit",
+          "comparator": "prior",
+          "lead": -0.0009810933707502622,
+          "interval": [
+            -0.0030130202580257877,
+            0.0010539837826985914
+          ],
+          "win": 18,
+          "tie": 31,
+          "loss": 23,
+          "net_orders_on_72": -5.000000000000005
+        },
+        {
+          "target": "commit",
+          "comparator": "r9",
+          "lead": -0.0033669690905522368,
+          "interval": [
+            -0.008021351695244332,
+            0.001113046194348806
+          ],
+          "win": 23,
+          "tie": 26,
+          "loss": 23,
+          "net_orders_on_72": -13.000000000000005
+        },
+        {
+          "target": "within_machine",
+          "comparator": "full",
+          "lead": 0.00110774859437734,
+          "interval": [
+            -0.001348346532395151,
+            0.0035945807690877084
+          ],
+          "win": 32,
+          "tie": 22,
+          "loss": 18,
+          "net_orders_on_72": 6.000000000000018
+        },
+        {
+          "target": "within_machine",
+          "comparator": "prior",
+          "lead": -0.0021181075038390323,
+          "interval": [
+            -0.004737306197628208,
+            0.0005530177686083576
+          ],
+          "win": 20,
+          "tie": 23,
+          "loss": 29,
+          "net_orders_on_72": -14.999999999999998
+        },
+        {
+          "target": "within_machine",
+          "comparator": "r9",
+          "lead": -0.004503983223641007,
+          "interval": [
+            -0.008748673664057467,
+            -0.00040299478072360523
+          ],
+          "win": 21,
+          "tie": 18,
+          "loss": 33,
+          "net_orders_on_72": -23.0
+        }
+      ],
+      "original_hash": "b7017d5a4b5d3166356fe373155eaa4381d8b02b0788a719ffc1bb08ce422e02",
+      "code_hash": "19e144869f0c4f948151bda8d85f1226c589474d3fba0a2b4afdf98bc5beea2b"
+    }
+  }
+}

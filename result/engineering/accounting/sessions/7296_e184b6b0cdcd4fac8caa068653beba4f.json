@@ -1,0 +1,9 @@
+{
+  "label": "worker:ppo_CS4-R1.3-K1.5-r1_s1",
+  "pid": 7296,
+  "started": 1792665086.8713827,
+  "ended": 1792665093.6746752,
+  "closed": true,
+  "charged_upper_bound": 170,
+  "committed": 170
+}

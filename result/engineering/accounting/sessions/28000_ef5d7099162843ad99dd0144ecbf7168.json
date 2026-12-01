@@ -1,0 +1,9 @@
+{
+  "label": "worker:full_CS4-R1.3-K1.5-r1_s1",
+  "pid": 28000,
+  "started": 1792726935.3507783,
+  "ended": 1792726946.7686207,
+  "closed": true,
+  "charged_upper_bound": 77,
+  "committed": 77
+}

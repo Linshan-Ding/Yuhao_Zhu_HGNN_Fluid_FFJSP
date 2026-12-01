@@ -1,0 +1,132 @@
+{
+  "planned": 1800000,
+  "charged": 1800000,
+  "jobs": [
+    {
+      "run": "full_CS24-R1.3-K1.5-r1_s1",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "full_CS24-R1.3-K1.5-r1_s2",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "full_CS24-R1.3-K1.5-r1_s3",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "no_graph_CS24-R1.3-K1.5-r1_s1",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "no_graph_CS24-R1.3-K1.5-r1_s2",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "no_graph_CS24-R1.3-K1.5-r1_s3",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "no_scenario_CS24-R1.3-K1.5-r1_s1",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "no_scenario_CS24-R1.3-K1.5-r1_s2",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "no_scenario_CS24-R1.3-K1.5-r1_s3",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "no_demo_CS24-R1.3-K1.5-r1_s1",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "no_demo_CS24-R1.3-K1.5-r1_s2",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "no_demo_CS24-R1.3-K1.5-r1_s3",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "hgnn_CS24-R1.3-K1.5-r1_s1",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "hgnn_CS24-R1.3-K1.5-r1_s2",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "hgnn_CS24-R1.3-K1.5-r1_s3",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "ppo_CS24-R1.3-K1.5-r1_s1",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "ppo_CS24-R1.3-K1.5-r1_s2",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    },
+    {
+      "run": "ppo_CS24-R1.3-K1.5-r1_s3",
+      "budget": 100000,
+      "charged": 100000,
+      "committed": 100000,
+      "status": "complete"
+    }
+  ]
+}

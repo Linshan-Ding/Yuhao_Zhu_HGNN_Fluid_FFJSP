@@ -1,0 +1,48 @@
+{
+  "outcome": {
+    "selected": null,
+    "eligible": [],
+    "passed": false
+  },
+  "files": {
+    "all_learning_curves.csv": "2c17230ba39823234f0ce132dfc974e39a932a21c4a3e681e193018049f25e90",
+    "all_learning_curves.png": "1e46d8d11ac676031491d515f1ac3e4b950ffb2700be8b1660d6140f1edacbd2",
+    "all_learning_curves.svg": "a9e5aabbeff0679fe0d63a43d91ea6dabe0fe621d7be70246898d64c7f36c4d8",
+    "case_means.csv": "9db26533417b9f6816908dd94107e50d7c5582c5cd33c751034044dc37d5dd41",
+    "epochs.csv": "d15d2529447f714875019f5a51909d1928b5fc333f0f81c63191eda18ad25989",
+    "evidence.zip": "0ba6473a34750aa67f752bc1e9f81cc0aaec80d2d4ef1de15de0097e510cd495",
+    "optimization.csv": "bdb9559ec34f5c8451f8c4b0ddde52863ee87ee37cbe7f94d9e6b07ff3e1a24e",
+    "optimization.png": "32e4a025a8e04582633193ec3564082a1afb96985f84fe7d1dec4624a1edc53d",
+    "optimization.svg": "e586651ad6e12d3927462bb169034a0942bce8a95881928e59d5c5ccbb44d710",
+    "pairs.csv": "f18f3fef4867723c62e2ec31d18e1c4041b14077926e33194d3dc9bc9eb3e79d",
+    "protocol.md": "aa3de6fd174a622e507c5c649c2a4112668ed230c17c738cfbc1660ddfe42642",
+    "ranking.csv": "7d5734b74dfe8f4ea3194298b5a7206e9687e2329dcfe2ecf10750c7f00bb09a",
+    "regression.xml": "ab94425a045a0b01deeb7188acd325ef2cf47086493f2389de482dba9249e089",
+    "REPORT.md": "13b90ae26cb16cde2cb47461f5bd617db17c4a495503a34914ce24cffb7782a9",
+    "seed_scores.csv": "7c5f684ab51c1bb09e5b23382dd77448a38b6e31e08d4a8c55fd4b83bce2e6cb",
+    "training.png": "ab7a7f5854f8adbd0ee58cc838ad45d096727982903b842601c4a655cf181629",
+    "training.svg": "81ab3dcea7ddf243afd8adba1481e818c5699ebeae94b9d8791642a2d303b0fc",
+    "training_audits.json": "ce2888603145f151780d43919a8fd9ef783a34181355b2587c5d497cec785c16",
+    "verdict.json": "3eb803b3e9ac6ff3ab58237f9f7ed77e9acf1679a3ff03999a451ff8ba0c2c89"
+  },
+  "runtime": {
+    "python": "3.13.7",
+    "executable": "E:\\anaconda3\\envs\\python3.13\\python.exe",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "logical_cpus": 32,
+    "torch_threads": 1,
+    "cuda": true,
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "numpy": "2.3.3",
+      "scipy": "1.16.2",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.6",
+      "ortools": "9.15.6755",
+      "pytest": "9.1.1"
+    },
+    "git_commit": "c69df9eac9b928d7693f305e3cb99b92be1a0855"
+  },
+  "weights": null
+}

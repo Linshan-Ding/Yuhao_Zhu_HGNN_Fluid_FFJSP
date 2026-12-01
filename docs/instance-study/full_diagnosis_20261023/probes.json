@@ -1,0 +1,108 @@
+{
+  "source_hash": "61b6e9f27c1d8fcc51dc0fd1e3b3e7332d869775bc1043e708da9acc21c010d7",
+  "simulator_steps": 0,
+  "runs": [
+    {
+      "seed": 1,
+      "batch_single_max_logp_error": 3.814697265625e-06,
+      "correction_gradients": {
+        "contender": 0.18495357457886835,
+        "correction": 0.49501113020505294,
+        "correction_norm": 0.16299913003424601,
+        "delta": 3.5979708245141753,
+        "gate": 1.3638728488830294
+      },
+      "extra_preference_probe": {
+        "preference_steps": 4,
+        "preference_rejected": 0,
+        "preference_loss": 0.0011498745298013091,
+        "preference_kl": 4.391320544527844e-06,
+        "preference_gradient": 0.032363411039114,
+        "replay_labels": 51,
+        "usable_in_replay": 1,
+        "label_reuses": 203,
+        "pool_cumulative_kl": 5.6760145525913686e-05,
+        "archived_query_panel_kl": 0.00016464517102576792,
+        "greedy_flips": 0,
+        "panel_states": 64,
+        "max_value_drift": 0.00669252872467041,
+        "scope": "One extra update on a disposable copy; not historical causal evidence"
+      },
+      "first_usable_label": {
+        "recorded_epoch": 25,
+        "real_steps": 24796,
+        "actually_completed_epochs": 414
+      },
+      "full_no_scenario_identical_update_prefix": 25,
+      "first_preference_update": 25
+    },
+    {
+      "seed": 2,
+      "batch_single_max_logp_error": 9.5367431640625e-07,
+      "correction_gradients": {
+        "contender": 0.006028716909372905,
+        "correction": 0.012305135098007665,
+        "correction_norm": 0.00438548205039329,
+        "delta": 0.5299529588856442,
+        "gate": 0.4207993098025425
+      },
+      "extra_preference_probe": {
+        "preference_steps": 4,
+        "preference_rejected": 0,
+        "preference_loss": 0.09460790082812309,
+        "preference_kl": 5.234559648670256e-05,
+        "preference_gradient": 0.18519677594304085,
+        "replay_labels": 32,
+        "usable_in_replay": 2,
+        "label_reuses": 380,
+        "pool_cumulative_kl": 0.000815537991002202,
+        "archived_query_panel_kl": 0.0024554135743528605,
+        "greedy_flips": 2,
+        "panel_states": 64,
+        "max_value_drift": 0.01140207052230835,
+        "scope": "One extra update on a disposable copy; not historical causal evidence"
+      },
+      "first_usable_label": {
+        "recorded_epoch": 31,
+        "real_steps": 31150,
+        "actually_completed_epochs": 520
+      },
+      "full_no_scenario_identical_update_prefix": 31,
+      "first_preference_update": 31
+    },
+    {
+      "seed": 3,
+      "batch_single_max_logp_error": 1.6689300537109375e-06,
+      "correction_gradients": {
+        "contender": 0.02892752302330472,
+        "correction": 0.1475377197476508,
+        "correction_norm": 0.019637693054903923,
+        "delta": 0.2383673543604087,
+        "gate": 0.28599433347137776
+      },
+      "extra_preference_probe": {
+        "preference_steps": 4,
+        "preference_rejected": 0,
+        "preference_loss": 0.11589252762496471,
+        "preference_kl": 0.0002818814537022263,
+        "preference_gradient": 0.8319869637489319,
+        "replay_labels": 36,
+        "usable_in_replay": 5,
+        "label_reuses": 1072,
+        "pool_cumulative_kl": 0.003031291766092181,
+        "archived_query_panel_kl": 0.002689786721020937,
+        "greedy_flips": 0,
+        "panel_states": 64,
+        "max_value_drift": 0.0282478928565979,
+        "scope": "One extra update on a disposable copy; not historical causal evidence"
+      },
+      "first_usable_label": {
+        "recorded_epoch": 6,
+        "real_steps": 5920,
+        "actually_completed_epochs": 96
+      },
+      "full_no_scenario_identical_update_prefix": 6,
+      "first_preference_update": 6
+    }
+  ]
+}

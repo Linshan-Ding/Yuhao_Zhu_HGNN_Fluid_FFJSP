@@ -4,10 +4,64 @@
   "legacy_file": "accounting/legacy.json",
   "legacy_sha256": "2069fb00cf861a54bbbcde7cb515862b7a1e826e10ad6349b13f4b205e326221",
   "historical_charged": 0,
-  "committed": 32467,
-  "charged_upper_bound": 32723,
-  "uncommitted_upper_bound": 256,
+  "committed": 240255,
+  "charged_upper_bound": 242303,
+  "uncommitted_upper_bound": 2048,
   "sessions": [
+    {
+      "label": "worker:no_graph_s1",
+      "pid": 10036,
+      "started": 1790405891.3305051,
+      "ended": 1790405906.1938345,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_h1_s1",
+      "pid": 10036,
+      "started": 1790405906.2590282,
+      "ended": 1790405912.9738636,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "formal-shape:ddqn",
+      "pid": 10308,
+      "started": 1790406065.2310226,
+      "ended": 1790406102.2968726,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "formal-shape:ddqn",
+      "pid": 10308,
+      "started": 1790406760.6730893,
+      "ended": 1790406798.7572975,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 10480,
+      "started": 1795775357.8647177,
+      "ended": 1795775392.2520936,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 10480,
+      "started": 1795775348.6941533,
+      "ended": 1795775357.6470237,
+      "closed": true,
+      "charged_upper_bound": 192,
+      "committed": 192
+    },
     {
       "label": "formal-shape:dqn",
       "pid": 10520,
@@ -18,6 +72,357 @@
       "committed": 1024
     },
     {
+      "label": "worker:dqn_s1",
+      "pid": 10584,
+      "started": 1795977238.6362529,
+      "ended": 1795977269.7205706,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "pytest",
+      "pid": 10652,
+      "started": 1795775110.5962992,
+      "ended": 1795775112.4929845,
+      "closed": true,
+      "charged_upper_bound": 778,
+      "committed": 778
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 10948,
+      "started": 1790406564.9863617,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 11688,
+      "started": 1795940164.8906355,
+      "ended": 1795940166.5945861,
+      "closed": true,
+      "charged_upper_bound": 35,
+      "committed": 35
+    },
+    {
+      "label": "worker:sensitivity_h4_s1",
+      "pid": 12248,
+      "started": 1790405906.344004,
+      "ended": 1790405912.9646826,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:dual_attention_s1",
+      "pid": 12248,
+      "started": 1790405890.7221131,
+      "ended": 1790405906.2865703,
+      "closed": true,
+      "charged_upper_bound": 238,
+      "committed": 238
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 13096,
+      "started": 1790405879.1291075,
+      "ended": 1790405896.4691806,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_w03_s1",
+      "pid": 13096,
+      "started": 1790405906.0373569,
+      "ended": 1790405912.9201305,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_scenario_s1",
+      "pid": 13096,
+      "started": 1790405896.5160146,
+      "ended": 1790405905.9715366,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:impact_only_s1",
+      "pid": 13804,
+      "started": 1790405984.5658674,
+      "ended": 1790405986.4770787,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:dual_attention_s1",
+      "pid": 13804,
+      "started": 1790405977.2474837,
+      "ended": 1790405978.9733481,
+      "closed": true,
+      "charged_upper_bound": 238,
+      "committed": 238
+    },
+    {
+      "label": "worker:sensitivity_w03_s1",
+      "pid": 13804,
+      "started": 1790405992.108046,
+      "ended": 1790405993.904383,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:ppo_s1",
+      "pid": 13804,
+      "started": 1790405973.8004427,
+      "ended": 1790405975.365714,
+      "closed": true,
+      "charged_upper_bound": 210,
+      "committed": 210
+    },
+    {
+      "label": "worker:sensitivity_h1_s1",
+      "pid": 13804,
+      "started": 1790405993.9409387,
+      "ended": 1790405995.7159138,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_w003_s1",
+      "pid": 13804,
+      "started": 1790405990.267559,
+      "ended": 1790405992.0706165,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_graph_s1",
+      "pid": 13804,
+      "started": 1790405979.0055926,
+      "ended": 1790405980.6493907,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 13804,
+      "started": 1790405969.2482493,
+      "ended": 1790405970.7823982,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:a2c_s1",
+      "pid": 13804,
+      "started": 1790405972.318433,
+      "ended": 1790405973.7702882,
+      "closed": true,
+      "charged_upper_bound": 193,
+      "committed": 193
+    },
+    {
+      "label": "worker:sensitivity_k1_s1",
+      "pid": 13804,
+      "started": 1790405986.5119607,
+      "ended": 1790405988.4201708,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_k4_s1",
+      "pid": 13804,
+      "started": 1790405988.455959,
+      "ended": 1790405990.2331812,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "smoke:parent",
+      "pid": 13804,
+      "started": 1790405874.5546174,
+      "ended": 1790406217.5934904,
+      "closed": true,
+      "charged_upper_bound": 8011,
+      "committed": 8011
+    },
+    {
+      "label": "worker:hgnn_s1",
+      "pid": 13804,
+      "started": 1790405975.4016287,
+      "ended": 1790405977.214557,
+      "closed": true,
+      "charged_upper_bound": 252,
+      "committed": 252
+    },
+    {
+      "label": "worker:sensitivity_h4_s1",
+      "pid": 13804,
+      "started": 1790405995.7506008,
+      "ended": 1790405997.578359,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 13804,
+      "started": 1790405970.8153574,
+      "ended": 1790405972.2881227,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_demo_s1",
+      "pid": 13804,
+      "started": 1790405982.5567172,
+      "ended": 1790405984.530787,
+      "closed": true,
+      "charged_upper_bound": 247,
+      "committed": 247
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 13804,
+      "started": 1790405967.3937886,
+      "ended": 1790405969.2154515,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_scenario_s1",
+      "pid": 13804,
+      "started": 1790405980.6838737,
+      "ended": 1790405982.522194,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "formal-shape:ddqn",
+      "pid": 14024,
+      "started": 1792729148.9306269,
+      "ended": 1792729184.2313907,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 14424,
+      "started": 1790405844.5309448,
+      "ended": 1790405847.5334704,
+      "closed": true,
+      "charged_upper_bound": 150,
+      "committed": 150
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 14756,
+      "started": 1795978150.7366917,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_CS4-R1.3-K1.5-r1_s1",
+      "pid": 14936,
+      "started": 1792726956.8358424,
+      "ended": 1792726956.9053087,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:ppo_CS4-R1.3-K1.5-r1_s1",
+      "pid": 14936,
+      "started": 1792726956.9764788,
+      "ended": 1792726957.014169,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:ddqn",
+      "pid": 15072,
+      "started": 1792665209.244057,
+      "ended": 1792665245.6631882,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 15204,
+      "started": 1795795174.1626155,
+      "ended": 1795795183.029405,
+      "closed": true,
+      "charged_upper_bound": 150,
+      "committed": 150
+    },
+    {
+      "label": "pytest",
+      "pid": 15568,
+      "started": 1795946889.6028526,
+      "ended": 1795946891.7942257,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 15664,
+      "started": 1795784331.1908467,
+      "ended": 1795784333.2240596,
+      "closed": true,
+      "charged_upper_bound": 116,
+      "committed": 116
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 1628,
+      "started": 1792728729.431234,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 17092,
+      "started": 1795963648.1662192,
+      "ended": 1795963651.7018201,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 1736,
+      "started": 1792727062.6975389,
+      "ended": 1792727066.0668054,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
       "label": "formal-shape:impact_only",
       "pid": 17736,
       "started": 1790486091.0827026,
@@ -25,6 +430,42 @@
       "closed": true,
       "charged_upper_bound": 1252,
       "committed": 1252
+    },
+    {
+      "label": "formal-shape:no_graph",
+      "pid": 17876,
+      "started": 1792665292.3975878,
+      "ended": 1792665305.1134021,
+      "closed": true,
+      "charged_upper_bound": 1256,
+      "committed": 1256
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 18068,
+      "started": 1790405389.463852,
+      "ended": 1790405392.4964266,
+      "closed": true,
+      "charged_upper_bound": 150,
+      "committed": 150
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 18080,
+      "started": 1795971516.217012,
+      "ended": 1795971543.8594484,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 18104,
+      "started": 1795977601.9598923,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 0,
+      "committed": 0
     },
     {
       "label": "worker:full_s1",
@@ -43,6 +484,15 @@
       "closed": true,
       "charged_upper_bound": 1024,
       "committed": 1024
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 19868,
+      "started": 1795977304.7801492,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 0,
+      "committed": 0
     },
     {
       "label": "worker:no_scenario_s1",
@@ -82,12 +532,174 @@
     },
     {
       "label": "worker:full_s1",
+      "pid": 20680,
+      "started": 1792727029.412687,
+      "ended": 1792727029.4419403,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 20680,
+      "started": 1792727017.917736,
+      "ended": 1792727029.2780337,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "pytest",
+      "pid": 20680,
+      "started": 1792727013.741758,
+      "ended": 1792727297.8748696,
+      "closed": true,
+      "charged_upper_bound": 2945,
+      "committed": 2945
+    },
+    {
+      "label": "formal-shape:dual_attention",
+      "pid": 20696,
+      "started": 1792729214.6609209,
+      "ended": 1792729223.5972812,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "formal-shape:hgnn",
+      "pid": 20720,
+      "started": 1792729204.3000271,
+      "ended": 1792729211.8993049,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "formal-shape:no_demo",
+      "pid": 21516,
+      "started": 1790406181.3872306,
+      "ended": 1790406194.0993404,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 21960,
+      "started": 1792664731.3511627,
+      "ended": 1792664738.2938194,
+      "closed": true,
+      "charged_upper_bound": 32,
+      "committed": 32
+    },
+    {
+      "label": "pytest",
+      "pid": 22172,
+      "started": 1795977824.2949069,
+      "ended": 1795977865.625795,
+      "closed": true,
+      "charged_upper_bound": 95,
+      "committed": 95
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 2232,
+      "started": 1795988193.2550647,
+      "ended": 1795988212.0059018,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 2232,
+      "started": 1795988173.018204,
+      "ended": 1795988193.0823805,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "pytest",
+      "pid": 22560,
+      "started": 1795784269.8895345,
+      "ended": 1795784276.2910817,
+      "closed": true,
+      "charged_upper_bound": 96,
+      "committed": 96
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 22604,
+      "started": 1795972216.2987344,
+      "ended": 1795972241.2517443,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 22604,
+      "started": 1795972189.0824518,
+      "ended": 1795972216.082591,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_k1_s1",
+      "pid": 22716,
+      "started": 1790405899.822852,
+      "ended": 1790405910.7810998,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:a2c_s1",
+      "pid": 22716,
+      "started": 1790405882.0521572,
+      "ended": 1790405899.773765,
+      "closed": true,
+      "charged_upper_bound": 193,
+      "committed": 193
+    },
+    {
+      "label": "pytest",
+      "pid": 22916,
+      "started": 1795966395.696101,
+      "ended": 1795966398.2190516,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
       "pid": 22964,
       "started": 1790486208.632389,
       "ended": 1790486210.0886176,
       "closed": true,
       "charged_upper_bound": 32,
       "committed": 32
+    },
+    {
+      "label": "worker:ppo_CS4-R1.3-K1.5-r2_s1",
+      "pid": 23324,
+      "started": 1792728954.8545873,
+      "ended": 1792728960.1846542,
+      "closed": true,
+      "charged_upper_bound": 34,
+      "committed": 34
+    },
+    {
+      "label": "worker:full_CS4-R1.3-K1.5-r1_s1",
+      "pid": 23324,
+      "started": 1792728947.3303645,
+      "ended": 1792728954.7744493,
+      "closed": true,
+      "charged_upper_bound": 74,
+      "committed": 74
     },
     {
       "label": "worker:ddqn_s1",
@@ -135,6 +747,69 @@
       "committed": 238
     },
     {
+      "label": "worker:sensitivity_k4_s1",
+      "pid": 23632,
+      "started": 1790405899.9190562,
+      "ended": 1790405911.6022727,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:ppo_s1",
+      "pid": 23632,
+      "started": 1790405884.7110775,
+      "ended": 1790405899.8709917,
+      "closed": true,
+      "charged_upper_bound": 210,
+      "committed": 210
+    },
+    {
+      "label": "pytest",
+      "pid": 23736,
+      "started": 1795800686.0166502,
+      "ended": 1795800686.4305723,
+      "closed": true,
+      "charged_upper_bound": 18,
+      "committed": 18
+    },
+    {
+      "label": "formal-shape:dual_attention",
+      "pid": 23748,
+      "started": 1790406829.8994873,
+      "ended": 1790406839.5851042,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 25240,
+      "started": 1795988172.9547768,
+      "ended": 1795988195.5432982,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:impact_only_s1",
+      "pid": 25400,
+      "started": 1790406600.6534495,
+      "ended": 1790406603.5169518,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:ppo_s1",
+      "pid": 25400,
+      "started": 1790406595.9670086,
+      "ended": 1790406600.564358,
+      "closed": true,
+      "charged_upper_bound": 210,
+      "committed": 210
+    },
+    {
       "label": "worker:no_graph_s1",
       "pid": 25508,
       "started": 1790485882.8550267,
@@ -163,6 +838,78 @@
     },
     {
       "label": "worker:ddqn_s1",
+      "pid": 25980,
+      "started": 1790406595.949227,
+      "ended": 1790406600.575395,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_k1_s1",
+      "pid": 25980,
+      "started": 1790406600.7090743,
+      "ended": 1790406603.5927892,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "pytest",
+      "pid": 26136,
+      "started": 1795776926.3034234,
+      "ended": 1795776928.1631396,
+      "closed": true,
+      "charged_upper_bound": 786,
+      "committed": 786
+    },
+    {
+      "label": "epoch-protocol:parent",
+      "pid": 26324,
+      "started": 1792727338.7283902,
+      "ended": 1792727345.2543683,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "epoch-protocol:reuse",
+      "pid": 26324,
+      "started": 1792727345.3754566,
+      "ended": 1792727351.0789042,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:a2c",
+      "pid": 26572,
+      "started": 1792729187.8817263,
+      "ended": 1792729192.637585,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 26816,
+      "started": 1795793500.9531257,
+      "ended": 1795793502.2594752,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 27136,
+      "started": 1795977857.0420551,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "worker:ddqn_s1",
       "pid": 27272,
       "started": 1790486213.3849907,
       "ended": 1790486214.3370664,
@@ -180,10 +927,145 @@
       "committed": 182
     },
     {
+      "label": "formal-shape:no_scenario",
+      "pid": 27524,
+      "started": 1790406857.344992,
+      "ended": 1790406870.6476111,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 27628,
+      "started": 1790406493.342335,
+      "ended": 1790406495.6007144,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 27684,
+      "started": 1792664731.5757759,
+      "ended": 1792664738.0288737,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 27844,
+      "started": 1795782703.3219895,
+      "ended": 1795782714.7471366,
+      "closed": true,
+      "charged_upper_bound": 101,
+      "committed": 101
+    },
+    {
+      "label": "pytest",
+      "pid": 2784,
+      "started": 1795775002.6467755,
+      "ended": 1795775004.3822143,
+      "closed": true,
+      "charged_upper_bound": 8,
+      "committed": 8
+    },
+    {
+      "label": "worker:full_CS4-R1.3-K1.5-r1_s1",
+      "pid": 28000,
+      "started": 1792726935.3507783,
+      "ended": 1792726946.7686207,
+      "closed": true,
+      "charged_upper_bound": 77,
+      "committed": 77
+    },
+    {
       "label": "worker:dqn_s1",
       "pid": 28076,
       "started": 1790486208.632474,
       "ended": 1790486209.9008033,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 28148,
+      "started": 1795978061.5057929,
+      "ended": 1795978089.4998257,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 28148,
+      "started": 1795978089.7385793,
+      "ended": 1795978116.2285147,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 28696,
+      "started": 1796015065.2197165,
+      "ended": 1796015084.9908857,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 28696,
+      "started": 1796015039.0008342,
+      "ended": 1796015065.0444298,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "pytest",
+      "pid": 28836,
+      "started": 1795798975.4094179,
+      "ended": 1795798976.9613311,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 29168,
+      "started": 1795924725.7853434,
+      "ended": 1795924726.0704908,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:ppo",
+      "pid": 292,
+      "started": 1790406811.009628,
+      "ended": 1790406816.3536806,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 29508,
+      "started": 1795795321.1508152,
+      "ended": 1795795324.8625407,
+      "closed": true,
+      "charged_upper_bound": 362,
+      "committed": 362
+    },
+    {
+      "label": "pytest",
+      "pid": 29724,
+      "started": 1795846883.6658401,
+      "ended": 1795846890.4796433,
       "closed": true,
       "charged_upper_bound": 0,
       "committed": 0
@@ -207,6 +1089,69 @@
       "committed": 182
     },
     {
+      "label": "worker:ddqn_s1",
+      "pid": 30236,
+      "started": 1790405392.39069,
+      "ended": 1790405393.5886247,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 30236,
+      "started": 1790405389.5993745,
+      "ended": 1790405392.3469293,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 30896,
+      "started": 1792727043.4240549,
+      "ended": 1792727057.5524561,
+      "closed": true,
+      "charged_upper_bound": 128,
+      "committed": 128
+    },
+    {
+      "label": "pytest",
+      "pid": 30924,
+      "started": 1795782745.0424645,
+      "ended": 1795782746.6304846,
+      "closed": true,
+      "charged_upper_bound": 7,
+      "committed": 7
+    },
+    {
+      "label": "pytest",
+      "pid": 31060,
+      "started": 1795792550.0335245,
+      "ended": 1795792556.6547348,
+      "closed": true,
+      "charged_upper_bound": 273,
+      "committed": 273
+    },
+    {
+      "label": "pytest",
+      "pid": 31268,
+      "started": 1795944771.8718262,
+      "ended": 1795944773.2781396,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 31276,
+      "started": 1792726825.400662,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
       "label": "formal-shape:a2c",
       "pid": 3148,
       "started": 1790486027.0923371,
@@ -217,12 +1162,651 @@
     },
     {
       "label": "worker:full_s1",
+      "pid": 31564,
+      "started": 1795988153.1548529,
+      "ended": 1795988153.1829019,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 31564,
+      "started": 1795988068.9163432,
+      "ended": 1795988607.4728665,
+      "closed": true,
+      "charged_upper_bound": 8107,
+      "committed": 8107
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 31564,
+      "started": 1795988134.1000164,
+      "ended": 1795988152.9424913,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "pytest",
+      "pid": 31608,
+      "started": 1795971305.3392138,
+      "ended": 1795971308.7948704,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:a2c_s1",
+      "pid": 31688,
+      "started": 1790406595.9608326,
+      "ended": 1790406600.4313428,
+      "closed": true,
+      "charged_upper_bound": 193,
+      "committed": 193
+    },
+    {
+      "label": "worker:sensitivity_h4_s1",
+      "pid": 31688,
+      "started": 1790406603.4967196,
+      "ended": 1790406605.498323,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_scenario_s1",
+      "pid": 31688,
+      "started": 1790406600.5623271,
+      "ended": 1790406603.3897119,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 31732,
+      "started": 1792726805.516107,
+      "ended": 1792726809.0452511,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "pytest",
+      "pid": 31756,
+      "started": 1795961300.510141,
+      "ended": 1795961309.1292424,
+      "closed": true,
+      "charged_upper_bound": 604,
+      "committed": 604
+    },
+    {
+      "label": "pytest",
+      "pid": 31996,
+      "started": 1795977438.9323812,
+      "ended": 1795977528.7674465,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 32020,
+      "started": 1795971543.8016284,
+      "ended": 1795971565.670654,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 32020,
+      "started": 1795971515.9878056,
+      "ended": 1795971543.6005285,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 32104,
+      "started": 1790406550.2830987,
+      "ended": 1790406552.9528556,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 32456,
+      "started": 1795806157.1644452,
+      "ended": 1795806162.2262113,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:no_graph",
+      "pid": 32568,
+      "started": 1790406148.7042122,
+      "ended": 1790406160.7835114,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 32644,
+      "started": 1795972189.109916,
+      "ended": 1795972219.2668073,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 32740,
+      "started": 1795978008.1399598,
+      "ended": 1795978033.9569275,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 32740,
+      "started": 1795978034.2589161,
+      "ended": 1795978034.2951427,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 32740,
+      "started": 1795977921.0332148,
+      "ended": 1795978687.6960459,
+      "closed": true,
+      "charged_upper_bound": 8107,
+      "committed": 8107
+    },
+    {
+      "label": "engineering",
+      "pid": 32864,
+      "started": 1790405119.1202934,
+      "ended": 1790405123.7564695,
+      "closed": true,
+      "charged_upper_bound": 52,
+      "committed": 52
+    },
+    {
+      "label": "pytest",
+      "pid": 32928,
+      "started": 1795920475.9544432,
+      "ended": 1795920478.4350953,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "epoch-protocol:parent",
+      "pid": 33164,
+      "started": 1792726931.738136,
+      "ended": 1792726953.1774366,
+      "closed": true,
+      "charged_upper_bound": 123,
+      "committed": 123
+    },
+    {
+      "label": "epoch-protocol:reuse",
+      "pid": 33164,
+      "started": 1792726953.296868,
+      "ended": 1792726959.0564249,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 3328,
+      "started": 1795792275.4417613,
+      "ended": 1795792280.7500167,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:dqn",
+      "pid": 33324,
+      "started": 1790406718.386552,
+      "ended": 1790406756.197888,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 33488,
+      "started": 1795971580.1595514,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:impact_only",
+      "pid": 33696,
+      "started": 1792729269.5305321,
+      "ended": 1792729282.4147766,
+      "closed": true,
+      "charged_upper_bound": 1256,
+      "committed": 1256
+    },
+    {
+      "label": "pytest",
+      "pid": 33756,
+      "started": 1795977590.6903417,
+      "ended": 1795977626.8369427,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
       "pid": 33772,
       "started": 1790486211.568107,
       "ended": 1790486213.4345791,
       "closed": true,
       "charged_upper_bound": 150,
       "committed": 150
+    },
+    {
+      "label": "pytest",
+      "pid": 34120,
+      "started": 1795972183.7191021,
+      "ended": 1795972242.4008238,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 34176,
+      "started": 1792727065.3295474,
+      "ended": 1792727074.337273,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 34176,
+      "started": 1792727062.4036853,
+      "ended": 1792727065.23654,
+      "closed": true,
+      "charged_upper_bound": 96,
+      "committed": 96
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 34192,
+      "started": 1792728704.8434772,
+      "ended": 1792728710.824963,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 34200,
+      "started": 1790405381.0096014,
+      "ended": 1790405384.8196664,
+      "closed": true,
+      "charged_upper_bound": 32,
+      "committed": 32
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 34236,
+      "started": 1790406595.9358363,
+      "ended": 1790406600.5434706,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_demo_s1",
+      "pid": 34236,
+      "started": 1790406600.616074,
+      "ended": 1790406603.6268857,
+      "closed": true,
+      "charged_upper_bound": 247,
+      "committed": 247
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 34244,
+      "started": 1792727081.8313208,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 34384,
+      "started": 1795792437.704261,
+      "ended": 1795792440.25351,
+      "closed": true,
+      "charged_upper_bound": 273,
+      "committed": 273
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 34472,
+      "started": 1795988233.8195763,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 34612,
+      "started": 1795971456.482231,
+      "ended": 1795971487.7628422,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 34612,
+      "started": 1795971488.0982418,
+      "ended": 1795971488.1431272,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 34612,
+      "started": 1795971358.3725576,
+      "ended": 1795972123.9666982,
+      "closed": true,
+      "charged_upper_bound": 8107,
+      "committed": 8107
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 34744,
+      "started": 1790406547.1182876,
+      "ended": 1790406547.1404734,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 34744,
+      "started": 1790406543.487648,
+      "ended": 1790406547.04845,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "pytest",
+      "pid": 34744,
+      "started": 1790406540.9633636,
+      "ended": 1790406590.7444363,
+      "closed": true,
+      "charged_upper_bound": 2088,
+      "committed": 2088
+    },
+    {
+      "label": "formal-shape:impact_only",
+      "pid": 34808,
+      "started": 1790406197.4694695,
+      "ended": 1790406212.634037,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "formal-shape:hgnn",
+      "pid": 3488,
+      "started": 1790406124.0110927,
+      "ended": 1790406131.9770298,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 34892,
+      "started": 1795991864.449714,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:dqn",
+      "pid": 34964,
+      "started": 1790406021.8620782,
+      "ended": 1790406060.2261977,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 34988,
+      "started": 1790405880.4446812,
+      "ended": 1790405896.5802343,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_demo_s1",
+      "pid": 34988,
+      "started": 1790405896.6251528,
+      "ended": 1790405906.785757,
+      "closed": true,
+      "charged_upper_bound": 247,
+      "committed": 247
+    },
+    {
+      "label": "pytest",
+      "pid": 35096,
+      "started": 1790405368.7167315,
+      "ended": 1790405410.2444293,
+      "closed": true,
+      "charged_upper_bound": 1954,
+      "committed": 1954
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 35096,
+      "started": 1790405377.1682017,
+      "ended": 1790405377.190412,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 35096,
+      "started": 1790405372.1248734,
+      "ended": 1790405377.109247,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "formal-shape:full",
+      "pid": 35288,
+      "started": 1790406698.2762845,
+      "ended": 1790406715.528646,
+      "closed": true,
+      "charged_upper_bound": 1252,
+      "committed": 1252
+    },
+    {
+      "label": "worker:sensitivity_w03_s1",
+      "pid": 35376,
+      "started": 1790406600.9532678,
+      "ended": 1790406603.8223324,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:dual_attention_s1",
+      "pid": 35376,
+      "started": 1790406595.9763577,
+      "ended": 1790406600.8617072,
+      "closed": true,
+      "charged_upper_bound": 238,
+      "committed": 238
+    },
+    {
+      "label": "formal-shape:dqn",
+      "pid": 35560,
+      "started": 1792729109.2027864,
+      "ended": 1792729146.1715193,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 35872,
+      "started": 1795973065.7977128,
+      "ended": 1795973069.1224554,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 35880,
+      "started": 1795969453.0217674,
+      "ended": 1795969455.7568407,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 35952,
+      "started": 1795804962.413955,
+      "ended": 1795804962.8695412,
+      "closed": true,
+      "charged_upper_bound": 18,
+      "committed": 18
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 36088,
+      "started": 1790405853.2907524,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:no_scenario",
+      "pid": 36160,
+      "started": 1792665309.1688776,
+      "ended": 1792665319.924196,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 36224,
+      "started": 1795939909.3452406,
+      "ended": 1795939909.7323182,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:no_scenario",
+      "pid": 36260,
+      "started": 1790406164.087381,
+      "ended": 1790406177.231897,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:impact_only_s1",
+      "pid": 36408,
+      "started": 1790405896.842909,
+      "ended": 1790405907.2886412,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 36408,
+      "started": 1790405877.9848742,
+      "ended": 1790405896.7969458,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:ppo_CS4-R1.3-K1.5-r1_s1",
+      "pid": 36480,
+      "started": 1792728947.4994063,
+      "ended": 1792728954.4927022,
+      "closed": true,
+      "charged_upper_bound": 42,
+      "committed": 42
+    },
+    {
+      "label": "worker:full_CS4-R1.3-K1.5-r2_s1",
+      "pid": 36480,
+      "started": 1792728954.5877275,
+      "ended": 1792728960.2723002,
+      "closed": true,
+      "charged_upper_bound": 66,
+      "committed": 66
+    },
+    {
+      "label": "formal-shape:hgnn",
+      "pid": 36572,
+      "started": 1790406818.5801694,
+      "ended": 1790406826.7778332,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "formal-shape:impact_only",
+      "pid": 36572,
+      "started": 1790406889.6460578,
+      "ended": 1790406905.2906692,
+      "closed": true,
+      "charged_upper_bound": 1252,
+      "committed": 1252
+    },
+    {
+      "label": "formal-shape:a2c",
+      "pid": 36600,
+      "started": 1790406107.882063,
+      "ended": 1790406112.3646138,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
     },
     {
       "label": "worker:full_s1",
@@ -250,6 +1834,213 @@
       "closed": true,
       "charged_upper_bound": 182,
       "committed": 182
+    },
+    {
+      "label": "pytest",
+      "pid": 36720,
+      "started": 1795976921.1795325,
+      "ended": 1795976924.8030016,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 36768,
+      "started": 1795924673.9858508,
+      "ended": 1795924674.1983128,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:no_demo_s1",
+      "pid": 36968,
+      "started": 1790406677.4113007,
+      "ended": 1790406679.732251,
+      "closed": true,
+      "charged_upper_bound": 247,
+      "committed": 247
+    },
+    {
+      "label": "worker:sensitivity_w03_s1",
+      "pid": 36968,
+      "started": 1790406688.5614517,
+      "ended": 1790406690.7265346,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "smoke:parent",
+      "pid": 36968,
+      "started": 1790406593.8007705,
+      "ended": 1790406910.054194,
+      "closed": true,
+      "charged_upper_bound": 8011,
+      "committed": 8011
+    },
+    {
+      "label": "worker:dual_attention_s1",
+      "pid": 36968,
+      "started": 1790406670.9817069,
+      "ended": 1790406673.0314102,
+      "closed": true,
+      "charged_upper_bound": 238,
+      "committed": 238
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 36968,
+      "started": 1790406661.1151617,
+      "ended": 1790406663.126096,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_scenario_s1",
+      "pid": 36968,
+      "started": 1790406675.2464936,
+      "ended": 1790406677.371053,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 36968,
+      "started": 1790406663.1651592,
+      "ended": 1790406665.0412006,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_k1_s1",
+      "pid": 36968,
+      "started": 1790406681.9775815,
+      "ended": 1790406684.1196826,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_h4_s1",
+      "pid": 36968,
+      "started": 1790406692.9870148,
+      "ended": 1790406695.1041505,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_k4_s1",
+      "pid": 36968,
+      "started": 1790406684.16277,
+      "ended": 1790406686.331935,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_w003_s1",
+      "pid": 36968,
+      "started": 1790406686.3748868,
+      "ended": 1790406688.5207012,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 36968,
+      "started": 1790406658.8551345,
+      "ended": 1790406661.071254,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:impact_only_s1",
+      "pid": 36968,
+      "started": 1790406679.7763073,
+      "ended": 1790406681.9349835,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:a2c_s1",
+      "pid": 36968,
+      "started": 1790406665.0814998,
+      "ended": 1790406666.912234,
+      "closed": true,
+      "charged_upper_bound": 193,
+      "committed": 193
+    },
+    {
+      "label": "worker:sensitivity_h1_s1",
+      "pid": 36968,
+      "started": 1790406690.7705576,
+      "ended": 1790406692.9442763,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_graph_s1",
+      "pid": 36968,
+      "started": 1790406673.074304,
+      "ended": 1790406675.2057953,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:ppo_s1",
+      "pid": 36968,
+      "started": 1790406666.953173,
+      "ended": 1790406668.7969484,
+      "closed": true,
+      "charged_upper_bound": 210,
+      "committed": 210
+    },
+    {
+      "label": "worker:hgnn_s1",
+      "pid": 36968,
+      "started": 1790406668.8363857,
+      "ended": 1790406670.940732,
+      "closed": true,
+      "charged_upper_bound": 252,
+      "committed": 252
+    },
+    {
+      "label": "pytest",
+      "pid": 36984,
+      "started": 1795943027.443129,
+      "ended": 1795943028.7167535,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:dual_attention",
+      "pid": 37032,
+      "started": 1792665279.885884,
+      "ended": 1792665289.166611,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 37072,
+      "started": 1795947992.6681068,
+      "ended": 1795947995.0806766,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
     },
     {
       "label": "worker:sensitivity_w03_s1",
@@ -414,6 +2205,312 @@
       "committed": 182
     },
     {
+      "label": "pytest",
+      "pid": 37188,
+      "started": 1790406249.7233827,
+      "ended": 1790406254.7298422,
+      "closed": true,
+      "charged_upper_bound": 52,
+      "committed": 52
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 37216,
+      "started": 1790406595.9203925,
+      "ended": 1790406600.9155967,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:sensitivity_h1_s1",
+      "pid": 37216,
+      "started": 1790406601.0111458,
+      "ended": 1790406603.80913,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 37264,
+      "started": 1795972353.2263842,
+      "ended": 1795972379.5217142,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 37264,
+      "started": 1795972379.8000278,
+      "ended": 1795972379.8407323,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 37264,
+      "started": 1795972265.8170354,
+      "ended": 1795972993.923827,
+      "closed": true,
+      "charged_upper_bound": 8107,
+      "committed": 8107
+    },
+    {
+      "label": "pytest",
+      "pid": 37324,
+      "started": 1792726595.7420013,
+      "ended": 1792726608.1996474,
+      "closed": true,
+      "charged_upper_bound": 85,
+      "committed": 85
+    },
+    {
+      "label": "formal-shape:full",
+      "pid": 37368,
+      "started": 1790405555.4683094,
+      "ended": 1790405572.9300525,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 37388,
+      "started": 1790405835.8126771,
+      "ended": 1790405839.9211564,
+      "closed": true,
+      "charged_upper_bound": 32,
+      "committed": 32
+    },
+    {
+      "label": "pytest",
+      "pid": 37416,
+      "started": 1790406393.9742138,
+      "ended": 1790406418.897312,
+      "closed": true,
+      "charged_upper_bound": 1274,
+      "committed": 1274
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 37520,
+      "started": 1790405381.0102613,
+      "ended": 1790405384.5944915,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 37532,
+      "started": 1790406555.735727,
+      "ended": 1790406558.8222332,
+      "closed": true,
+      "charged_upper_bound": 150,
+      "committed": 150
+    },
+    {
+      "label": "worker:sensitivity_w003_s1",
+      "pid": 37580,
+      "started": 1790405901.973276,
+      "ended": 1790405911.6042626,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:hgnn_s1",
+      "pid": 37580,
+      "started": 1790405887.670121,
+      "ended": 1790405901.927349,
+      "closed": true,
+      "charged_upper_bound": 252,
+      "committed": 252
+    },
+    {
+      "label": "worker:sensitivity_k4_s1",
+      "pid": 37584,
+      "started": 1790406600.7724962,
+      "ended": 1790406603.6370237,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:no_graph_s1",
+      "pid": 37584,
+      "started": 1790406595.986555,
+      "ended": 1790406600.7049525,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 37608,
+      "started": 1790405844.6523147,
+      "ended": 1790405847.3719115,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 37608,
+      "started": 1790405847.4132519,
+      "ended": 1790405848.6088183,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "formal-shape:full",
+      "pid": 37632,
+      "started": 1792729092.4877892,
+      "ended": 1792729105.4921956,
+      "closed": true,
+      "charged_upper_bound": 1256,
+      "committed": 1256
+    },
+    {
+      "label": "pytest",
+      "pid": 37640,
+      "started": 1795977086.410516,
+      "ended": 1795977877.5353746,
+      "closed": true,
+      "charged_upper_bound": 8012,
+      "committed": 8012
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 37640,
+      "started": 1795977183.7875025,
+      "ended": 1795977210.0843358,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 37640,
+      "started": 1795977210.355221,
+      "ended": 1795977210.390752,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 37736,
+      "started": 1790406555.737013,
+      "ended": 1790406558.6703424,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 37736,
+      "started": 1790406558.7173789,
+      "ended": 1790406560.265149,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "formal-shape:ppo",
+      "pid": 37740,
+      "started": 1790406115.6214428,
+      "ended": 1790406120.7445724,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "formal-shape:dual_attention",
+      "pid": 37764,
+      "started": 1790406135.244305,
+      "ended": 1790406144.8280153,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:ppo_CS4-R1.3-K1.5-r1_s1",
+      "pid": 37856,
+      "started": 1792726935.4792018,
+      "ended": 1792726946.7590022,
+      "closed": true,
+      "charged_upper_bound": 45,
+      "committed": 45
+    },
+    {
+      "label": "worker:hgnn_s1",
+      "pid": 3788,
+      "started": 1790406595.9668667,
+      "ended": 1790406600.8308504,
+      "closed": true,
+      "charged_upper_bound": 252,
+      "committed": 252
+    },
+    {
+      "label": "worker:sensitivity_w003_s1",
+      "pid": 3788,
+      "started": 1790406600.9042478,
+      "ended": 1790406603.7558804,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "pytest",
+      "pid": 38092,
+      "started": 1795919961.1072502,
+      "ended": 1795919963.9246018,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 38096,
+      "started": 1795972436.8507764,
+      "ended": 1795972462.4784496,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 38096,
+      "started": 1795972407.9966564,
+      "ended": 1795972436.6314952,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "pytest",
+      "pid": 38200,
+      "started": 1795927746.73517,
+      "ended": 1795927747.034994,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:no_graph",
+      "pid": 38236,
+      "started": 1790406842.5122392,
+      "ended": 1790406855.1453722,
+      "closed": true,
+      "charged_upper_bound": 1252,
+      "committed": 1252
+    },
+    {
       "label": "worker:sensitivity_w003_s1",
       "pid": 38304,
       "started": 1790485885.4000778,
@@ -432,12 +2529,66 @@
       "committed": 252
     },
     {
+      "label": "worker:full_s1",
+      "pid": 38304,
+      "started": 1792728704.6814783,
+      "ended": 1792728711.046721,
+      "closed": true,
+      "charged_upper_bound": 32,
+      "committed": 32
+    },
+    {
+      "label": "formal-shape:dqn",
+      "pid": 38464,
+      "started": 1792665168.1462948,
+      "ended": 1792665205.961878,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "formal-shape:no_demo",
+      "pid": 38520,
+      "started": 1790406873.5440762,
+      "ended": 1790406886.6950812,
+      "closed": true,
+      "charged_upper_bound": 1252,
+      "committed": 1252
+    },
+    {
       "label": "fault-injection:terminated-child",
       "pid": 38532,
       "started": 1790486217.2469852,
       "ended": null,
       "closed": false,
       "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:a2c",
+      "pid": 38592,
+      "started": 1790406803.4141793,
+      "ended": 1790406808.0088081,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 38656,
+      "started": 1795775348.7640412,
+      "ended": 1795775357.676492,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "pytest",
+      "pid": 38896,
+      "started": 1795972133.8444498,
+      "ended": 1795972137.2069166,
+      "closed": true,
+      "charged_upper_bound": 0,
       "committed": 0
     },
     {
@@ -450,6 +2601,60 @@
       "committed": 0
     },
     {
+      "label": "pytest",
+      "pid": 39304,
+      "started": 1795972936.251114,
+      "ended": 1795972939.2868748,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 39680,
+      "started": 1792728715.8454018,
+      "ended": 1792728718.9202101,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "pytest",
+      "pid": 3968,
+      "started": 1795927771.0432765,
+      "ended": 1795927771.4411507,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:a2c",
+      "pid": 4028,
+      "started": 1792665249.8023403,
+      "ended": 1792665254.883171,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 40500,
+      "started": 1796014790.8419387,
+      "ended": 1796014833.240966,
+      "closed": true,
+      "charged_upper_bound": 231,
+      "committed": 231
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 40500,
+      "started": 1792726789.695639,
+      "ended": 1792726801.0689569,
+      "closed": true,
+      "charged_upper_bound": 64,
+      "committed": 64
+    },
+    {
       "label": "formal-shape:no_demo",
       "pid": 40632,
       "started": 1790486078.7838533,
@@ -457,6 +2662,96 @@
       "closed": true,
       "charged_upper_bound": 1252,
       "committed": 1252
+    },
+    {
+      "label": "pytest",
+      "pid": 40824,
+      "started": 1795971743.6185803,
+      "ended": 1795971830.8722405,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 40840,
+      "started": 1795991779.6936905,
+      "ended": 1795991779.7222347,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 40840,
+      "started": 1795991691.766381,
+      "ended": 1795992249.1664038,
+      "closed": true,
+      "charged_upper_bound": 8107,
+      "committed": 8107
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 40840,
+      "started": 1795991759.8950725,
+      "ended": 1795991779.5061755,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "formal-shape:no_demo",
+      "pid": 41020,
+      "started": 1792665323.146524,
+      "ended": 1792665333.900601,
+      "closed": true,
+      "charged_upper_bound": 1256,
+      "committed": 1256
+    },
+    {
+      "label": "formal-shape:full",
+      "pid": 41044,
+      "started": 1792665150.4643636,
+      "ended": 1792665164.0461679,
+      "closed": true,
+      "charged_upper_bound": 1256,
+      "committed": 1256
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 41088,
+      "started": 1795972408.108664,
+      "ended": 1795972440.0997968,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 41288,
+      "started": 1792664716.5184612,
+      "ended": 1792664723.3936982,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "pytest",
+      "pid": 41288,
+      "started": 1792664711.8962562,
+      "ended": 1792664839.6784804,
+      "closed": true,
+      "charged_upper_bound": 2280,
+      "committed": 2280
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 41288,
+      "started": 1792664723.4973695,
+      "ended": 1792664723.5205827,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
     },
     {
       "label": "formal-shape:no_graph",
@@ -468,10 +2763,46 @@
       "committed": 1252
     },
     {
+      "label": "fault-injection:terminated-child",
+      "pid": 41816,
+      "started": 1792664760.6512492,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
       "label": "worker:dqn_s1",
       "pid": 42008,
       "started": 1790485860.69467,
       "ended": 1790485861.732586,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 42316,
+      "started": 1796014990.137598,
+      "ended": 1796015015.0396628,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "pytest",
+      "pid": 42316,
+      "started": 1796014981.6921928,
+      "ended": 1796015613.767634,
+      "closed": true,
+      "charged_upper_bound": 6126,
+      "committed": 6126
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 42316,
+      "started": 1796015015.266185,
+      "ended": 1796015015.302074,
       "closed": true,
       "charged_upper_bound": 0,
       "committed": 0
@@ -505,12 +2836,201 @@
     },
     {
       "label": "worker:full_s1",
+      "pid": 42804,
+      "started": 1796015038.995736,
+      "ended": 1796015067.7018929,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 43032,
+      "started": 1792726789.8903227,
+      "ended": 1792726800.8202088,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 43412,
+      "started": 1796015115.595872,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "worker:a2c_s1",
+      "pid": 43480,
+      "started": 1792728855.1004035,
+      "ended": 1792728860.6325607,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:no_scenario_s1",
+      "pid": 43480,
+      "started": 1792728873.2806723,
+      "ended": 1792728879.6314163,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:ppo_s1",
+      "pid": 43480,
+      "started": 1792728860.7164128,
+      "ended": 1792728866.6687257,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:sensitivity_w003_s1",
+      "pid": 43480,
+      "started": 1792728892.7297666,
+      "ended": 1792728899.2014687,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_t03_s1",
+      "pid": 43480,
+      "started": 1792728886.2958858,
+      "ended": 1792728892.5790808,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:dual_attention_s1",
+      "pid": 43480,
+      "started": 1792728866.7582643,
+      "ended": 1792728873.1923392,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 43480,
+      "started": 1792728846.995578,
+      "ended": 1792728855.0053859,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:impact_only_s1",
+      "pid": 43480,
+      "started": 1792728879.7155526,
+      "ended": 1792728886.1515174,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "formal-shape:ppo",
+      "pid": 43580,
+      "started": 1792729195.4017756,
+      "ended": 1792729200.6877944,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 43744,
+      "started": 1795972476.6073344,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 43928,
+      "started": 1795991800.34631,
+      "ended": 1795991822.3328607,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 43928,
+      "started": 1795991822.4885416,
+      "ended": 1795991841.1708987,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "pytest",
+      "pid": 44240,
+      "started": 1795776453.2749202,
+      "ended": 1795776490.560498,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 44252,
+      "started": 1792726805.390767,
+      "ended": 1792726808.560609,
+      "closed": true,
+      "charged_upper_bound": 160,
+      "committed": 160
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 44252,
+      "started": 1792726808.6571274,
+      "ended": 1792726817.8731623,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 44640,
+      "started": 1795775295.3822224,
+      "ended": 1795775341.4967248,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
       "pid": 44712,
       "started": 1790485860.694101,
       "ended": 1790485861.9194503,
       "closed": true,
       "charged_upper_bound": 32,
       "committed": 32
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 44904,
+      "started": 1795775295.3671978,
+      "ended": 1795775342.227662,
+      "closed": true,
+      "charged_upper_bound": 32,
+      "committed": 32
+    },
+    {
+      "label": "pytest",
+      "pid": 45212,
+      "started": 1795788290.9671197,
+      "ended": 1795788297.4456267,
+      "closed": true,
+      "charged_upper_bound": 60,
+      "committed": 60
     },
     {
       "label": "formal-shape:ppo",
@@ -531,6 +3051,24 @@
       "committed": 1024
     },
     {
+      "label": "pytest",
+      "pid": 46112,
+      "started": 1795786331.4961023,
+      "ended": 1795786333.3141646,
+      "closed": true,
+      "charged_upper_bound": 123,
+      "committed": 123
+    },
+    {
+      "label": "formal-shape:impact_only",
+      "pid": 46860,
+      "started": 1792665337.992917,
+      "ended": 1792665351.2959437,
+      "closed": true,
+      "charged_upper_bound": 1256,
+      "committed": 1256
+    },
+    {
       "label": "formal-shape:hgnn",
       "pid": 46972,
       "started": 1790486037.0716386,
@@ -538,6 +3076,1104 @@
       "closed": true,
       "charged_upper_bound": 1024,
       "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 47180,
+      "started": 1795781894.3664198,
+      "ended": 1795781895.6725714,
+      "closed": true,
+      "charged_upper_bound": 7,
+      "committed": 7
+    },
+    {
+      "label": "formal-shape:no_graph",
+      "pid": 47248,
+      "started": 1792729227.2635527,
+      "ended": 1792729239.582573,
+      "closed": true,
+      "charged_upper_bound": 1256,
+      "committed": 1256
+    },
+    {
+      "label": "pytest",
+      "pid": 47344,
+      "started": 1795788194.808771,
+      "ended": 1795788196.7105284,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 47392,
+      "started": 1792664746.9140246,
+      "ended": 1792664752.7534556,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 47392,
+      "started": 1792664743.2138329,
+      "ended": 1792664746.825974,
+      "closed": true,
+      "charged_upper_bound": 192,
+      "committed": 192
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 47420,
+      "started": 1792664743.5690198,
+      "ended": 1792664747.2306492,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "pytest",
+      "pid": 47548,
+      "started": 1795783521.8936837,
+      "ended": 1795783529.591513,
+      "closed": true,
+      "charged_upper_bound": 7,
+      "committed": 7
+    },
+    {
+      "label": "pytest",
+      "pid": 47600,
+      "started": 1795792506.4752116,
+      "ended": 1795792513.6261613,
+      "closed": true,
+      "charged_upper_bound": 273,
+      "committed": 273
+    },
+    {
+      "label": "pytest",
+      "pid": 47608,
+      "started": 1795845866.8328898,
+      "ended": 1795845879.3274386,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 47840,
+      "started": 1795792295.9616292,
+      "ended": 1795792298.3298209,
+      "closed": true,
+      "charged_upper_bound": 273,
+      "committed": 273
+    },
+    {
+      "label": "formal-shape:ppo",
+      "pid": 47840,
+      "started": 1792665259.0019732,
+      "ended": 1792665264.6069252,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 48592,
+      "started": 1792727043.6463814,
+      "ended": 1792727057.3324697,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 48600,
+      "started": 1792726777.9193954,
+      "ended": 1792726777.9466941,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 48600,
+      "started": 1792726761.678889,
+      "ended": 1792726920.4553814,
+      "closed": true,
+      "charged_upper_bound": 928,
+      "committed": 928
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 48600,
+      "started": 1792726766.0998147,
+      "ended": 1792726777.8028247,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:full_CS4-R1.3-K1.5-r1_s1",
+      "pid": 48720,
+      "started": 1792727348.839733,
+      "ended": 1792727348.9054596,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:ppo_CS4-R1.3-K1.5-r1_s1",
+      "pid": 48720,
+      "started": 1792727348.9742987,
+      "ended": 1792727349.0106878,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:ppo_CS4-R1.3-K1.5-r1_s1",
+      "pid": 48728,
+      "started": 1792727342.370796,
+      "ended": 1792727342.4197526,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 49064,
+      "started": 1795795894.4623122,
+      "ended": 1795795905.7592597,
+      "closed": true,
+      "charged_upper_bound": 239,
+      "committed": 239
+    },
+    {
+      "label": "formal-shape:hgnn",
+      "pid": 49512,
+      "started": 1792665267.8455129,
+      "ended": 1792665275.8016984,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:sensitivity_w003_s1",
+      "pid": 49708,
+      "started": 1792664924.87345,
+      "ended": 1792664930.3789046,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:ppo_s1",
+      "pid": 49708,
+      "started": 1792665059.0213697,
+      "ended": 1792665065.4006844,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 49708,
+      "started": 1792665040.2455685,
+      "ended": 1792665046.2975276,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:sensitivity_w03_s1",
+      "pid": 49708,
+      "started": 1792665139.409152,
+      "ended": 1792665145.897523,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 49708,
+      "started": 1792664848.435141,
+      "ended": 1792664853.554728,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:no_graph_s1",
+      "pid": 49708,
+      "started": 1792665078.4932945,
+      "ended": 1792665085.5215855,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:hgnn_s1",
+      "pid": 49708,
+      "started": 1792665065.4633508,
+      "ended": 1792665071.8371835,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:full_CS4-R1.3-K1.5-r1_s1",
+      "pid": 49708,
+      "started": 1792664977.6222672,
+      "ended": 1792664983.095683,
+      "closed": true,
+      "charged_upper_bound": 164,
+      "committed": 164
+    },
+    {
+      "label": "worker:full_CS4-R1.3-K1.5-r2_s1",
+      "pid": 49708,
+      "started": 1792664988.9601946,
+      "ended": 1792664994.6349018,
+      "closed": true,
+      "charged_upper_bound": 155,
+      "committed": 155
+    },
+    {
+      "label": "worker:a2c_s1",
+      "pid": 49708,
+      "started": 1792664858.9275842,
+      "ended": 1792664864.2336333,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:ppo_CS4-R1.3-K1.5-r1_s1",
+      "pid": 49708,
+      "started": 1792664983.1657398,
+      "ended": 1792664988.8966405,
+      "closed": true,
+      "charged_upper_bound": 170,
+      "committed": 170
+    },
+    {
+      "label": "worker:impact_only_s1",
+      "pid": 49708,
+      "started": 1792664897.218839,
+      "ended": 1792664902.7044702,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_kmax16_s1",
+      "pid": 49708,
+      "started": 1792665113.3618214,
+      "ended": 1792665119.8221529,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_t07_s1",
+      "pid": 49708,
+      "started": 1792664919.3281877,
+      "ended": 1792664924.7964854,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_t03_s1",
+      "pid": 49708,
+      "started": 1792664913.7919848,
+      "ended": 1792664919.2495096,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:no_scenario_s1",
+      "pid": 49708,
+      "started": 1792664886.2355666,
+      "ended": 1792664891.5943792,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_kmax16_s1",
+      "pid": 49708,
+      "started": 1792664908.2810664,
+      "ended": 1792664913.7144747,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:no_graph_s1",
+      "pid": 49708,
+      "started": 1792664880.7593715,
+      "ended": 1792664886.1627817,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_t07_s1",
+      "pid": 49708,
+      "started": 1792665126.4329307,
+      "ended": 1792665132.9502156,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_w003_s1",
+      "pid": 49708,
+      "started": 1792665133.0240474,
+      "ended": 1792665139.331083,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:ppo_CS4-R1.3-K1.5-r2_s1",
+      "pid": 49708,
+      "started": 1792664994.697272,
+      "ended": 1792665000.4314666,
+      "closed": true,
+      "charged_upper_bound": 157,
+      "committed": 157
+    },
+    {
+      "label": "worker:sensitivity_kmax4_s1",
+      "pid": 49708,
+      "started": 1792664902.7816873,
+      "ended": 1792664908.204105,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:dual_attention_s1",
+      "pid": 49708,
+      "started": 1792664875.1846335,
+      "ended": 1792664880.6804173,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:hgnn_s1",
+      "pid": 49708,
+      "started": 1792664869.6591697,
+      "ended": 1792664875.1086066,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:impact_only_s1",
+      "pid": 49708,
+      "started": 1792665100.1656127,
+      "ended": 1792665106.7370331,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:dual_attention_s1",
+      "pid": 49708,
+      "started": 1792665071.9092185,
+      "ended": 1792665078.41295,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:a2c_s1",
+      "pid": 49708,
+      "started": 1792665052.7549407,
+      "ended": 1792665058.9558456,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:no_demo_s1",
+      "pid": 49708,
+      "started": 1792664891.6649415,
+      "ended": 1792664897.1412091,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 49708,
+      "started": 1792664853.620967,
+      "ended": 1792664858.857659,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:no_demo_s1",
+      "pid": 49708,
+      "started": 1792665092.9526398,
+      "ended": 1792665100.0911772,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 49708,
+      "started": 1792664841.32917,
+      "ended": 1792664848.3615572,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "smoke:parent",
+      "pid": 49708,
+      "started": 1792664840.5507927,
+      "ended": 1792665356.424571,
+      "closed": true,
+      "charged_upper_bound": 9357,
+      "committed": 9357
+    },
+    {
+      "label": "worker:sensitivity_t03_s1",
+      "pid": 49708,
+      "started": 1792665119.9029093,
+      "ended": 1792665126.357647,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:ppo_s1",
+      "pid": 49708,
+      "started": 1792664864.30657,
+      "ended": 1792664869.590194,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:sensitivity_kmax4_s1",
+      "pid": 49708,
+      "started": 1792665106.8129907,
+      "ended": 1792665113.283158,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_w03_s1",
+      "pid": 49708,
+      "started": 1792664930.4593275,
+      "ended": 1792664935.8476877,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 49708,
+      "started": 1792665046.3597476,
+      "ended": 1792665052.6906652,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 49708,
+      "started": 1792665034.1928716,
+      "ended": 1792665040.1723108,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:no_scenario_s1",
+      "pid": 49708,
+      "started": 1792665085.6026914,
+      "ended": 1792665092.8710277,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "pytest",
+      "pid": 49716,
+      "started": 1795788354.4645488,
+      "ended": 1795788362.1368144,
+      "closed": true,
+      "charged_upper_bound": 60,
+      "committed": 60
+    },
+    {
+      "label": "pytest",
+      "pid": 50000,
+      "started": 1795793661.4612055,
+      "ended": 1795793661.7904894,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 50008,
+      "started": 1795775194.2535615,
+      "ended": 1795776418.2683427,
+      "closed": true,
+      "charged_upper_bound": 3636,
+      "committed": 3636
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 50008,
+      "started": 1795775203.3606012,
+      "ended": 1795775250.4709706,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 50008,
+      "started": 1795775250.824476,
+      "ended": 1795775250.8656652,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 50172,
+      "started": 1795776634.708146,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 128,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 50744,
+      "started": 1792723054.8674142,
+      "ended": 1792723059.9782321,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 50844,
+      "started": 1795785171.4359627,
+      "ended": 1795785172.035226,
+      "closed": true,
+      "charged_upper_bound": 530,
+      "committed": 530
+    },
+    {
+      "label": "pytest",
+      "pid": 51052,
+      "started": 1795783413.1955965,
+      "ended": 1795783421.2285445,
+      "closed": true,
+      "charged_upper_bound": 94,
+      "committed": 94
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 51348,
+      "started": 1795776466.741832,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 5168,
+      "started": 1790406550.261237,
+      "ended": 1790406553.1786892,
+      "closed": true,
+      "charged_upper_bound": 32,
+      "committed": 32
+    },
+    {
+      "label": "pytest",
+      "pid": 51968,
+      "started": 1795846256.984337,
+      "ended": 1795846296.4062715,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 52172,
+      "started": 1792728714.7541897,
+      "ended": 1792728717.8112197,
+      "closed": true,
+      "charged_upper_bound": 192,
+      "committed": 192
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 52172,
+      "started": 1792728717.8971863,
+      "ended": 1792728722.874398,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:sensitivity_t07_s1",
+      "pid": 52344,
+      "started": 1792728892.6598463,
+      "ended": 1792728899.183537,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:no_graph_s1",
+      "pid": 52344,
+      "started": 1792728866.8265803,
+      "ended": 1792728873.2223563,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_kmax16_s1",
+      "pid": 52344,
+      "started": 1792728886.2375863,
+      "ended": 1792728892.5732176,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:hgnn_s1",
+      "pid": 52344,
+      "started": 1792728860.7754273,
+      "ended": 1792728866.751021,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:no_demo_s1",
+      "pid": 52344,
+      "started": 1792728873.3563914,
+      "ended": 1792728879.6342883,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 52344,
+      "started": 1792728847.058869,
+      "ended": 1792728854.7651472,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 52344,
+      "started": 1792728854.8643055,
+      "ended": 1792728860.6528053,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:sensitivity_kmax4_s1",
+      "pid": 52344,
+      "started": 1792728879.7788165,
+      "ended": 1792728886.147889,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_w03_s1",
+      "pid": 52344,
+      "started": 1792728899.275051,
+      "ended": 1792728904.5960987,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 5336,
+      "started": 1795978061.4765248,
+      "ended": 1795978092.8995216,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "pytest",
+      "pid": 53372,
+      "started": 1792726636.6125355,
+      "ended": 1792726714.0674372,
+      "closed": true,
+      "charged_upper_bound": 603,
+      "committed": 603
+    },
+    {
+      "label": "pytest",
+      "pid": 54708,
+      "started": 1792722904.8125858,
+      "ended": 1792722913.4339318,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 55124,
+      "started": 1792728995.9880002,
+      "ended": 1792729001.4160054,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_kmax16_s1",
+      "pid": 55124,
+      "started": 1792729060.5308285,
+      "ended": 1792729066.1613927,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_t07_s1",
+      "pid": 55124,
+      "started": 1792729071.8041072,
+      "ended": 1792729077.3043532,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:ppo_s1",
+      "pid": 55124,
+      "started": 1792729017.1454673,
+      "ended": 1792729022.2145143,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 55124,
+      "started": 1792729001.4933794,
+      "ended": 1792729006.7427528,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:sensitivity_w03_s1",
+      "pid": 55124,
+      "started": 1792729082.9672456,
+      "ended": 1792729088.4818974,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:no_graph_s1",
+      "pid": 55124,
+      "started": 1792729032.8595257,
+      "ended": 1792729038.2937431,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:no_scenario_s1",
+      "pid": 55124,
+      "started": 1792729038.3686047,
+      "ended": 1792729043.8228703,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_kmax4_s1",
+      "pid": 55124,
+      "started": 1792729054.968871,
+      "ended": 1792729060.4528666,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:sensitivity_w003_s1",
+      "pid": 55124,
+      "started": 1792729077.3876107,
+      "ended": 1792729082.8852813,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:no_demo_s1",
+      "pid": 55124,
+      "started": 1792729043.8997557,
+      "ended": 1792729049.342623,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:a2c_s1",
+      "pid": 55124,
+      "started": 1792729012.0174367,
+      "ended": 1792729017.0727372,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:hgnn_s1",
+      "pid": 55124,
+      "started": 1792729022.288857,
+      "ended": 1792729027.4831178,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:sensitivity_t03_s1",
+      "pid": 55124,
+      "started": 1792729066.241232,
+      "ended": 1792729071.720241,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:impact_only_s1",
+      "pid": 55124,
+      "started": 1792729049.4208267,
+      "ended": 1792729054.8922505,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 55124,
+      "started": 1792729006.8107712,
+      "ended": 1792729011.9482784,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "smoke:parent",
+      "pid": 55124,
+      "started": 1792728843.809839,
+      "ended": 1792729287.1895049,
+      "closed": true,
+      "charged_upper_bound": 9315,
+      "committed": 9315
+    },
+    {
+      "label": "worker:dual_attention_s1",
+      "pid": 55124,
+      "started": 1792729027.555485,
+      "ended": 1792729032.7857738,
+      "closed": true,
+      "charged_upper_bound": 230,
+      "committed": 230
+    },
+    {
+      "label": "worker:full_CS4-R1.3-K1.5-r1_s1",
+      "pid": 56044,
+      "started": 1792727342.2439842,
+      "ended": 1792727342.3005095,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 56428,
+      "started": 1792728697.532038,
+      "ended": 1792728697.5573275,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 56428,
+      "started": 1792728690.9492736,
+      "ended": 1792728697.4189813,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "pytest",
+      "pid": 56428,
+      "started": 1792728686.9470687,
+      "ended": 1792728842.803371,
+      "closed": true,
+      "charged_upper_bound": 2945,
+      "committed": 2945
+    },
+    {
+      "label": "formal-shape:full",
+      "pid": 5908,
+      "started": 1790406001.2580662,
+      "ended": 1790406017.8849988,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 644,
+      "started": 1790405835.8128412,
+      "ended": 1790405839.7048042,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "formal-shape:no_demo",
+      "pid": 6776,
+      "started": 1792729256.3396173,
+      "ended": 1792729266.7624362,
+      "closed": true,
+      "charged_upper_bound": 1256,
+      "committed": 1256
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 712,
+      "started": 1795977238.4478755,
+      "ended": 1795977266.7883878,
+      "closed": true,
+      "charged_upper_bound": 224,
+      "committed": 224
+    },
+    {
+      "label": "worker:ddqn_s1",
+      "pid": 712,
+      "started": 1795977266.9848232,
+      "ended": 1795977291.8244765,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "single-instance-selection-check",
+      "pid": 7296,
+      "started": 1792665077.4163127,
+      "ended": 1792665096.2918496,
+      "closed": true,
+      "charged_upper_bound": 148,
+      "committed": 148
+    },
+    {
+      "label": "worker:full_CS4-R1.3-K1.5-r1_s1",
+      "pid": 7296,
+      "started": 1792665078.447377,
+      "ended": 1792665086.796437,
+      "closed": true,
+      "charged_upper_bound": 164,
+      "committed": 164
+    },
+    {
+      "label": "worker:ppo_CS4-R1.3-K1.5-r1_s1",
+      "pid": 7296,
+      "started": 1792665086.8713827,
+      "ended": 1792665093.6746752,
+      "closed": true,
+      "charged_upper_bound": 170,
+      "committed": 170
+    },
+    {
+      "label": "pytest",
+      "pid": 7504,
+      "started": 1795782797.250798,
+      "ended": 1795782799.4348361,
+      "closed": true,
+      "charged_upper_bound": 7,
+      "committed": 7
+    },
+    {
+      "label": "worker:dqn_s1",
+      "pid": 7936,
+      "started": 1795991800.4619176,
+      "ended": 1795991824.4090393,
+      "closed": true,
+      "charged_upper_bound": 221,
+      "committed": 221
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 8416,
+      "started": 1790405831.3950164,
+      "ended": 1790405831.41522,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "worker:full_s1",
+      "pid": 8416,
+      "started": 1790405828.3360958,
+      "ended": 1790405831.3377826,
+      "closed": true,
+      "charged_upper_bound": 182,
+      "committed": 182
+    },
+    {
+      "label": "pytest",
+      "pid": 8416,
+      "started": 1790405824.5940979,
+      "ended": 1790405871.521577,
+      "closed": true,
+      "charged_upper_bound": 1508,
+      "committed": 1508
+    },
+    {
+      "label": "formal-shape:no_scenario",
+      "pid": 8540,
+      "started": 1792729242.286718,
+      "ended": 1792729252.7200615,
+      "closed": true,
+      "charged_upper_bound": 1024,
+      "committed": 1024
+    },
+    {
+      "label": "pytest",
+      "pid": 8664,
+      "started": 1795788613.222337,
+      "ended": 1795788613.4306107,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
     },
     {
       "label": "worker:ppo_s1",
@@ -567,6 +4203,15 @@
       "committed": 1024
     },
     {
+      "label": "pytest",
+      "pid": 9456,
+      "started": 1792664666.9349852,
+      "ended": 1792664678.8055384,
+      "closed": true,
+      "charged_upper_bound": 298,
+      "committed": 298
+    },
+    {
       "label": "worker:dqn_s1",
       "pid": 9556,
       "started": 1790485882.8106966,
@@ -583,6 +4228,24 @@
       "closed": true,
       "charged_upper_bound": 182,
       "committed": 182
+    },
+    {
+      "label": "fault-injection:terminated-child",
+      "pid": 9764,
+      "started": 1795775406.0895808,
+      "ended": null,
+      "closed": false,
+      "charged_upper_bound": 0,
+      "committed": 0
+    },
+    {
+      "label": "pytest",
+      "pid": 9772,
+      "started": 1795919453.6082313,
+      "ended": 1795919458.9550793,
+      "closed": true,
+      "charged_upper_bound": 0,
+      "committed": 0
     }
   ]
 }

@@ -1,0 +1,2 @@
+identity,instance_id,split,status,eta,upper,seconds,replay_steps,interpretation
+26a8672ddcead5e8688c8cfed54bcc32ec5dee5c8dfa55f72ab8a06b90a9fa56,CS24-R1.3-K1.5-r1,contested_small,OPTIMAL,0.7916666666666666,0.7916666666666666,0.6986926000099629,57,"clairvoyant offline reference; only OPTIMAL proves optimality, otherwise the bound caps every policy"

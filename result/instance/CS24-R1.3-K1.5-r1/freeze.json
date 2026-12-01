@@ -1,0 +1,151 @@
+{
+  "format": "study-freeze-2",
+  "training_source": "cabef89f3b3f17088ee19600f8a591ecb04d39eede14ea683e768480705c73db",
+  "jobs": [
+    {
+      "name": "full_CS24-R1.3-K1.5-r1_s1",
+      "method": "full",
+      "seed": 1,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "60a1f4ba4b530111ba9cc59af21063fcd0e05b5c86830706c69f5caee613a985"
+    },
+    {
+      "name": "full_CS24-R1.3-K1.5-r1_s2",
+      "method": "full",
+      "seed": 2,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "60a1f4ba4b530111ba9cc59af21063fcd0e05b5c86830706c69f5caee613a985"
+    },
+    {
+      "name": "full_CS24-R1.3-K1.5-r1_s3",
+      "method": "full",
+      "seed": 3,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "60a1f4ba4b530111ba9cc59af21063fcd0e05b5c86830706c69f5caee613a985"
+    },
+    {
+      "name": "no_graph_CS24-R1.3-K1.5-r1_s1",
+      "method": "no_graph",
+      "seed": 1,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "87b5fc9524f4908be028a0e0dbc936c640e574f000eaf2532431cf5845d6e118"
+    },
+    {
+      "name": "no_graph_CS24-R1.3-K1.5-r1_s2",
+      "method": "no_graph",
+      "seed": 2,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "87b5fc9524f4908be028a0e0dbc936c640e574f000eaf2532431cf5845d6e118"
+    },
+    {
+      "name": "no_graph_CS24-R1.3-K1.5-r1_s3",
+      "method": "no_graph",
+      "seed": 3,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "87b5fc9524f4908be028a0e0dbc936c640e574f000eaf2532431cf5845d6e118"
+    },
+    {
+      "name": "no_scenario_CS24-R1.3-K1.5-r1_s1",
+      "method": "no_scenario",
+      "seed": 1,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "3596f81811b1a731825536f495c80cc711e07f76dcbcfb8408f448cab8d47948"
+    },
+    {
+      "name": "no_scenario_CS24-R1.3-K1.5-r1_s2",
+      "method": "no_scenario",
+      "seed": 2,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "3596f81811b1a731825536f495c80cc711e07f76dcbcfb8408f448cab8d47948"
+    },
+    {
+      "name": "no_scenario_CS24-R1.3-K1.5-r1_s3",
+      "method": "no_scenario",
+      "seed": 3,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "3596f81811b1a731825536f495c80cc711e07f76dcbcfb8408f448cab8d47948"
+    },
+    {
+      "name": "no_demo_CS24-R1.3-K1.5-r1_s1",
+      "method": "no_demo",
+      "seed": 1,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "22b9503e08452e9e9ee61510fbd1b9290937f6a05cc4465162c9880b6379ecab"
+    },
+    {
+      "name": "no_demo_CS24-R1.3-K1.5-r1_s2",
+      "method": "no_demo",
+      "seed": 2,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "22b9503e08452e9e9ee61510fbd1b9290937f6a05cc4465162c9880b6379ecab"
+    },
+    {
+      "name": "no_demo_CS24-R1.3-K1.5-r1_s3",
+      "method": "no_demo",
+      "seed": 3,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "22b9503e08452e9e9ee61510fbd1b9290937f6a05cc4465162c9880b6379ecab"
+    },
+    {
+      "name": "hgnn_CS24-R1.3-K1.5-r1_s1",
+      "method": "hgnn",
+      "seed": 1,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "d2b4ce6f31f0bd2a39d7811d708afdace82fcf12b8af788fc72595d6d41999a4"
+    },
+    {
+      "name": "hgnn_CS24-R1.3-K1.5-r1_s2",
+      "method": "hgnn",
+      "seed": 2,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "d2b4ce6f31f0bd2a39d7811d708afdace82fcf12b8af788fc72595d6d41999a4"
+    },
+    {
+      "name": "hgnn_CS24-R1.3-K1.5-r1_s3",
+      "method": "hgnn",
+      "seed": 3,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "d2b4ce6f31f0bd2a39d7811d708afdace82fcf12b8af788fc72595d6d41999a4"
+    },
+    {
+      "name": "ppo_CS24-R1.3-K1.5-r1_s1",
+      "method": "ppo",
+      "seed": 1,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "034e7f8cb6e4b42eb4fa80ad17d60159c766e609812eb0646fe39cd3b2eea1ab"
+    },
+    {
+      "name": "ppo_CS24-R1.3-K1.5-r1_s2",
+      "method": "ppo",
+      "seed": 2,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "034e7f8cb6e4b42eb4fa80ad17d60159c766e609812eb0646fe39cd3b2eea1ab"
+    },
+    {
+      "name": "ppo_CS24-R1.3-K1.5-r1_s3",
+      "method": "ppo",
+      "seed": 3,
+      "budget": 100000,
+      "group": "instance",
+      "config_identity": "034e7f8cb6e4b42eb4fa80ad17d60159c766e609812eb0646fe39cd3b2eea1ab"
+    }
+  ],
+  "data": "ba76da8ca987c41ebaf4ee05be26c8878c9eec86a512fc96440c0647ed6356e8"
+}

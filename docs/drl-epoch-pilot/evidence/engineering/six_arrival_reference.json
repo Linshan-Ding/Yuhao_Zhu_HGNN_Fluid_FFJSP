@@ -1,0 +1,43 @@
+{
+  "argv": [
+    "E:\\anaconda3\\envs\\python3.13\\python.exe",
+    "-B",
+    "-u",
+    "-X",
+    "utf8",
+    "result\\drl_epoch_pilot\\qa\\policy_improvement_lab\\run_case.py",
+    "data/instances/fixed2/cases/CS24-R1.3-K1.5-r1.csv"
+  ],
+  "cwd": "D:\\Python project\\Yuhao_Zhu_HGNN_Fluid_FFJSP\\.pytest_tmp\\drl2attribe",
+  "wall_seconds": 18.348822799976915,
+  "sha256": "217459a537d51f9cc84af0a90ce7ae7707ce7fab65f2b840aefb551f7168d2c2",
+  "source_files": 17,
+  "outcome": {
+    "completed": 16,
+    "orders": 24,
+    "eta": 0.6666666666666666,
+    "steps": 70,
+    "waits": 12,
+    "decision_seconds": 9.239469099789858,
+    "p95_ms": 55.27842001756653,
+    "trace_sha": "1774ea421adc174d89e602b171f53970dfbcf7fe385e4ace98c4082a8896471c",
+    "fulfilled": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      23
+    ]
+  }
+}

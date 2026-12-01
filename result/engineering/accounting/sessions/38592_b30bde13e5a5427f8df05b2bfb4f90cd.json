@@ -1,0 +1,9 @@
+{
+  "label": "formal-shape:a2c",
+  "pid": 38592,
+  "started": 1790406803.4141793,
+  "ended": 1790406808.0088081,
+  "closed": true,
+  "charged_upper_bound": 1024,
+  "committed": 1024
+}

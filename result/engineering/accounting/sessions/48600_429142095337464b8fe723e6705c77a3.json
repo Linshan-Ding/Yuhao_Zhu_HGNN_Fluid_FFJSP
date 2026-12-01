@@ -1,0 +1,9 @@
+{
+  "label": "pytest",
+  "pid": 48600,
+  "started": 1792726761.678889,
+  "ended": 1792726920.4553814,
+  "closed": true,
+  "charged_upper_bound": 928,
+  "committed": 928
+}

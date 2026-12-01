@@ -1,0 +1,9 @@
+{
+  "label": "worker:no_scenario_s1",
+  "pid": 55124,
+  "started": 1792729038.3686047,
+  "ended": 1792729043.8228703,
+  "closed": true,
+  "charged_upper_bound": 224,
+  "committed": 224
+}

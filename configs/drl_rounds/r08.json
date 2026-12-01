@@ -1,0 +1,15 @@
+{
+  "round": 8, "name": "Paired action-value policy improvement with causal neural recourse",
+  "architecture": "paired_policy", "encoder": "paired_option_value", "feature_level": 8,
+  "width": 64, "epochs": 1500, "episodes_per_batch": 12, "optimizer_passes": 3, "minibatch": 192,
+  "learning_rate": 0.00035, "final_lr_fraction": 0.33, "gae_lambda": 0.96, "group_weight": 0.55,
+  "clip": 0.16, "value_weight": 0.14, "entropy": 0.015, "prior_init": 7.5, "prior_kl": 0.5,
+  "elite_weight": 0.60, "q_gain": 1.2, "distribution_weight": 0.2, "continuation_weight": 0.16,
+  "paired_weight": 0.22, "query_states": 5, "query_replay": 32, "paired_fit_passes": 3,
+  "label_draws": 3, "label_future_limit": 7, "advantage_gain": 4.0, "paired_replicates": 4,
+  "paired_low_per_rep": 8, "paired_high_per_rep": 2, "demand_weight": 0.6, "correction_radius": 1.05,
+  "continuation_lr": 0.003, "target_period": 12, "model_episodes": 3, "fast_model_episodes": 3,
+  "model_teacher_states": 24, "continuation_passes": 4, "restart_episodes": 2, "elite_bank": 8,
+  "synthetic_weight": 1.5, "portfolio_worlds": 12, "screen_worlds": 3, "proposal_std": 0.42,
+  "temperature_start": 1.4, "temperature_end": 0.75, "epsilon_start": 0.12, "epsilon_end": 0.018
+}

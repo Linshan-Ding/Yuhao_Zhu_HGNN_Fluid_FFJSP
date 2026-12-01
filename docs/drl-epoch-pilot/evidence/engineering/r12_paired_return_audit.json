@@ -1,0 +1,200 @@
+{
+  "identity": {
+    "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+    "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+    "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+  },
+  "packed_shops": 180,
+  "packed_pairs": 3524,
+  "fit_and_tune": {
+    "fit": {
+      "positive": 284,
+      "tied": 1964,
+      "negative": 559,
+      "order_gain": -396
+    },
+    "tune": {
+      "positive": 56,
+      "tied": 555,
+      "negative": 106,
+      "order_gain": -62
+    }
+  },
+  "observed_collection_main_steps": 26578,
+  "observed_collection_branch_steps": 347169,
+  "metered_native_backup_steps": 8614982428,
+  "audit_shops": 12,
+  "uncached_paired_actions": 198,
+  "uncached_full_settlements": 396,
+  "uncached_branch_steps": 33222,
+  "receipts": [
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 1,
+      "orders": 24,
+      "main_steps": 79,
+      "paired_actions": 10,
+      "branch_steps": 801,
+      "full_settlements": 20,
+      "paired_outcomes_sha256": "9645177a542c1f748a3c3fb76904c2f7e7db95ecb3ecdc98b8ac7442acf7c6d1"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 9,
+      "orders": 48,
+      "main_steps": 124,
+      "paired_actions": 27,
+      "branch_steps": 2574,
+      "full_settlements": 54,
+      "paired_outcomes_sha256": "20b200879cb4fce777d64c4d6a1635ab14bba2fb4560d8e50be4e5099aa830ea"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 16,
+      "orders": 96,
+      "main_steps": 195,
+      "paired_actions": 23,
+      "branch_steps": 4098,
+      "full_settlements": 46,
+      "paired_outcomes_sha256": "2fd819e0e2370dfdee4081c21ac9c8676c9f07119d62b931590b5fa8b63bccb6"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 20,
+      "orders": 27,
+      "main_steps": 52,
+      "paired_actions": 6,
+      "branch_steps": 262,
+      "full_settlements": 12,
+      "paired_outcomes_sha256": "06a99e3106b0009289e2933ca54e78ec916e1d6dc31a7f24fd49ff604477230e"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 26,
+      "orders": 45,
+      "main_steps": 127,
+      "paired_actions": 17,
+      "branch_steps": 2327,
+      "full_settlements": 34,
+      "paired_outcomes_sha256": "469abd92fe3fdf00a729fead2c22b652c011350c2df3253c082547ca918446ce"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 32,
+      "orders": 102,
+      "main_steps": 206,
+      "paired_actions": 9,
+      "branch_steps": 1801,
+      "full_settlements": 18,
+      "paired_outcomes_sha256": "3f960f527527052f057825ffdb823cac3cd4c674bc22de57264a96c1f5f8019b"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 145,
+      "orders": 24,
+      "main_steps": 80,
+      "paired_actions": 11,
+      "branch_steps": 1102,
+      "full_settlements": 22,
+      "paired_outcomes_sha256": "263a1555fe374c059853c1d3f7b4d310ef428d5797274b6553d9eabca83d4858"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 151,
+      "orders": 48,
+      "main_steps": 147,
+      "paired_actions": 21,
+      "branch_steps": 2853,
+      "full_settlements": 42,
+      "paired_outcomes_sha256": "02994b031841c067bc6f1603f831245ade1771bd8c2a090db0c0433264969dbd"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 160,
+      "orders": 96,
+      "main_steps": 180,
+      "paired_actions": 13,
+      "branch_steps": 1756,
+      "full_settlements": 26,
+      "paired_outcomes_sha256": "90d5f0af3f97992e63bfd4021a7652efbcb5bbf286de56dab53ec104c2be5b06"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 164,
+      "orders": 32,
+      "main_steps": 84,
+      "paired_actions": 5,
+      "branch_steps": 489,
+      "full_settlements": 10,
+      "paired_outcomes_sha256": "1a44fcc25ebee858f642a292b85abdea8d745bf3fc2394d3e692b8b77c60ae86"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 171,
+      "orders": 59,
+      "main_steps": 169,
+      "paired_actions": 21,
+      "branch_steps": 3901,
+      "full_settlements": 42,
+      "paired_outcomes_sha256": "0d1375261128737dd6a71f0e97facdc5f36a7d925cc817e1bc6653d39d3537c9"
+    },
+    {
+      "identity": {
+        "asset": "d3a69fa059d32378dcce5374a1a1e59f046732db77ba9c25ce471088ed18e096",
+        "audit": "bc97d30d49efb27e5d7f8e98ef44dac42290acc77c157e52739aa2f28cbe2c47",
+        "generator": "4dcfca588f2844b9badd8827c36eeb67c2dd79f907410d17ba82252e2287d7dd"
+      },
+      "shop": 177,
+      "orders": 95,
+      "main_steps": 281,
+      "paired_actions": 35,
+      "branch_steps": 11258,
+      "full_settlements": 70,
+      "paired_outcomes_sha256": "82f223ed1ba0c2d4799ccc17068dd85bd7138e9a3df4e5afa9b0f93d2438afd3"
+    }
+  ]
+}

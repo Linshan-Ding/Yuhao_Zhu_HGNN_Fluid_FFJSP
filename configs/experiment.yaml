@@ -287,7 +287,8 @@ pilot:
     minimum_entropy: 0.02
     maximum_wait_fraction: 0.1
 instance_study:
-  root: result/instance
+  root: result/instance_epochs
+  epochs: 1500
   split: contested_small
   methods:
   - full
@@ -300,13 +301,6 @@ instance_study:
   - 1
   - 2
   - 3
-  budget: 100000
-  evaluate_every: 5000
-  milestones:
-  - 10000
-  - 30000
-  - 50000
-  - 100000
   demonstration_steps: 2000
   exact_from: result/pilot
 smoke:

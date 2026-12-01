@@ -1,0 +1,19 @@
+{
+  "python": "3.13.7",
+  "executable": "E:\\anaconda3\\envs\\python3.13\\python.exe",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "logical_cpus": 32,
+  "torch_threads": 1,
+  "cuda": true,
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.6",
+    "ortools": "9.15.6755",
+    "pytest": "9.1.1"
+  },
+  "git_commit": "c69df9eac9b928d7693f305e3cb99b92be1a0855"
+}

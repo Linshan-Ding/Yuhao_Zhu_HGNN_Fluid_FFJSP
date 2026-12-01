@@ -1,0 +1,24 @@
+{
+  "rounds": [
+    10
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "epochs": 1500,
+  "average": "trailing 50 then equal training-seed mean; band is seed range",
+  "files": {
+    "attainable_returns.png": "78945171342559d98ed400285bdf5fb017c37ba3100129c50fd10ad8f6d4d7e4",
+    "control_training.png": "aa30ce6db4252ee6dd5b224882b37d7bcddb0945a0d16b749f2c82c2f288aada",
+    "epochs.csv": "d57351ae95bb34630c72f575732a24164f24ba148cbaa66f222b43cb0c5a85ac",
+    "greedy_policy.png": "8712616ea591ef5f333db003a2f21d654f77f74de112e0c918d0e185bd7e40fd",
+    "optimization.png": "5f8aff7d9267ac8848822e1daf36dd27ee8f548a6c54592cdf784f382413c76f",
+    "optimization_final.png": "25a704cd9a214c3ceee308a52dcb6296818bb3062336006daa757c05d205216c",
+    "optimizer.csv": "83c80f5e21fc55bfdf57cf1c0eb80f8ce2d03af3dbb449b86a33642fc321c9e2",
+    "training.png": "c9e61fad1766810cab5f407347256f05fd7809c627faf25532f717227aaff2cc",
+    "training_by_seed.png": "db73ed61ec5e7647d94eecc96da7dd1204e0ce89f94d4476c1fb77a913312390",
+    "training_roles.png": "339e5532c4fed7928a94e885b665b6be36e52ff2631ff29451a3f584d3332d7b"
+  }
+}

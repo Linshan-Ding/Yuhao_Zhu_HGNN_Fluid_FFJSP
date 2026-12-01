@@ -1,0 +1,1694 @@
+{
+  "scope": "Engineering only, disjoint from any confirmation. All methods execute whole generated shops.",
+  "studies": {
+    "distilled": {
+      "shops": 72,
+      "cells": 18,
+      "methods": {
+        "ensemble": {
+          "mean_eta": 0.706179987538349,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 40.72222222222222,
+          "real_steps": 11009
+        },
+        "r10": {
+          "mean_eta": 0.706179987538349,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 40.72222222222222,
+          "real_steps": 11009
+        },
+        "r9": {
+          "mean_eta": 0.7058378805311329,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 40.638888888888886,
+          "real_steps": 11006
+        },
+        "student": {
+          "mean_eta": 0.706179987538349,
+          "policy_seeds": 3,
+          "average_orders_fulfilled": 40.72222222222222,
+          "real_steps": 33027
+        },
+        "teacher": {
+          "mean_eta": 0.7109696590558723,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 40.986111111111114,
+          "real_steps": 10987
+        }
+      },
+      "paired": [
+        {
+          "target": "student",
+          "comparator": "ensemble",
+          "lead": 6.1679056923619804e-18,
+          "interval": [
+            -1.5419764230904951e-18,
+            1.3877787807814457e-17
+          ],
+          "win": 0,
+          "tie": 72,
+          "loss": 0,
+          "net_orders_on_72": 0.0
+        },
+        {
+          "target": "student",
+          "comparator": "r10",
+          "lead": 6.1679056923619804e-18,
+          "interval": [
+            -1.5419764230904951e-18,
+            1.3877787807814457e-17
+          ],
+          "win": 0,
+          "tie": 72,
+          "loss": 0,
+          "net_orders_on_72": 0.0
+        },
+        {
+          "target": "student",
+          "comparator": "r9",
+          "lead": 0.0003421070072160176,
+          "interval": [
+            -0.003532047802710218,
+            0.00404719086594651
+          ],
+          "win": 17,
+          "tie": 44,
+          "loss": 11,
+          "net_orders_on_72": 6.0
+        },
+        {
+          "target": "student",
+          "comparator": "teacher",
+          "lead": -0.004789671517523324,
+          "interval": [
+            -0.00884977172602058,
+            -0.0008114102166262878
+          ],
+          "win": 14,
+          "tie": 33,
+          "loss": 25,
+          "net_orders_on_72": -19.0
+        },
+        {
+          "target": "ensemble",
+          "comparator": "r10",
+          "lead": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "tie": 72,
+          "loss": 0,
+          "net_orders_on_72": 0.0
+        },
+        {
+          "target": "ensemble",
+          "comparator": "r9",
+          "lead": 0.0003421070072160114,
+          "interval": [
+            -0.003532047802710223,
+            0.004047190865946504
+          ],
+          "win": 17,
+          "tie": 44,
+          "loss": 11,
+          "net_orders_on_72": 6.0
+        },
+        {
+          "target": "ensemble",
+          "comparator": "student",
+          "lead": -6.1679056923619804e-18,
+          "interval": [
+            -1.3877787807814457e-17,
+            1.5419764230904951e-18
+          ],
+          "win": 0,
+          "tie": 72,
+          "loss": 0,
+          "net_orders_on_72": 0.0
+        },
+        {
+          "target": "ensemble",
+          "comparator": "teacher",
+          "lead": -0.00478967151752333,
+          "interval": [
+            -0.00884977172602059,
+            -0.000811410216626297
+          ],
+          "win": 14,
+          "tie": 33,
+          "loss": 25,
+          "net_orders_on_72": -19.0
+        }
+      ],
+      "code": "99c898ef491058f355881d1434a2276a0a3df6605d5f055b42497e0a594dd40b",
+      "raw_case_file_hashes": {
+        "0000.json": "42613237b3a67f0b6cbe0c3d127b93ea007d7911689f025e5100cf92132cbc92",
+        "0001.json": "22307637ece66258516e2144c3a1c910468fba82a3521be49dda063b8f0e4b44",
+        "0002.json": "9a06c976fbc47622d62bdb3413f72f29e02336a4bcab54f2b07879e182f404ff",
+        "0003.json": "c2c0d3483e49a92304ada19692e1577e631099c33396ca66df6561fcb9fa3996",
+        "0004.json": "d551a6f0b97bd9d0d28746782288ca3e2d96bd471bbf54b5142cdb0426c72417",
+        "0005.json": "0c5b173e3a5cc9d5ee0296a9a68eb5d20cd60e2c76157d0d53ff954324c1d6cb",
+        "0006.json": "a99f44ad4288bed2633969ee4f9a0859f44d99da1ec6e3a205dec814e58cae0f",
+        "0007.json": "0333f8311276cb7acc557da66a1d0b746b0aba64121234ef1f8360c63ee98171",
+        "0008.json": "df1cec9a2a450ec9c28e39efc02bd7c010e26ff6db0cbb8263034b2f3ef40d07",
+        "0009.json": "1e08ee4f713fb2deb4d0eb0a5c937267cda4eaabe89da83264343641177e14a7",
+        "0010.json": "ac72403909db8bd692c86e9de5b3db481ed27877fe0520bc989c23cda7489b40",
+        "0011.json": "c31b9960ba6b3d8b01d0ab552077b649d05f37d63d19af426fbbcde9eb01308f",
+        "0012.json": "c37c66e0668fac8c49a10912cc61355e95b8a5e68172338a1f4ff930208ea76d",
+        "0013.json": "676cea6b644bae7e9d209aabdee5a38662b76dcdd9ce84ad76db88cc144f599c",
+        "0014.json": "c72e48fd7a912c47900d96bc067e23129c6049fbb884c692ae2fa5e05dc6b0fa",
+        "0015.json": "99c090fd3ebccf76c2c4e4f0ee0b3cb85e2313a3e56511f59ce381d59133083a",
+        "0016.json": "c701c6370425898b57c921406047618ec4d3f32f3204050401c4d7bc1f15f4ea",
+        "0017.json": "79f5c05ceec594ad4027e220c945175885f279d5457a0ad641767702e85ca41d",
+        "0018.json": "3c1d5d82ccb789744ca3dcfd6f1c9564dbcf3d35a4fc8fcde50da1fe0b3d7ebe",
+        "0019.json": "16539935836055bd5b3c0e092bf3e4b72ff4071be54e6659524515179b6e5af1",
+        "0020.json": "3bef7761ba5182278962b5220e3d25a718485394cecc5ec6327b09e1268976f1",
+        "0021.json": "2511146d370aafd3a6f4e404d1ae4a81ac5058b6e38ad343969b0c9c11c42a20",
+        "0022.json": "184c8c3a807d823eace20a8dddc29792a0b56997a8fbb53c98ac1d674765ea89",
+        "0023.json": "08df24403da35869a67cb4682a234e59066b4f1175a7f3b1458d45ba1dd236ed",
+        "0024.json": "5023a0f906ce96d12b44cf20e337d7a82b3ab42dd8765c2166efefe75c7f28b5",
+        "0025.json": "c0fc457ea444c39406f7a3759f1044c50d4774d1d06561033239b971029257c2",
+        "0026.json": "326820619f4aa4551dc16afb4d537a39a75aa0e1eae830560d67ec0a95bc9288",
+        "0027.json": "fcdb6866b7d561ca32ffd2a08d64c49cb86139299d083d614faa965b24e62b9e",
+        "0028.json": "ae0b6feb8c3455cc50fcd432e3384786fa3bd0bb89a80fcc96f9525ad45c6236",
+        "0029.json": "fb36ee19e45072f095b1f59ec0336717ed4ef6b58d882d800646b4a2a7a4754c",
+        "0030.json": "f01d02c411412e093300538ee13f0047e43093e3e02a44a9e3674cd9c42e4602",
+        "0031.json": "814ee8f535a8f1198e959122ea63401d487f8d5fcb0f19f24bf193ae3df4ecdc",
+        "0032.json": "1ba273f24004c58fa0cc3fa6764f4d5dcd246cbfaa4e830983c6da6eb803012b",
+        "0033.json": "1ca246fee5a12f619f79750f35f9b827fcb9173a51b3376c07892124535f0c10",
+        "0034.json": "b59bf6c6f653b679d49ebefe6a647938b0a53d26f5de6e11ba4d524b08cbdea1",
+        "0035.json": "7d2f82bcca7fc025a8631846fd46e4105024ff2f34f2aae732b53b46f763f550",
+        "0036.json": "60742adfe68c8d601dcd6dd901351f86b4fed5221dfed46cc9b8d1fa9fad8d0d",
+        "0037.json": "f045e669625b6995939262a55421dd68854fc2cc88eb59165b1e754460ae36c0",
+        "0038.json": "efbe04825db2f2c1e82429ae9b0648ad54643b6769037485d4d6f86e83482dac",
+        "0039.json": "b96c61b48898989023bd4f97514f5315f26fbc9cc7909a20c6ce4210513c9a91",
+        "0040.json": "de1db401dfa205ddecf048a6e6e22818edd26253e445f90236eb49b8ea7ff9aa",
+        "0041.json": "6ddbe5bbd3fb04163465b44cbd3118665b33486ec7555295e0c531bd33079a8c",
+        "0042.json": "0f13514741d071eaf9cf7a05b79c49ed5768aa93cb77dc5e1f42cf2b19d30225",
+        "0043.json": "d78a7a1142eb0862623e8c86b635ac409c4bfc7135a24ba6c7be6616a02acc7c",
+        "0044.json": "f46146e1aa50efc9b84d025e99134a0c81c8a986959dbabf41d8880ebc2522eb",
+        "0045.json": "2e42bf9c05b911bfe321e3549e14bd37cd91fc8285adb1b4d4c85cd3c375d3d0",
+        "0046.json": "0785ffca200410e994c259ecf0f3e942f162bf05cafe73322e2ed618dbf2fcad",
+        "0047.json": "67870fb1c495ee4dbe67f458063b00a68d3c510592e5ba3b332f8bb05e6315d2",
+        "0048.json": "b6b28f34abd09dd72eec56358abba996454c69b712ef42de85698dbabbed631c",
+        "0049.json": "df59d54141a256e198f4646b628b7cb05391a203ba73570623e3980148c57d83",
+        "0050.json": "487df523b28696f722d6ce15f3f34c3e4e1565c1e593dd74d1070bbcab5b58e9",
+        "0051.json": "326983286a4f52f0e903f3eb3bf78cae6540e0a1b4874f7be07b3041543b1b94",
+        "0052.json": "56a1dd151699ac097bedbb7d23fbf09c24f59d16b681910ee7daeb9f883fa06b",
+        "0053.json": "c190787b5e1e863b8d6dd7b9031efc294d9181071eb60a280d966a973cef6d46",
+        "0054.json": "96a969a153c2836fada45724097ef9fc343415f48f33af91680b189b0f1a4842",
+        "0055.json": "ef087ddfebe7397a6a2d1f2356e45707972663efc00f5c961b10b14ea4cf1978",
+        "0056.json": "d7d2d6e613c2f34a96e81aa8c08857d85a53d7dd8b25ee77bbd40e148da15009",
+        "0057.json": "183d15ab50c0f7b1f6e86d7f6d4c07372c1d35e765c4ffbeae3b78a127cc53f0",
+        "0058.json": "b3cb7898eb9f6e9474855c15ffb179387ea7361ca48a8dfa4e5c5fb5b5f1397b",
+        "0059.json": "88bcd105f57567da888e70e8063523b2c9065bb6de2cdfbb246bb1abbcd8bd9a",
+        "0060.json": "d3496b29da76eb6a411a8e3fef78b08030090bdddc098166d2df2e776d1fcef5",
+        "0061.json": "9922bf7643937dda3168cf850cb965c793542636ff4fed853a70af5967b0f7b1",
+        "0062.json": "3ff7e48a1321390e6a42f545c92573b7a3966097d4186a0d81ab2ab7aceb1345",
+        "0063.json": "3073eba28f8a05b35ec2720cf9d4f90e2502160f45f02ca42a66acbd3941554b",
+        "0064.json": "0bb91f42905e9f5156a6867f944cc520500b33b1b4bd8dd519af18ca2018e583",
+        "0065.json": "85d144a35680a705bd9fee5f863c6fc61c8177b6b4ffec3d04d7968c3eb46134",
+        "0066.json": "2f4671ed25339f4cf85da5e3c0bec9658eba5bec3730fa78025a1638354750e7",
+        "0067.json": "e0658f7621aa389594e80b097f3af99daf25c61aec90540524102143e420f43c",
+        "0068.json": "8bd8424f2d928bbc025216de71465a3260a7e4a06018645f932d3951c5618ca2",
+        "0069.json": "f8e365bdaf206c112051000a745584edd92fc3fd5b0de1eb2270345378ff2709",
+        "0070.json": "39a34e84683ba4a69087646c90620081af3318bec631eb2dcf12ebd0b3e56d19",
+        "0071.json": "fb89c996b92f18f1eb2054578c1f01727b6acfc80ddbaad7e36220c59a0128e3"
+      }
+    },
+    "query": {
+      "shops": 72,
+      "cells": 18,
+      "methods": {
+        "category": {
+          "mean_eta": 0.7154191182845514,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.77777777777778,
+          "real_steps": 10341
+        },
+        "neural": {
+          "mean_eta": 0.7157233510887843,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.80555555555556,
+          "real_steps": 10343
+        },
+        "r10": {
+          "mean_eta": 0.7123564938667454,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.625,
+          "real_steps": 10435
+        },
+        "r9": {
+          "mean_eta": 0.7147207289511803,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.80555555555556,
+          "real_steps": 10410
+        },
+        "teacher": {
+          "mean_eta": 0.7154191182845514,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.77777777777778,
+          "real_steps": 10341
+        },
+        "unthresholded": {
+          "mean_eta": 0.7161889434712796,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.84722222222222,
+          "real_steps": 10369
+        }
+      },
+      "paired": [
+        {
+          "target": "neural",
+          "comparator": "category",
+          "lead": 0.00030423280423280376,
+          "interval": [
+            0.0,
+            0.0007473544973544965
+          ],
+          "win": 2,
+          "tie": 70,
+          "loss": 0,
+          "net_orders_on_72": 2.0
+        },
+        {
+          "target": "neural",
+          "comparator": "r10",
+          "lead": 0.0033668572220387793,
+          "interval": [
+            -0.0012110610691968826,
+            0.008121570727294301
+          ],
+          "win": 24,
+          "tie": 33,
+          "loss": 15,
+          "net_orders_on_72": 13.0
+        },
+        {
+          "target": "neural",
+          "comparator": "r9",
+          "lead": 0.0010026221376039338,
+          "interval": [
+            -0.002709889039578392,
+            0.0048661834185011275
+          ],
+          "win": 17,
+          "tie": 40,
+          "loss": 15,
+          "net_orders_on_72": 0.0
+        },
+        {
+          "target": "neural",
+          "comparator": "teacher",
+          "lead": 0.00030423280423280376,
+          "interval": [
+            0.0,
+            0.0007473544973544965
+          ],
+          "win": 2,
+          "tie": 70,
+          "loss": 0,
+          "net_orders_on_72": 2.0
+        },
+        {
+          "target": "neural",
+          "comparator": "unthresholded",
+          "lead": -0.0004655923824953541,
+          "interval": [
+            -0.003343858593660134,
+            0.0024046893002968367
+          ],
+          "win": 11,
+          "tie": 51,
+          "loss": 10,
+          "net_orders_on_72": -3.0
+        },
+        {
+          "target": "category",
+          "comparator": "neural",
+          "lead": -0.00030423280423280376,
+          "interval": [
+            -0.0007473544973544965,
+            0.0
+          ],
+          "win": 0,
+          "tie": 70,
+          "loss": 2,
+          "net_orders_on_72": -2.0
+        },
+        {
+          "target": "category",
+          "comparator": "r10",
+          "lead": 0.0030626244178059755,
+          "interval": [
+            -0.001481135158697355,
+            0.007703484502661373
+          ],
+          "win": 24,
+          "tie": 33,
+          "loss": 15,
+          "net_orders_on_72": 11.0
+        },
+        {
+          "target": "category",
+          "comparator": "r9",
+          "lead": 0.00069838933337113,
+          "interval": [
+            -0.002989646477440012,
+            0.004532636181263041
+          ],
+          "win": 17,
+          "tie": 40,
+          "loss": 15,
+          "net_orders_on_72": -2.0
+        },
+        {
+          "target": "category",
+          "comparator": "teacher",
+          "lead": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "tie": 72,
+          "loss": 0,
+          "net_orders_on_72": 0.0
+        },
+        {
+          "target": "category",
+          "comparator": "unthresholded",
+          "lead": -0.0007698251867281578,
+          "interval": [
+            -0.0035736679248035003,
+            0.001994901968120258
+          ],
+          "win": 11,
+          "tie": 51,
+          "loss": 10,
+          "net_orders_on_72": -5.0
+        },
+        {
+          "target": "unthresholded",
+          "comparator": "category",
+          "lead": 0.0007698251867281578,
+          "interval": [
+            -0.0019949019681202583,
+            0.0035736679248035
+          ],
+          "win": 10,
+          "tie": 51,
+          "loss": 11,
+          "net_orders_on_72": 5.0
+        },
+        {
+          "target": "unthresholded",
+          "comparator": "neural",
+          "lead": 0.0004655923824953541,
+          "interval": [
+            -0.002404689300296837,
+            0.0033438585936601314
+          ],
+          "win": 10,
+          "tie": 51,
+          "loss": 11,
+          "net_orders_on_72": 3.0
+        },
+        {
+          "target": "unthresholded",
+          "comparator": "r10",
+          "lead": 0.0038324496045341336,
+          "interval": [
+            -0.0004532579127166207,
+            0.00837096873978296
+          ],
+          "win": 24,
+          "tie": 33,
+          "loss": 15,
+          "net_orders_on_72": 16.0
+        },
+        {
+          "target": "unthresholded",
+          "comparator": "r9",
+          "lead": 0.0014682145200992879,
+          "interval": [
+            -0.0018829390516367814,
+            0.004635615479592468
+          ],
+          "win": 18,
+          "tie": 39,
+          "loss": 15,
+          "net_orders_on_72": 3.0
+        },
+        {
+          "target": "unthresholded",
+          "comparator": "teacher",
+          "lead": 0.0007698251867281578,
+          "interval": [
+            -0.0019949019681202583,
+            0.0035736679248035
+          ],
+          "win": 10,
+          "tie": 51,
+          "loss": 11,
+          "net_orders_on_72": 5.0
+        }
+      ],
+      "code": "7c18daa78d0b5cc5a9b2863649261e4bc42b941dc220c9c92ead6b45750b7218",
+      "raw_case_file_hashes": {
+        "0000.json": "648b9b65668d85da6073d590dde193ab97b0a4da4a3390868bbf63c08b939711",
+        "0001.json": "4f3ae3f54179cfe19e463ed51bba3a263ed70192ef54222b2b2714593107ee58",
+        "0002.json": "9190493d5bc11a41362c7bfbef53f94f7e6433be3d7c3cd4b4b058d174d87e7c",
+        "0003.json": "0754ba1001eb93352f8ac4aae54d8133e4413009de6293ec25efceddcaf12787",
+        "0004.json": "56a15ab262f7b1c49547f6c953a594fe6c15eaf1893841bb556a0ddce529228d",
+        "0005.json": "6658385b69f9da0e962ba9517318efe7c93e6e6e1620e4662cce9e3e55a71061",
+        "0006.json": "3694a9cb8301e071a4754c428afb345f612eead5479f938a7ede5bcee6c8abf6",
+        "0007.json": "315061d6cbc363565f041a49702abb076497a9f2e643a6e096677f0ebe734baf",
+        "0008.json": "88da0dbceece82928c2fb14e53e363f1ba9660a02c09e8a9944656cf56765760",
+        "0009.json": "462ad2099cbbe60f9d972974736d0186ff6eaf4a2d3fca898b5bc783536ade9d",
+        "0010.json": "76ceb8b2a52b703eaafab5d2b2328f47c37db87077a4687a1d1d300f293f4845",
+        "0011.json": "07831a00c0a31367c9ad2259117d4340adde2e23b00164e127226a22cc7945a6",
+        "0012.json": "f485fa8d9ac18587085c7263e12e15e9d56f42f8528fa4627b8f22d7f95e145e",
+        "0013.json": "2f62796282c215e3ac61113a86e7acdbf241a9b80b6526e347507640ba2d4dbe",
+        "0014.json": "bf03d50af7e7dba93f305cf4dd16eed6a6160bc97fe0cd6917369edb02a9d06b",
+        "0015.json": "fe1e423e9ddd5f6a8af2b9a97bc673d149deb92885ee4d1f110c5f85daacecd3",
+        "0016.json": "35fd21b500221ee127245ef5fecf53af21b16e1513f5c8419ffe302cca3c2cc6",
+        "0017.json": "0c3a383e864c425fb34d3cee3651a3132f124eda7030b4b3c1f276ba521408c9",
+        "0018.json": "996baedb562f62a6cd306637fea23fa16e00698d0e4be0f3eca9f4a66b159d8e",
+        "0019.json": "f346fd01dffa486b741c4ec56891a22652cfb440a9e06cbb0cd0b474827a83a7",
+        "0020.json": "587d714499332c1ef7912ee975366fa5a950eb6148de49428d5e91199ba3e85b",
+        "0021.json": "a0c8fc4c108a26223acaf6b7597772636f0d1e5990c1048df8b6e2173d92dc02",
+        "0022.json": "68c86391b0a50f479af25628ac6f7602f5607cf1148212dce22d2f60cf4f0317",
+        "0023.json": "360a95822f95048fc3fec265d790320cf060554e692fa68f836b0bbaea0317f3",
+        "0024.json": "8a53989fe45ca14fdd844274dd9f764253816c85e70d6801472ac07d2a9d2bca",
+        "0025.json": "84aae0135046d3b940576bf5a997e1904a62a9c52d4af597c24dfd485bf05832",
+        "0026.json": "455cf27a8cf066c3de328d2444644bfcf9d99694672483b72643d8725d749449",
+        "0027.json": "f10328c6606bb8f059a896e62cc07da2d9abb01847ade8005b3fe40c7770a8a3",
+        "0028.json": "5572904cb52bf15a389f3c5961881bafc6616342f5765f8dc6b4ccccad6355fe",
+        "0029.json": "88c5c6e31b1c08a09cc083622830b239670b7ae5ca458dea92cd738c3161db76",
+        "0030.json": "0dc81ebf2484d2369e33004c819b8121b16920dab55c5fb915db2ea0b78421fa",
+        "0031.json": "a1724f08e5cd70ae6bdaac7e412c6255050a9e715e816616e8d1fa553fc33bb4",
+        "0032.json": "e545550a3e7c345a24a52002da72786a9b16ebe64f9dabc1923e5f409d574d23",
+        "0033.json": "609fa8afc13cc90d26bc98f960abbfedae1913c4051c85419141833d8e9c1699",
+        "0034.json": "880087eb98cfb428449a8c09b6ec6950d7d54c6d74a9adeb42a4381b73457fd0",
+        "0035.json": "9d423fd43e485751558595995fd9f5203703e4e0fe9d30bf2fd65ec20261a3ab",
+        "0036.json": "3d4f67d6c62ff994371cd85534a1d2e0cba28eb3bfe67b54c558eac2a77a45b6",
+        "0037.json": "af7367c101c16adfd983ac33fbd4acdd5472f45ecf0284acb433f196aab19e64",
+        "0038.json": "1d8bb64e80207e212013be95908f0fa6ffa76dc6aa3ce47068473f37a9bfb7c0",
+        "0039.json": "f28daea437f7721960b645cf6ef78271712fa69dce74f56a11180d13ddc2c120",
+        "0040.json": "c3806d5ae9f04622cb606fb3f00b0d7749cde460ea3ff5e1c7ccc26bf472ecbd",
+        "0041.json": "c9488c47ea453c39f470550d7e716a63fab7da5e88c6e98ce8dac98938af6d8e",
+        "0042.json": "1e853bdb0a74893f12d049e14b22b8b37fd187355e9637b43497f88475d9d8fe",
+        "0043.json": "9209b8faffccd2ca6d882c49c2ca3ffbd351200f1949aac1aad746fbb69e361f",
+        "0044.json": "69ccd5006f08f625e9d6dbff9ec154820418f5b10de7bd4491207221d3815abc",
+        "0045.json": "bc2a9761ad13704fe745f055fc06ff087c4786c3f5be1a02664b63a0e1bb353c",
+        "0046.json": "6eb91360a436750b70bec8eef886f02040737fedbe1f96f9539270afe9ef5b9e",
+        "0047.json": "8929e71ab4eb4b92fbf58ae13f8a5509c72c70ca612f5a4d2907c7c1e45088e9",
+        "0048.json": "3eec608d029b664a8059db6e659d318ca01ab5a8a9cbe25971e8a06f1b49b670",
+        "0049.json": "e9c20c3716a248ecaecdba825b5906c90b23558c74ec94dd5addaad48f83a4db",
+        "0050.json": "fb316961e2376b402c417ba9b85ef38cd2f1e9a128eaef30f333ebfae0a519b6",
+        "0051.json": "7ef5e74bb4f44dfb06f1d0ffc85b43521a81cb5a157accaed0f39abb9ffaad46",
+        "0052.json": "5c56c095e5e99207134ed4d6670c0eb3bc1d307960f48ef12ab794b33953c27f",
+        "0053.json": "440f48be7c9a91e9b5f1ab1ef6d5c2b08e5cf0b662ae604a3c6abb2ccf03d495",
+        "0054.json": "4ceb7ab0ecb0f9db1a8b34459b1a430e7a0090bf0e056edf0084506744c650e9",
+        "0055.json": "84b2694072abdc26b92eb144cec72620f0adedb63a6761d32a3c8e236b7d8d59",
+        "0056.json": "9953d34f82c2abc7a7d660986b38b15c72639c5642cdc54c2f205f2b6bd3ae94",
+        "0057.json": "c1a16ef94b2b37327eede9695a8a524926000a7036a58d6b5627c1ba74860b5c",
+        "0058.json": "e203bc42381e845fe05eeaaedc952077870c5bdceeaea9cdab7865d7c763d290",
+        "0059.json": "b58d00569f57a0e83005d2e0f0e686c7f6c06ba8bd1cf32b20b0671cf9f2470d",
+        "0060.json": "472820fef0dd012ff670e87113356c37d31d3e47b323e6ea9545749f982f9060",
+        "0061.json": "0914d2bfc4359061a758dbe4ffddfda692bec63d61f328ee79d2d79ea70b0fcb",
+        "0062.json": "dcb3cf57a4265b66a2693aa14db432c4c284da57943c34457ba4f8e23e931777",
+        "0063.json": "dc7ae0befbffb5e2ffff708a0ea85a270e237d04f005a51054a6d8b50e98c5be",
+        "0064.json": "f342a8813777d79582086e80c8cfa81f79981d3bdac8a99f9c16b32f582cee11",
+        "0065.json": "7e1f36f9ffbd966bafd2a18407b819bc455b010cc38a25ca2976f8d71243636f",
+        "0066.json": "c56a6afb8ce2d65e518753d8c11c3030a5106a71abc8a884f3299723cb71f126",
+        "0067.json": "a4d55d793b1c5f68f858d7daf9d973f798ca1c7897ae3926d0f889873e4a4f4c",
+        "0068.json": "e8e85c6720b2961f38a76e38d0bec2b364b13b9912d2f8c766f3269df47007e1",
+        "0069.json": "c820f162623be56eabaf498c317e7eab10bed0ded77ea71d72c196289cd4de40",
+        "0070.json": "9bf579aaa0a9c942084a6695e14efb89e58033b955203df7c047f418f9d3db7c",
+        "0071.json": "64dc185475ea9d38cfb7288c996e8b8fe2bfc16c89ff5f074e735adb98fd1c7f"
+      }
+    },
+    "consensus": {
+      "shops": 72,
+      "cells": 18,
+      "methods": {
+        "lower": {
+          "mean_eta": 0.7005290580865742,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.291666666666664,
+          "real_steps": 10922
+        },
+        "mean": {
+          "mean_eta": 0.7004863257027863,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.22222222222222,
+          "real_steps": 10905
+        },
+        "prior": {
+          "mean_eta": 0.700141563695452,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.263888888888886,
+          "real_steps": 10828
+        },
+        "residual_lower": {
+          "mean_eta": 0.702173084883435,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.30555555555556,
+          "real_steps": 10931
+        },
+        "transfer": {
+          "mean_eta": 0.7042246199240474,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.47222222222222,
+          "real_steps": 10860
+        },
+        "unanimous": {
+          "mean_eta": 0.7013450953116387,
+          "policy_seeds": 1,
+          "average_orders_fulfilled": 39.30555555555556,
+          "real_steps": 10885
+        }
+      },
+      "paired": [
+        {
+          "target": "lower",
+          "comparator": "mean",
+          "lead": 4.2732383787850834e-05,
+          "interval": [
+            -0.004162062747844232,
+            0.004439332957478589
+          ],
+          "win": 14,
+          "tie": 43,
+          "loss": 15,
+          "net_orders_on_72": 5.0
+        },
+        {
+          "target": "lower",
+          "comparator": "prior",
+          "lead": 0.0003874943911222995,
+          "interval": [
+            -0.002278513217066752,
+            0.0031021065811220605
+          ],
+          "win": 14,
+          "tie": 44,
+          "loss": 14,
+          "net_orders_on_72": 2.0
+        },
+        {
+          "target": "lower",
+          "comparator": "residual_lower",
+          "lead": -0.0016440267968606784,
+          "interval": [
+            -0.004657996600278615,
+            0.0012237549409894884
+          ],
+          "win": 11,
+          "tie": 45,
+          "loss": 16,
+          "net_orders_on_72": -1.0
+        },
+        {
+          "target": "lower",
+          "comparator": "transfer",
+          "lead": -0.0036955618374731416,
+          "interval": [
+            -0.007996606742739278,
+            0.0003979403974542801
+          ],
+          "win": 10,
+          "tie": 41,
+          "loss": 21,
+          "net_orders_on_72": -13.0
+        },
+        {
+          "target": "lower",
+          "comparator": "unanimous",
+          "lead": -0.0008160372250644672,
+          "interval": [
+            -0.004015660295582549,
+            0.0023027807018375346
+          ],
+          "win": 15,
+          "tie": 45,
+          "loss": 12,
+          "net_orders_on_72": -1.0
+        },
+        {
+          "target": "unanimous",
+          "comparator": "lower",
+          "lead": 0.0008160372250644672,
+          "interval": [
+            -0.0023027807018375355,
+            0.004015660295582548
+          ],
+          "win": 12,
+          "tie": 45,
+          "loss": 15,
+          "net_orders_on_72": 1.0
+        },
+        {
+          "target": "unanimous",
+          "comparator": "mean",
+          "lead": 0.0008587696088523181,
+          "interval": [
+            -0.0037893802681108588,
+            0.0056101204084374155
+          ],
+          "win": 15,
+          "tie": 39,
+          "loss": 18,
+          "net_orders_on_72": 6.0
+        },
+        {
+          "target": "unanimous",
+          "comparator": "prior",
+          "lead": 0.0012035316161867666,
+          "interval": [
+            -0.002135325203841174,
+            0.004752601334925258
+          ],
+          "win": 16,
+          "tie": 41,
+          "loss": 15,
+          "net_orders_on_72": 3.0
+        },
+        {
+          "target": "unanimous",
+          "comparator": "residual_lower",
+          "lead": -0.0008279895717962111,
+          "interval": [
+            -0.003162325467243366,
+            0.0015144950311263476
+          ],
+          "win": 9,
+          "tie": 52,
+          "loss": 11,
+          "net_orders_on_72": 0.0
+        },
+        {
+          "target": "unanimous",
+          "comparator": "transfer",
+          "lead": -0.0028795246124086746,
+          "interval": [
+            -0.005586993816992142,
+            -0.0003329377196988215
+          ],
+          "win": 6,
+          "tie": 53,
+          "loss": 13,
+          "net_orders_on_72": -12.0
+        },
+        {
+          "target": "residual_lower",
+          "comparator": "lower",
+          "lead": 0.0016440267968606784,
+          "interval": [
+            -0.001223754940989492,
+            0.004657996600278614
+          ],
+          "win": 16,
+          "tie": 45,
+          "loss": 11,
+          "net_orders_on_72": 1.0
+        },
+        {
+          "target": "residual_lower",
+          "comparator": "mean",
+          "lead": 0.0016867591806485293,
+          "interval": [
+            -0.002376588613492209,
+            0.005951963337747641
+          ],
+          "win": 16,
+          "tie": 42,
+          "loss": 14,
+          "net_orders_on_72": 6.0
+        },
+        {
+          "target": "residual_lower",
+          "comparator": "prior",
+          "lead": 0.002031521187982978,
+          "interval": [
+            -0.0011264276746653637,
+            0.00541892642292899
+          ],
+          "win": 20,
+          "tie": 35,
+          "loss": 17,
+          "net_orders_on_72": 3.0
+        },
+        {
+          "target": "residual_lower",
+          "comparator": "transfer",
+          "lead": -0.002051535040612463,
+          "interval": [
+            -0.0053135124184573975,
+            0.0011375353362214713
+          ],
+          "win": 9,
+          "tie": 49,
+          "loss": 14,
+          "net_orders_on_72": -12.0
+        },
+        {
+          "target": "residual_lower",
+          "comparator": "unanimous",
+          "lead": 0.0008279895717962111,
+          "interval": [
+            -0.001514495031126348,
+            0.003162325467243366
+          ],
+          "win": 11,
+          "tie": 52,
+          "loss": 9,
+          "net_orders_on_72": 0.0
+        }
+      ],
+      "code": "134f1be21fd8794173c059d6b84adfff87d0738c011cbd63e62c205c8cf51554",
+      "raw_case_file_hashes": {
+        "0000.json": "796747c2614f609451187a6aa2c419a68152058bf2d05e4b8d9d08cb8740b665",
+        "0001.json": "701499c60f447dd2cf26204c0f2a949b60d9607113409e8a736ea7099d57b642",
+        "0002.json": "5d33feaf758a2ecbd2e595d93e2594fb0cc20d6d19cd799d8decffc8f3b9babf",
+        "0003.json": "b131db370587be2cff8c3e3bfebad10938c7c3c0d72a3bab47852d84d76b7824",
+        "0004.json": "3dc5873c698e736add60b04956c663dac9edd3b0c8961dbe02b399324b47c25d",
+        "0005.json": "b8e7ab6ee112866cd0648cea4ef507b78fb9aab1e5800ebd9c7a22a5e47d631a",
+        "0006.json": "b71e8800d679ff3324be3081b2fd1f71d6b1e52f59f188d405e17ea9c77e595f",
+        "0007.json": "899a8ee36ec7dd0181c1205e56e2f5f6e1f79545862741a87c1c83dc66d19ef9",
+        "0008.json": "167133948d6dccc264aa5ca4905ae4820d4fd738cea8da30f5485c9f4bb58d2a",
+        "0009.json": "bdcf39f6ce41d02010220b6f05c1fb83aa6d0c51dc2250167a90c44d5d52f09e",
+        "0010.json": "f480314f6a2fb568b79aa4d478719ea9103ccd1a2bf13a37c2942170e43a4f41",
+        "0011.json": "8e2195281af56f8ad2ea7e6106ff4f8bcfd80c8924635894f2479c8c788e40f8",
+        "0012.json": "0a155ee8bc0f809728f3d1bdc5db45ca51dd05806177607be99dc973fb8a0baf",
+        "0013.json": "fa08f56227782013109b54baefc03e8a61aff1367c524eaa10991271ecb74eb0",
+        "0014.json": "79b7eb7dde9973056732a06e1cad1449f682866ee8777059c8adf6937aeefa7b",
+        "0015.json": "82eb8213b945df1d39327408b7b22a25b0415b462c46a18d35ac385485875003",
+        "0016.json": "98df6278cd17abb76597a9ee133e7b4c227d250e51f4a2ff7b1552e699054fa3",
+        "0017.json": "459d057ac15d7d21c06192ffe27958923f0cf8acdb7f9da1c2714ec5d52a485d",
+        "0018.json": "8ab91a25ac981f2944d28bdbff78958e4c53729587f9fcc5ebf757134c390668",
+        "0019.json": "8689f1c06635d04a11403228b21be466effa66fd05ffa71272147327c74f9823",
+        "0020.json": "64ccf962bb5da42a0ab74237ce8bb270ca8d600623c6245dfc0d2901c6aee84e",
+        "0021.json": "0ae9c035e9d7c7beae233de3330796d7b9bc79d737dae1a0f067f9d4a745853c",
+        "0022.json": "83191941b054806c0b91b042e0b9a02fde4949dccf77ef4b95758976a0506724",
+        "0023.json": "22143c43d432e01bcc7888cf5ebdb4f36526a547bb56153d146ef5e196d68443",
+        "0024.json": "e7c69f9b404680fc20e4e4d8c2ffe740bea180ade803649ba6cea703d3431126",
+        "0025.json": "d41a537cdb2393c939c55e16922bb13e10c9810c4b7279e3c9afe6dac9824807",
+        "0026.json": "b87077ded28597e4cccd1e53f3a912cba997e4d0bc4692f411e26df7c4611e50",
+        "0027.json": "65c1998ad7f840cb785ed1bbcc1cc04a3a1966ea2e79e407f6957e24fadad52f",
+        "0028.json": "e26a35ee57bec460d70e7968987dd0be48a3af9d621cd0c2abeaea93939ac9d7",
+        "0029.json": "1de697c9d5df95e0c6e14ba1240730a1627621cba0d2f5c7243e4376e931020b",
+        "0030.json": "1fad7c11387ae74eff00eee46cc5464daa0aa131dba7cb92c42931b27c3901a6",
+        "0031.json": "b4fd51d88374e7bf7851e3a3c36eae47d626da0869c11bd3a08a99a9b37cdeeb",
+        "0032.json": "25e07818757785413f873b26f4bbd82a286914128edc807ae1f459e25f5c691e",
+        "0033.json": "af7963434f84359542baa49f8fb2bf5bd5a3b9ecd3a51cbad182a4f8c44ff33f",
+        "0034.json": "cc3e8bf574d8697af7b51598004af7dcd23e1ff971949d03fee7d760b74dc011",
+        "0035.json": "84522efe8d87270e3da981752d1e0a517e2cf148e19638bac05aa466c3517479",
+        "0036.json": "81de603dfd6af2915b9b978511153947e1a10909e40ddd76c69471d71288394d",
+        "0037.json": "97f060dd49d4bd0a21bac959bda591de14390af7a05d349cbeb8c9e3e42f2104",
+        "0038.json": "8898b5507c1fa9c77d699f4c53b1cbeee170b241c0b2055a28a4ff1ba0c4f6b9",
+        "0039.json": "346d4a9f92835b4b857b95e68aca3c62ca347a6e6149a7d5034c5b9764c83692",
+        "0040.json": "bd3cf81012ebc3826e582ed8b704ac5a66941e852a35db7d61a1044cf961d6ec",
+        "0041.json": "b341ff5f42057645413e326e5e88b7f00e5a5e5a0562c4a3c52fa003b956292f",
+        "0042.json": "b5f3311b46024da4ca005a2099d2b6514a4d81c4965aeaff78ffe8ac4d5bbb70",
+        "0043.json": "b0793bc10c0a980fbcd4624cf2e67f6310ed03f298a7b1502bf6e17c83d26743",
+        "0044.json": "eca35b4bb7fc8a47a8889f83b4d0f6076412b3a11ccaf8cbd8a799f2e7ad8d92",
+        "0045.json": "a2eb476169210be5046e357a07b7f66c9f3fcb1ef71d6ab63f4d78f31114845b",
+        "0046.json": "211b549c9c5d216d85567bb466ef39d3050de7297f5c1cd7c639a633e607eb4f",
+        "0047.json": "e513537e2b72bbb55391ff84320abb6adc98f7e6b2df4057294aae097eccd990",
+        "0048.json": "7a69d0a0d993589c5602c1b924518c3b25531e8c72f4d01fef6d2f9fde96f83a",
+        "0049.json": "9daec2db97da9fe5242aeec4b388216c40ca2fd7ac4b3aee7e5730f68d8c6057",
+        "0050.json": "36c88731435365d71b4eb91c9284762a2b00c025f5d50f7c29b7cd025387a15b",
+        "0051.json": "948a65f1a9990fdc88b2a3a35223bb3a990d1efe860ed0021eabb45aac058d99",
+        "0052.json": "39bde0b64296fad753c7dcb3a36e4cfe48a6d2423f6c68aeb5bae5b19c73e011",
+        "0053.json": "03179c514ff7808232e733da09155c0e458516a07332ea31c0c57ecc3de6cd6c",
+        "0054.json": "8aa356bd1d45e631b056712fe3a50a49a3b0b9d64678528173f8287c7cbf73e3",
+        "0055.json": "721203e3464f42106e3632b5108b1a5099b52a44044808d429b2a9d664299d43",
+        "0056.json": "ba6f6272cbbb7f55883a6e3da74bd75ccbd1445a663a4bf00570969780faf743",
+        "0057.json": "f15c63db50c599f2a67451bb0b3b102b8de629e930872b9b2256c15e86e0ec26",
+        "0058.json": "3f222e4f579aebe87889df410e44ea535008298d2f978f87b0e7099ff747b009",
+        "0059.json": "9affbda1a666ab6db109bccd6bd344038f0199d0aed22b4ad2bb1aa8e5ab2ae9",
+        "0060.json": "afbb5cce7d476fb04966e70384780c10bf1d7f3a2c89658daf0cde6e71bd0c7a",
+        "0061.json": "037a25b3b40a8ffe97fcc1f3343afabe96319527284d8f6cf5390e34c59970c8",
+        "0062.json": "3d5079f6b303953da2cc7cbaac25a555d55c9f64cd5f7aa3089322741b3e6271",
+        "0063.json": "98ed30108eff582943d67a92e638c16e8b7020058a3e1fcfdab0ebfbb3072df4",
+        "0064.json": "60cc300276de0f50bd276fbce5bc7dcddee63c477f22545215989b653b9d44a9",
+        "0065.json": "77e73189edf1d42dd2725e1f3b751404bfd5b2109cc97fd2627a1c30ea1dbc36",
+        "0066.json": "46330072e3374d3ddea1842526379ccc751796dba3b00ed033c5d7f60c837d07",
+        "0067.json": "e31568df348da7e2cd72bec3f513dea60f0e0f849bb150110cb4c9c90aa5b3ef",
+        "0068.json": "9e6add97c167e478135c32d32f47349b59245290e8c2863a1760a6a053803565",
+        "0069.json": "4596fc09b95675b768ac1e50857e070174f8af2f197c5d96715fc15d0a7b5f0f",
+        "0070.json": "0fd98fb19e38be9452b87ec27d9f1bbfc8758f17180e725514afe5e941080d92",
+        "0071.json": "42aacdd54f651b456ebe7399de4ac9ac0bf2f6200f909d8966f8cd110ade9a9f"
+      }
+    }
+  },
+  "observed_terminal_counterfactuals": {
+    "disputes": 3064,
+    "positive": 358,
+    "negative": 290,
+    "physical_branch_steps": 230403,
+    "logical_branch_steps": 579548,
+    "independent_steps": 3949
+  },
+  "off_policy_learner": {
+    "scope": "Policy improvement of a real full-stream counterfactual, by complete training shop.",
+    "token": 111,
+    "context": 35,
+    "fit_disagreements": 2251,
+    "fit_mean": 0.03509551286697388,
+    "counts": [
+      209,
+      1759,
+      283
+    ],
+    "hashes": [
+      "99e8945afca9510f241ef567104fffac2b4e305308dfce24eb32908aefc92095",
+      "b2e570a169dbe1c18ebe726169290729e85f43f6eee79e5baf390e91cf360412",
+      "da861044391aa8edaedf7e35fe7bfef469359ddad388520a0c7b9f0fb74d006f"
+    ],
+    "by_kind": {
+      "1": 0.07025668912891979,
+      "2": -0.004058750245748878,
+      "3": 0.06301007696160688,
+      "4": 0.08676005154848099,
+      "5": -0.007302164407300699
+    },
+    "policies": {
+      "neural": {
+        "cal": [
+          {
+            "threshold": -100000.0,
+            "mean_vs_base": 0.002823530904029294,
+            "mean_vs_teacher": 0.0,
+            "se_vs_best_constant": 0.0,
+            "uniform_shops": 36,
+            "accept": 421
+          },
+          {
+            "threshold": -0.35,
+            "mean_vs_base": 0.002823530904029294,
+            "mean_vs_teacher": 0.0,
+            "se_vs_best_constant": 0.0,
+            "uniform_shops": 36,
+            "accept": 421
+          },
+          {
+            "threshold": -0.18,
+            "mean_vs_base": 0.004558801283367469,
+            "mean_vs_teacher": 0.001735270379338176,
+            "se_vs_best_constant": 0.0012140120223156842,
+            "uniform_shops": 36,
+            "accept": 414
+          },
+          {
+            "threshold": -0.1,
+            "mean_vs_base": 0.0028879130699260643,
+            "mean_vs_teacher": 6.438216589677132e-05,
+            "se_vs_best_constant": 0.0018902617830296833,
+            "uniform_shops": 36,
+            "accept": 386
+          },
+          {
+            "threshold": -0.05,
+            "mean_vs_base": 0.005353113940032763,
+            "mean_vs_teacher": 0.00252958303600347,
+            "se_vs_best_constant": 0.0028936111203421724,
+            "uniform_shops": 36,
+            "accept": 328
+          },
+          {
+            "threshold": 0.0,
+            "mean_vs_base": -4.9421453047006755e-06,
+            "mean_vs_teacher": -0.002828473049333994,
+            "se_vs_best_constant": 0.003720911237915615,
+            "uniform_shops": 36,
+            "accept": 235
+          },
+          {
+            "threshold": 0.05,
+            "mean_vs_base": 0.0010650300234930552,
+            "mean_vs_teacher": -0.0017585008805362378,
+            "se_vs_best_constant": 0.003847632043202225,
+            "uniform_shops": 36,
+            "accept": 122
+          },
+          {
+            "threshold": 0.1,
+            "mean_vs_base": 0.004024366155294739,
+            "mean_vs_teacher": 0.0012008352512654459,
+            "se_vs_best_constant": 0.004175275425758433,
+            "uniform_shops": 36,
+            "accept": 72
+          },
+          {
+            "threshold": 0.18,
+            "mean_vs_base": 0.0042967675613852525,
+            "mean_vs_teacher": 0.0014732366573559595,
+            "se_vs_best_constant": 0.005037262945208295,
+            "uniform_shops": 36,
+            "accept": 29
+          },
+          {
+            "threshold": 0.35,
+            "mean_vs_base": 0.0008950617283950617,
+            "mean_vs_teacher": -0.0019284691756342315,
+            "se_vs_best_constant": 0.004641144285763573,
+            "uniform_shops": 36,
+            "accept": 4
+          },
+          {
+            "threshold": 100000.0,
+            "mean_vs_base": 0.0,
+            "mean_vs_teacher": -0.002823530904029294,
+            "se_vs_best_constant": 0.0048104295879766055,
+            "uniform_shops": 36,
+            "accept": 0
+          }
+        ],
+        "selected": -0.18,
+        "held": {
+          "threshold": -0.18,
+          "mean_vs_base": -0.0020192496214332723,
+          "mean_vs_teacher": 0.0013292538333232852,
+          "se_vs_best_constant": 0.0029249950866391586,
+          "uniform_shops": 36,
+          "accept": 387
+        }
+      },
+      "category": {
+        "cal": [
+          {
+            "threshold": -100000.0,
+            "mean_vs_base": 0.002823530904029294,
+            "mean_vs_teacher": 0.0,
+            "se_vs_best_constant": 0.0,
+            "uniform_shops": 36,
+            "accept": 421
+          },
+          {
+            "threshold": -0.35,
+            "mean_vs_base": 0.002823530904029294,
+            "mean_vs_teacher": 0.0,
+            "se_vs_best_constant": 0.0,
+            "uniform_shops": 36,
+            "accept": 421
+          },
+          {
+            "threshold": -0.18,
+            "mean_vs_base": 0.002823530904029294,
+            "mean_vs_teacher": 0.0,
+            "se_vs_best_constant": 0.0,
+            "uniform_shops": 36,
+            "accept": 421
+          },
+          {
+            "threshold": -0.1,
+            "mean_vs_base": 0.002823530904029294,
+            "mean_vs_teacher": 0.0,
+            "se_vs_best_constant": 0.0,
+            "uniform_shops": 36,
+            "accept": 421
+          },
+          {
+            "threshold": -0.05,
+            "mean_vs_base": 0.002823530904029294,
+            "mean_vs_teacher": 0.0,
+            "se_vs_best_constant": 0.0,
+            "uniform_shops": 36,
+            "accept": 421
+          },
+          {
+            "threshold": 0.0,
+            "mean_vs_base": -6.358870216064659e-05,
+            "mean_vs_teacher": -0.002887119606189939,
+            "se_vs_best_constant": 0.0036265697419704183,
+            "uniform_shops": 36,
+            "accept": 225
+          },
+          {
+            "threshold": 0.05,
+            "mean_vs_base": -6.358870216064659e-05,
+            "mean_vs_teacher": -0.002887119606189939,
+            "se_vs_best_constant": 0.0036265697419704183,
+            "uniform_shops": 36,
+            "accept": 225
+          },
+          {
+            "threshold": 0.1,
+            "mean_vs_base": 0.0,
+            "mean_vs_teacher": -0.002823530904029294,
+            "se_vs_best_constant": 0.0048104295879766055,
+            "uniform_shops": 36,
+            "accept": 0
+          },
+          {
+            "threshold": 0.18,
+            "mean_vs_base": 0.0,
+            "mean_vs_teacher": -0.002823530904029294,
+            "se_vs_best_constant": 0.0048104295879766055,
+            "uniform_shops": 36,
+            "accept": 0
+          },
+          {
+            "threshold": 0.35,
+            "mean_vs_base": 0.0,
+            "mean_vs_teacher": -0.002823530904029294,
+            "se_vs_best_constant": 0.0048104295879766055,
+            "uniform_shops": 36,
+            "accept": 0
+          },
+          {
+            "threshold": 100000.0,
+            "mean_vs_base": 0.0,
+            "mean_vs_teacher": -0.002823530904029294,
+            "se_vs_best_constant": 0.0048104295879766055,
+            "uniform_shops": 36,
+            "accept": 0
+          }
+        ],
+        "selected": -0.05,
+        "held": {
+          "threshold": -0.05,
+          "mean_vs_base": -0.003348503454756558,
+          "mean_vs_teacher": 0.0,
+          "se_vs_best_constant": 0.00315831024391532,
+          "uniform_shops": 36,
+          "accept": 392
+        }
+      }
+    }
+  },
+  "public_first_decision_selector": {
+    "methods": [
+      "r9",
+      "r10",
+      "six"
+    ],
+    "training_shops": 180,
+    "public_width": 28,
+    "constant": "six",
+    "folds": {
+      "first": {
+        "neural": {
+          "eta": 0.7153690562654231,
+          "usage": [
+            8,
+            5,
+            41
+          ],
+          "advantage": -0.0007445171148346646,
+          "interval": [
+            -0.0018460357385831118,
+            0.0002602142986853503
+          ],
+          "results": [
+            2,
+            47,
+            5
+          ]
+        },
+        "ridge": {
+          "eta": 0.7157394266357935,
+          "usage": [
+            8,
+            5,
+            41
+          ],
+          "advantage": -0.0003741467444642938,
+          "interval": [
+            -0.0012076639983616719,
+            0.000454672685586326
+          ],
+          "results": [
+            2,
+            48,
+            4
+          ]
+        },
+        "constant": {
+          "eta": 0.7161135733802578,
+          "usage": [
+            0,
+            0,
+            54
+          ],
+          "advantage": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "results": [
+            0,
+            54,
+            0
+          ]
+        },
+        "r9": {
+          "eta": 0.7122042654331885,
+          "usage": [
+            54,
+            0,
+            0
+          ],
+          "advantage": -0.003909307947069297,
+          "interval": [
+            -0.008236187814010655,
+            0.00039154837276622953
+          ],
+          "results": [
+            8,
+            29,
+            17
+          ]
+        },
+        "r10": {
+          "eta": 0.7088160451075919,
+          "usage": [
+            0,
+            54,
+            0
+          ],
+          "advantage": -0.007297528272666011,
+          "interval": [
+            -0.012329221316688205,
+            -0.0023047957520529955
+          ],
+          "results": [
+            7,
+            28,
+            19
+          ]
+        },
+        "six": {
+          "eta": 0.7161135733802578,
+          "usage": [
+            0,
+            0,
+            54
+          ],
+          "advantage": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "results": [
+            0,
+            54,
+            0
+          ]
+        },
+        "perfect_retrospective_selector_ceiling": {
+          "eta": 0.7204502132833789,
+          "usage": [
+            36,
+            6,
+            12
+          ],
+          "advantage": 0.004336639903121085,
+          "interval": [
+            0.0020610856892992655,
+            0.006856954871280036
+          ],
+          "results": [
+            10,
+            44,
+            0
+          ]
+        }
+      },
+      "replication": {
+        "neural": {
+          "eta": 0.7007404864533996,
+          "usage": [
+            2,
+            0,
+            52
+          ],
+          "advantage": -0.00022583559168925043,
+          "interval": [
+            -0.0006775067750677513,
+            0.0
+          ],
+          "results": [
+            0,
+            53,
+            1
+          ]
+        },
+        "ridge": {
+          "eta": 0.7002255813043483,
+          "usage": [
+            0,
+            5,
+            49
+          ],
+          "advantage": -0.0007407407407407414,
+          "interval": [
+            -0.0022222222222222244,
+            0.0
+          ],
+          "results": [
+            0,
+            53,
+            1
+          ]
+        },
+        "constant": {
+          "eta": 0.7009663220450889,
+          "usage": [
+            0,
+            0,
+            54
+          ],
+          "advantage": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "results": [
+            0,
+            54,
+            0
+          ]
+        },
+        "r9": {
+          "eta": 0.7014214065223824,
+          "usage": [
+            54,
+            0,
+            0
+          ],
+          "advantage": 0.0004550844772933557,
+          "interval": [
+            -0.004621550530468594,
+            0.00538841551964946
+          ],
+          "results": [
+            16,
+            21,
+            17
+          ]
+        },
+        "r10": {
+          "eta": 0.6954411492766458,
+          "usage": [
+            0,
+            54,
+            0
+          ],
+          "advantage": -0.005525172768443098,
+          "interval": [
+            -0.009767342868579625,
+            -0.0014222612121757687
+          ],
+          "results": [
+            9,
+            30,
+            15
+          ]
+        },
+        "six": {
+          "eta": 0.7009663220450889,
+          "usage": [
+            0,
+            0,
+            54
+          ],
+          "advantage": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "results": [
+            0,
+            54,
+            0
+          ]
+        },
+        "perfect_retrospective_selector_ceiling": {
+          "eta": 0.7101935942166139,
+          "usage": [
+            34,
+            9,
+            11
+          ],
+          "advantage": 0.009227272171525195,
+          "interval": [
+            0.006223219963740071,
+            0.012219988897857683
+          ],
+          "results": [
+            19,
+            35,
+            0
+          ]
+        }
+      },
+      "development": {
+        "neural": {
+          "eta": 0.7087605334214366,
+          "usage": [
+            26,
+            1,
+            45
+          ],
+          "advantage": -0.00220912563443569,
+          "interval": [
+            -0.004070248070547427,
+            -0.0004818238006190691
+          ],
+          "results": [
+            2,
+            61,
+            9
+          ]
+        },
+        "ridge": {
+          "eta": 0.7092877751722103,
+          "usage": [
+            28,
+            1,
+            43
+          ],
+          "advantage": -0.0016818838836620022,
+          "interval": [
+            -0.003382420023153413,
+            -8.861629544956335e-05
+          ],
+          "results": [
+            3,
+            61,
+            8
+          ]
+        },
+        "constant": {
+          "eta": 0.7109696590558723,
+          "usage": [
+            0,
+            0,
+            72
+          ],
+          "advantage": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "results": [
+            0,
+            72,
+            0
+          ]
+        },
+        "r9": {
+          "eta": 0.7058378805311329,
+          "usage": [
+            72,
+            0,
+            0
+          ],
+          "advantage": -0.005131778524739342,
+          "interval": [
+            -0.008996221232745094,
+            -0.0010181630740192123
+          ],
+          "results": [
+            8,
+            39,
+            25
+          ]
+        },
+        "r10": {
+          "eta": 0.706179987538349,
+          "usage": [
+            0,
+            72,
+            0
+          ],
+          "advantage": -0.00478967151752333,
+          "interval": [
+            -0.008812719632838499,
+            -0.0009358612570036925
+          ],
+          "results": [
+            14,
+            33,
+            25
+          ]
+        },
+        "six": {
+          "eta": 0.7109696590558723,
+          "usage": [
+            0,
+            0,
+            72
+          ],
+          "advantage": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "results": [
+            0,
+            72,
+            0
+          ]
+        },
+        "perfect_retrospective_selector_ceiling": {
+          "eta": 0.716802055937047,
+          "usage": [
+            39,
+            15,
+            18
+          ],
+          "advantage": 0.0058323968811747305,
+          "interval": [
+            0.0033695293436563152,
+            0.00848875046582844
+          ],
+          "results": [
+            17,
+            55,
+            0
+          ]
+        }
+      }
+    },
+    "fresh": {
+      "neural": {
+        "eta": 0.7154191182845514,
+        "usage": [
+          8,
+          0,
+          64
+        ],
+        "advantage": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "results": [
+          0,
+          72,
+          0
+        ]
+      },
+      "ridge": {
+        "eta": 0.7150593996539699,
+        "usage": [
+          16,
+          5,
+          51
+        ],
+        "advantage": -0.0003597186305815588,
+        "interval": [
+          -0.0016164327614218061,
+          0.0008144744620065412
+        ],
+        "results": [
+          3,
+          66,
+          3
+        ]
+      },
+      "constant": {
+        "eta": 0.7154191182845514,
+        "usage": [
+          0,
+          0,
+          72
+        ],
+        "advantage": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "results": [
+          0,
+          72,
+          0
+        ]
+      },
+      "r9": {
+        "eta": 0.7147207289511803,
+        "usage": [
+          72,
+          0,
+          0
+        ],
+        "advantage": -0.00069838933337113,
+        "interval": [
+          -0.00447315154003297,
+          0.003087749807168254
+        ],
+        "results": [
+          15,
+          40,
+          17
+        ]
+      },
+      "r10": {
+        "eta": 0.7123564938667454,
+        "usage": [
+          0,
+          72,
+          0
+        ],
+        "advantage": -0.0030626244178059755,
+        "interval": [
+          -0.007661839332598789,
+          0.0016295847604097244
+        ],
+        "results": [
+          15,
+          33,
+          24
+        ]
+      },
+      "six": {
+        "eta": 0.7154191182845514,
+        "usage": [
+          0,
+          0,
+          72
+        ],
+        "advantage": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "results": [
+          0,
+          72,
+          0
+        ]
+      },
+      "perfect_retrospective_selector_ceiling": {
+        "eta": 0.7242321309164631,
+        "usage": [
+          49,
+          14,
+          9
+        ],
+        "advantage": 0.008813012631911692,
+        "interval": [
+          0.005839593296385537,
+          0.012146852279654655
+        ],
+        "results": [
+          22,
+          50,
+          0
+        ]
+      }
+    },
+    "fresh_hashes": [
+      "2eee99f928236ae058b47a4dcb6608ead7cb7ae409cf628b276b7e853c43b5bc",
+      "0d84e30772267004e0ce79a39aa2967a0a0de955bea6c68354f75979a517795e",
+      "29e1de3b294e769a8db4bbad5fd958d3c4656876e9f6dfb0c8c143db775f7cab",
+      "5e610f88653602772d82a2d2612cc7519261827c8a9c1e74820ceaed8f9a650e",
+      "2e067fb85952976c833bc0b421a8778a69b49b8558b7c5604cca3302b695dad2",
+      "c9806f693c57da39ca3b5ed773215a20c4a2793240ddbb0d4030cf6b82c0c10b",
+      "1a6a8968fce28b4baf8830d796b7a3acf92840c167a87abdc756781917151bfa",
+      "c11019cf75fdeb318e25fdf5fa85f4a2b6154f6d18cc545b73d00355b1063d9f",
+      "d8e25a08845e9c56f16fa80b43bacda5e855ae23bd9a967696a2e2eb80df80b8",
+      "f3c75c5dda2a62d0922844b185f208742b075c7caad74fb7e48451ec8857e0de",
+      "a30d0dcc122b382870d611f02c6741256656392ef2a19769129a5b65cc32ebc6",
+      "13f1b20d342f10cb491cc254a8d7fd4263c44e3f7049405cbf77ca0abcda9a12",
+      "00c8f1c192c867455d20ff356e4c0ac24c24229e02dc47bc2c972484eb6663f9",
+      "909877058f09a0fc26570c1aa27fd9b70bb771af3d5432392cca204573f6268c",
+      "6a121d4fc96f29e55bdaac94cbc01121befcdf59463c716342089b1a8e52e10c",
+      "d78752c352417970f5a437576aab20f429545f3af80c161e90e10ef1e7f4f185",
+      "eac54d372e200844a34499e2f9e34bc4e2728ede54d2567d873565500b301445",
+      "b63c6802d5267fe5a4b0b177c49ccbf907d9e47eace455c60a1747574c6f0520",
+      "f03ba82eae5cacbcabe6bbb70ecd3ed7d20759da66bfa200a8902d3aece6874d",
+      "e4148bd4aaa02215dc6a3989256017e40af103d2cc5c25ab07490abb85f5cdac",
+      "c301bd7946e8f6477f26af52158c8e7d97fff8d72cde33ef9000db52e36e055f",
+      "563180c464a9c2b88013f7bb8f5f9be607b801d9c184ba49ecd069d04b3d79ae",
+      "2b16ac1f6ea3523d49b31ae715819e5eb3f751a41eba76a85b520780e86afeac",
+      "0aa214fd9cb8d43a03f5676fbe3d3bf9edbe7995610e0437f88f2bb27ab5343b",
+      "183d346343009c3c21a08a6913cfb0d11af765483bad9661699a2d0425b26917",
+      "840ec0c6cae8190b0fbcb855a0feb46b46cd6ccafeed4a2e0ef97081116f03f1",
+      "32b54a65e4f4b3535e218a37ce44370d315603166365c7a39b629708785d4492",
+      "d1e0cb0494e3a521449d2706fd67231b3202466333c12aaadfe2f514b4841af3",
+      "546b05200ead61a5632e7b48e2e9015eeac609274374af4a5640daae3f53224c",
+      "b68c61cbde0f4961fbae16d9ab556b1552c6d21e7db4e91201b4724d507a9039",
+      "0cbb89b60aaf03795f439a46fd92fca2b2266271e7361bb6972b0bde8b5585c2",
+      "2a989812362ac9208d45c5a3967ec0349f328f818e040d29fcaac318c395f5b9",
+      "1090072cc1083e265da3225b2ab2ffd59ac5381b36f943d5bef6d79541047d16",
+      "57e81eed686c2a8854165b0c05cca934d9cd46c5c9561e80efc2242f32f5ff35",
+      "d775696f2627f57141d8a5c9b28b0ca3f1a386f20bfd997d9b91cedbb694b8b0",
+      "0445227395290fb209d50c45af02e39977e27c502dab12c097ae263ef8d03ab5",
+      "fb4d1047183bf808a8c700c0457adec3c5c2993c0701296bb4762eee6b787771",
+      "012fd9ea9b21f8c659b18bed6ad2936217a9cd32a98048df18ea92c0f3b55345",
+      "8ee20c506e81bdd4d4de725b5bc7550fdbf523f79ec60910a4014a9e0a765262",
+      "e52368013946e9b03c06311fff8144e255b6c4ef999b3a04bc688402ec557925",
+      "8329d1eca488e82ad7812f36d4bd17fc767107aecc0d77ae7567b0a8a7ee0bf8",
+      "4e2a8359cad252143806e7436bf1abd9bbe3f94769d81f6805819170aaab6867",
+      "1248a503c9d7d29eac257baa82ab8346953456978360b4dfac08b5e704458a53",
+      "8e0bc847ed154e163c0591cd22c939a243c0976e4dd07e6bf9916cc0f7c426d9",
+      "5dd085c2aab712046834f747ff8e9281a4f6790653b17f6b268f2f42bd5b8b25",
+      "07d08c5897ae6bf3376dcf0e1aeb652f2ad65341052355f05ccc665f5554b66f",
+      "2f6f846c4f9e28501ef32f877ef5d5a9e17ce68221b5f52bc9010b7a7311fecd",
+      "ebcbfa161b7106500129f2f4936b2b35f023e30ba059e0dc01402c4a88072ef8",
+      "bcbcb963bcc015ba7ae13135774876cf4ee9b407bc6d53fe33c4ad6ef0e70b2e",
+      "06b09f6e8ce2d079d9685fee1e08f22a1c305fc26330395cffbe9c5c515503aa",
+      "64d2ad267e0a17815ddaf2a8ff6c723c02ea9838a3fe58625df64026e85490cb",
+      "4e61af5641d73ae39d90c6b1c940d14563bd8e437694cc8dbf621ce1411a94ba",
+      "99c0252dbaa76c7e2e8c367037ce10cad18e66b408955a8c8daefcd275f2c302",
+      "cc0a3d4a165a88367b7c1e704485e4c560c14fb6c164a69d2f0c133bacf7a094",
+      "e1bc3950eb5eaacd81013785b2d1e3be66f3b15913e7c6540c8e69f09591cb69",
+      "7c3d6e1cae1045c157a14e863a2933259e03aa5346523126ef00e2645f35dd0d",
+      "3f3f6881846c7c501ea0f989e953d0340a1b693cbd2db62c568681220cddaece",
+      "91580913751bee592f8f0df5bce403a3ee3bc22f9ace96c3728f1da439cfc74d",
+      "9a7b975c2dfdbbeef41e1333913923304727f6acaa0b3f531d338cbee06e1002",
+      "0c1e141a18bce9851e272ed8a8b78c8154126aedbfd9469cb1a84e61b11f83af",
+      "00beab12b16f6dc89a925100920b89f3993d2d3150c2753f5d2838a5c03b5c8a",
+      "56debe876c61a3e5d5002d2e70f2471caae0d95da5784da28d3df78ad7d39710",
+      "034bc6102afcf30a4ba74961a55edf2e9186f0cd104a6b3db2dc419fd8fb5070",
+      "9f366e09e3ad6975927563c2a2028b585affa56e769c6c8b6dadc47e09f91336",
+      "03b1e4fc2a1b6f46420354f626ab5add7bb5a275bef42f403d0785531c10d050",
+      "545e1d6bb06945ec8d5b53aa99eb941aa1ed70d278e0f50e9d4b05e43af8f424",
+      "dfed24b7abd012baca99f25306c70816f809716729fd229853a59a46cf12418b",
+      "c8ac4807ce22729990023622b1ad02c219d92b7d87cf963512330e6bf09d3ca3",
+      "0c0eb6fadb9a00d7a81d9b4d8eb3287e6deab3f1cf8097c2b5ab5c5b849a9e47",
+      "8df1a0dd3bffad6dc0b7d5ca679c301d00c5780ab463b56317f38ede09643097",
+      "c16598e90e2561ef90d0d9f11a6e694780f6b6f14687b07b7891b6d069ae0482",
+      "fd734d857c46bc4e768021a0dfb560e773523caa6e9d289c815473e61364fd4a"
+    ]
+  },
+  "additional_sources": {
+    "return_query.py": "9540ec79f94c2035a7110c7a5cba5a2004a10643b7e9e5972f18374b9f913ff6",
+    "query_actor.py": "7c18daa78d0b5cc5a9b2863649261e4bc42b941dc220c9c92ead6b45750b7218",
+    "portfolio_catalog.py": "703bc73ac75c380fab063474e41acb330ca29d9ddb3f134087da48c59d8500d2",
+    "consensus.py": "134f1be21fd8794173c059d6b84adfff87d0738c011cbd63e62c205c8cf51554",
+    "distill_actor.py": "99c898ef491058f355881d1434a2276a0a3df6605d5f055b42497e0a594dd40b",
+    "teacher_distill.py": "5902c4a9429bb34f4bbecf961ac4b3573d32b8478bf4769b0bb23c21c31859e6",
+    "paired_engineering.py": "be95aa9629fb66a1eae49fc7382b6edc030bfc176eb05e087a6a729c888652f1",
+    "catalog_option_transfer.json": "74914c295dcb109dd162d1425ddda6c87fa21cf18dc9ca6c6a11896c13f45b43"
+  }
+}

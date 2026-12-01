@@ -1,4 +1,4 @@
-"""Zero-argument single-instance convergence study entry (docs/preregistration-v2.md); optional positive integer concurrency."""
+"""Single-instance convergence study; optional concurrency and --instance <fixed ID>."""
 import _bootstrap
 from scripts.pipeline import entry
 

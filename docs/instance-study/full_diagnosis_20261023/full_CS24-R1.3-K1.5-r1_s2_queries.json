@@ -1,0 +1,2536 @@
+[
+  {
+    "query_id": "query_00000001",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      7,
+      7,
+      9,
+      14,
+      14,
+      10,
+      9
+    ],
+    "usable": false,
+    "mean": -0.75,
+    "reliability": 0.5030213947760815,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000002",
+    "now": 148.54355713534625,
+    "known_orders": 15,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000003",
+    "now": 171.15904076682347,
+    "known_orders": 17,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      12,
+      11
+    ],
+    "usable": false,
+    "mean": -3.0,
+    "reliability": 0.681090569917354,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000004",
+    "now": 197.33894620889785,
+    "known_orders": 19,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000005",
+    "now": 214.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000006",
+    "now": 223.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      4
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000007",
+    "now": 0.0,
+    "known_orders": 1,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      18
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000008",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      14,
+      9
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000009",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      2,
+      11,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000010",
+    "now": 214.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000011",
+    "now": 223.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      14,
+      11
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000012",
+    "now": 34.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      19,
+      13
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000013",
+    "now": 241.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      12
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000014",
+    "now": 0.0,
+    "known_orders": 1,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      3
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000015",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      11
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000016",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      20,
+      8,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000017",
+    "now": 24.0,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      3
+    ],
+    "usable": false,
+    "mean": -1.5,
+    "reliability": 0.6666666692021143,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000018",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      12
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000019",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      6,
+      7,
+      8,
+      12
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000020",
+    "now": 171.15904076682347,
+    "known_orders": 17,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      13,
+      5
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000021",
+    "now": 197.33894620889785,
+    "known_orders": 19,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000022",
+    "now": 214.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      6,
+      9,
+      5,
+      12
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000023",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000024",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      10,
+      5,
+      5,
+      13,
+      10,
+      11,
+      3
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000025",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      14,
+      9,
+      7,
+      11,
+      9,
+      7,
+      10,
+      12
+    ],
+    "usable": false,
+    "mean": -0.125,
+    "reliability": 0.2077855577485207,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000026",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      21,
+      11
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000027",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      7
+    ],
+    "usable": false,
+    "mean": -1.5,
+    "reliability": 0.6666666692021143,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000028",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      0
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000029",
+    "now": 148.54355713534625,
+    "known_orders": 15,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      12,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000030",
+    "now": 214.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000031",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      7,
+      8,
+      7,
+      11
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000032",
+    "now": 223.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      5
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000033",
+    "now": 0.0,
+    "known_orders": 1,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      2,
+      3,
+      8,
+      5
+    ],
+    "usable": false,
+    "mean": -0.800000011920929,
+    "reliability": 0.5617323765447813,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000034",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      0,
+      11
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000035",
+    "now": 25.00094340633934,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      28,
+      20
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000036",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      19,
+      9,
+      18,
+      13
+    ],
+    "usable": false,
+    "mean": -0.75,
+    "reliability": 0.6,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000037",
+    "now": 171.15904076682347,
+    "known_orders": 17,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      7,
+      13,
+      4
+    ],
+    "usable": false,
+    "mean": -1.5,
+    "reliability": 0.6261748075517917,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000038",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      6,
+      11,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000039",
+    "now": 221.33894620889785,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000040",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      24
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000041",
+    "now": 24.0,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      2
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000042",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      3
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000043",
+    "now": 197.33894620889785,
+    "known_orders": 19,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000044",
+    "now": 25.00094340633934,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      15,
+      8,
+      7,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000045",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      4,
+      5,
+      11,
+      6,
+      6,
+      13
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000046",
+    "now": 221.33894620889785,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      7
+    ],
+    "usable": false,
+    "mean": -1.5,
+    "reliability": 0.6666666692021143,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000047",
+    "now": 221.33894620889785,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      3,
+      9,
+      11,
+      15,
+      9,
+      5,
+      8,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000048",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000049",
+    "now": 25.00094340633934,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      20
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000050",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      13,
+      5
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000051",
+    "now": 171.15904076682347,
+    "known_orders": 17,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      8,
+      5
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000052",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      3,
+      6,
+      10,
+      4,
+      8,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000053",
+    "now": 0.0,
+    "known_orders": 1,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      3,
+      3,
+      10,
+      11,
+      9
+    ],
+    "usable": false,
+    "mean": -0.800000011920929,
+    "reliability": 0.5617323765447813,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000054",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      11,
+      11,
+      4,
+      12
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000055",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      13,
+      9,
+      7,
+      5,
+      6,
+      8,
+      5,
+      10
+    ],
+    "usable": false,
+    "mean": 0.125,
+    "reliability": 0.2077855577485207,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000056",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      10,
+      11,
+      5,
+      2,
+      12,
+      8
+    ],
+    "usable": true,
+    "mean": 0.7142857313156128,
+    "reliability": 0.571428579409567,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000057",
+    "now": 171.15904076682347,
+    "known_orders": 17,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      9,
+      11,
+      14,
+      10,
+      5,
+      10,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000058",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      12,
+      5,
+      1,
+      0,
+      11,
+      5,
+      5,
+      8
+    ],
+    "usable": false,
+    "mean": -0.375,
+    "reliability": 0.42227250441583175,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000059",
+    "now": 25.00094340633934,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      4
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000060",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      7,
+      10,
+      3
+    ],
+    "usable": true,
+    "mean": 0.75,
+    "reliability": 0.6,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000061",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000062",
+    "now": 200.15904076682347,
+    "known_orders": 21,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      11
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000063",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      5
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000064",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000065",
+    "now": 208.39503769011324,
+    "known_orders": 22,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      6
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000066",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      12
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000067",
+    "now": 171.15904076682347,
+    "known_orders": 17,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      12,
+      7
+    ],
+    "usable": false,
+    "mean": -2.0,
+    "reliability": 0.8888888888888888,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000068",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      4,
+      14
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000069",
+    "now": 171.15904076682347,
+    "known_orders": 17,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      3,
+      7
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000070",
+    "now": 197.33894620889785,
+    "known_orders": 19,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000071",
+    "now": 0.0,
+    "known_orders": 1,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000072",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      6,
+      10,
+      5
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000073",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      4
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000074",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      6
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000075",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      20,
+      12
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000076",
+    "now": 148.54355713534625,
+    "known_orders": 15,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      5
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000077",
+    "now": 197.33894620889785,
+    "known_orders": 19,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000078",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      13,
+      6
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000079",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      3,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000080",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000081",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      3
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000082",
+    "now": 200.15904076682347,
+    "known_orders": 21,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      8
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000083",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      22,
+      13
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000084",
+    "now": 148.54355713534625,
+    "known_orders": 15,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      13
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000085",
+    "now": 223.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      2,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000086",
+    "now": 24.0,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      15
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000087",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      14
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000088",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      14,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000089",
+    "now": 24.0,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      6
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000090",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      6
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000091",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      3,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000092",
+    "now": 47.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      12
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000093",
+    "now": 10.26937359765907,
+    "known_orders": 2,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      3,
+      16,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000094",
+    "now": 200.15904076682347,
+    "known_orders": 21,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      7
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000095",
+    "now": 239.33894620889785,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000096",
+    "now": 214.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000097",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000098",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      9
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000099",
+    "now": 148.54355713534625,
+    "known_orders": 15,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      6
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000100",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000101",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      6
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000102",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000103",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      2,
+      10
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000104",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      8,
+      12
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000105",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      3
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000106",
+    "now": 208.39503769011324,
+    "known_orders": 22,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      13
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000107",
+    "now": 223.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      14
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000108",
+    "now": 197.33894620889785,
+    "known_orders": 19,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      6
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000109",
+    "now": 214.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      9,
+      15
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000110",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      16,
+      10,
+      5,
+      13,
+      6,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000111",
+    "now": 214.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      11,
+      7,
+      8
+    ],
+    "usable": false,
+    "mean": -0.75,
+    "reliability": 0.6,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000112",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      13,
+      5
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000113",
+    "now": 208.39503769011324,
+    "known_orders": 22,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      7,
+      6,
+      12,
+      5,
+      11,
+      10,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000114",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      6,
+      5,
+      9,
+      14,
+      10,
+      3,
+      7
+    ],
+    "usable": false,
+    "mean": -0.5,
+    "reliability": 0.49151582853437115,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000115",
+    "now": 223.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      6
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000116",
+    "now": 209.36938534988715,
+    "known_orders": 22,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      9,
+      14,
+      9,
+      9,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000117",
+    "now": 148.54355713534625,
+    "known_orders": 15,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      6
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000118",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      11,
+      14,
+      6,
+      10,
+      8,
+      15,
+      14
+    ],
+    "usable": false,
+    "mean": 0.125,
+    "reliability": 0.15324688806879097,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000119",
+    "now": 10.26937359765907,
+    "known_orders": 2,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      3,
+      14
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000120",
+    "now": 220.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      7,
+      10,
+      11,
+      8
+    ],
+    "usable": false,
+    "mean": -0.800000011920929,
+    "reliability": 0.5617323765447813,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000121",
+    "now": 211.39503769011324,
+    "known_orders": 22,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000122",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      6
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000123",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      13
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000124",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000125",
+    "now": 205.39503769011324,
+    "known_orders": 21,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      6,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000126",
+    "now": 148.54355713534625,
+    "known_orders": 15,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      6
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000127",
+    "now": 24.0,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      8
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000128",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      1
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000129",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      2
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000130",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      6
+    ],
+    "usable": true,
+    "mean": 1.5,
+    "reliability": 0.6666666692021143,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000131",
+    "now": 220.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000132",
+    "now": 148.54355713534625,
+    "known_orders": 15,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      17
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000133",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      13,
+      3
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000134",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      8
+    ],
+    "usable": false,
+    "mean": -2.0,
+    "reliability": 0.8888888888888888,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000135",
+    "now": 200.15904076682347,
+    "known_orders": 21,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000136",
+    "now": 212.27787954103383,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      1,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000137",
+    "now": 221.33894620889785,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      13,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000138",
+    "now": 209.36938534988715,
+    "known_orders": 22,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      8,
+      13,
+      11,
+      15
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000139",
+    "now": 24.0,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      3
+    ],
+    "usable": false,
+    "mean": -1.5,
+    "reliability": 0.6666666692021143,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000140",
+    "now": 39.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      15
+    ],
+    "usable": false,
+    "mean": -1.5,
+    "reliability": 0.6666666692021143,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000141",
+    "now": 47.26937359765907,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      9
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000142",
+    "now": 130.54355713534625,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      11,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000143",
+    "now": 205.39503769011324,
+    "known_orders": 21,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      5
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000144",
+    "now": 211.39503769011324,
+    "known_orders": 22,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      10
+    ],
+    "usable": false,
+    "mean": -1.5,
+    "reliability": 0.6666666692021143,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000145",
+    "now": 205.39503769011324,
+    "known_orders": 21,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000146",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      12,
+      12,
+      7,
+      4
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000147",
+    "now": 0.0,
+    "known_orders": 1,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      16,
+      11,
+      6,
+      7,
+      14,
+      8,
+      3,
+      3
+    ],
+    "usable": false,
+    "mean": -0.625,
+    "reliability": 0.5213115292266319,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000148",
+    "now": 10.26937359765907,
+    "known_orders": 2,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      5,
+      7,
+      6,
+      15,
+      27,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000149",
+    "now": 214.39503769011324,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      6,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000150",
+    "now": 223.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      8
+    ],
+    "usable": true,
+    "mean": 1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000151",
+    "now": 0.0,
+    "known_orders": 1,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      17
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000152",
+    "now": 18.437036426786236,
+    "known_orders": 3,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      4,
+      6
+    ],
+    "usable": false,
+    "mean": -1.6666666269302368,
+    "reliability": 0.6451612878527662,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000153",
+    "now": 25.00094340633934,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      15,
+      11,
+      13,
+      10,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000154",
+    "now": 237.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      5
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000155",
+    "now": 10.26937359765907,
+    "known_orders": 2,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      11
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000156",
+    "now": 221.33894620889785,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      13
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000157",
+    "now": 239.33894620889785,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      8,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000158",
+    "now": 171.15904076682347,
+    "known_orders": 17,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      4,
+      11,
+      9,
+      3
+    ],
+    "usable": false,
+    "mean": -0.6000000238418579,
+    "reliability": 0.5479707588611523,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000159",
+    "now": 211.39503769011324,
+    "known_orders": 22,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      3,
+      10,
+      8,
+      5
+    ],
+    "usable": false,
+    "mean": -0.75,
+    "reliability": 0.6,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000160",
+    "now": 10.26937359765907,
+    "known_orders": 2,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      13,
+      5
+    ],
+    "usable": false,
+    "mean": -1.5,
+    "reliability": 0.6666666692021143,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000161",
+    "now": 42.437036426786236,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      10,
+      7,
+      9
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000162",
+    "now": 25.00094340633934,
+    "known_orders": 5,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      14,
+      24,
+      5,
+      6,
+      10
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000163",
+    "now": 201.34930655136455,
+    "known_orders": 21,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      6
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000164",
+    "now": 212.27787954103383,
+    "known_orders": 23,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      11,
+      7
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000165",
+    "now": 10.26937359765907,
+    "known_orders": 2,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      5,
+      9,
+      8,
+      10,
+      14
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": false
+  },
+  {
+    "query_id": "query_00000166",
+    "now": 128.82124493462055,
+    "known_orders": 14,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      7,
+      5,
+      6,
+      12,
+      7,
+      6,
+      2,
+      5
+    ],
+    "usable": false,
+    "mean": 0.125,
+    "reliability": 0.18655368137524686,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000167",
+    "now": 141.54355713534625,
+    "known_orders": 15,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      4,
+      8
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000168",
+    "now": 197.33894620889785,
+    "known_orders": 19,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      9,
+      3
+    ],
+    "usable": false,
+    "mean": 0.0,
+    "reliability": 0.0,
+    "complete": true
+  },
+  {
+    "query_id": "query_00000169",
+    "now": 229.39503769011324,
+    "known_orders": 24,
+    "last_actual_arrival": 223.16090468810742,
+    "synthetic_future_counts": [
+      2,
+      10
+    ],
+    "usable": false,
+    "mean": -1.0,
+    "reliability": 0.8,
+    "complete": true
+  }
+]

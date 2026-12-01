@@ -1,0 +1,9 @@
+{
+  "label": "worker:sensitivity_k4_s1",
+  "pid": 36968,
+  "started": 1790406684.16277,
+  "ended": 1790406686.331935,
+  "closed": true,
+  "charged_upper_bound": 182,
+  "committed": 182
+}

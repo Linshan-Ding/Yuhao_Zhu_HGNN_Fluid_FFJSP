@@ -1,0 +1,9 @@
+{
+  "label": "formal-shape:no_scenario",
+  "pid": 8540,
+  "started": 1792729242.286718,
+  "ended": 1792729252.7200615,
+  "closed": true,
+  "charged_upper_bound": 1024,
+  "committed": 1024
+}

@@ -1,0 +1,27 @@
+{
+  "round": 14,
+  "name": "Population trajectory-graph actor–critic",
+  "architecture": "experience_graph",
+  "epochs": 1500,
+  "episodes_per_batch": 12,
+  "width": 64,
+  "prior_scale": 1.4,
+  "prefit_steps": 800,
+  "prefit_learning_rate": 0.0008,
+  "update_steps": 8,
+  "learning_rate": 0.00032,
+  "generated_domain": 21568327,
+  "calibration_domain": 65898163,
+  "calibration_shops": 18,
+  "additional_sources": [
+    "agent/experience_graph.py",
+    "scripts/experience_graph_learning.py",
+    "scripts/train_experience_graph.py",
+    "scripts/pack_experience_graph.py",
+    "scripts/train_tree_policy.py",
+    "scripts/build_tree_corpus.py",
+    "configs/drl_rounds/assets/experience_returns.npz",
+    "configs/drl_rounds/assets/experience_returns.json",
+    "docs/drl-epoch-pilot/experience-graph-check.md"
+  ]
+}

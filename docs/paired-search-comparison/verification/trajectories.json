@@ -1,0 +1,86 @@
+{
+  "episodes": 1890,
+  "decisions": 253681,
+  "settled_orders": 105840,
+  "methods": {
+    "paired_ppo": {
+      "episodes": 162,
+      "decisions": 23626,
+      "settled_orders": 9072
+    },
+    "mean_return_ppo": {
+      "episodes": 162,
+      "decisions": 23632,
+      "settled_orders": 9072
+    },
+    "no_posterior_ppo": {
+      "episodes": 162,
+      "decisions": 23739,
+      "settled_orders": 9072
+    },
+    "SPT": {
+      "episodes": 54,
+      "decisions": 6586,
+      "settled_orders": 3024
+    },
+    "SPT-mixed": {
+      "episodes": 54,
+      "decisions": 6578,
+      "settled_orders": 3024
+    },
+    "EDD": {
+      "episodes": 54,
+      "decisions": 6293,
+      "settled_orders": 3024
+    },
+    "dqn": {
+      "episodes": 162,
+      "decisions": 21775,
+      "settled_orders": 9072
+    },
+    "ddqn": {
+      "episodes": 162,
+      "decisions": 22076,
+      "settled_orders": 9072
+    },
+    "a2c": {
+      "episodes": 162,
+      "decisions": 20450,
+      "settled_orders": 9072
+    },
+    "ppo": {
+      "episodes": 162,
+      "decisions": 21686,
+      "settled_orders": 9072
+    },
+    "hgnn": {
+      "episodes": 162,
+      "decisions": 20759,
+      "settled_orders": 9072
+    },
+    "dual_attention": {
+      "episodes": 162,
+      "decisions": 20058,
+      "settled_orders": 9072
+    },
+    "full": {
+      "episodes": 162,
+      "decisions": 20707,
+      "settled_orders": 9072
+    },
+    "legal_rollout": {
+      "episodes": 54,
+      "decisions": 7797,
+      "settled_orders": 3024
+    },
+    "six_arrival": {
+      "episodes": 54,
+      "decisions": 7919,
+      "settled_orders": 3024
+    }
+  },
+  "cases": 54,
+  "evidence_sha256": "dad02660460ce7ee2a7bdd896ef80e6cb12e6b365a71aef15c0d4ef4b0af1bbf",
+  "release_sha256": "e21dfcd0a70129e6c2d992c5268de378ffa2b34cb665d2c1dfaaefe388eef886",
+  "auditor_sha256": "ca834754884a4c8d6bb2ce0a99415d6ef6ca3fc61767a5f8e6ed7e922f40cc41"
+}

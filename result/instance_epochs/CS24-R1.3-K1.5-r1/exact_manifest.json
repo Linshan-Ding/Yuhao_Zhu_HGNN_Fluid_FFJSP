@@ -1,0 +1,9 @@
+{
+  "cases": {
+    "CS24-R1.3-K1.5-r1.json": "ed8b668b095c2a19b140f80bc10ebfe34bd88030d64a20ea77d00040cb0dd91e"
+  },
+  "outputs": {
+    "exact.csv": "8817592d1a690ce2828dd75187edd6f0adbca30cd243b9a8c3aa0b3b469cf0de",
+    "exact_schedule.csv": "08a6b029637dbdcb4e672034755881e91a90ce453b650ae3e1d97dc416bca86b"
+  }
+}

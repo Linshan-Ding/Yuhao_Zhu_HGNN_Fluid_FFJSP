@@ -1,0 +1,26 @@
+{
+  "round": 11,
+  "eligible_for_independent_confirmation": false,
+  "external_groups": 31,
+  "fixed_three_seed_mean": 0.75,
+  "best_control_fixed": 0.75,
+  "development_eta": 0.6963734567901234,
+  "best_control_development": 0.6776620370370371,
+  "weights": [
+    "173edf474a817f062ebafea90b92391a58d97ec4ac998f24005ec0b25ece9c1a",
+    "cbf5cf958cf16062adc5ece3a4d032e74d2f8775dd999c1c0d6ee8685be934d9",
+    "2840eb473482ca72a13f6365e490882050a10151465ddfd5cf136f02ffa14980"
+  ],
+  "training_freeze": "f3777ada1ef60a7f045e232f89bc52f9ceee0f5b876aebd2d3bd0f30fb336092",
+  "files": {
+    "curves/greedy_policy.png": "c0481bd94b66b6dbf7df42a1c6d0221876c1378137034aebdf784241e534e795",
+    "curves/optimization_final.png": "2b9674759f1d1c5690fcca0df80c490d8eb785138a9c14e1314a1e64a6526c1d",
+    "curves/progress.json": "36572ae9f5d23ab2420d802e70f01006dc7b5ce59a6658035b8ad0b015b27f39",
+    "curves/query_interventions.png": "a1793344cfa1f865e17922918444e80654cf2747497a8bb22a90e09950db80ef",
+    "curves/training_by_seed.png": "86c0cb3785fcecc401d435950a8cf366ce1d62534f6fa3db3bb3fbf0a9bb5469",
+    "curves/training_roles.png": "cf56ea3042b5cbb2e0247574d687f1e704f481bf9088e16ddd97d0c8439d0915",
+    "freeze.json": "f3777ada1ef60a7f045e232f89bc52f9ceee0f5b876aebd2d3bd0f30fb336092",
+    "methods.csv": "73c73c97ec5248b9d415f4bb33dbcfe58d8188cccc9fc9357d9204003a08a34b",
+    "scores.csv": "4c10b05f03e998e6c46bdd7466d7c798d405bda72349e283b7f54079929a4119"
+  }
+}

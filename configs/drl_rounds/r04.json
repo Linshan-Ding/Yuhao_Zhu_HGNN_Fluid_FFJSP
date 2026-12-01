@@ -1,0 +1,11 @@
+{
+  "round": 4, "name": "Frontier-conditioned distributional actor–critic with imagined policy improvement",
+  "architecture": "frontier_recourse", "encoder": "event_frontier", "feature_level": 4,
+  "width": 64, "epochs": 1500, "episodes_per_batch": 12, "optimizer_passes": 4, "minibatch": 192,
+  "learning_rate": 0.00035, "final_lr_fraction": 0.24, "gae_lambda": 0.96, "group_weight": 0.55,
+  "clip": 0.16, "value_weight": 0.12, "entropy": 0.012, "prior_init": 7.5, "prior_kl": 0.28,
+  "elite_weight": 0.46, "q_gain": 1.7, "distribution_weight": 0.24, "continuation_weight": 0.24,
+  "paired_weight": 0.18, "query_states": 10, "query_draws": 3, "imagined_roots": 5,
+  "query_replay": 32, "correction_radius": 5.0,
+  "temperature_start": 1.6, "temperature_end": 0.86, "epsilon_start": 0.12, "epsilon_end": 0.025
+}

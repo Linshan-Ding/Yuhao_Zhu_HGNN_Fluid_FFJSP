@@ -1,0 +1,9 @@
+{
+  "label": "smoke:parent",
+  "pid": 55124,
+  "started": 1792728843.809839,
+  "ended": 1792729287.1895049,
+  "closed": true,
+  "charged_upper_bound": 9315,
+  "committed": 9315
+}

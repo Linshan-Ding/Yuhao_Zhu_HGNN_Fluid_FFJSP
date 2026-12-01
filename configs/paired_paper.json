@@ -1,0 +1,18 @@
+{
+  "version": "paired-paper-1", "main": "paired_ppo",
+  "methods_config": "configs/paired_search_comparison.json",
+  "training_seeds": [11, 12, 13], "epochs": 1500, "jobs": 3,
+  "training_case": "CS24-R1.3-K1.5-r1",
+  "panel_domain": 41783059, "bootstrap_seed": 229703, "bootstrap_draws": 10000,
+  "timing": {"states_per_case": 2, "warmup": 1, "repeats": 5},
+  "exact": {"wall_seconds": 1800, "deterministic_seconds": 300, "workers": 1},
+  "tiers": [
+    {"name":"main","orders":[24,48,96],"stages":[3],"products":3,"machines":2,"rho":[1.0,1.3,1.6],"due":[1.5,2.0],"replicates":5},
+    {"name":"long","orders":[128,192],"stages":[3],"products":3,"machines":2,"rho":[1.3],"due":[1.5,2.0],"replicates":3},
+    {"name":"layout","orders":[48],"stages":[5,7],"products":6,"machines":3,"rho":[1.3],"due":[1.5,2.0],"replicates":2},
+    {"name":"small","orders":[12,18],"stages":[3],"products":3,"machines":2,"rho":[1.0,1.6],"due":[1.5],"replicates":2}
+  ],
+  "smoke": {"seeds":[71],"epochs":12,"prefit_steps":2,"update_steps":1,"calibration_shops":1,
+            "panel_domain":41783060,"bootstrap_draws":100,"orders":6,"timing_repeats":2,
+            "exact":{"wall_seconds":10,"deterministic_seconds":3,"workers":1}}
+}

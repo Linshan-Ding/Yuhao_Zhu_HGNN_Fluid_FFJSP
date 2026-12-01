@@ -1,0 +1,2166 @@
+{
+  "sha256": "b37c087060769eef66abfd62fdb3c1e1a61d51535902461d0128fc2678b1ab60",
+  "shops": [
+    {
+      "shop": 0,
+      "orders": 34,
+      "catalog": "3eae13f5cbb686832d293d72c851fc1d1c0441998e5ddb4ed7c3431b173dabcb",
+      "arrivals": "0b79550d3d397bbcfa550cd47001bb3a0ded7a39e912d71a1f150b1def7a0c60",
+      "fulfilled": 23,
+      "trajectory_steps": 88,
+      "physical_branch_steps": 307,
+      "sha256": "2f5907223a6f908d810337e6683ecd1a8b0c28842dca1a8151f7c6a447b4d1ee"
+    },
+    {
+      "shop": 1,
+      "orders": 21,
+      "catalog": "6db52961105333e63b73f7f17fb8f0bccc76f83358cb3fc53c135c765f8900a4",
+      "arrivals": "7f4ca9d45a9d0ce45dea5ccc7f24d3a11b6c59e882e207c86bf163a5d05fc2ec",
+      "fulfilled": 21,
+      "trajectory_steps": 81,
+      "physical_branch_steps": 317,
+      "sha256": "1bef5cbffe249b9dbc1e90ea2b7cc160892939ac5ccff5d912466d93e0669905"
+    },
+    {
+      "shop": 2,
+      "orders": 21,
+      "catalog": "19f035f6dac43f43f4e5434213ad4e6ffa57a2f76a922f34113ab69c43cdbc40",
+      "arrivals": "04d7fef2548efc88f564750af2de84145a232030fd4880233b9866bc0b7fafdc",
+      "fulfilled": 10,
+      "trajectory_steps": 50,
+      "physical_branch_steps": 138,
+      "sha256": "ec0b622d68030c9f6a48de74505190f26ceceec786c27b5654c2ac6aac117778"
+    },
+    {
+      "shop": 3,
+      "orders": 30,
+      "catalog": "791d22bf320ee8ff997299de0a0ea136e5260d1be3715d83d643d19956038eee",
+      "arrivals": "344f3691e1e7aa29792584213ee7ebee5cbd82a98bf1e0ba6469237e5143585b",
+      "fulfilled": 27,
+      "trajectory_steps": 91,
+      "physical_branch_steps": 504,
+      "sha256": "b7b63c26a30e262ab6ccb153dfd5bdb81fde27df1169136640f39224115a8fe2"
+    },
+    {
+      "shop": 4,
+      "orders": 25,
+      "catalog": "d188e954272ce84f558c602a8c1c0e141c6229398366042972eb59307b314eee",
+      "arrivals": "d643cbbfa0568930295a10f63fe5ed17aad09b91fe17b9a43c9b56027fdbfc70",
+      "fulfilled": 18,
+      "trajectory_steps": 64,
+      "physical_branch_steps": 142,
+      "sha256": "d4b0cf5ef1866d14f365b2e0e0c3c1b9f3e5e937ea2e88cbcbae65f8f7491c28"
+    },
+    {
+      "shop": 5,
+      "orders": 35,
+      "catalog": "8d000115ef1c8b3c9418e50dfe14078f276ec610943bd3be61c32895e1cdb8e7",
+      "arrivals": "263f5c60918e0f40c08fed9b59470fb73380da5507577f4c3bb1c03a5688890a",
+      "fulfilled": 29,
+      "trajectory_steps": 102,
+      "physical_branch_steps": 287,
+      "sha256": "aa1fa6fb02d6c41e437dd92d655645d7e9d6362e29dfa2e83d9d159a17d1c4fa"
+    },
+    {
+      "shop": 6,
+      "orders": 47,
+      "catalog": "0653d51ddde1b6c4878547385066c22c731b0d88bfcb78ec31232a302c013959",
+      "arrivals": "c6288806a10bd44c7b2eb5c4043b1d7e02fce6471c40341d07f94ce344ba18bb",
+      "fulfilled": 33,
+      "trajectory_steps": 127,
+      "physical_branch_steps": 743,
+      "sha256": "5189bd46338d6b4b1ab7ba3c507edc8ed4c04fa3e94beaea1e81fb213ebf23f7"
+    },
+    {
+      "shop": 7,
+      "orders": 60,
+      "catalog": "0d6cec0d7f52d62f24de6458fd9634f108c9472c97e83356f8687234d7ab76da",
+      "arrivals": "605ef70db7eda8273a4181060736366ca06d5aa53edf159082a57f220ca595a3",
+      "fulfilled": 57,
+      "trajectory_steps": 191,
+      "physical_branch_steps": 1149,
+      "sha256": "b51481aa890f04b763373c15c9d243df739c883e374ddfc18110434e95bf1029"
+    },
+    {
+      "shop": 8,
+      "orders": 56,
+      "catalog": "32bfc1d02de7c0178ff8102ea97e923e35d640967150a9fc59380ef2bb294129",
+      "arrivals": "e99f8448576e823fca099f43b9a7c482beb6d5982c29081c95059efdbbdfefe8",
+      "fulfilled": 39,
+      "trajectory_steps": 143,
+      "physical_branch_steps": 246,
+      "sha256": "3bc7e74d8dedc925cabc0fa21916becfd95631895c3576bf48fbf6df18b1b375"
+    },
+    {
+      "shop": 9,
+      "orders": 55,
+      "catalog": "2d1e66f1158997be750fc9618cdca5b0490225b3598f3a6320d1e5286b126618",
+      "arrivals": "029560cfb692e7efe4ef0b2d30fd7701d49d8a0e8e8dfe2b6677aaf6f59909f4",
+      "fulfilled": 36,
+      "trajectory_steps": 127,
+      "physical_branch_steps": 1204,
+      "sha256": "b66e4796a5e0b4bd7b81c5044f7730eb39cf3e71df4bd06ea71e53a33850ab58"
+    },
+    {
+      "shop": 10,
+      "orders": 45,
+      "catalog": "846afb8798685cf18493c01b48eae5e3cf61c8853ec2a97f2605d07f36b91a50",
+      "arrivals": "3f145124fdaead1347a1e3ab4878f26f25d697921db38c9e40c02510044ab1a9",
+      "fulfilled": 23,
+      "trajectory_steps": 94,
+      "physical_branch_steps": 283,
+      "sha256": "55645775bf4a9ac77ce4aa40bbcdc8f0fde859408a284413afba0f973d7e88ee"
+    },
+    {
+      "shop": 11,
+      "orders": 55,
+      "catalog": "d7d6711acf172ad173895a9899065cc9d9dbe97c20fa956e521bd3fc7b010ea7",
+      "arrivals": "4fd4313a6c008b48f75280bb10b39083fff5e296a2562f9baca00b5e65fdbcab",
+      "fulfilled": 34,
+      "trajectory_steps": 147,
+      "physical_branch_steps": 1494,
+      "sha256": "c27f271b1f54e50947f0ceab5f0e33410f006d57ad866ecdc8773d0bcd7948ec"
+    },
+    {
+      "shop": 12,
+      "orders": 101,
+      "catalog": "3407a0849a715925041720596a148de228a944c8be8142a2988a5fd19c60897c",
+      "arrivals": "b8483386da1cc540a1d1a2d5617b6e845d91af87e436e462ffe477543033eee2",
+      "fulfilled": 86,
+      "trajectory_steps": 306,
+      "physical_branch_steps": 819,
+      "sha256": "3e7f2117acc1accb2a4a35b55e8753c67ad3d4c718b953dc962d1ed1eb5713ac"
+    },
+    {
+      "shop": 13,
+      "orders": 76,
+      "catalog": "14d31acd1af1d51be7807f81588839b542f215a50d146b6b62d7764c0cd7b72b",
+      "arrivals": "8d247eb47c434807ad9894f5e785ec206cab4702d0113f392084d1b946afdb86",
+      "fulfilled": 71,
+      "trajectory_steps": 232,
+      "physical_branch_steps": 1277,
+      "sha256": "a360dec6b7459b8adbd773eb4bdb8b8407dce584d8fadae4dbb58bf0cf2ef99f"
+    },
+    {
+      "shop": 14,
+      "orders": 90,
+      "catalog": "d82ec3b10066df91bb0415e1ac64e7acdc8e6c4e375c77688d13ec293df8d1ab",
+      "arrivals": "1b716b32050b75d9d0c42ae8caf9b8562706a59009a68960e041b0bd32217488",
+      "fulfilled": 69,
+      "trajectory_steps": 258,
+      "physical_branch_steps": 417,
+      "sha256": "9182e23610796be64ad41e2f44e2420b67883fc2bc7b4cc4887bd5e4a278d011"
+    },
+    {
+      "shop": 15,
+      "orders": 79,
+      "catalog": "c3effe8718c3a50db7c65b76fdd850053146d63e663504bcbdd8f5274b70db79",
+      "arrivals": "2ff28cf451c7a1dc2cca811e6c9a915cb856dee6ab127f257114f38bd0c85ab9",
+      "fulfilled": 49,
+      "trajectory_steps": 172,
+      "physical_branch_steps": 930,
+      "sha256": "65c686f38f6cae096a59d88f9713c189c6e7bde21c539fbe14912ce330488a2a"
+    },
+    {
+      "shop": 16,
+      "orders": 102,
+      "catalog": "0efa9f84992d63d5e0b85eedf033ed908f467d2cc810dda2ad218c24f5c05d30",
+      "arrivals": "2669aa9d519969cfa5cbe3ade997857e9054dda7667deb62bb8d03b062b1c23f",
+      "fulfilled": 56,
+      "trajectory_steps": 216,
+      "physical_branch_steps": 1627,
+      "sha256": "e4830e24c7e85a9b12c9fc5d3f4f323dd68c64f1a230dda0f347f1b89ff05efa"
+    },
+    {
+      "shop": 17,
+      "orders": 78,
+      "catalog": "40e02251f82a1a8f12c4c48b784f465bcf44d9d5730cb4c6052c48bde6b08c10",
+      "arrivals": "760dcc2449a607cc53c106096ab124efff5adee2a1b76ff5edcb46a2cf56fb6c",
+      "fulfilled": 63,
+      "trajectory_steps": 259,
+      "physical_branch_steps": 1186,
+      "sha256": "d2b313448a33139fe346b270e4bc672915ea976dc50e2075f3bd684433d88b03"
+    },
+    {
+      "shop": 18,
+      "orders": 24,
+      "catalog": "61d8c79640e51bca58b5a486215e1ddb3e73b7ddfe189ddf7fe5d03f32ee0018",
+      "arrivals": "e1a815eab8d0522640aef3d425396afb15167a217c2e3f9dcde7cbab7c9c4781",
+      "fulfilled": 19,
+      "trajectory_steps": 59,
+      "physical_branch_steps": 0,
+      "sha256": "3941d9b39b995825b40b7c68abba0243145b293a8b5abdf9fc44daeb1d05a0b7"
+    },
+    {
+      "shop": 19,
+      "orders": 23,
+      "catalog": "082647cee48d0691b72ed82e0384d92143f666518ba8e4c89abaa62a84437879",
+      "arrivals": "4f3f07aff2931653267361a74cf23f7e1f08ac5f7356fe769ac0826406f88af2",
+      "fulfilled": 23,
+      "trajectory_steps": 70,
+      "physical_branch_steps": 76,
+      "sha256": "38a3dba1e6710ba98feeb5bf9faf66ffb15fd0d3beb7ef1af529c81042b1cfd7"
+    },
+    {
+      "shop": 20,
+      "orders": 35,
+      "catalog": "84e4de4450798e43e95a91fac1b92999da9f6394761ab7119f44855d26c01aca",
+      "arrivals": "33ee66f1d6f5ada1bbe4e443c6c15083148146959070569aa83f937d9cacdd16",
+      "fulfilled": 24,
+      "trajectory_steps": 82,
+      "physical_branch_steps": 292,
+      "sha256": "1258b2daa65fdd8ec6e89f54dbbd7da6c343211dbe03e63c27486b83fd9770c6"
+    },
+    {
+      "shop": 21,
+      "orders": 35,
+      "catalog": "2e723df4d0460f3f50e5f483fe95a1545503c35222925e1aefc688b796c563dc",
+      "arrivals": "716198b7498e327a88cc2e3e8b9861ab988e8b81a93a253e12bcf3b2484b29c6",
+      "fulfilled": 27,
+      "trajectory_steps": 93,
+      "physical_branch_steps": 641,
+      "sha256": "0818887d28eefda067f6918cdc2fd7f269ffd97bc7b940b02b806493c7989e9f"
+    },
+    {
+      "shop": 22,
+      "orders": 29,
+      "catalog": "7bdb60ff65e70ecf7ba2b25e9c479a849eec87d81d2f231ee2fa3a5bc07511c3",
+      "arrivals": "e6e71fe6ed35c9584aa61871f793e964be6c61cf6a549feda7f8e1db4eee30f5",
+      "fulfilled": 21,
+      "trajectory_steps": 92,
+      "physical_branch_steps": 475,
+      "sha256": "b70daa38249f6d2029d8c145c17a7f5311cddb71c3b702d44f9c0eef8259aac6"
+    },
+    {
+      "shop": 23,
+      "orders": 34,
+      "catalog": "43e531771d4df648036df0a1850444cbad1b2445e904620ed4c93c5e146a4c23",
+      "arrivals": "b343af72e7605f5f07f5aa08bebf4f4e114b8ba463a16cde87793c111ccace96",
+      "fulfilled": 25,
+      "trajectory_steps": 120,
+      "physical_branch_steps": 569,
+      "sha256": "c6ec026a5870f62d6322f114dcca908580fd5b96871583d177ea1de099855727"
+    },
+    {
+      "shop": 24,
+      "orders": 57,
+      "catalog": "46c3161ee43e57f9101b8f26f3499df93e4f50de45d191e8e3128f101738222c",
+      "arrivals": "4cc19e6b1d096b6f3d24a6e320f159a2e3e4741f586fe7813a5b6c8cab9da5f7",
+      "fulfilled": 37,
+      "trajectory_steps": 134,
+      "physical_branch_steps": 0,
+      "sha256": "b539688e072abd8ba96e68becca2844fba4b88ccba643e6f784471d43705ea57"
+    },
+    {
+      "shop": 25,
+      "orders": 48,
+      "catalog": "02cd3f8b1e6c7f8d31cc6ee4d92f2de1b8e57d0ea56e4eeb1a112c1a554d22d3",
+      "arrivals": "ae015f5f05e28dd6b61dce94041e8fca5aa11df76d2948028b6fdbc87d0251dc",
+      "fulfilled": 44,
+      "trajectory_steps": 156,
+      "physical_branch_steps": 900,
+      "sha256": "b7a3d30ddf6100ddb666c2b8114e0f598886b1f87460296be5fc982d03f589fe"
+    },
+    {
+      "shop": 26,
+      "orders": 57,
+      "catalog": "0666e10c55ce9736feaa32880078e88392ed817ace0668c5c74a3e88cf1bbcf1",
+      "arrivals": "25864d9c0ba294b521ba378be7855e19e47fe189309b4c749f369c2ecac87c0b",
+      "fulfilled": 36,
+      "trajectory_steps": 153,
+      "physical_branch_steps": 940,
+      "sha256": "10d2ecfd0897612c6305059b297a8e8ebf4749b64eb1d304da24b07854c04f54"
+    },
+    {
+      "shop": 27,
+      "orders": 53,
+      "catalog": "821a860b1662bd6cc27fc62576f5e3abddb4351abf88b23150949e65b521b1e0",
+      "arrivals": "40d5e9a1e3347f2f1acef91d7913848b430bbb88b663aeb95db2224c6754727d",
+      "fulfilled": 40,
+      "trajectory_steps": 139,
+      "physical_branch_steps": 758,
+      "sha256": "3636fe8c82ace753d098660fc9d0c05fbe910ecd1c34f4dcde5c4a0191798b7b"
+    },
+    {
+      "shop": 28,
+      "orders": 45,
+      "catalog": "ab59d73ecb5e37145674fff1ead4a3b125fdd505a1c03fa42c18f5e3db551ba6",
+      "arrivals": "6d61ce03ad9c829b8df285ebe421836657756064bb96ec75da3d7ff105181896",
+      "fulfilled": 32,
+      "trajectory_steps": 124,
+      "physical_branch_steps": 442,
+      "sha256": "0f9e00cbf6a42708ed89d955f9127b06fe014f6902aebbd9018db0919b7f936a"
+    },
+    {
+      "shop": 29,
+      "orders": 47,
+      "catalog": "0a48e97ab69fdde30adc217e6f0c37a26241eaa11ac4303b69c384ae0075a524",
+      "arrivals": "d740b28206dac5a1d5e8e11455cf64a87470285149ac7539bc903d71ba9bdcec",
+      "fulfilled": 35,
+      "trajectory_steps": 126,
+      "physical_branch_steps": 563,
+      "sha256": "20e6d59fb37c7b833365bcd17e2d2a61c5cf6d0fd27fdcfa325a72b9d671cf6e"
+    },
+    {
+      "shop": 30,
+      "orders": 101,
+      "catalog": "ede3560cbcd3cad99bb31b7156606691f9149c32c8256d86a6c6850b0d13806c",
+      "arrivals": "0410bcce673f2f0a743b5b4da183e6fcb66fbec5b5006aabfa59007b3e25e0f6",
+      "fulfilled": 82,
+      "trajectory_steps": 296,
+      "physical_branch_steps": 767,
+      "sha256": "4b860196ee07cd9f93b98a40fb4393f972f63b10cc3a47d2e45c873ea085afd9"
+    },
+    {
+      "shop": 31,
+      "orders": 88,
+      "catalog": "63d6c84627c6e7c2eef7ec671b64390b0cc85ed03a2f4a6f1f7949378eacc6d1",
+      "arrivals": "9488fc074f9e12b73224f4cc72c4f1eda22f13b4fe04932dadbf3c35f91284ab",
+      "fulfilled": 83,
+      "trajectory_steps": 261,
+      "physical_branch_steps": 641,
+      "sha256": "1792d5938f9ad6451f2cbfea66bb8609bf96d58b2d2a39fbd25ca467bd2f38b3"
+    },
+    {
+      "shop": 32,
+      "orders": 79,
+      "catalog": "31456750171cf1d45c81c6f82bb06886c6a7d68fd7d77f288283f74c909d268b",
+      "arrivals": "da4eb73a9d61935fd5d2e7a63eefe53d6576222d293736217d698dbe05f7371e",
+      "fulfilled": 58,
+      "trajectory_steps": 200,
+      "physical_branch_steps": 1829,
+      "sha256": "ebbdc942142b136b0eac4f287cff9de94a15566648a1981f447850efab31e657"
+    },
+    {
+      "shop": 33,
+      "orders": 78,
+      "catalog": "a01dc93aab2bf63a78693adfe9e4b5b7d08f66aba11e08b8acfb1ac102f149a5",
+      "arrivals": "e4484a7a6e04a8083de8462406e4580ab27398bc7b6da68d5b138ec516c9e821",
+      "fulfilled": 59,
+      "trajectory_steps": 210,
+      "physical_branch_steps": 974,
+      "sha256": "898645c6906f4ee613013dbf73d689fc0d4b488aac9ba608871979a5503b277c"
+    },
+    {
+      "shop": 34,
+      "orders": 103,
+      "catalog": "8d3e1dec1bcbd227f59a8d6a4162e81f6fe02f0f9ff7e95c8af72ce8206551f7",
+      "arrivals": "8f167a7d7c53ed2d1abe48ffbbf8b9c5dad766c58cab7213f38c9bf63c869c08",
+      "fulfilled": 45,
+      "trajectory_steps": 157,
+      "physical_branch_steps": 860,
+      "sha256": "3ad008324afe850e7f80b83b1042f22d6415f1b54d23ec2fe4687f8511eebe68"
+    },
+    {
+      "shop": 35,
+      "orders": 93,
+      "catalog": "6ca56f36a15f96e8c022103ca932c2b2b63f00e624dcbc1e15812d8a17da65a7",
+      "arrivals": "39f8960782d327795710b4f726f59ab81704def4ea9fee48a5206951ac292654",
+      "fulfilled": 54,
+      "trajectory_steps": 242,
+      "physical_branch_steps": 4004,
+      "sha256": "faf593bbd936e43751f493c119c33dedf5ca3ad1a4a1445c72e0ff63105df0f7"
+    },
+    {
+      "shop": 36,
+      "orders": 28,
+      "catalog": "39c9c96ddabed473b34d2ee9efa299a25f4d92d82ce9e04c63c19759315c4fb8",
+      "arrivals": "3d89d8687152a32d32f4b7f166d41fa4c1e521f4ecf9c54fb4bb47db3ae1bd90",
+      "fulfilled": 24,
+      "trajectory_steps": 77,
+      "physical_branch_steps": 260,
+      "sha256": "f5fb2edb357235c3606c7ef6775a799ecf2a45570039b99384768d6bc1a5c5a2"
+    },
+    {
+      "shop": 37,
+      "orders": 31,
+      "catalog": "d14cae9cba23119df05c1d641c5d7965b97d441733b1f58ef9ed7c785da4761e",
+      "arrivals": "42b83d8186db041609d36ebd99add05c70f96feef2e556a4fe0dcfdbcd138a2e",
+      "fulfilled": 21,
+      "trajectory_steps": 70,
+      "physical_branch_steps": 362,
+      "sha256": "2bbc07415973515a549e4c113a6ff1688c9927c5d97631139084131e2000e957"
+    },
+    {
+      "shop": 38,
+      "orders": 24,
+      "catalog": "73415f83b1f8b865878202629a1d932db5a875311dfb66ec11f01cb51613803c",
+      "arrivals": "c6928c053e48e98e6cfdde16b7db2285d526b341c8d4cd5f0382027882a9fd77",
+      "fulfilled": 18,
+      "trajectory_steps": 61,
+      "physical_branch_steps": 104,
+      "sha256": "0e79035dc8bcfb0d01141b9f752a93a48954bfc75483f763d4c2dba48aa4cbdd"
+    },
+    {
+      "shop": 39,
+      "orders": 29,
+      "catalog": "711552189e754a33565c7cb41c8815be6f9600ce8fa6f23c08d652808fca454a",
+      "arrivals": "ac0ea33a1f59634ce79b42ccb779b4558d8f511e72c5a8a29f264b1d0126b15f",
+      "fulfilled": 22,
+      "trajectory_steps": 76,
+      "physical_branch_steps": 260,
+      "sha256": "a21d2ee2c23ee5359940299176105fae6140c140f7db29544c37ee307ec58bb5"
+    },
+    {
+      "shop": 40,
+      "orders": 34,
+      "catalog": "c69ae0e57bb32b3084872938bb920164b16f0b6755c1b7a27efb52d66654a89d",
+      "arrivals": "80c0a9b6613df35609292bc128917abbe032948770a59bfa19869c8844adea72",
+      "fulfilled": 20,
+      "trajectory_steps": 64,
+      "physical_branch_steps": 112,
+      "sha256": "d55cc55e84208fbbe8150f50fe2eb75617f71b3c91973145dff55cac62a28f22"
+    },
+    {
+      "shop": 41,
+      "orders": 21,
+      "catalog": "d0c08f0e03c8bd2e2e70cee1a9956f36bcff86cec8530c7c2629bc00056c3ba0",
+      "arrivals": "3e4ced9e06e15daa6ec610d682951fba61e6244c6b38a53c3fab24387920ae48",
+      "fulfilled": 16,
+      "trajectory_steps": 53,
+      "physical_branch_steps": 297,
+      "sha256": "85b4070740030364513117bc5486ac1d0bc43be98cfa48a3e5613b9eec3ba622"
+    },
+    {
+      "shop": 42,
+      "orders": 53,
+      "catalog": "c3cb5964689e2c49a8b9029f3cef7bb70582a84f5307ff4765ed094da29b9d30",
+      "arrivals": "a4296084e3b78ee7a12a2f78f56e78f3b9f9879bc3236f6a00a2f9bf04de732d",
+      "fulfilled": 33,
+      "trajectory_steps": 156,
+      "physical_branch_steps": 811,
+      "sha256": "5fa16ee99d824db72fb11f0a82cd7f49b016f643e927446d37514a30f6b09b5a"
+    },
+    {
+      "shop": 43,
+      "orders": 54,
+      "catalog": "ce86de66d6c1857a7110236a28b2e4990fb5995b55aea67b5bc1d78dbd7ca9b2",
+      "arrivals": "14c706bc169606d20f995fb0553d4658adfa6d3867d0e86a893c44f732201910",
+      "fulfilled": 49,
+      "trajectory_steps": 181,
+      "physical_branch_steps": 1203,
+      "sha256": "14b42e29e567ec9533799b68d2f697bd17e9daa9e76f0e07a2b97ea9dcb70474"
+    },
+    {
+      "shop": 44,
+      "orders": 51,
+      "catalog": "40f723c6bcd169dca9b8657344341010667b30dec7187a6e05334570dc7502d5",
+      "arrivals": "999982602f0e9c188dadb80ecc066f22dbebbee0eb71167569a11d3eccfc1a7a",
+      "fulfilled": 38,
+      "trajectory_steps": 170,
+      "physical_branch_steps": 1294,
+      "sha256": "1d5e9cc3f6decabc42984859b0bacb365b22e2c4239d804b498ae4d681384c33"
+    },
+    {
+      "shop": 45,
+      "orders": 46,
+      "catalog": "036f1aa771e7f65c366cd15216a961a9ae479e4ce25fa84d13fa1bc77f1d7c35",
+      "arrivals": "a44904cb8d60d9045d534aaded3962b657d67b912b9f22615e8d666e66090b0a",
+      "fulfilled": 34,
+      "trajectory_steps": 121,
+      "physical_branch_steps": 885,
+      "sha256": "48ddc4cdb01aba98821e012b9f6f5dda4b16daa19bcb89f1175a6fedba9f5841"
+    },
+    {
+      "shop": 46,
+      "orders": 45,
+      "catalog": "3b1bb322502ede69a76418cb3034336108f1208967d39413c17d4922462bd07d",
+      "arrivals": "02f5e0dab3379eef98e5d9635fe3d3d225608c879ffdd1249c05026fff9cb1f9",
+      "fulfilled": 31,
+      "trajectory_steps": 133,
+      "physical_branch_steps": 353,
+      "sha256": "2a9113f3eafddc1ebd6523692e70321da5108b9e8efecfb23e253b2bb2183766"
+    },
+    {
+      "shop": 47,
+      "orders": 58,
+      "catalog": "993e771301e30d80309407c97980fe6eb4169116a0ee28f1d00f5a5e961b0179",
+      "arrivals": "03cc9e74a36a1531bf1fbc515982bc1c9336e1833e4069dbd49d1a133bbf905a",
+      "fulfilled": 33,
+      "trajectory_steps": 153,
+      "physical_branch_steps": 1595,
+      "sha256": "dbefbdb8830251ba2048c0083f9669777efe520d0b6eb4cd722fbb7368b2d6e5"
+    },
+    {
+      "shop": 48,
+      "orders": 92,
+      "catalog": "8d7e5a1e670ba51c836a2202b9a755b7e5387b90940a48737cbee7df89769914",
+      "arrivals": "fe3cb663a5fe7e70ac4df80e06e9dd2e49e550e761d49627b1b9ad24606f093f",
+      "fulfilled": 80,
+      "trajectory_steps": 260,
+      "physical_branch_steps": 458,
+      "sha256": "75844284a830ca65426c696d6e96ad4dc5d60e27bc3c2091ffd98ae265c8ec8d"
+    },
+    {
+      "shop": 49,
+      "orders": 91,
+      "catalog": "2683d7685c8b88fd99672e6b82fdc58f01c2bbadc147fd5b7d4de00a5fa8fe3e",
+      "arrivals": "dd2d897a25ca6ef196c8d289ece282090c39491f4c5ed9512a7bcd79207dc214",
+      "fulfilled": 79,
+      "trajectory_steps": 293,
+      "physical_branch_steps": 1424,
+      "sha256": "bae2d0122a4e4904dc159de9c0e98272aa5c7193cb45425657ab705e4e12f48a"
+    },
+    {
+      "shop": 50,
+      "orders": 77,
+      "catalog": "2a56160095ef40202d6527c74cda2a043d947bb9755874eef8e25a1a7c85a79b",
+      "arrivals": "0bf0634179b8a67b37056883fc853be20407715d5469cec663e391ac15324dd0",
+      "fulfilled": 49,
+      "trajectory_steps": 188,
+      "physical_branch_steps": 907,
+      "sha256": "bcef145f4adef3bd05c39e02beac0695721d1d41ec75b37fa39d4a90a340d06c"
+    },
+    {
+      "shop": 51,
+      "orders": 77,
+      "catalog": "1950f8a68f115e7c1cf689bc8342986f5605be683881a2de20bdc4e6d289b4e0",
+      "arrivals": "7ec3f6f5ef94fc7539736dbd8d350e3f59183633c6f342f8eaf1ccfce025d7eb",
+      "fulfilled": 63,
+      "trajectory_steps": 201,
+      "physical_branch_steps": 693,
+      "sha256": "4152a3c1d47807f40beb71b99623c6ababa4252403e07f4726e79b5625421606"
+    },
+    {
+      "shop": 52,
+      "orders": 98,
+      "catalog": "74935111623bc776e79af038817a043941fe8d1c766a2c7240510454b22df601",
+      "arrivals": "de45d55e30c8ea29616c77b42b86394ca7a7fc1f6fedf4236d96d56d20bf2e8a",
+      "fulfilled": 56,
+      "trajectory_steps": 199,
+      "physical_branch_steps": 1546,
+      "sha256": "fd19ec2c71a157bcf34ad7bcf5be031175360a104fb5034fc796587fe60d7b32"
+    },
+    {
+      "shop": 53,
+      "orders": 104,
+      "catalog": "15bba3303f3a7c5cf0d114b493a762df8ff8c98b7c44120c4ff49bb8366b0020",
+      "arrivals": "9e480825de6e26e69f14a2cfb95a3165050049e24c56b782224c76e452d4c29a",
+      "fulfilled": 63,
+      "trajectory_steps": 282,
+      "physical_branch_steps": 4647,
+      "sha256": "38a6feac23cf825f98ad4d9033d81ed9097081bca11bcce64f197996aef71590"
+    },
+    {
+      "shop": 54,
+      "orders": 24,
+      "catalog": "ff9c01553978963acca7685bac978d92f172f8e089f23e058c3e2e6d511c0315",
+      "arrivals": "20e05a1050a06a76e6c29755ff5f640c83b4e53cd285c8b3654ba55be7a92584",
+      "fulfilled": 21,
+      "trajectory_steps": 67,
+      "physical_branch_steps": 159,
+      "sha256": "5bda23ba3c2c676b7b4718e7b68ebfe7e97fd3749c236e23bcfe6af604335e62"
+    },
+    {
+      "shop": 55,
+      "orders": 21,
+      "catalog": "5314e38f32a66b5a0f2531ac41d84f0fd948f963912f43126e4609de3f2567b2",
+      "arrivals": "2b0d2988ffd53c4dfdfb70a5cdd2b4d8bd2b69cf7199bc3d06b3d61c0d6f75d1",
+      "fulfilled": 18,
+      "trajectory_steps": 62,
+      "physical_branch_steps": 187,
+      "sha256": "ab992b2d26efa227604f83159a37530054337726733bc177d9edf510c5d463c6"
+    },
+    {
+      "shop": 56,
+      "orders": 24,
+      "catalog": "d047f5ba3ba6cbac6045f788c1c45721b0daf85767969b615917c3a934b24441",
+      "arrivals": "314d7bdd959c47a1bae5c495385275c4719b9c95734b39cbdb0a50d7b872d50f",
+      "fulfilled": 18,
+      "trajectory_steps": 76,
+      "physical_branch_steps": 148,
+      "sha256": "97f5a4aa57a1df45667441ce578586c6a758c62e73efb34d9d2e2efb51ea77b7"
+    },
+    {
+      "shop": 57,
+      "orders": 33,
+      "catalog": "990e3cdaf747e2e9fa8a32a7d9af88868a14a230adffc7c1c88bb1d404d24b71",
+      "arrivals": "399bb1f6caffad6582dc39b767fd6baceafc6536f6fdfba3d7d8d0fdd1892ae9",
+      "fulfilled": 20,
+      "trajectory_steps": 65,
+      "physical_branch_steps": 424,
+      "sha256": "2ca4f636e1b0aa973725a343f310d8f1a2b0e63cc2c4c7ab2e5732fd38d3cc50"
+    },
+    {
+      "shop": 58,
+      "orders": 34,
+      "catalog": "9d78ce03198f4eecdc0075a1cb4e9787ed8514224148c2c29bbc0524d0bf07f9",
+      "arrivals": "f52d98d56f17681d3e4268f2ad29723110d5dcd1489d3255e2e99e6df78b129c",
+      "fulfilled": 21,
+      "trajectory_steps": 78,
+      "physical_branch_steps": 507,
+      "sha256": "69130204cf3dd9ca89f9b603951d4f49967d5fd366bdbd16ff7d2843c5373bd2"
+    },
+    {
+      "shop": 59,
+      "orders": 24,
+      "catalog": "39dfeee5827328b2c5111e90227d3c83be913c88b947dc47737bb4253c1a8323",
+      "arrivals": "8ba5ed65e40e8b6ce40efff7223e461b14f3d25b4e8ac59f1891c9903b080900",
+      "fulfilled": 18,
+      "trajectory_steps": 60,
+      "physical_branch_steps": 193,
+      "sha256": "8361ea3fb02b837acd56ccb20463c112c30c67348b0079112504c3357e53e98f"
+    },
+    {
+      "shop": 60,
+      "orders": 45,
+      "catalog": "f6c01c1903e82be7eb4617841741fa25723954e50ea39e263f8b004e7463018f",
+      "arrivals": "fccc4d9a284011b4ae98efb47749fb13f517042c8f36a18d9da502ea36e86282",
+      "fulfilled": 35,
+      "trajectory_steps": 114,
+      "physical_branch_steps": 0,
+      "sha256": "fd1f6bbf55e754c1f41c72c4a113dfcef2fc8c5d739d8b726a77669ead49292a"
+    },
+    {
+      "shop": 61,
+      "orders": 52,
+      "catalog": "4936f52f39dfb72498b0cd40f8302a0b725f95f7fb88b10c43fa311c6c1209bd",
+      "arrivals": "f65d29b7663efe5e08f3ab30f6286e0ca5ca28d16b13448a8eb6313a9916c2e4",
+      "fulfilled": 47,
+      "trajectory_steps": 148,
+      "physical_branch_steps": 363,
+      "sha256": "b9e3a4376a19b91aee0cc786ce47a426f7b4790c316d8be82d4633751eb3768c"
+    },
+    {
+      "shop": 62,
+      "orders": 59,
+      "catalog": "04f5d8eb06a4643384eb37bdb9ce88d1697668706c41d135028543689b64b83d",
+      "arrivals": "16a1d71c3da03fff7a2c93c66a0500a967060e06eb34cd89568eb28de4f3946c",
+      "fulfilled": 46,
+      "trajectory_steps": 167,
+      "physical_branch_steps": 577,
+      "sha256": "a7078587455e701dbbe7a3cef255633e4f18ccaeeca5cd0f652d651041759b8d"
+    },
+    {
+      "shop": 63,
+      "orders": 56,
+      "catalog": "b63e562da14c8a2558501893f21293f50cb0a08440f93145145dce4083747c24",
+      "arrivals": "eb3cf9888ca5458f11a2b8e3a1e1e1d851d839802f9252aa4d4efa04a5add6f4",
+      "fulfilled": 48,
+      "trajectory_steps": 152,
+      "physical_branch_steps": 344,
+      "sha256": "c20def7f830e1a19698e013e796d4a4cdbd70818eb36bab613e1b1eb2c69f58b"
+    },
+    {
+      "shop": 64,
+      "orders": 46,
+      "catalog": "b175b6b27e7ba865ef57134b0078c280ec557ee100a79358971bb671e58bcb21",
+      "arrivals": "4b6f15825e396837374e18c81205c11273a7d8e10feee1abc2c649e8e6c20171",
+      "fulfilled": 30,
+      "trajectory_steps": 149,
+      "physical_branch_steps": 804,
+      "sha256": "bc0874be8581e40cf4339c61e2a34ff4a3dd6fa6206e9879e9cd5b12dae1e2db"
+    },
+    {
+      "shop": 65,
+      "orders": 48,
+      "catalog": "8074d8dd80ed91d5193a128fa39ae0837fa04d9cc494338e0b2f1f22a884bc0a",
+      "arrivals": "120cb56ccfbbdb9c42d27aa16f9c91a3cf47de7d80f3eaa699422646da118b76",
+      "fulfilled": 31,
+      "trajectory_steps": 102,
+      "physical_branch_steps": 978,
+      "sha256": "f5f302c4251049a454d9c65f7fb55df552e8137f960725258200c2fbb11b62aa"
+    },
+    {
+      "shop": 66,
+      "orders": 94,
+      "catalog": "4d3122f9d5fcdf557c61248f5ac0a33081148bf89c7e15e8d4d9fee07a88ad48",
+      "arrivals": "57bf72f140d3d32664a8de6a7f689bac3854b5d4c242fa6b2f3d6017aac9f26b",
+      "fulfilled": 65,
+      "trajectory_steps": 252,
+      "physical_branch_steps": 1119,
+      "sha256": "3d74b4c23b75a37436c80ec561edbe4e1603316027946a4f878cafb86676aa61"
+    },
+    {
+      "shop": 67,
+      "orders": 78,
+      "catalog": "cdb4a81b01a4a6867cd039b7c08d81a3895de83cff293473c14235d04adc4ee3",
+      "arrivals": "ce6afcd6ad0a9dcb965112aeb329e92c9cb2519bb993888134619529357d1121",
+      "fulfilled": 68,
+      "trajectory_steps": 260,
+      "physical_branch_steps": 1756,
+      "sha256": "390af953eeb56cac9fe39ae8940be52e9045a46b803ab910ed59c9a3c6cbbf60"
+    },
+    {
+      "shop": 68,
+      "orders": 89,
+      "catalog": "2fb50a9a1743e1844eec8db1846742bfd9c06581981ebff7806a8ca9931f31b8",
+      "arrivals": "49d7c9a364435a02a70b0b4b87172948602390f02bd3d1febb91fdad9c9e67b5",
+      "fulfilled": 66,
+      "trajectory_steps": 242,
+      "physical_branch_steps": 235,
+      "sha256": "5f3bf177b464697a1493ea6b7ef2e88712d3c6a84e953f1c9fdbbbc76ca43c4e"
+    },
+    {
+      "shop": 69,
+      "orders": 96,
+      "catalog": "6c91cd9d8d18b985d60b3923fbe1a229f6872e5a34e7a1e2cc4fc991deebdc27",
+      "arrivals": "a6cdea86ec9a6403e1045992e7d274876689d72a97eb6f1a2f06701f550af7b1",
+      "fulfilled": 66,
+      "trajectory_steps": 247,
+      "physical_branch_steps": 5630,
+      "sha256": "a07f1649cad5743a0868e649b2d01b9e89eab5526d1b978d568c443dd91d4781"
+    },
+    {
+      "shop": 70,
+      "orders": 79,
+      "catalog": "eb8c2327606c4bf10c15938bd2958eb6e4f1a24e47eab4a96df242a70ccfeed1",
+      "arrivals": "4439e33a46a8387db3fcb50ab4fba2ceda83980cb3f7947fa4123db0a3e9a5ff",
+      "fulfilled": 42,
+      "trajectory_steps": 169,
+      "physical_branch_steps": 1398,
+      "sha256": "d6a709982f0e57d2fe3985eb6bc57f4eb3b7051fdd3147b231553e11c4a8d28b"
+    },
+    {
+      "shop": 71,
+      "orders": 87,
+      "catalog": "c4d8732b67d358dd1e82e32d52ffd3bd82b6f0318a66bad48fae305e61f35935",
+      "arrivals": "703d1218766ca7f6920be79126d7697817a6f60ca13ad5d34d1f4ca161b918c5",
+      "fulfilled": 65,
+      "trajectory_steps": 206,
+      "physical_branch_steps": 433,
+      "sha256": "195a4c92c43a4d0ba8ee19b45f4f240f230c89627bab0ecd38828354f2c7b51b"
+    },
+    {
+      "shop": 72,
+      "orders": 26,
+      "catalog": "9182a8b3a70983788ec493b925a446fffa6aee3e833ada46fc8ea3980261d424",
+      "arrivals": "6e4b051909228cf81b091f84c39009f4acb31ac82ae00f5c082124b165b8b24d",
+      "fulfilled": 24,
+      "trajectory_steps": 88,
+      "physical_branch_steps": 210,
+      "sha256": "39274a2c5f48427b4b6561ecdd69c0921790635a7d9bb66af4a77e5b32171686"
+    },
+    {
+      "shop": 73,
+      "orders": 24,
+      "catalog": "d3e610e9867f0ab5ed0274cc371f59f1dfa812456d4d3320734271374bf105e6",
+      "arrivals": "f65b321e2a0e2d31d3c1935ed5e10dcd614e8b8bf92b1a118b065631875ac039",
+      "fulfilled": 24,
+      "trajectory_steps": 75,
+      "physical_branch_steps": 95,
+      "sha256": "5097cf82cd79d84f6de2d64fd002baa84a7807f1e9792bfea289394bc572fdcb"
+    },
+    {
+      "shop": 74,
+      "orders": 35,
+      "catalog": "f01158f4857ecf64ae73926413208c4cec5d855371146943c29af1b6acd35d68",
+      "arrivals": "afdf7c7bf83f58b3ce5e912b1a32b68f4b049514efee2cc27c394305cd2cc3b5",
+      "fulfilled": 22,
+      "trajectory_steps": 92,
+      "physical_branch_steps": 226,
+      "sha256": "a18f81a65b0b10c8a696fa15fc82dcb74ca9c99e851e170c18e5fbda6359bff6"
+    },
+    {
+      "shop": 75,
+      "orders": 25,
+      "catalog": "a5c5aee64bfd7b5000e6165ec9ed63ea11ea95c838113363e88518bc73fb032b",
+      "arrivals": "5dd7eb670a4ecbc88a80478e0e7a0e7fb03e08812aaac91ebd35c26166ec4211",
+      "fulfilled": 17,
+      "trajectory_steps": 62,
+      "physical_branch_steps": 224,
+      "sha256": "007e18ab956af7ea6decc0369a75bd7c45235996d64c95a11891ef0ff81a980e"
+    },
+    {
+      "shop": 76,
+      "orders": 32,
+      "catalog": "cfcc955e573d29806bc43b623e4d167a262e63a9a2a326bd16a959d4dde9c2b2",
+      "arrivals": "43fde4a7b8ef6c8bd623b6d2d6929be124384a12cd21a9cef49d844f5b635e38",
+      "fulfilled": 21,
+      "trajectory_steps": 72,
+      "physical_branch_steps": 291,
+      "sha256": "41181c71a131df3d072ba1152f83686ddeca68965f96f48fc3675bbe3e48639f"
+    },
+    {
+      "shop": 77,
+      "orders": 28,
+      "catalog": "f05d3b3f221f034f36640017868a5a027b9b23d2781f67c4bc43b8f13e56e176",
+      "arrivals": "5635c613858e9d6e0864b9d3c0b648cd15cb2a7347bcbca4af33728227cb7b2f",
+      "fulfilled": 20,
+      "trajectory_steps": 80,
+      "physical_branch_steps": 300,
+      "sha256": "f0b4d158c7458b23b1e3d2781c482abe18e511f0d3ec995d7ac4ad5d978b24cb"
+    },
+    {
+      "shop": 78,
+      "orders": 55,
+      "catalog": "374c352092743655908060a9f89cccb0cc70a33954c48b17d41e417d2a36c504",
+      "arrivals": "a8acad7457fe279c41ddf648bcd360ad999305237cc6003b5ef117e23e5ffe60",
+      "fulfilled": 45,
+      "trajectory_steps": 159,
+      "physical_branch_steps": 581,
+      "sha256": "34c2456553b39283b8d215b50998c24b0d4760f1eae119fb87ca2cf03bfa1833"
+    },
+    {
+      "shop": 79,
+      "orders": 59,
+      "catalog": "46dbac4f1a35995307e8626d8b2c2378618c2d83b11a21b874fbc5a7112adb44",
+      "arrivals": "8e80ffc2771a73a1b7c58bb42c3dd0241e542404a1bb281479f0850439e3360a",
+      "fulfilled": 59,
+      "trajectory_steps": 196,
+      "physical_branch_steps": 207,
+      "sha256": "0d15765a1f8d05b13273e10699d7bb81c36a6aefc51d488c249f113c45b89be6"
+    },
+    {
+      "shop": 80,
+      "orders": 51,
+      "catalog": "6db7a0065986b3804be5fb627c52fd793ec0b34840eeced10c16b0feb90d59c6",
+      "arrivals": "25beee2b0c9ab03cdcba3eb67ea5bf1658cb70fde24d5cd311131b52cbe6de04",
+      "fulfilled": 37,
+      "trajectory_steps": 124,
+      "physical_branch_steps": 502,
+      "sha256": "cb1641a1ba1e9d285287543bf06ffd206ca89c96505575ff8ce4ff696fe56f44"
+    },
+    {
+      "shop": 81,
+      "orders": 60,
+      "catalog": "f32866fe6ab62da9c17a1f591d871178d5ff3b3f68a15222cd517505d7533347",
+      "arrivals": "05f86b7b7a2dc0d7ddb233934298dee183edf37d0c302d658548bacaf3148089",
+      "fulfilled": 47,
+      "trajectory_steps": 197,
+      "physical_branch_steps": 2353,
+      "sha256": "36dee951942155198aa77b5f10ff168531af2ff529ba92698b6b486852d402d9"
+    },
+    {
+      "shop": 82,
+      "orders": 45,
+      "catalog": "91ee9d3d6b70d92f1ab13c186f6b63577618b8fe2f4418afd8e3b97369c52bff",
+      "arrivals": "0e05f09f2b9a8542309c126161e2ae847c649d1002de0364f472fe3ab4fbe0c5",
+      "fulfilled": 18,
+      "trajectory_steps": 104,
+      "physical_branch_steps": 846,
+      "sha256": "d5a2373d32ed9a4829de34f84151a9c04ac30612b4eed2efa027bc175783fcd1"
+    },
+    {
+      "shop": 83,
+      "orders": 46,
+      "catalog": "41a52680c8edc39a07211c34eebcaf4432d09828dc0ef15d08a300b960f5b4af",
+      "arrivals": "fed794e20d11ec5327748c7a9c0d23cf3b105727e488e51536a49dadb254e776",
+      "fulfilled": 37,
+      "trajectory_steps": 154,
+      "physical_branch_steps": 1668,
+      "sha256": "016003581506ac97b7694134d0672fdd281f5060e199bff717353cc307aa8a90"
+    },
+    {
+      "shop": 84,
+      "orders": 92,
+      "catalog": "c03f0716e2abea819985b0a736d503a491a60d10dba89e30727d0d4110f8c983",
+      "arrivals": "dd7dd71eb539365f0ca6e0d59bdfe83cb90b8e912396318672379bb63adc4390",
+      "fulfilled": 67,
+      "trajectory_steps": 257,
+      "physical_branch_steps": 1357,
+      "sha256": "75bfc3d83e69f260b41a241b544a43c6301256099aa0df0abccc93a622db4a12"
+    },
+    {
+      "shop": 85,
+      "orders": 77,
+      "catalog": "d682e68d722f1053cc38a7dabe895fe08890d4b825687a676909f69e3d65d4e0",
+      "arrivals": "427a4867a60402e7fad81061920a13f7f9aef651a9eecf103891b5a93cc2b072",
+      "fulfilled": 66,
+      "trajectory_steps": 258,
+      "physical_branch_steps": 1696,
+      "sha256": "5372ad531edf2fb7c38ff7ba837831ef7fe74629214bf1235b0771146ff435c9"
+    },
+    {
+      "shop": 86,
+      "orders": 89,
+      "catalog": "846266550a2cac837020305ebda731cb843a31a618f9bad2acbe18fd4e494a3c",
+      "arrivals": "c7fa89a7f440d02ebf10631d241e74286e8898c894c84da7a5d5350eb68dd9e0",
+      "fulfilled": 37,
+      "trajectory_steps": 173,
+      "physical_branch_steps": 1573,
+      "sha256": "4fcde43e9a903a14428a7f81a50f5b547ddc6ed99de6a9be59c62857418becbc"
+    },
+    {
+      "shop": 87,
+      "orders": 90,
+      "catalog": "39f4fafd4d66cc8318f64fb04505a99a466bbd3a0d1312cef1301c73aab51a48",
+      "arrivals": "6ac4cacfc50648010b1f19b6da52904d5131633cc98855013609a5aa130ea2ef",
+      "fulfilled": 64,
+      "trajectory_steps": 284,
+      "physical_branch_steps": 3358,
+      "sha256": "e6d5b4bac9db94be3267cc1036fe665fe5a26fb17f3815ba547888545e3e3ae0"
+    },
+    {
+      "shop": 88,
+      "orders": 89,
+      "catalog": "ecdc2f2d0fa0cea78f9334fc2ba8344ce24b2cc10b631fbe7bda232620ac11d3",
+      "arrivals": "835e2c077662a2061b068bf5769118d700a159019b8a14ef52d0dfc49dd9aa47",
+      "fulfilled": 43,
+      "trajectory_steps": 163,
+      "physical_branch_steps": 990,
+      "sha256": "abc4bb213f3f70eaffd2a7a325faeee9b78955c140009412b25be0418e4760d5"
+    },
+    {
+      "shop": 89,
+      "orders": 99,
+      "catalog": "ba3a8f1679ebe086d3077be1dca83a1f686635512899d0df701cfecc7688da30",
+      "arrivals": "ca9978be94c304e0392de0301fed39f11dc11e18d40d02222dac2652cc517634",
+      "fulfilled": 74,
+      "trajectory_steps": 266,
+      "physical_branch_steps": 1651,
+      "sha256": "f7d6a589cd46145b14dad9eaba5fa066c9cf1f531e3943c51eaa79134ae39f25"
+    },
+    {
+      "shop": 90,
+      "orders": 34,
+      "catalog": "f5c45faf7c2a26d2f9008aab0295a0f6a244346850b0043f22dcd50c22d34e55",
+      "arrivals": "7008658cedd257d20b67e4bda51a9cefca3005e68c3013d9a1063d71c0e77dc7",
+      "fulfilled": 26,
+      "trajectory_steps": 95,
+      "physical_branch_steps": 480,
+      "sha256": "6728ba066a25d9cc488ae50652beacaaf5e5ab36c472c13f8120179a6fae3781"
+    },
+    {
+      "shop": 91,
+      "orders": 31,
+      "catalog": "3ffa6ee22ef7702348b796e71ea9ab3c86ea389d950077624aacec5fe641429b",
+      "arrivals": "763b98dc2c699203c4157657cb9b9e00077df64ed4d23366e32d5b76e5b893d4",
+      "fulfilled": 25,
+      "trajectory_steps": 77,
+      "physical_branch_steps": 193,
+      "sha256": "a8fa0cb35c4d4cd3a3b8dd1cdfcf78b078764e8ca0798ce2497ec5613ca9a6ce"
+    },
+    {
+      "shop": 92,
+      "orders": 30,
+      "catalog": "dcd05217e6453b4a2d9ecb818b496d2a6bcdf5584ca87fe92b319f5d58fa850e",
+      "arrivals": "4660cf82dacef4108b597d53a8e89f31d4a089bcbe0e9f220183a5b0a00bb688",
+      "fulfilled": 17,
+      "trajectory_steps": 68,
+      "physical_branch_steps": 206,
+      "sha256": "e8bfd7a514fc7be857b2ae6e04f63425e562b07c61968652a80eb662917c5dfc"
+    },
+    {
+      "shop": 93,
+      "orders": 34,
+      "catalog": "a7ef6d76c60f9159dac07b8a2cec4dc507969fb0f268aa31175e2dcf9b2527fb",
+      "arrivals": "1a8ef5411a93b22c8fd5768986119fe829a6388b8d98cb7e2ca93739569921d6",
+      "fulfilled": 28,
+      "trajectory_steps": 105,
+      "physical_branch_steps": 131,
+      "sha256": "2425e004257e371da55708653f7ea3c16bcbfcd193498110f99b9a330a7c877a"
+    },
+    {
+      "shop": 94,
+      "orders": 34,
+      "catalog": "6d93349fbee5eeb26d309973ebc562b1e12d5b2cb8ac4c0ac10fc3ae4715701a",
+      "arrivals": "bd6bb46101d0dbb01e97e6a8d6111b7ab2c887835923f05697f3f9e461f4a513",
+      "fulfilled": 18,
+      "trajectory_steps": 89,
+      "physical_branch_steps": 341,
+      "sha256": "286a8b83b88a568e4299d51cb0ab7be1d0a95ac0d30499b93fc67c350bdd2c76"
+    },
+    {
+      "shop": 95,
+      "orders": 30,
+      "catalog": "ff64f912ef3ea6ed8794489ae1f108f07e5157a1f737640e777b63b5df7e3d8e",
+      "arrivals": "f62491a269ab23be4b5fb01b4f3176c29e14207b7596d062da8d800f008d8f25",
+      "fulfilled": 20,
+      "trajectory_steps": 83,
+      "physical_branch_steps": 483,
+      "sha256": "970be46148688ef9bfd0564d1e9c81ced3dee062df8729293ebe9708bd603d54"
+    },
+    {
+      "shop": 96,
+      "orders": 53,
+      "catalog": "f275b4622c4c2572757bc2fff6f20354b7b74e886b018435459d886f5c01542d",
+      "arrivals": "6f224a8b8b68db74fb53ab5c0bd2d66f1d63c1454bbd51b5670022f9087b429a",
+      "fulfilled": 46,
+      "trajectory_steps": 156,
+      "physical_branch_steps": 677,
+      "sha256": "6061546b530be8e21ddb3d326bede97784f29ebf4178855736840fe249263260"
+    },
+    {
+      "shop": 97,
+      "orders": 47,
+      "catalog": "2503faad7d1e5b5a812162d55d9a4a346b27a6da6891d81c64415106b238f015",
+      "arrivals": "215b3c79105c853a1c46df5fcec65d88fc6f87a225bbd1b3c02e79fc8be440eb",
+      "fulfilled": 40,
+      "trajectory_steps": 159,
+      "physical_branch_steps": 915,
+      "sha256": "ba68df2a162474dece74c7d0319f29573aa7ca5566c97dd2999d1affebcb00b8"
+    },
+    {
+      "shop": 98,
+      "orders": 45,
+      "catalog": "1f140b2db6a8e97ee3ba772070561270d4cbd225a301832c109b66813fd089bb",
+      "arrivals": "a90303f7af42aa3b04fd386da8fb6dd554780c82c29d371f908ada752d8ea0d0",
+      "fulfilled": 33,
+      "trajectory_steps": 139,
+      "physical_branch_steps": 846,
+      "sha256": "e144265c25f5471158dd9252690f6bcc1113fd9c64bf8ed1097f019a76645fb6"
+    },
+    {
+      "shop": 99,
+      "orders": 54,
+      "catalog": "1204b917e15bdf8f60c925ea5f45508a6d528e3b6f0db3dcd70c48476e895318",
+      "arrivals": "8303265692eaaf3ac869a977e456eed36040608f09d72b9da5b3041831b88e42",
+      "fulfilled": 46,
+      "trajectory_steps": 166,
+      "physical_branch_steps": 879,
+      "sha256": "98d6ca3b4859f6aeb48b3e97a24c8aa5457f80965356ed0b4a802a7f40e804a6"
+    },
+    {
+      "shop": 100,
+      "orders": 52,
+      "catalog": "13de85f592844432e933993509334b210b2c1820d5ae64d5d18e54a038ddb3e0",
+      "arrivals": "0352e21178a82c043fb238fc7848f002f08a379b4da4b4ad5f094bce2025815b",
+      "fulfilled": 35,
+      "trajectory_steps": 132,
+      "physical_branch_steps": 560,
+      "sha256": "3c0df4658ea2de862e1d7b09636aecfdeb9aa7e8cd1e6c0bfbcae8dab6ce24bc"
+    },
+    {
+      "shop": 101,
+      "orders": 57,
+      "catalog": "670ce29d3532ddb0d3b46cf2c17df2da99ad85637ca8083f6f456961169e81e3",
+      "arrivals": "0e449496ea576cbbe6b0c80d34870c37a1b402e825e58ea749e7fc92684fe124",
+      "fulfilled": 46,
+      "trajectory_steps": 165,
+      "physical_branch_steps": 2347,
+      "sha256": "ed221bffde3428104ecde019e73fa587442a0d60a021c08ef975e6b194a1c0a9"
+    },
+    {
+      "shop": 102,
+      "orders": 99,
+      "catalog": "da50fa639df6e130ac13d85b59b28ceca42cf4f6c3d249d1f20867e759b0168a",
+      "arrivals": "447a483207ccd1d3c190b5db6730d997747915c50f00c388e526b5347fce1325",
+      "fulfilled": 71,
+      "trajectory_steps": 285,
+      "physical_branch_steps": 3422,
+      "sha256": "4235aabfa898269202853d8f85032193d23df173ac92b2fb8640eca3a2d03380"
+    },
+    {
+      "shop": 103,
+      "orders": 79,
+      "catalog": "793e700f0d93de4753a03cd612973f8516e34c229252377dd1e250f27d15f6b8",
+      "arrivals": "a12ce6292e72352937f1e1dfdd31c03f0f26b7d322b95be757dc0484d5124e48",
+      "fulfilled": 72,
+      "trajectory_steps": 265,
+      "physical_branch_steps": 1302,
+      "sha256": "05a7f16f8e366cbc0d2eeb1dba7ad06e3f7f12afc56a551430d73d2bf0ad44e5"
+    },
+    {
+      "shop": 104,
+      "orders": 77,
+      "catalog": "95cde4de1741d1a19c70e03a8247f42df1dfd28543ded6d3fbd600b8451c6202",
+      "arrivals": "52ef7e72180ed0c332b0486f9466778232e98b831c7ab56bcd6641a130b6667c",
+      "fulfilled": 57,
+      "trajectory_steps": 206,
+      "physical_branch_steps": 1303,
+      "sha256": "98c49bcebafe2cb4b6013e595aadd690b6c155f5b546c6c63fe3661d3ef92ff8"
+    },
+    {
+      "shop": 105,
+      "orders": 90,
+      "catalog": "124bfde0ae19176ff0d59a6896eb4cc5a5f0b0deb6b5115f4d3a6224918e8b54",
+      "arrivals": "55961af1ce08a63d929eb701aa7e9be1eea694fa825c45592584385bfb836154",
+      "fulfilled": 70,
+      "trajectory_steps": 237,
+      "physical_branch_steps": 2210,
+      "sha256": "f1363a9b58d2abd7abfecfcb53f586fd5f1ec88e78bb8eb8687e15e488bc51ad"
+    },
+    {
+      "shop": 106,
+      "orders": 100,
+      "catalog": "29127c54b55cc70cde08e717c1e7c82d2ee5547f3c9f1d1da7fbdb0af522fa2b",
+      "arrivals": "c3d4aeffeb7bbdd714dce9cf6ad44c5adacef997fd58db94d52c0d6c37805334",
+      "fulfilled": 56,
+      "trajectory_steps": 199,
+      "physical_branch_steps": 1146,
+      "sha256": "cd010c8e5e083124b4fb5c408e0fbd1e5320511e2b7a052d704ce97d1ff710ea"
+    },
+    {
+      "shop": 107,
+      "orders": 100,
+      "catalog": "4bcfb5c5c5452230e947739dbd530863382a8ed24c3c99ef9d1023b40c713b31",
+      "arrivals": "37d651cea8422eb8ddcb4aa15fb4e61fc1441f04bb5a661304f749953b840a37",
+      "fulfilled": 72,
+      "trajectory_steps": 280,
+      "physical_branch_steps": 2669,
+      "sha256": "559a7ac1add5dfcad190a7d91d9862e0097125e214127fb3a78bd01f90650758"
+    },
+    {
+      "shop": 108,
+      "orders": 24,
+      "catalog": "39ecd8cb5322c0d02f6370a73158c60990a4acd52fa7b2c6f2b647d584f56c18",
+      "arrivals": "62b75d1480c9e69b226f0f65bafd653edf4e6749a9227090127eb91782a7e81c",
+      "fulfilled": 19,
+      "trajectory_steps": 67,
+      "physical_branch_steps": 421,
+      "sha256": "54277c96b404df7161d916e6879eb2a2fe4b6d9f6e4318bf1a28abc05b258456"
+    },
+    {
+      "shop": 109,
+      "orders": 28,
+      "catalog": "5913c55053098d599605c9264a0ab505a2d8d066526315f6630f0787557db68b",
+      "arrivals": "707ba3367e2bb2fa14d41bc7171ba5f7585171e88caac3c8300e0ddf9e1e57f4",
+      "fulfilled": 23,
+      "trajectory_steps": 108,
+      "physical_branch_steps": 824,
+      "sha256": "e2be937c39fa9afd0af8dc9c07302d37a170b475c7e295de804be31ad06cd5ab"
+    },
+    {
+      "shop": 110,
+      "orders": 26,
+      "catalog": "8c1e8ecbfa479a4776f771cd223f1c12be11bd79fa65ced2943c8e85553029c1",
+      "arrivals": "fbebfb6686799ec01bb3e5ab0623f3ba7e230e2c1bc0b7ce37a52cf2318a8da6",
+      "fulfilled": 16,
+      "trajectory_steps": 50,
+      "physical_branch_steps": 0,
+      "sha256": "96554789e8826a41090132cfef3c84a09d2c57226fc1e82194e9d7560baf7869"
+    },
+    {
+      "shop": 111,
+      "orders": 28,
+      "catalog": "0e46dc8a666b3798a2fdcd66206bd9963723fcbd70429449c5049ac1152e02c5",
+      "arrivals": "8da66e3b39025492d64afee7029703e1d840310b6fded62adf8db53a1d31233b",
+      "fulfilled": 25,
+      "trajectory_steps": 84,
+      "physical_branch_steps": 45,
+      "sha256": "40440527264d806708ac390258b25bef16f83b8922a58e7595c16c677b9b036a"
+    },
+    {
+      "shop": 112,
+      "orders": 30,
+      "catalog": "5db0c1c3011d4e47e611b140bb28fd82d91dff834760d28e26fc982b70b4d4e4",
+      "arrivals": "f909d43d1a8e1b5c782ecf429b3f1bd2c49d2f2228b19c0af270b9f593456103",
+      "fulfilled": 18,
+      "trajectory_steps": 87,
+      "physical_branch_steps": 510,
+      "sha256": "89cd3e99101d9b7aa4a8b6828209506ca42c7baad8e10eaa78fd92fd68e5e453"
+    },
+    {
+      "shop": 113,
+      "orders": 28,
+      "catalog": "3b9c82723bda2eda4d98f8345ec532421366651b578e3dacf91bd38f24d53f95",
+      "arrivals": "e0a4413479277d003a0e11a6d977cd1ead05abc5ba856ce306f6a1a01226adb1",
+      "fulfilled": 22,
+      "trajectory_steps": 74,
+      "physical_branch_steps": 224,
+      "sha256": "fd87bf225463bc6978aa47c2d47386825760671ad76c38e21e2619941639f38b"
+    },
+    {
+      "shop": 114,
+      "orders": 48,
+      "catalog": "4203c19bce6a2a4bf72a92feb982d0c44692d0ddc0a423d1e713ca574b955b95",
+      "arrivals": "d4b0cc2dba3cd8629d68e863f798a3f1454148076c24d1a765152726075ff695",
+      "fulfilled": 36,
+      "trajectory_steps": 143,
+      "physical_branch_steps": 985,
+      "sha256": "7c4ae57e04d91e86704ba332aec436c7be21dba254132063e5f5e7ef98e0eac6"
+    },
+    {
+      "shop": 115,
+      "orders": 47,
+      "catalog": "f1d661f13a0b9608ad72afeb6b70e6dd10a6c7ad6af052cb25643ed1a91334b5",
+      "arrivals": "f2dd943337818660c2f89905b11ed834be05e21a2c72ddad35511c018e3a6dfd",
+      "fulfilled": 39,
+      "trajectory_steps": 162,
+      "physical_branch_steps": 795,
+      "sha256": "afcd7036a5188f1849bef1463204cb551e8dfd5d701179b365b15ad01e9cb38b"
+    },
+    {
+      "shop": 116,
+      "orders": 58,
+      "catalog": "f87c8cd953f4fb728adc37e5a0c0529e13dd5a4bc27da6574949cbc74621005d",
+      "arrivals": "c72ab865e9c941e48220cfe4da180237661203ea7834c013b02bcf6d6d861bbd",
+      "fulfilled": 42,
+      "trajectory_steps": 144,
+      "physical_branch_steps": 249,
+      "sha256": "7f27eb31fc82eda2540b2eb8d009c7f7be98accff9dbc32c68251420e9869ed0"
+    },
+    {
+      "shop": 117,
+      "orders": 57,
+      "catalog": "841e721dd61661d8d981a3c16fec5560a1f3683de42fd6a46ae72d2b7aac2bdc",
+      "arrivals": "7dbf52e21a92e342f0ad97c9e2b4a1a97e30b7f814110f65f435bffe8efd46d9",
+      "fulfilled": 55,
+      "trajectory_steps": 177,
+      "physical_branch_steps": 285,
+      "sha256": "80f977ac0ef46d77e5b989bc7f05f3a99860d841afdce2fb503de4336e975cb5"
+    },
+    {
+      "shop": 118,
+      "orders": 49,
+      "catalog": "d84ef9e67bb1a3509b253b108bfb98bec5b921688cd1d37aba0d75430a0a4f3e",
+      "arrivals": "dbc09ca8c7635fb23afcf8093058f6a3f8ea32e2d8d03723dacf9db9c531ab16",
+      "fulfilled": 28,
+      "trajectory_steps": 90,
+      "physical_branch_steps": 282,
+      "sha256": "bc4ce8d9a4b5826e2334cbfe0fe754254377463197be7abdb9103d742a4cc1f0"
+    },
+    {
+      "shop": 119,
+      "orders": 58,
+      "catalog": "ea8968a5a985439de24e53b5588fee79406f1f3e820a3383a3d338c058d3501b",
+      "arrivals": "0ad2eef5674f9324b18efa4f68a569890b0486589480bc6847d70366d77bcd51",
+      "fulfilled": 44,
+      "trajectory_steps": 161,
+      "physical_branch_steps": 407,
+      "sha256": "b0ddc5f95d7168105b5a1be1747d593a0814288275849eddb268a1700b908fd3"
+    },
+    {
+      "shop": 120,
+      "orders": 100,
+      "catalog": "c9ee54a6d481e5f49683ac7a3c3cf44b7f5c3eb5fd4df622b98e25778a4a2c5d",
+      "arrivals": "5e9f01591e485ad3e6c0f2dcf505b2e849aca94e3a0305b481b5d61235e06f40",
+      "fulfilled": 78,
+      "trajectory_steps": 278,
+      "physical_branch_steps": 1607,
+      "sha256": "94a0c44bc49dda6002035fd0d7aa337d12635ec14d31ed1cede44b67dc678753"
+    },
+    {
+      "shop": 121,
+      "orders": 88,
+      "catalog": "13dea317025c8a4d533441dc6f03025f1c17b92dfb7da4f279e3bc087d7aef26",
+      "arrivals": "8c882086e4f447091bbd80a307ce0f29aefa799db18e6a6041239aa438244f9b",
+      "fulfilled": 73,
+      "trajectory_steps": 271,
+      "physical_branch_steps": 3260,
+      "sha256": "693edcbaa2a568166357b6b6490781945d036d0c63ee9395ad31e39bc7ba916a"
+    },
+    {
+      "shop": 122,
+      "orders": 80,
+      "catalog": "59ede3cc9f802e453b66b8b7c6a497df493b96c779f100004beba34a7d873fbf",
+      "arrivals": "a821a62036189ee32d507346ec1925d6709576f533b88480349d67d270ace28f",
+      "fulfilled": 56,
+      "trajectory_steps": 195,
+      "physical_branch_steps": 647,
+      "sha256": "5021b0f3f87af1c909ac9771788a0472fe5ed7b7750ebc64a23b0790e8f88a0d"
+    },
+    {
+      "shop": 123,
+      "orders": 80,
+      "catalog": "f87e57642cebe964b99e8832834d30da6a9f9c260535ac0ace6dc81fdc73176c",
+      "arrivals": "73027e31efe16fec0d0875d6e4d7eec4af3ef1622e248cd362c59f668694683c",
+      "fulfilled": 60,
+      "trajectory_steps": 251,
+      "physical_branch_steps": 3250,
+      "sha256": "3c7c30b46f0d61f4e45e6cfa45c2ec53ae07411fbd3632b7597648adc831ae13"
+    },
+    {
+      "shop": 124,
+      "orders": 89,
+      "catalog": "fb7f7037de01a64b7a9e80dd22666f11d516ac5948bdcade7a3e2571a0ed177f",
+      "arrivals": "4be347c57fec5b203752aa7fdecf2cc6f4feb9fa1d86805cdbb1f43741e89b48",
+      "fulfilled": 45,
+      "trajectory_steps": 162,
+      "physical_branch_steps": 700,
+      "sha256": "4641edceed189bf624645e1d43184a7a02f7164c57a5803b97b34dd8bdcc91af"
+    },
+    {
+      "shop": 125,
+      "orders": 94,
+      "catalog": "abbd4a4021eb72f01e9e9d2a9ed0e1d23e24c6fc76c2e4c87d97a64e266d54a2",
+      "arrivals": "49f6b46e618b82adbbcfd761559ef5f04c4e562509d2fe681674b795eec732ce",
+      "fulfilled": 63,
+      "trajectory_steps": 210,
+      "physical_branch_steps": 3022,
+      "sha256": "ff80312450d7a65b94947df5670fe2cb837d44c2081724c90626b8a6758b9a28"
+    },
+    {
+      "shop": 126,
+      "orders": 22,
+      "catalog": "55967047c4802b019c8900536b2627d9d19280c580c537c9a565f3c3a2b813a6",
+      "arrivals": "d571accb5e25b851737d190ee0d677e697d84f42ec0d6361170b2e1e90ea95eb",
+      "fulfilled": 19,
+      "trajectory_steps": 67,
+      "physical_branch_steps": 243,
+      "sha256": "fd092441bf44b362a2464d866323a0ef327bd95e0192982cf10489ab402aefc5"
+    },
+    {
+      "shop": 127,
+      "orders": 23,
+      "catalog": "8c3b42772b14a6cefe6be9898840417874c265317b75432c678bc9dba15984e6",
+      "arrivals": "42bf50ad72c6fb5c9c8468b7445fe267463c7330853224ba76500a852f371607",
+      "fulfilled": 22,
+      "trajectory_steps": 75,
+      "physical_branch_steps": 281,
+      "sha256": "b6db335cd91d20d47fa5553658ad80e7041d633960ca9538140c7721fb60e4d8"
+    },
+    {
+      "shop": 128,
+      "orders": 24,
+      "catalog": "51f279564805a1620a7ef272580a917db1cd97addad9959cec37ca3975144446",
+      "arrivals": "28ec6b922b4739cf76698f5607d276ed51671b7c9c0dd237c58189bfa1524bf2",
+      "fulfilled": 18,
+      "trajectory_steps": 71,
+      "physical_branch_steps": 224,
+      "sha256": "420547187a44b01028faa2e2f999b08e74c32f41ca1f654ce379efa203937748"
+    },
+    {
+      "shop": 129,
+      "orders": 29,
+      "catalog": "05f21bc51a29323d22213319f65225f1bc7ba8b26d6e034e0a39c82b2b4569a1",
+      "arrivals": "a3a3960842836f90463278b63ae0b134a47549dff63e920b6182c8ee70f5fa8a",
+      "fulfilled": 24,
+      "trajectory_steps": 79,
+      "physical_branch_steps": 271,
+      "sha256": "057a526ec5566c50b0bff3e72e81540e474d4c919aff15fd5d36c211538e5941"
+    },
+    {
+      "shop": 130,
+      "orders": 25,
+      "catalog": "5dee59d6602a483751a7683d4c126a8814e28b5e17583cc9bd4c26ae9e54a728",
+      "arrivals": "7d4173b6b1f12a14037e7ef43de3e509267acaa066ad9194eb9ca33bba99b572",
+      "fulfilled": 12,
+      "trajectory_steps": 42,
+      "physical_branch_steps": 167,
+      "sha256": "baaf1906b846bc463850a363d53b7c8d3bfefd5c4a94ad6e44bd545fff2aa30f"
+    },
+    {
+      "shop": 131,
+      "orders": 22,
+      "catalog": "7e5e9a0631ce21f8ab5fde5576d0713de5cde68389651d00d4ff4697063025dd",
+      "arrivals": "fac5f5b6296c56b8b233494b8b1ea75b5809e2b7829c28c65678aba29ea63fd6",
+      "fulfilled": 15,
+      "trajectory_steps": 51,
+      "physical_branch_steps": 305,
+      "sha256": "b7b3f74079a17b4b3001d2f6c14ed848136d515708a431e3895f5aab889e0933"
+    },
+    {
+      "shop": 132,
+      "orders": 44,
+      "catalog": "e95134f72b81064858d60ea11a940876968ed45e27149f0ab9244c41ac464cd1",
+      "arrivals": "b72e74faf81d5d54187a0da71bb2c7eee5e9440b00118f23f33bb354c74677e3",
+      "fulfilled": 40,
+      "trajectory_steps": 127,
+      "physical_branch_steps": 420,
+      "sha256": "b15c75c08fd213a5460633e8f93189057602c988deb2c64df6798eeddd6f6c7e"
+    },
+    {
+      "shop": 133,
+      "orders": 49,
+      "catalog": "b4c768d7356dda96e6fa754a09de7f8f729f5b3ec0c916c0ded943bd7735c9ae",
+      "arrivals": "c6599ae66659ccf3de9421155803ad227b315f98902ecfaf841e628ab1b2383e",
+      "fulfilled": 44,
+      "trajectory_steps": 167,
+      "physical_branch_steps": 1375,
+      "sha256": "a638daadba396a42ab3faebd556ae9f59a953dc7de559703ef4069b8716acec5"
+    },
+    {
+      "shop": 134,
+      "orders": 53,
+      "catalog": "5952ce6f22b9f77b67eb5fc29d29b889be32a74948a8073f65edf00e2b962591",
+      "arrivals": "394d66c046dfcef1f1d1251684629960ec27eee85335c337a2de2a55522bc1ff",
+      "fulfilled": 30,
+      "trajectory_steps": 116,
+      "physical_branch_steps": 202,
+      "sha256": "3bc2a300d46487d485fc96cd9ee46bf62d8686265a5cc60b745b45c3feaae900"
+    },
+    {
+      "shop": 135,
+      "orders": 52,
+      "catalog": "073cd5fdaa58b301be672795c8d29f647d88af9ec00fe1a10fa71b8e9ff525a5",
+      "arrivals": "fa661e609a5c8eaa70454bcb73b5ade06f454f2dd069c4a74ad44d2cb734edb7",
+      "fulfilled": 39,
+      "trajectory_steps": 129,
+      "physical_branch_steps": 86,
+      "sha256": "1fcf52581ef2e9f781318d03a9dc9c67b4501ca469963c9627529b3598f63671"
+    },
+    {
+      "shop": 136,
+      "orders": 58,
+      "catalog": "182ee58fbc35f116d7c392653ac076ab0c0d1d9b597934ca0c131637154970e9",
+      "arrivals": "88dbc2a3f537951f28235fb0078997a7bc024d5043d798f9b50887d1e8402bcb",
+      "fulfilled": 39,
+      "trajectory_steps": 129,
+      "physical_branch_steps": 442,
+      "sha256": "f08a7ef2dd861ebb98515dfc115535d0d868c6dc84b196090da67ee11be9653f"
+    },
+    {
+      "shop": 137,
+      "orders": 45,
+      "catalog": "b7dff2f0e3c6f191a94484a59b2015c05a771cbb92d6b421c6ec980d15084707",
+      "arrivals": "5f27f30bdd71d91147d71d8c05074e1b79f18d7017b4030ca705496b1de4ad41",
+      "fulfilled": 26,
+      "trajectory_steps": 93,
+      "physical_branch_steps": 300,
+      "sha256": "d3504458ebdc1f0d97fd7036fb42dffcc9f8fb407ef1d773cd7e30c5f0de9d6e"
+    },
+    {
+      "shop": 138,
+      "orders": 76,
+      "catalog": "38cf7f7749f4e71654aa92f6abed8f2e3dec8a0beb2d772a5ea85b669ed324d4",
+      "arrivals": "3c70caf6c83a12a3685d546a6716e84c59196b754d68140a36d92a9579efc507",
+      "fulfilled": 60,
+      "trajectory_steps": 213,
+      "physical_branch_steps": 747,
+      "sha256": "07843e9b6673858da23b030ad0128379ccc52ed6f3df0bf24ad415f0cea37a90"
+    },
+    {
+      "shop": 139,
+      "orders": 91,
+      "catalog": "ad4be5e0cba7657b6084259efc3096a29c46ca549a258e40069ebd12b35b8f7e",
+      "arrivals": "88adc06264ce8c6e4ba2d05f6521604f22e1434ec1a1c100b897551a12480941",
+      "fulfilled": 72,
+      "trajectory_steps": 244,
+      "physical_branch_steps": 1470,
+      "sha256": "ce980023356aa3987d55cc0470269b861f147902b4cdf899282500338424b047"
+    },
+    {
+      "shop": 140,
+      "orders": 87,
+      "catalog": "f6d7efd44ad533525d6660eb100540d8d7c11352d64bf1a1282219c3deb7c3bf",
+      "arrivals": "00273b2bca7761e7be4f9c9d6d9e4bc962fc2e3f04f63b991df7a8b3c84efcaf",
+      "fulfilled": 52,
+      "trajectory_steps": 178,
+      "physical_branch_steps": 1597,
+      "sha256": "ec41848580e8b325b478854b5698247e7334b3fe8b228cec6c5ebd87155886de"
+    },
+    {
+      "shop": 141,
+      "orders": 104,
+      "catalog": "9abde7d140736c5d361f12e79d760f93165ac159245cd1f681a5a1a7180dbc31",
+      "arrivals": "505572a99645b17a1830caf868ced307a02e4ffd2f18d864ceff04768270e3b2",
+      "fulfilled": 71,
+      "trajectory_steps": 286,
+      "physical_branch_steps": 348,
+      "sha256": "cf4b368507261191c632889e45e7daf3dda033296b23b826a0eb868683e9785f"
+    },
+    {
+      "shop": 142,
+      "orders": 93,
+      "catalog": "3ae853e7fc7eca1df2bb34f9ff4cf026eff57c02a2f4f0df2134b78335fa40df",
+      "arrivals": "36cc28d1c98da16e49e5995e4fe00d04c51a54c94dbdd1b5ed42ab3d12709643",
+      "fulfilled": 48,
+      "trajectory_steps": 235,
+      "physical_branch_steps": 3018,
+      "sha256": "fd6b658771f58cbc92b8dd794e9f0f0236471295a9fa61fc3d4efa76506227d3"
+    },
+    {
+      "shop": 143,
+      "orders": 92,
+      "catalog": "d11f36253f361757bb26ca3fb6d3d08773eac8976001ca5afaf4f33854ea1ea8",
+      "arrivals": "0f0ca306b41a88a11954948d24ca1de21e7b78795cfba0eeb7fe5ea5ab9c892b",
+      "fulfilled": 60,
+      "trajectory_steps": 198,
+      "physical_branch_steps": 1884,
+      "sha256": "8057e046322e18e2948b4f06c48fdf5961be0b96c2f8973bb76b7365cc882f91"
+    },
+    {
+      "shop": 144,
+      "orders": 30,
+      "catalog": "9f483027e5d076d485d7b66db69ca8e79e829cebbf168bbc413309b7edae13c8",
+      "arrivals": "3a68fd298b9a4c203538abbdd32113d6c8c67c85f00f740d5eca694c57b8e55a",
+      "fulfilled": 22,
+      "trajectory_steps": 86,
+      "physical_branch_steps": 572,
+      "sha256": "2cfe1b65ed371a334ecc05e4cb0d9b8f228bce5f99884ddc6f04e559da323af8"
+    },
+    {
+      "shop": 145,
+      "orders": 24,
+      "catalog": "dcbe463ea00c3f4d493cbdc105801b0192065370ef96cb638e31984a934f49ea",
+      "arrivals": "9e384f69990367125dc3b2cbc48d5a67af14765582753c39e198d56f6471753e",
+      "fulfilled": 22,
+      "trajectory_steps": 73,
+      "physical_branch_steps": 163,
+      "sha256": "417baffc78d82c6637b0863c7263c547a7d806fabb162107ba386b10a3172c5f"
+    },
+    {
+      "shop": 146,
+      "orders": 24,
+      "catalog": "39806cd3f61e76d6d969691da7adc8a86fc54485823f276a4c6f134ecf41aed6",
+      "arrivals": "83337093d2eaa52aedbe559b5c72ae68aa5a4d5d8a493d0488405700cba8b00a",
+      "fulfilled": 18,
+      "trajectory_steps": 66,
+      "physical_branch_steps": 301,
+      "sha256": "767213536f9377c8d028a7320c9523e9b962bb5b34b21a5b927352a495c8f085"
+    },
+    {
+      "shop": 147,
+      "orders": 31,
+      "catalog": "3a44b80e25e12fd79db0916f18f28754d234ea28bdaffad9ba99b89e4446f376",
+      "arrivals": "5234fb2149c5b08c644f0f5860b8014ef97bf782275f4262b21f45a88d6e21e1",
+      "fulfilled": 22,
+      "trajectory_steps": 80,
+      "physical_branch_steps": 266,
+      "sha256": "bf36593d835b870632a2a6a8c8caf1540666cb0a382e779c132b8fe2735166fc"
+    },
+    {
+      "shop": 148,
+      "orders": 23,
+      "catalog": "7524c8296fa28486d7346018b9bfb1892245d2dac741a6c396c680e87ae83763",
+      "arrivals": "e853dc951e110d5626093bcbd3b45cf4e9bcd5d7a817417f16331ffba7ec3695",
+      "fulfilled": 14,
+      "trajectory_steps": 68,
+      "physical_branch_steps": 181,
+      "sha256": "d6b4b26faa1e3272991faa776c4162482238eef5e0c2a2722088c7a4c362370d"
+    },
+    {
+      "shop": 149,
+      "orders": 21,
+      "catalog": "ed0a21b911b49734bcc603445a1dc05929f5e2d7d034b298efb7e29f4884cb8e",
+      "arrivals": "b9523d8cc09ee334c71f848df859cc4035ab7a94753654a51d25153e18508fd2",
+      "fulfilled": 13,
+      "trajectory_steps": 44,
+      "physical_branch_steps": 80,
+      "sha256": "9f0af28849f900285b0fc000244a5bcb7bb8272433b0b4f695e9fd304c628411"
+    },
+    {
+      "shop": 150,
+      "orders": 44,
+      "catalog": "e26b9dfb11c694367b4a181ec954a6c6c14babfcf1473563cdc0325fee5f1c73",
+      "arrivals": "7a17d34e5414a51c21884225601294e8b0e4eb6a4e96458166a96348758e52d1",
+      "fulfilled": 39,
+      "trajectory_steps": 132,
+      "physical_branch_steps": 386,
+      "sha256": "753f7c98263980f262799fe2c11ec00842db0f94c577dccd95a4a24da569e2a0"
+    },
+    {
+      "shop": 151,
+      "orders": 45,
+      "catalog": "f546ec80ed875ca2fcc0189225e196dee814a50ee931a30a83290cd06943caf4",
+      "arrivals": "2d431923f4c5d44c5d0329c3e67251001d4731b2bf1f2bcef385b91382942e86",
+      "fulfilled": 38,
+      "trajectory_steps": 164,
+      "physical_branch_steps": 693,
+      "sha256": "570269b8a1aee3046b1197f44e2864eaa9cb0ac01340cd49704ecf50d5be81b9"
+    },
+    {
+      "shop": 152,
+      "orders": 54,
+      "catalog": "c459f1c03aae6f6dfc312a2f9d736b8fccf9a5e25242923afa5a2a3f88347094",
+      "arrivals": "acb6899c90fbd41d3c5a6dac20e11029e25f83b608dcebd59e2c11f17d0a5f3b",
+      "fulfilled": 33,
+      "trajectory_steps": 136,
+      "physical_branch_steps": 573,
+      "sha256": "114724be7188f0f1c43f6b79788e915eb68656e696a7af0d0d745b7c9611682a"
+    },
+    {
+      "shop": 153,
+      "orders": 48,
+      "catalog": "47dc3c585a35baeddbd896125da97db5e647030d07a37b59fc2166e05cf902a9",
+      "arrivals": "c3bc766acce88d563a5122c8535c31ae3cb6be9b3961945b386933d6c04e5df1",
+      "fulfilled": 37,
+      "trajectory_steps": 147,
+      "physical_branch_steps": 1283,
+      "sha256": "d319238c150232461107ee3220c35f17b4109850c6d24e5344b8bb6642df54d6"
+    },
+    {
+      "shop": 154,
+      "orders": 48,
+      "catalog": "d92300cf5111cb8210c55974304a47b2d682123fa941a888849ac292b2df6a4b",
+      "arrivals": "8a92d6155e7399612c9b06f19174d17cfe20822d1e9ac678dd2c199879e5baca",
+      "fulfilled": 31,
+      "trajectory_steps": 106,
+      "physical_branch_steps": 211,
+      "sha256": "afe871e76d813d499cab37cceb25382782ec4df42f291fe7d8bf91101d52a697"
+    },
+    {
+      "shop": 155,
+      "orders": 52,
+      "catalog": "e42e7631ba92839bb9221fcfbfe60d160872096465739eaf2c9e4b7f5f27ac87",
+      "arrivals": "bc71a3c465acecb8f8a35f1bcfd6f8e473df02ce0c1b9512d37cef5a8f2215a9",
+      "fulfilled": 33,
+      "trajectory_steps": 118,
+      "physical_branch_steps": 883,
+      "sha256": "337c653af49cc8a6a11f8ae8660e19eee7ab07fb171a9c3ca10ebd5d057acc4e"
+    },
+    {
+      "shop": 156,
+      "orders": 77,
+      "catalog": "a2948b003bdd7c68c2c487a8c17b25045538459f111203f8d13d35a5e73f68c0",
+      "arrivals": "9b078b66e36d28cacbd941fd202dd7ddf842f67bc61f60443c9eda1c3b0da8d1",
+      "fulfilled": 59,
+      "trajectory_steps": 220,
+      "physical_branch_steps": 923,
+      "sha256": "98cbc7c5ed633f132b8734a0b1a9ac68db634af81fb9ea569fa84626797f82d6"
+    },
+    {
+      "shop": 157,
+      "orders": 86,
+      "catalog": "d47a2e723dbde2746893d53cf47cd11824ccc715e1b8fb2aaa804ee6c3b0d9ca",
+      "arrivals": "de1a6ce2409509b94bae5257a44e7a3808f20ee16c5a233dba59df7afd0368ca",
+      "fulfilled": 63,
+      "trajectory_steps": 228,
+      "physical_branch_steps": 2966,
+      "sha256": "aae0dc07f1c6379ec1a728e8f04a2da39a287f5828f2472ce57e5158a0cd0a16"
+    },
+    {
+      "shop": 158,
+      "orders": 99,
+      "catalog": "b1e75882d471382c936e7821823b309f2ca3952f8187971285887317fe36dffd",
+      "arrivals": "a2d913449ed3b33d4418001a713013b074c6f8911246f83a3588bd3149a7da38",
+      "fulfilled": 70,
+      "trajectory_steps": 245,
+      "physical_branch_steps": 1934,
+      "sha256": "1dd0466667222210c0dcc2ca82e5943555855ff7f42f00244a302ee7854a1320"
+    },
+    {
+      "shop": 159,
+      "orders": 102,
+      "catalog": "f57aa08fbfb28e4c5439c29d9bf022d0d1905e0b795f79e0c97e5db0a00aba7b",
+      "arrivals": "f6add7487cb8603817c6919c0cf7b4fe2c9bb1cc6ae4da057ee5d385693c2743",
+      "fulfilled": 65,
+      "trajectory_steps": 238,
+      "physical_branch_steps": 3721,
+      "sha256": "df9d62e307ccbeb3bbe8c2efc73cffb83aaa5783a402c2e9b956393096167133"
+    },
+    {
+      "shop": 160,
+      "orders": 80,
+      "catalog": "5dcf1147c100c9082f7db1d562174aa089b6242bf9d04bbe436a2bbfbd458d9d",
+      "arrivals": "5d6e4fdcc278e4c46e756c9e5d8585967341bd526d9706532963d219dea6ba71",
+      "fulfilled": 57,
+      "trajectory_steps": 199,
+      "physical_branch_steps": 1418,
+      "sha256": "f26521c782dd4da04e8c103243621aeeb6a30377701aaad07ad44ab19eb7d730"
+    },
+    {
+      "shop": 161,
+      "orders": 91,
+      "catalog": "2ad7fe8552c26504caddfa4ede10a281a617c260e28363bb371208779054b670",
+      "arrivals": "dec1b99e874d64d8e7d1431a0506b938f476a4df60fa92d4feddeb665e657bc8",
+      "fulfilled": 56,
+      "trajectory_steps": 201,
+      "physical_branch_steps": 1721,
+      "sha256": "8af7796aace0f87cfb5629c4334d3161306fe361da07acec61e8ea4a2a464043"
+    },
+    {
+      "shop": 162,
+      "orders": 35,
+      "catalog": "ccc856f19392ddc9cc330c6c07286b02d1d39fe6cb6b8194a0de2166307154e5",
+      "arrivals": "3ceb0538860f2c4706c6209fb4a0c6586a29be15e79f6f4fa4e4938ca186c418",
+      "fulfilled": 19,
+      "trajectory_steps": 69,
+      "physical_branch_steps": 172,
+      "sha256": "14d00c72b423c74b54e2e338221725c240476625296fdc74c6e7862bcf0c911b"
+    },
+    {
+      "shop": 163,
+      "orders": 35,
+      "catalog": "9d1ea46a8c4e028268ba293bd9f703ee6a1a93bfc73e92bc3910d6a9930592bb",
+      "arrivals": "e536ac2761a1cd839b2250386364a19e6385b51269821df4ca46503f4fa02680",
+      "fulfilled": 31,
+      "trajectory_steps": 127,
+      "physical_branch_steps": 1234,
+      "sha256": "ee9633ed88ab18e88ad130bf1b95106afdedf506a37817525c131cf6718c8d56"
+    },
+    {
+      "shop": 164,
+      "orders": 23,
+      "catalog": "c0a21b4aa087bcbe332ad363b5f867a6e970aac29360747e8ce5d09c16f50842",
+      "arrivals": "daf57d3908576ec924cca505b8d13816b4ce9ac5845aff067295e7a8a871ea30",
+      "fulfilled": 16,
+      "trajectory_steps": 61,
+      "physical_branch_steps": 23,
+      "sha256": "745e3407fe4ca4a91a9150731c4644ece66298e8252b5ab8ba732279fd9f3907"
+    },
+    {
+      "shop": 165,
+      "orders": 26,
+      "catalog": "f42abea1669626dff35ddd548dac265509939df6bda4519e3fb5e8f0cae138c5",
+      "arrivals": "b9d786b65a4ed5bb880c0b844416963eeb37dc8154bee89f5e25374fc740e72c",
+      "fulfilled": 24,
+      "trajectory_steps": 86,
+      "physical_branch_steps": 219,
+      "sha256": "df6367a46a9573f482338c93139b272ba1de255b20dd88d6130afd808fd6b22a"
+    },
+    {
+      "shop": 166,
+      "orders": 27,
+      "catalog": "ab65ca6179cc4bb89acff2cf2c4ff7c2a7d229ee64cbbc62173490aa2446e28b",
+      "arrivals": "a1b0f7545eb3b90da9ea291315d16e3753f238eb02b98ac8ed6e984b41c81b21",
+      "fulfilled": 15,
+      "trajectory_steps": 65,
+      "physical_branch_steps": 131,
+      "sha256": "39137c7cdfa7613e421c59f499b3918e2aa225f6f626a918bd5a53217befc2ce"
+    },
+    {
+      "shop": 167,
+      "orders": 32,
+      "catalog": "ae62115d0e294e4b1ee17768b681fbae7e1f5a83d285e184a1fc25328b8941a2",
+      "arrivals": "a1dbf00d7928a9b8da8a8c9d056e7cd9a8e9510602d175f9e6436e7927445545",
+      "fulfilled": 27,
+      "trajectory_steps": 86,
+      "physical_branch_steps": 243,
+      "sha256": "2e5f7dd46a62381cfb34f72ae7047f3b9de72d9474451a475a58cc3fbf5a0aaf"
+    },
+    {
+      "shop": 168,
+      "orders": 56,
+      "catalog": "3cb7e240e6626775ca6784cb9c066bbe56a7b6c0fb5008ce51d3c19f1de63b25",
+      "arrivals": "b59b946088db7946b828524ffc06995ba6185c1f0a2e28d5a9ca0de3b1711e7f",
+      "fulfilled": 39,
+      "trajectory_steps": 123,
+      "physical_branch_steps": 0,
+      "sha256": "fa0ac1c88bb85d023de744ace7810f2af5da49a0dc648c351eac1c3a7fbc84e7"
+    },
+    {
+      "shop": 169,
+      "orders": 49,
+      "catalog": "6cb9d941f7c81c07e675688b0f1f1fd927d331572acf87c0a0194efc404036cc",
+      "arrivals": "cebd6ad6f34b7f71497a32ecdab425b55ca416485cac07199aa8c59f7591fb79",
+      "fulfilled": 42,
+      "trajectory_steps": 179,
+      "physical_branch_steps": 2062,
+      "sha256": "03d0f15e98dfd89c66d7190c5da47d64345a59d43904f78ce7c5728dc87ab59c"
+    },
+    {
+      "shop": 170,
+      "orders": 59,
+      "catalog": "06ca6c83daad6825f4bfac65463aa5b8747018084e8a53fced627c7dc2d22c44",
+      "arrivals": "abb48ce62a93bccc5a3287cafc741cb19b0310cfc63eac452cba40f957986694",
+      "fulfilled": 42,
+      "trajectory_steps": 155,
+      "physical_branch_steps": 1419,
+      "sha256": "9ab9a17cf07b34fade3b8c7827f2ed64c193908f6327ac16ca80a476f7fa02bc"
+    },
+    {
+      "shop": 171,
+      "orders": 59,
+      "catalog": "ed1f14bff09bcd82e4edc961d811d9f0dd85ba575dc60e4143dcec3e788226cc",
+      "arrivals": "07aeb48e8db1e96f434baaa9ca588db0d9af9a143cf4cf247a4e1ace8247df55",
+      "fulfilled": 49,
+      "trajectory_steps": 179,
+      "physical_branch_steps": 1941,
+      "sha256": "3c52477fd2e486d9478124c5ac6d4599207b089d2d8ffd2eff5a20897f4dcb0f"
+    },
+    {
+      "shop": 172,
+      "orders": 51,
+      "catalog": "1e2ab15c8735b9826cddeff614cfb2fc314d7661abf51e9ae879abb0d72fdee9",
+      "arrivals": "4c4393a7586b80dd3f36e984a036907b4af882363897c99cb9b1bda4fd353691",
+      "fulfilled": 25,
+      "trajectory_steps": 119,
+      "physical_branch_steps": 1406,
+      "sha256": "9f473990f7e22a6884a1f20d867a45a1b493882c6aa20412086fa779644b103a"
+    },
+    {
+      "shop": 173,
+      "orders": 45,
+      "catalog": "4e66041e148d671c6fb30a086dd8677cfc1db73d7766f528056bed486e3bec9f",
+      "arrivals": "290cba5436bfdae4fd0e561f7e8c0c2402e094a417a661de230abb1e17ceaf7a",
+      "fulfilled": 34,
+      "trajectory_steps": 121,
+      "physical_branch_steps": 745,
+      "sha256": "a81d687ce4ce69b99c966faec2925294ba1c49c2ef2020b6f674eede83b2ac64"
+    },
+    {
+      "shop": 174,
+      "orders": 92,
+      "catalog": "f7838e882c3a3e7b36ae81e505eb346c6b0609cfde0efe666266c91cf7380c4e",
+      "arrivals": "240f0dc89a7d76e6ef93c5eeb461907ddbe4fc3003ff9d37aec95b623d3004cf",
+      "fulfilled": 68,
+      "trajectory_steps": 275,
+      "physical_branch_steps": 1651,
+      "sha256": "794965efe3c33b48a33a7fb2b61972764b2d709f9593a0228ac13e3f58f00efd"
+    },
+    {
+      "shop": 175,
+      "orders": 83,
+      "catalog": "7212e1ee6fbf4111a1c4f4a64aec4f02469ba4255050ff5c62c54e6e60ebedc8",
+      "arrivals": "3a7e2c0c0159d1d165724b58cc28f8041105b06ee2ee1257e87c8cb4b66901a8",
+      "fulfilled": 71,
+      "trajectory_steps": 254,
+      "physical_branch_steps": 1896,
+      "sha256": "3aa9aba1ed3d6209d45bedc2e834c32796e7847b4b8c875c80c27915703756a7"
+    },
+    {
+      "shop": 176,
+      "orders": 95,
+      "catalog": "0b2916fc6f9a0535e91c51834bf31d5d226e16ffa72302930070363b7e2aed08",
+      "arrivals": "fd2d9947691334bffbb5a92830f92bff12e506be072da4ddade6091f33c3a54d",
+      "fulfilled": 72,
+      "trajectory_steps": 222,
+      "physical_branch_steps": 402,
+      "sha256": "06d89add6af82d85b88e08a8b6624c3abced738b97676c44ae955975e8089fe3"
+    },
+    {
+      "shop": 177,
+      "orders": 83,
+      "catalog": "1cdf456e7a0451f54bdf55bf3b895354e892e65ffb41ae3596ee60124ca870e8",
+      "arrivals": "1ebdf8fbe751a47248850bfed60506dca00fde67559c2309b2409d55a68d8dea",
+      "fulfilled": 57,
+      "trajectory_steps": 226,
+      "physical_branch_steps": 2099,
+      "sha256": "0d1e13f7c4972d9898808eb223f502b052a1d364c1f5d59d4fa9cfcafad15c66"
+    },
+    {
+      "shop": 178,
+      "orders": 98,
+      "catalog": "851b8a783a99671de39f18a2ff9685e3738530c1ebe7cd9b95d0ba142180909e",
+      "arrivals": "f4abd825c0444b3e34c4c00b87810d00a8538247c855dc27ba6161de3f90fcfc",
+      "fulfilled": 54,
+      "trajectory_steps": 184,
+      "physical_branch_steps": 322,
+      "sha256": "853dc4ab321f7e2378853a7983a2dd1e6a21ccd5ff78beeaa3e60e75f6c5a8a2"
+    },
+    {
+      "shop": 179,
+      "orders": 88,
+      "catalog": "7442f8c61d0dbd11a1560c14d27ad6672bb645f33ecf50905da39cbf277edd9c",
+      "arrivals": "ee7ae3519af9d8ef73bdb7da3f65a3aadebbe4fb28a8911b0695f70eef897868",
+      "fulfilled": 63,
+      "trajectory_steps": 196,
+      "physical_branch_steps": 642,
+      "sha256": "68a2a33c2cb79f183d0dbefe84d29098e6a8e7688344833bc78a63794a4150bf"
+    },
+    {
+      "shop": 180,
+      "orders": 35,
+      "catalog": "4e079540192fe94d5793fd54cac9964dcffbdcd5335156ecc2f5f3b35356e986",
+      "arrivals": "bc5669e80f5b7449ce9c69d3171aacded857bcc530c8a4b15572f056be7f77f8",
+      "fulfilled": 22,
+      "trajectory_steps": 103,
+      "physical_branch_steps": 352,
+      "sha256": "167450b70da7bda22a632feb3624b67362aee103c7444527fb6c51b9f00ddc92"
+    },
+    {
+      "shop": 181,
+      "orders": 34,
+      "catalog": "d123fdcfc1b537dec54947aaf71bdd91071892c2158028f0fceed92e4c074835",
+      "arrivals": "66ffb186865d5513d39de694f06e0dc6e6b122368ff5a22e57f31bd4b1c20816",
+      "fulfilled": 31,
+      "trajectory_steps": 116,
+      "physical_branch_steps": 687,
+      "sha256": "269f7d8c87822b9a776a3a57b9710eda2fa41eae573a7c976455f493d9866b66"
+    },
+    {
+      "shop": 182,
+      "orders": 30,
+      "catalog": "1e4656c071ced8653e4000cdc5ee966381d8c2d8baa86afde5c8c43a3d498a6d",
+      "arrivals": "ce90877615ec30c31968e7dbb8d4171abac1ea2e7668db54163aa9899c3518fd",
+      "fulfilled": 19,
+      "trajectory_steps": 62,
+      "physical_branch_steps": 83,
+      "sha256": "59eb3fb1ef4a32bee4abca8c8ab5e69318483f811743e49aeb802d6cc7d493c8"
+    },
+    {
+      "shop": 183,
+      "orders": 29,
+      "catalog": "6f05eedc966e265f9852299723a58cb021ca753c9379084aa1c25318003e5fa0",
+      "arrivals": "9b21a2a29195e0231b92e9ce3a344236c85cd05f3543e51d614665fb4a2b472b",
+      "fulfilled": 27,
+      "trajectory_steps": 81,
+      "physical_branch_steps": 158,
+      "sha256": "567104bd84ad0d162a14eea8ce7d83abc61af8ee6fb95e7ed7ae0fd02f8a31e4"
+    },
+    {
+      "shop": 184,
+      "orders": 35,
+      "catalog": "92f7632111199cfc615a99de4d7487aae88917c4e592bb90c5c1f1ff1999be73",
+      "arrivals": "526ddd4aa6e6dd99bce9ebb9f287779e274fdfd812285a52cbb5c55e27436fbc",
+      "fulfilled": 20,
+      "trajectory_steps": 74,
+      "physical_branch_steps": 262,
+      "sha256": "809014a427302d1b2d246e6681c2913add1cb6aa2f2e2628ac250477bee8c6cb"
+    },
+    {
+      "shop": 185,
+      "orders": 34,
+      "catalog": "c06226cd17b32051805258b16b285f7226437a32edbbf752450d10f0f695cffb",
+      "arrivals": "20d335883750dfcddab2856bfe0aee6c73647823c345224acbe0ea211d65fc9e",
+      "fulfilled": 27,
+      "trajectory_steps": 102,
+      "physical_branch_steps": 0,
+      "sha256": "cc569a5fb9b4726798592caf161702c318caef8c8dff2e535d41277d0df4ef71"
+    },
+    {
+      "shop": 186,
+      "orders": 59,
+      "catalog": "09c45932c1aa7ba474c300495645fd4cf78db8741c4d0099e9d4e33c93d11bab",
+      "arrivals": "59dda01d77d433639f632795c47d8d5e00227b1cc8703a36a930ed21de9a4bdd",
+      "fulfilled": 39,
+      "trajectory_steps": 187,
+      "physical_branch_steps": 1449,
+      "sha256": "6f78b15d322e259cb664178f204e1d1654070508262e7ad6cce12a4a7b4ece35"
+    },
+    {
+      "shop": 187,
+      "orders": 48,
+      "catalog": "281626af14945cd264241b4112d616f10567e87eb156f32498d21c1bfbe8c8ae",
+      "arrivals": "4855b46428bfe903785542c49387cf4e12ffaaa77ab660951758a999d04e245b",
+      "fulfilled": 41,
+      "trajectory_steps": 128,
+      "physical_branch_steps": 84,
+      "sha256": "014c1e7d4866cbfffd119533a2edf3703bf805e0f3f1754441918d36f9145d73"
+    },
+    {
+      "shop": 188,
+      "orders": 44,
+      "catalog": "c697a5b940a299b24cf82d019750e491c1cf1049c49c51ac91c592af2b054c19",
+      "arrivals": "e5197bc70e3aaa439fa9f3d5d715adfe78a57d89bde3ef103180f76f0fd4139d",
+      "fulfilled": 19,
+      "trajectory_steps": 67,
+      "physical_branch_steps": 297,
+      "sha256": "f808e8b5594a1cd230fda93a0bb9597ade3e5890fa08ed061c045cb2bfd7363c"
+    },
+    {
+      "shop": 189,
+      "orders": 52,
+      "catalog": "d9a90ce511e08bbabe77de024b989ee999346096dc7f522ab137b141d21ddf04",
+      "arrivals": "d66ffb0f8951cc6c41a3c1f6f03d612dbb88a58fc6926688ad48ba39b7a8f318",
+      "fulfilled": 39,
+      "trajectory_steps": 146,
+      "physical_branch_steps": 757,
+      "sha256": "f6d9489d9249887cb5d0b704caf329e3dd5068fb2b1c425d200f11c451384c6a"
+    },
+    {
+      "shop": 190,
+      "orders": 47,
+      "catalog": "cb449c4de5a2fafe5d66fe6ef9a35bd63093449a3d5f54857478317934cdb3f9",
+      "arrivals": "b338f1eda0b01fe4aee7a62d1ebbbc2031dde25b9c043b6d837cbeac8fa961b5",
+      "fulfilled": 25,
+      "trajectory_steps": 90,
+      "physical_branch_steps": 191,
+      "sha256": "7e0eef1967e0cbf8467a3692645f73c0d2574add5a0e37fa44c2d6f2c69466df"
+    },
+    {
+      "shop": 191,
+      "orders": 54,
+      "catalog": "6f44ac0435d6a087bc1567d6baca8fcd2959964b5a203a1d2bbb92f8b875d229",
+      "arrivals": "3f9d3b75f4f5221a0a523a921bd423cb551ca88e263d73cf7e844c680ae46c87",
+      "fulfilled": 41,
+      "trajectory_steps": 167,
+      "physical_branch_steps": 1155,
+      "sha256": "9646deac204e0f7f2f8dfaf8c0946a46c900f6bb370a499ec875be31f144530d"
+    },
+    {
+      "shop": 192,
+      "orders": 100,
+      "catalog": "9b24a45358965020d02b7482ca426fac61e14f9aa6e85cfc45b5ba9c473f0d60",
+      "arrivals": "201f7eb2c7d239e619f0b46fd093eb1814215fc6616f95cb1d48cf0727728ba2",
+      "fulfilled": 69,
+      "trajectory_steps": 260,
+      "physical_branch_steps": 3638,
+      "sha256": "a89798a373dbdd182fd848b2a9a9ba7df57b01198ded22686b2b412c5019d909"
+    },
+    {
+      "shop": 193,
+      "orders": 87,
+      "catalog": "30ec5a937812ecda61114dd0f06f5212c009ef3075a49c6710c2fa23e972d5c4",
+      "arrivals": "f7181c40566150c843177c65545ce2199175f4a98e1fb5ea9fe24f5472c4b764",
+      "fulfilled": 74,
+      "trajectory_steps": 261,
+      "physical_branch_steps": 3088,
+      "sha256": "a0921eab3bb193dc9f9990360030497582c9e687bd2fe9562eee05718d2c32aa"
+    },
+    {
+      "shop": 194,
+      "orders": 79,
+      "catalog": "c026cd64e0fab6a1617b4524a87f1e00ee42f2f4c4e39bedbf49dc651e7e6797",
+      "arrivals": "c581cd92f5194e8252a8159ee6ae4f8880ab25b22c11082da7d40299fd7655ed",
+      "fulfilled": 50,
+      "trajectory_steps": 166,
+      "physical_branch_steps": 127,
+      "sha256": "fd085820e0e2ef9524234fef09f8b6644c29d7bf886f94182fc6f19ce0b5a4c1"
+    },
+    {
+      "shop": 195,
+      "orders": 84,
+      "catalog": "f8d0531de42effa3088e3bcf1895ffe236aa5977bf49bcdb5336ce93cb97abc7",
+      "arrivals": "8284e3846c1ef547f77806512922a2084a7d1db9ddfbdbea0f9a6e5ba4f2a4e1",
+      "fulfilled": 70,
+      "trajectory_steps": 306,
+      "physical_branch_steps": 2753,
+      "sha256": "a84405ef8a47ad2a14c24e2f0014717f363c278ce342e053fee8e539d7e1ac3d"
+    },
+    {
+      "shop": 196,
+      "orders": 99,
+      "catalog": "684bc1c9926ff469e6601559f2112554db2377dd23a5ac490790d0bda10220ea",
+      "arrivals": "80310fc9d8bf1c159c367817293ceeccf7e5cf398bbb3f8d6c4dd6778ca1b9ba",
+      "fulfilled": 57,
+      "trajectory_steps": 203,
+      "physical_branch_steps": 1281,
+      "sha256": "6c28ae1fab3dd5c6d3a1587a15a9523cb2c74549b6021e5de6fef50a2f20df9e"
+    },
+    {
+      "shop": 197,
+      "orders": 80,
+      "catalog": "ed5e4041cfd89f6bd7bc207880cfd04bc5d226bcfe44ad38068446afd1a55d2a",
+      "arrivals": "9afdc52ef2825a6fb4284c5c12354af1a89d9c44fea8e5c5dc733a33caf110cc",
+      "fulfilled": 48,
+      "trajectory_steps": 240,
+      "physical_branch_steps": 2617,
+      "sha256": "2eb25a245bf8406eab98ad6d1ab5e6ff150dd16fbacdbc76a9ace848c73bf778"
+    },
+    {
+      "shop": 198,
+      "orders": 24,
+      "catalog": "6b55ff0049cf2f2ee2614c8963a0bb5193501d6e280f6810442d5cb4a357b4b0",
+      "arrivals": "bdc65a5880766ca9bb9b0f834ef85941945b3f88e89d4816d2400fe4ae739bd7",
+      "fulfilled": 21,
+      "trajectory_steps": 73,
+      "physical_branch_steps": 226,
+      "sha256": "08d039c349a48b9699b9e0bca12fff079ef1f009a4554d64fdd9f8055420e030"
+    },
+    {
+      "shop": 199,
+      "orders": 31,
+      "catalog": "abcc3232efd57c3e2bd640dc8df1390d697e1b5d6a07020d57ed0c672d9419aa",
+      "arrivals": "ec3ca39e3d02b7529ca4da24e1b254d5b2d088eb0792716f8aaf09228dbbf36b",
+      "fulfilled": 30,
+      "trajectory_steps": 103,
+      "physical_branch_steps": 114,
+      "sha256": "5aaf65e40c2eb6f50ba69854a3a90c89c8480ae4aa15c32167efcffc4dc5cbcc"
+    },
+    {
+      "shop": 200,
+      "orders": 31,
+      "catalog": "d8f164a283f37ce2efe34e87128b046ae3d06b02c34e1e57f7943e2c1d6b8c0f",
+      "arrivals": "04b64dcb4db2840f8f4ecc51d496311a40c1899450ffbd712608dd1aec77d969",
+      "fulfilled": 18,
+      "trajectory_steps": 82,
+      "physical_branch_steps": 281,
+      "sha256": "5fe78f23862103683fd1f4df9bff4fce8e219eafc31956ae9ebb4ee04f8ebfac"
+    },
+    {
+      "shop": 201,
+      "orders": 29,
+      "catalog": "858a7c64d960db71ac158769ee4be6164b0f1dec98b0f6670c332ef70f42e08c",
+      "arrivals": "0b683930fc5e93ae07b45dc1d04810ef3cfe7b68001fc3903337180def34fecb",
+      "fulfilled": 20,
+      "trajectory_steps": 77,
+      "physical_branch_steps": 432,
+      "sha256": "73d200a58b3a64ce767ed681ff09d4b3f74bf0d4fe78309e0dc139118fa74f2d"
+    },
+    {
+      "shop": 202,
+      "orders": 21,
+      "catalog": "4fdca58b69188754929b6791b59d47128f5c13d869edafa84df78943819a2f21",
+      "arrivals": "ac6520d3180aef665d28ac3c2d73b5594faa05acdafad657c0a025dea7ad5990",
+      "fulfilled": 16,
+      "trajectory_steps": 52,
+      "physical_branch_steps": 83,
+      "sha256": "3596efd9de3f118b2a9bbf8765b78cc2ed8cedcbe0e4d531700a2f4a4893794a"
+    },
+    {
+      "shop": 203,
+      "orders": 25,
+      "catalog": "a422dddfae5da2dfee1971636ae28f6baf7a04c06e1af732bd84cf3eae8e0e47",
+      "arrivals": "9c4ab9c1b4b11448574af96945ab4500e7620360e44ecd8e367fe68892885dd2",
+      "fulfilled": 18,
+      "trajectory_steps": 69,
+      "physical_branch_steps": 364,
+      "sha256": "782e5728fa623a21cc5c52f90881fc1fdc57980d720d612f51c1977ccb0770a8"
+    },
+    {
+      "shop": 204,
+      "orders": 48,
+      "catalog": "41cd347ec6c91f7f21930340cf98fd3ad226104fcb7576d4363bc44ef4f696c6",
+      "arrivals": "a6fa170c43babbad2817ecaa18dce334b52e6f6167981fa30c15bb2c046fbdb4",
+      "fulfilled": 44,
+      "trajectory_steps": 135,
+      "physical_branch_steps": 62,
+      "sha256": "8256630048b68b14730892c7b901c6d98b0a29dd560bf228974d253bb7e7fefc"
+    },
+    {
+      "shop": 205,
+      "orders": 56,
+      "catalog": "3cf8f27100e7d68029872bf8325482c1c49600be2dd98f9a472a95d06d126142",
+      "arrivals": "12a3e46f61deabe4b4488baae8a5ceab75d8f9c40c13591f154bda4aa8e795ae",
+      "fulfilled": 47,
+      "trajectory_steps": 186,
+      "physical_branch_steps": 1205,
+      "sha256": "e9aa5a5cacdd27932502d3f3b912138eca5c5a3290c2d3cfa20aaf3cbda9018e"
+    },
+    {
+      "shop": 206,
+      "orders": 46,
+      "catalog": "0ed8f54ea289cc748b0e22d015ff150f5b5f8e3361372d1fe23e13a2b383bdad",
+      "arrivals": "99c76dd8ee931a4294cd3e3048b227df3ff9bccd3128d9f6ca91090412a38680",
+      "fulfilled": 32,
+      "trajectory_steps": 98,
+      "physical_branch_steps": 54,
+      "sha256": "1afce60349339b31fc14ad77a4e41a522458a1f004be49cb4c6d2696774f5382"
+    },
+    {
+      "shop": 207,
+      "orders": 53,
+      "catalog": "ee928c490f60a606a8776f7db8f8354bacc6e0a0dd4449968925110415df5299",
+      "arrivals": "476533e7d8b0268182819675e99fe5ad62b0a5bdc03f77fdff806d54d9ed8576",
+      "fulfilled": 41,
+      "trajectory_steps": 133,
+      "physical_branch_steps": 426,
+      "sha256": "4081cb835acb319b24b6bcecf0372bb8fbad66f9be27e7739e98bb06e3b99a61"
+    },
+    {
+      "shop": 208,
+      "orders": 45,
+      "catalog": "14217a2bd79f730735fa091ccee490ca5d89189ae119445b96dc20a83a760cec",
+      "arrivals": "ab107a4aa65da77017711f4db544fd92c49a56cc684c0b767341cec7e831c26f",
+      "fulfilled": 18,
+      "trajectory_steps": 89,
+      "physical_branch_steps": 654,
+      "sha256": "e28ed72daf7a4c5a33edff324e2d43e672c9e20f283fffd1b787ef8da42ab95d"
+    },
+    {
+      "shop": 209,
+      "orders": 45,
+      "catalog": "364a62c408571fd6ae27d6a312a51c2c8944fc632ed84d4bd99aa90a82c83dce",
+      "arrivals": "59e3e6405163469c637bfe1a375d237ebea0487ce0c96a7b3f146ed026e1ba62",
+      "fulfilled": 31,
+      "trajectory_steps": 98,
+      "physical_branch_steps": 572,
+      "sha256": "8f7b73b2bc344807635a14d5eb8a82de834bf18a10d75f3a83934622fd93b0f5"
+    },
+    {
+      "shop": 210,
+      "orders": 84,
+      "catalog": "cbd0f0acece4aaf72c85736c83ffc30ccaa0a049a88b69dae12eebb9d73a3c56",
+      "arrivals": "99b08358a64b2a4709077f61c5042851113cf835f3aa13e675bc2f99b290e790",
+      "fulfilled": 56,
+      "trajectory_steps": 251,
+      "physical_branch_steps": 3196,
+      "sha256": "7fac18cfc5eb4690b230b7d92f7e513e37b24360cff2ae710a88c1f4c6fa8eb3"
+    },
+    {
+      "shop": 211,
+      "orders": 98,
+      "catalog": "fd078b1efa638aa8bd0d554662ba33b987fc44e256c5cb765372eb467e1707e0",
+      "arrivals": "5af04a60845918f3ad58991924eecef3a4da98fc28c07b3e6ed6687150df7575",
+      "fulfilled": 93,
+      "trajectory_steps": 291,
+      "physical_branch_steps": 911,
+      "sha256": "3be7137c8d09e8ebadb3afc18463a1e8a8a2d20a69109078a0165f5d6cadd0b3"
+    },
+    {
+      "shop": 212,
+      "orders": 101,
+      "catalog": "3d13a30185481d79777cd69dca3e6ab11ddba4acee1cabce6b36c34750ad1092",
+      "arrivals": "c763826f60ea32239a95f4b7e69172286108d9190adad3d94773a1c9b8debf84",
+      "fulfilled": 75,
+      "trajectory_steps": 257,
+      "physical_branch_steps": 1479,
+      "sha256": "29c477262ae6cd51b3f7a99ec4d0745ba8536cb269454d08e8ded419c24bc39a"
+    },
+    {
+      "shop": 213,
+      "orders": 88,
+      "catalog": "38aad6a8631db1f1f2d31fde4737e3591cacc7fcb0fd4a181fa6d23150028bff",
+      "arrivals": "43f54edda890352c36aeabad4404c47cc2fcfcf1a1e810266fade1d2fef8919d",
+      "fulfilled": 66,
+      "trajectory_steps": 213,
+      "physical_branch_steps": 1598,
+      "sha256": "a68660e78b5457535e6f0d5cad97109e5d8233ae169f2a6cf9e78b5a7bb220dc"
+    },
+    {
+      "shop": 214,
+      "orders": 92,
+      "catalog": "33e19a4210557cdc49c93d01f9119fb0fda136e55d95fd6f915c4ee716b5faf1",
+      "arrivals": "d4729c27b44ef8227f867cbe500f1199ecf6e17031c7b45316f68aec582c6ff7",
+      "fulfilled": 39,
+      "trajectory_steps": 150,
+      "physical_branch_steps": 609,
+      "sha256": "060f1713e0c0e3c9bda282240173fb515fa325d127b08cfe43ebe254589367b0"
+    },
+    {
+      "shop": 215,
+      "orders": 90,
+      "catalog": "8071a39672364c9ef0f938d770b2f75dd3e231ea168507274a6882009741d77b",
+      "arrivals": "7d440b99b9162c623e47574a7961f13c028bb1f5f440060ddf221b58314017a0",
+      "fulfilled": 69,
+      "trajectory_steps": 240,
+      "physical_branch_steps": 3224,
+      "sha256": "9e974c78d68d0bad9d09064889931b6f9edaa36e640fbcee23a1066349123cc7"
+    }
+  ],
+  "complete_arrays_checked": true
+}

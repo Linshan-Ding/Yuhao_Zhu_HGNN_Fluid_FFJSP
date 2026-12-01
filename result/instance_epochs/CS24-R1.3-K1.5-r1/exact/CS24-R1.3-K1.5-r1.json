@@ -1,0 +1,461 @@
+{
+  "identity": "a99f1a9f78aaa777c2bca06abf11b9d29bdcc5291c887031c80cd0b283b9ee6f",
+  "instance_id": "CS24-R1.3-K1.5-r1",
+  "split": "contested_small",
+  "status": "OPTIMAL",
+  "eta": 0.7916666666666666,
+  "upper": 0.7916666666666666,
+  "seconds": 0.06476739997742698,
+  "assignment": [
+    {
+      "order": 0,
+      "stage": 0,
+      "machine": 0,
+      "start": 0.0,
+      "end": 6.0
+    },
+    {
+      "order": 0,
+      "stage": 1,
+      "machine": 3,
+      "start": 6.0,
+      "end": 24.0
+    },
+    {
+      "order": 1,
+      "stage": 0,
+      "machine": 0,
+      "start": 10.26937359765907,
+      "end": 16.26937359765907
+    },
+    {
+      "order": 1,
+      "stage": 1,
+      "machine": 2,
+      "start": 16.26937359765907,
+      "end": 39.26937359765907
+    },
+    {
+      "order": 2,
+      "stage": 0,
+      "machine": 0,
+      "start": 18.437036426786236,
+      "end": 24.437036426786236
+    },
+    {
+      "order": 0,
+      "stage": 2,
+      "machine": 4,
+      "start": 24.0,
+      "end": 32.0
+    },
+    {
+      "order": 2,
+      "stage": 1,
+      "machine": 3,
+      "start": 24.437036426786236,
+      "end": 42.437036426786236
+    },
+    {
+      "order": 3,
+      "stage": 0,
+      "machine": 0,
+      "start": 24.805467510488292,
+      "end": 33.80546751048829
+    },
+    {
+      "order": 4,
+      "stage": 0,
+      "machine": 1,
+      "start": 25.00094340633934,
+      "end": 35.00094340633934
+    },
+    {
+      "order": 1,
+      "stage": 2,
+      "machine": 4,
+      "start": 39.26937359765907,
+      "end": 47.26937359765907
+    },
+    {
+      "order": 4,
+      "stage": 1,
+      "machine": 3,
+      "start": 42.437036426786236,
+      "end": 52.437036426786236
+    },
+    {
+      "order": 2,
+      "stage": 2,
+      "machine": 4,
+      "start": 47.26937359765907,
+      "end": 55.26937359765907
+    },
+    {
+      "order": 3,
+      "stage": 1,
+      "machine": 3,
+      "start": 52.437036426786236,
+      "end": 70.43703642678624
+    },
+    {
+      "order": 4,
+      "stage": 2,
+      "machine": 5,
+      "start": 52.437036426786236,
+      "end": 73.43703642678624
+    },
+    {
+      "order": 5,
+      "stage": 0,
+      "machine": 1,
+      "start": 60.48852122402092,
+      "end": 70.48852122402093
+    },
+    {
+      "order": 6,
+      "stage": 0,
+      "machine": 0,
+      "start": 63.34683044465064,
+      "end": 72.34683044465064
+    },
+    {
+      "order": 3,
+      "stage": 2,
+      "machine": 4,
+      "start": 70.43703642678624,
+      "end": 92.43703642678624
+    },
+    {
+      "order": 5,
+      "stage": 1,
+      "machine": 3,
+      "start": 70.48852122402093,
+      "end": 80.48852122402093
+    },
+    {
+      "order": 6,
+      "stage": 1,
+      "machine": 2,
+      "start": 72.34683044465064,
+      "end": 101.34683044465064
+    },
+    {
+      "order": 7,
+      "stage": 0,
+      "machine": 0,
+      "start": 72.34683044465064,
+      "end": 98.34683044465064
+    },
+    {
+      "order": 5,
+      "stage": 2,
+      "machine": 5,
+      "start": 80.48852122402093,
+      "end": 101.48852122402093
+    },
+    {
+      "order": 8,
+      "stage": 0,
+      "machine": 1,
+      "start": 89.52353173372182,
+      "end": 99.52353173372182
+    },
+    {
+      "order": 7,
+      "stage": 1,
+      "machine": 3,
+      "start": 98.34683044465064,
+      "end": 108.34683044465064
+    },
+    {
+      "order": 6,
+      "stage": 2,
+      "machine": 4,
+      "start": 101.34683044465064,
+      "end": 123.34683044465064
+    },
+    {
+      "order": 7,
+      "stage": 2,
+      "machine": 5,
+      "start": 108.34683044465064,
+      "end": 129.34683044465064
+    },
+    {
+      "order": 8,
+      "stage": 1,
+      "machine": 3,
+      "start": 108.34683044465064,
+      "end": 118.34683044465064
+    },
+    {
+      "order": 11,
+      "stage": 0,
+      "machine": 0,
+      "start": 110.91895551568938,
+      "end": 116.91895551568938
+    },
+    {
+      "order": 12,
+      "stage": 0,
+      "machine": 0,
+      "start": 117.4190147623147,
+      "end": 126.4190147623147
+    },
+    {
+      "order": 11,
+      "stage": 1,
+      "machine": 3,
+      "start": 118.34683044465064,
+      "end": 136.34683044465064
+    },
+    {
+      "order": 12,
+      "stage": 1,
+      "machine": 2,
+      "start": 126.4190147623147,
+      "end": 155.4190147623147
+    },
+    {
+      "order": 13,
+      "stage": 0,
+      "machine": 0,
+      "start": 128.82124493462055,
+      "end": 134.82124493462055
+    },
+    {
+      "order": 8,
+      "stage": 2,
+      "machine": 5,
+      "start": 129.34683044465064,
+      "end": 150.34683044465064
+    },
+    {
+      "order": 14,
+      "stage": 0,
+      "machine": 0,
+      "start": 134.82124493462055,
+      "end": 143.82124493462055
+    },
+    {
+      "order": 11,
+      "stage": 2,
+      "machine": 4,
+      "start": 136.34683044465064,
+      "end": 144.34683044465064
+    },
+    {
+      "order": 13,
+      "stage": 1,
+      "machine": 3,
+      "start": 136.34683044465064,
+      "end": 154.34683044465064
+    },
+    {
+      "order": 13,
+      "stage": 2,
+      "machine": 5,
+      "start": 154.34683044465064,
+      "end": 177.34683044465064
+    },
+    {
+      "order": 14,
+      "stage": 1,
+      "machine": 3,
+      "start": 154.34683044465064,
+      "end": 172.34683044465064
+    },
+    {
+      "order": 12,
+      "stage": 2,
+      "machine": 4,
+      "start": 155.4190147623147,
+      "end": 177.4190147623147
+    },
+    {
+      "order": 15,
+      "stage": 0,
+      "machine": 1,
+      "start": 158.34930655136455,
+      "end": 168.34930655136455
+    },
+    {
+      "order": 15,
+      "stage": 1,
+      "machine": 2,
+      "start": 168.34930655136455,
+      "end": 196.34930655136455
+    },
+    {
+      "order": 16,
+      "stage": 0,
+      "machine": 0,
+      "start": 171.15904076682347,
+      "end": 177.15904076682347
+    },
+    {
+      "order": 16,
+      "stage": 1,
+      "machine": 3,
+      "start": 177.15904076682347,
+      "end": 195.15904076682347
+    },
+    {
+      "order": 14,
+      "stage": 2,
+      "machine": 4,
+      "start": 177.4190147623147,
+      "end": 199.4190147623147
+    },
+    {
+      "order": 15,
+      "stage": 2,
+      "machine": 5,
+      "start": 196.34930655136455,
+      "end": 217.34930655136455
+    },
+    {
+      "order": 17,
+      "stage": 0,
+      "machine": 0,
+      "start": 196.39503769011324,
+      "end": 205.39503769011324
+    },
+    {
+      "order": 16,
+      "stage": 2,
+      "machine": 4,
+      "start": 199.4190147623147,
+      "end": 207.4190147623147
+    },
+    {
+      "order": 21,
+      "stage": 0,
+      "machine": 0,
+      "start": 208.21789235036601,
+      "end": 214.21789235036601
+    },
+    {
+      "order": 21,
+      "stage": 1,
+      "machine": 3,
+      "start": 214.21789235036601,
+      "end": 232.21789235036601
+    },
+    {
+      "order": 22,
+      "stage": 0,
+      "machine": 0,
+      "start": 214.21789235036601,
+      "end": 220.21789235036601
+    },
+    {
+      "order": 22,
+      "stage": 1,
+      "machine": 2,
+      "start": 220.21789235036601,
+      "end": 243.21789235036601
+    },
+    {
+      "order": 23,
+      "stage": 0,
+      "machine": 0,
+      "start": 223.16090468810742,
+      "end": 232.16090468810742
+    },
+    {
+      "order": 17,
+      "stage": 1,
+      "machine": 3,
+      "start": 232.21789235036601,
+      "end": 250.21789235036601
+    },
+    {
+      "order": 21,
+      "stage": 2,
+      "machine": 4,
+      "start": 232.21789235036601,
+      "end": 240.21789235036601
+    },
+    {
+      "order": 22,
+      "stage": 2,
+      "machine": 4,
+      "start": 243.21789235036601,
+      "end": 251.21789235036601
+    },
+    {
+      "order": 23,
+      "stage": 1,
+      "machine": 2,
+      "start": 243.21789235036601,
+      "end": 272.217892350366
+    },
+    {
+      "order": 17,
+      "stage": 2,
+      "machine": 4,
+      "start": 251.21789235036601,
+      "end": 273.217892350366
+    },
+    {
+      "order": 23,
+      "stage": 2,
+      "machine": 4,
+      "start": 273.217892350366,
+      "end": 295.217892350366
+    }
+  ],
+  "replay": {
+    "eta_solver": 0.7916666666666666,
+    "eta_replay": 0.7916666666666666,
+    "n_orders_checked": 19,
+    "replay_scope": "physical_schedule_not_online_policy_reachability",
+    "eta_env": 0.7916666666666666,
+    "match": true,
+    "n_issues": 0,
+    "issues": []
+  },
+  "parameters": {
+    "wall_seconds": 1800,
+    "deterministic_seconds": 300,
+    "workers": 1
+  },
+  "replay_steps": 57,
+  "metadata": {
+    "response": "CpSolverResponse summary:\nstatus: OPTIMAL\nobjective: 19\nbest_bound: 19\nintegers: 169\nbooleans: 323\nconflicts: 91\nbranches: 1242\npropagations: 14860\ninteger_propagations: 16206\nrestarts: 1\nlp_iterations: 35\nwalltime: 0.0598227\nusertime: 0.0598228\ndeterministic_time: 0.00590705\ngap_integral: 0\nsolution_fingerprint: 0xf4736fb36f854d7b\n",
+    "response_proto": "status: OPTIMAL\nsolution: 1\nsolution: 0\nsolution: 144\nsolution: 1\nsolution: 0\nsolution: 144\nsolution: 576\nsolution: 0\nsolution: 1\nsolution: 576\nsolution: 768\nsolution: 1\nsolution: 0\nsolution: 1\nsolution: 247\nsolution: 391\nsolution: 1\nsolution: 0\nsolution: 391\nsolution: 943\nsolution: 1\nsolution: 0\nsolution: 943\nsolution: 1135\nsolution: 1\nsolution: 0\nsolution: 1\nsolution: 449\nsolution: 593\nsolution: 1\nsolution: 0\nsolution: 593\nsolution: 1025\nsolution: 0\nsolution: 1\nsolution: 1135\nsolution: 1327\nsolution: 1\nsolution: 0\nsolution: 1\nsolution: 597\nsolution: 813\nsolution: 1\nsolution: 0\nsolution: 1265\nsolution: 1697\nsolution: 0\nsolution: 1\nsolution: 1697\nsolution: 2225\nsolution: 1\nsolution: 1\nsolution: 601\nsolution: 841\nsolution: 0\nsolution: 1\nsolution: 1025\nsolution: 1265\nsolution: 0\nsolution: 1\nsolution: 1265\nsolution: 1769\nsolution: 1\nsolution: 1\nsolution: 1458\nsolution: 1698\nsolution: 0\nsolution: 1\nsolution: 1698\nsolution: 1938\nsolution: 0\nsolution: 1\nsolution: 1938\nsolution: 2442\nsolution: 1\nsolution: 1\nsolution: 1523\nsolution: 1739\nsolution: 1\nsolution: 0\nsolution: 1739\nsolution: 2435\nsolution: 1\nsolution: 0\nsolution: 2435\nsolution: 2963\nsolution: 1\nsolution: 1\nsolution: 1739\nsolution: 2363\nsolution: 1\nsolution: 0\nsolution: 2363\nsolution: 2603\nsolution: 0\nsolution: 1\nsolution: 2603\nsolution: 3107\nsolution: 1\nsolution: 1\nsolution: 2155\nsolution: 2395\nsolution: 0\nsolution: 1\nsolution: 2603\nsolution: 2843\nsolution: 0\nsolution: 1\nsolution: 3107\nsolution: 3611\nsolution: 1\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 1\nsolution: 2663\nsolution: 2807\nsolution: 1\nsolution: 0\nsolution: 2843\nsolution: 3275\nsolution: 0\nsolution: 1\nsolution: 3275\nsolution: 3467\nsolution: 1\nsolution: 0\nsolution: 1\nsolution: 2824\nsolution: 3040\nsolution: 1\nsolution: 0\nsolution: 3040\nsolution: 3736\nsolution: 1\nsolution: 0\nsolution: 3736\nsolution: 4264\nsolution: 1\nsolution: 1\nsolution: 3094\nsolution: 3238\nsolution: 1\nsolution: 0\nsolution: 3275\nsolution: 3707\nsolution: 0\nsolution: 1\nsolution: 3707\nsolution: 4259\nsolution: 0\nsolution: 1\nsolution: 1\nsolution: 3238\nsolution: 3454\nsolution: 1\nsolution: 0\nsolution: 3707\nsolution: 4139\nsolution: 0\nsolution: 1\nsolution: 4264\nsolution: 4792\nsolution: 1\nsolution: 1\nsolution: 3804\nsolution: 4044\nsolution: 0\nsolution: 1\nsolution: 4044\nsolution: 4716\nsolution: 1\nsolution: 0\nsolution: 4716\nsolution: 5220\nsolution: 1\nsolution: 1\nsolution: 4106\nsolution: 4250\nsolution: 1\nsolution: 0\nsolution: 4250\nsolution: 4682\nsolution: 0\nsolution: 1\nsolution: 4792\nsolution: 4984\nsolution: 1\nsolution: 0\nsolution: 1\nsolution: 4718\nsolution: 4934\nsolution: 1\nsolution: 0\nsolution: 5573\nsolution: 6005\nsolution: 0\nsolution: 1\nsolution: 6029\nsolution: 6557\nsolution: 1\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 0\nsolution: 1\nsolution: 4997\nsolution: 5141\nsolution: 1\nsolution: 0\nsolution: 5141\nsolution: 5573\nsolution: 0\nsolution: 1\nsolution: 5573\nsolution: 5765\nsolution: 1\nsolution: 0\nsolution: 1\nsolution: 5141\nsolution: 5285\nsolution: 1\nsolution: 0\nsolution: 5285\nsolution: 5837\nsolution: 1\nsolution: 0\nsolution: 5837\nsolution: 6029\nsolution: 1\nsolution: 0\nsolution: 1\nsolution: 5355\nsolution: 5571\nsolution: 1\nsolution: 0\nsolution: 5837\nsolution: 6533\nsolution: 1\nsolution: 0\nsolution: 6557\nsolution: 7085\nsolution: 1\nobjective_value: 19\nbest_objective_bound: 19\nnum_booleans: 323\nnum_conflicts: 91\nnum_branches: 1242\nnum_binary_propagations: 14860\nnum_integer_propagations: 16206\nwall_time: 0.059822700000000006\nuser_time: 0.0598228\ndeterministic_time: 0.0059070482140850256\nsolution_info: \"main\"\nnum_restarts: 1\nnum_lp_iterations: 35\ninner_objective_lower_bound: -19\nnum_integers: 169\nnum_fixed_booleans: 195",
+    "parameters": "max_time_in_seconds: 1800\nmax_deterministic_time: 300\nnum_workers: 1",
+    "time_scale": {
+      "K": 24,
+      "fractions": [
+        0.0,
+        0.0009434063393385372,
+        0.15904076682346613,
+        0.1609046881074221,
+        0.2115740085295812,
+        0.2178923503660144,
+        0.24412708173173314,
+        0.26937359765907054,
+        0.27787954103382617,
+        0.2804375269257662,
+        0.3389462088978519,
+        0.3468304446506423,
+        0.349306551364549,
+        0.3693853498871533,
+        0.3950376901132415,
+        0.41282780815501496,
+        0.4190147623147027,
+        0.43703642678623567,
+        0.48852122402092135,
+        0.5235317337218248,
+        0.5435571353462336,
+        0.8054675104882918,
+        0.8212449346205517,
+        0.9189555156893761
+      ]
+    }
+  },
+  "interpretation": "clairvoyant offline reference; only OPTIMAL proves optimality, otherwise the bound caps every policy"
+}

@@ -1,0 +1,9 @@
+{
+  "label": "worker:impact_only_s1",
+  "pid": 13804,
+  "started": 1790405984.5658674,
+  "ended": 1790405986.4770787,
+  "closed": true,
+  "charged_upper_bound": 182,
+  "committed": 182
+}

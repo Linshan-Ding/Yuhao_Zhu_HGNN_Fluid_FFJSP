@@ -1,0 +1,105 @@
+{
+  "round": 12,
+  "seed": 3,
+  "checkpoint": "248ab06373596dac5b55d767632ce74006104e17694ae7e6d0f8dee343c9b95d",
+  "rows": [
+    {
+      "stages": 5,
+      "products": 6,
+      "machines": 15,
+      "generated_orders": 96,
+      "visible_orders": 82,
+      "legal_actions": 2,
+      "chosen_index": 1,
+      "milliseconds": [
+        6068.0074,
+        5622.4211,
+        5916.6228
+      ],
+      "catalog_hash": "9d0691a11b5b102848e7987e3f2dd0aeefd1e378f9f724a26888ea4525e39976",
+      "original_and_two_suffixes_agree": true
+    },
+    {
+      "stages": 5,
+      "products": 6,
+      "machines": 15,
+      "generated_orders": 96,
+      "visible_orders": 24,
+      "legal_actions": 7,
+      "chosen_index": 0,
+      "milliseconds": [
+        4348.4333,
+        4112.8194,
+        4237.2009
+      ],
+      "catalog_hash": "9d0691a11b5b102848e7987e3f2dd0aeefd1e378f9f724a26888ea4525e39976",
+      "original_and_two_suffixes_agree": true
+    },
+    {
+      "stages": 5,
+      "products": 6,
+      "machines": 15,
+      "generated_orders": 96,
+      "visible_orders": 71,
+      "legal_actions": 15,
+      "chosen_index": 6,
+      "milliseconds": [
+        23156.2297,
+        24121.7073,
+        23950.228
+      ],
+      "catalog_hash": "9d0691a11b5b102848e7987e3f2dd0aeefd1e378f9f724a26888ea4525e39976",
+      "original_and_two_suffixes_agree": true
+    },
+    {
+      "stages": 7,
+      "products": 6,
+      "machines": 21,
+      "generated_orders": 96,
+      "visible_orders": 79,
+      "legal_actions": 2,
+      "chosen_index": 0,
+      "milliseconds": [
+        482.0861,
+        363.8013,
+        407.7192
+      ],
+      "catalog_hash": "62ea2e8927ee32bca47d1bc254743f80801c8e58572724eb97d933431261126e",
+      "original_and_two_suffixes_agree": true
+    },
+    {
+      "stages": 7,
+      "products": 6,
+      "machines": 21,
+      "generated_orders": 96,
+      "visible_orders": 96,
+      "legal_actions": 4,
+      "chosen_index": 0,
+      "milliseconds": [
+        2601.6118,
+        2703.1508,
+        2592.3123
+      ],
+      "catalog_hash": "62ea2e8927ee32bca47d1bc254743f80801c8e58572724eb97d933431261126e",
+      "original_and_two_suffixes_agree": true
+    },
+    {
+      "stages": 7,
+      "products": 6,
+      "machines": 21,
+      "generated_orders": 96,
+      "visible_orders": 71,
+      "legal_actions": 11,
+      "chosen_index": 5,
+      "milliseconds": [
+        84567.3694,
+        87510.0,
+        84496.883
+      ],
+      "catalog_hash": "62ea2e8927ee32bca47d1bc254743f80801c8e58572724eb97d933431261126e",
+      "original_and_two_suffixes_agree": true
+    }
+  ],
+  "peak_working_set_bytes": 642347008,
+  "scope": "Engineering inference, legal-menu and hidden-suffix invariance, without fitting or performance ranking."
+}

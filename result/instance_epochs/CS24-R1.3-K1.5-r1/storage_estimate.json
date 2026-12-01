@@ -1,0 +1,10 @@
+{
+  "free_bytes": 258599239680,
+  "estimated_bytes": 20812444559,
+  "components_before_headroom": {
+    "checkpoints_and_buffers": 1359975579,
+    "trajectory": 8222643128.980891,
+    "evaluation_and_reports": 823603572.0
+  },
+  "explanation": "Measured full-capacity formal buffer/checkpoint sizes plus projected trajectories/evaluation, with configured headroom; not a measured full-run size."
+}

@@ -1,0 +1,11 @@
+{
+  "round": 5, "name": "Legal schedule search with bootstrap-calibrated distributional actor–critic",
+  "architecture": "search_value", "encoder": "belief_beam", "feature_level": 5,
+  "width": 64, "heads": 3, "epochs": 1500, "episodes_per_batch": 12, "optimizer_passes": 4, "minibatch": 192,
+  "learning_rate": 0.00035, "final_lr_fraction": 0.24, "gae_lambda": 0.96, "group_weight": 0.55,
+  "clip": 0.16, "value_weight": 0.12, "entropy": 0.012, "prior_init": 8.0, "prior_kl": 0.68,
+  "elite_weight": 0.62, "q_gain": 1.6, "distribution_weight": 0.24, "continuation_weight": 0.24,
+  "paired_weight": 0.14, "query_states": 10, "query_draws": 3, "imagined_roots": 5, "query_replay": 32,
+  "correction_radius": 1.9, "uncertainty_weight": 2.5, "demand_weight": 0.6, "bootstrap_batch": 192, "bootstrap_passes": 2,
+  "temperature_start": 1.65, "temperature_end": 0.88, "epsilon_start": 0.13, "epsilon_end": 0.025
+}

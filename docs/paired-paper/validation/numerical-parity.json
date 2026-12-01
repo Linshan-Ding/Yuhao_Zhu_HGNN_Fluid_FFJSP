@@ -1,0 +1,11 @@
+{
+  "seed": 1,
+  "fixed_epochs": 12,
+  "generated_episodes": 3,
+  "prefit_updates": 750,
+  "ppo_updates": 8,
+  "initial": "49e76841f43032d91843174a1b0f3ad6e0deba5c6b31b15d4e1872cd6bfefba3",
+  "updated": "293ff2c38b844d603ffb5ad0f63d4045d0c1cbc004f0dfbf05b027eac5a932df",
+  "reference_batch": "d894548b335d4f6439cbd1d50042fb7c176c36a1d94a642db01661f23f3a4310",
+  "trajectories_identical": true
+}

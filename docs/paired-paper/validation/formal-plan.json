@@ -1,0 +1,29 @@
+{
+  "main": "paired_ppo",
+  "methods": 15,
+  "seeds": [
+    11,
+    12,
+    13
+  ],
+  "training_jobs": 30,
+  "epochs_per_job": 1500,
+  "tiers": {
+    "main": 90,
+    "long": 12,
+    "layout": 8,
+    "small": 8
+  },
+  "online_episodes": 4130,
+  "policy_seed_rows": 35,
+  "total_training_epochs": 45000,
+  "registered_settled_orders": 261240,
+  "excluded_streams": 1086,
+  "excluded_stream_set_sha256": "b072470a8f9492e6505e67d2457e26117b2809d9c7dc60a4745ef3e1e2db9723",
+  "case_index_sha256": "080e7ebedd60ec53485d449bf1c4c2cfbb3f31f5c0f383132b4ea22bd63a8d17",
+  "panel_manifest_sha256": "aab1a057e0da3e1fbc994225921eb1d92a36a696c2437cef64836b3671c2a195",
+  "source_and_panel_identity": "7543ce1200c643cf0d2e02eafc7bf00dbc86bfac59741fc12eb477814ac03671",
+  "matrix_sha256": "67839a1e251deab372cbd829de8bf817c81bbf3ec8dc38f9332a5ab84fa91873",
+  "trained_jobs_at_handoff": 0,
+  "online_evaluations_at_handoff": 0
+}

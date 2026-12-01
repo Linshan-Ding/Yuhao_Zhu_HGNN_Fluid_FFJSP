@@ -1,0 +1,18 @@
+{
+  "selected": "paired_ppo",
+  "eligible": [
+    "paired_ppo",
+    "mean_return_ppo",
+    "no_posterior_ppo"
+  ],
+  "passed": true,
+  "methods": 15,
+  "cases": 54,
+  "paired_episodes": 1890,
+  "candidate_training_epochs": 13500,
+  "all_learning_epochs": 45000,
+  "replayed_deployed_episodes": 162,
+  "checked_frozen_source_assets": 108,
+  "checked_training_batches": 1125,
+  "release_sha256": "e21dfcd0a70129e6c2d992c5268de378ffa2b34cb665d2c1dfaaefe388eef886"
+}

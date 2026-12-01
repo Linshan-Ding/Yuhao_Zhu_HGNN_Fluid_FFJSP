@@ -1,0 +1,448 @@
+{
+  "experiment": "paired-paper-1",
+  "command": "python scripts/run_paper.py smoke 3",
+  "started_utc": "2026-11-30T05:02:44.733887+00:00",
+  "first_verified_utc": "2026-11-30T05:09:24.695849+00:00",
+  "first_wall_seconds": 399.962,
+  "cached_wall_seconds": 11.9883837,
+  "runtime": {
+    "python": "3.13.7",
+    "executable": "E:\\anaconda3\\envs\\python3.13\\python.exe",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "logical_cpus": 32,
+    "torch_threads": 1,
+    "cuda": true,
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "numpy": "2.3.3",
+      "scipy": "1.16.2",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.6",
+      "ortools": "9.15.6755",
+      "pytest": "9.1.1"
+    },
+    "git_commit": "c69df9eac9b928d7693f305e3cb99b92be1a0855"
+  },
+  "compiler": "MinGW-w64 g++ 13.2.0",
+  "psutil": "7.2.2",
+  "capacity": 3,
+  "peak_workers": 3,
+  "complete_jobs": [
+    {
+      "stage": "evaluate",
+      "method": "a2c",
+      "seed": 71,
+      "pid": 43560,
+      "started": 1796015250.9286892,
+      "available": {
+        "ram": 15174868992,
+        "commit": 13346607104
+      },
+      "ended": 1796015259.4405642,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "ddqn",
+      "seed": 71,
+      "pid": 43780,
+      "started": 1796015240.892603,
+      "available": {
+        "ram": 14703951872,
+        "commit": 12262060032
+      },
+      "ended": 1796015249.91142,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "dqn",
+      "seed": 71,
+      "pid": 28804,
+      "started": 1796015230.8656251,
+      "available": {
+        "ram": 14731751424,
+        "commit": 12321509376
+      },
+      "ended": 1796015239.376247,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "dual_attention",
+      "seed": 71,
+      "pid": 27328,
+      "started": 1796015281.017522,
+      "available": {
+        "ram": 15027851264,
+        "commit": 13217460224
+      },
+      "ended": 1796015290.0310626,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "EDD",
+      "seed": 0,
+      "pid": 40524,
+      "started": 1796015220.837504,
+      "available": {
+        "ram": 14628966400,
+        "commit": 12195667968
+      },
+      "ended": 1796015229.3482258,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "full",
+      "seed": 71,
+      "pid": 38416,
+      "started": 1796015291.0488842,
+      "available": {
+        "ram": 14600491008,
+        "commit": 11993247744
+      },
+      "ended": 1796015300.0628512,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "hgnn",
+      "seed": 71,
+      "pid": 42732,
+      "started": 1796015270.9887984,
+      "available": {
+        "ram": 15301349376,
+        "commit": 13454671872
+      },
+      "ended": 1796015279.4997416,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "legal_rollout",
+      "seed": 0,
+      "pid": 41336,
+      "started": 1796015301.0864658,
+      "available": {
+        "ram": 14507536384,
+        "commit": 11929608192
+      },
+      "ended": 1796015310.098669,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "mean_return_ppo",
+      "seed": 71,
+      "pid": 43804,
+      "started": 1796015175.7176425,
+      "available": {
+        "ram": 14909546496,
+        "commit": 12457598976
+      },
+      "ended": 1796015243.9002943,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "no_posterior_ppo",
+      "seed": 71,
+      "pid": 42936,
+      "started": 1796015185.742213,
+      "available": {
+        "ram": 14290325504,
+        "commit": 11261698048
+      },
+      "ended": 1796015200.7574644,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "paired_ppo",
+      "seed": 71,
+      "pid": 29736,
+      "started": 1796015165.6969132,
+      "available": {
+        "ram": 14831362048,
+        "commit": 12403011584
+      },
+      "ended": 1796015212.3093946,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "ppo",
+      "seed": 71,
+      "pid": 40152,
+      "started": 1796015260.9576674,
+      "available": {
+        "ram": 15219294208,
+        "commit": 13369008128
+      },
+      "ended": 1796015269.4711926,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "six_arrival",
+      "seed": 0,
+      "pid": 17112,
+      "started": 1796015311.1164246,
+      "available": {
+        "ram": 14399844352,
+        "commit": 11819393024
+      },
+      "ended": 1796015325.13291,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "SPT-mixed",
+      "seed": 0,
+      "pid": 29788,
+      "started": 1796015210.8020241,
+      "available": {
+        "ram": 14271053824,
+        "commit": 11297021952
+      },
+      "ended": 1796015219.821057,
+      "returncode": 0
+    },
+    {
+      "stage": "evaluate",
+      "method": "SPT",
+      "seed": 0,
+      "pid": 15388,
+      "started": 1796015200.7738085,
+      "available": {
+        "ram": 14390243328,
+        "commit": 11355758592
+      },
+      "ended": 1796015209.285123,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "a2c",
+      "seed": 71,
+      "pid": 35548,
+      "started": 1796015104.4805958,
+      "available": {
+        "ram": 13829726208,
+        "commit": 10787614720
+      },
+      "ended": 1796015118.5216727,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "ddqn",
+      "seed": 71,
+      "pid": 38256,
+      "started": 1796015094.452327,
+      "available": {
+        "ram": 13565841408,
+        "commit": 10003460096
+      },
+      "ended": 1796015108.4908702,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "dqn",
+      "seed": 71,
+      "pid": 41828,
+      "started": 1796015084.430976,
+      "available": {
+        "ram": 13956730880,
+        "commit": 10934013952
+      },
+      "ended": 1796015097.9610791,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "dual_attention",
+      "seed": 71,
+      "pid": 6828,
+      "started": 1796015134.5721948,
+      "available": {
+        "ram": 13948776448,
+        "commit": 10933178368
+      },
+      "ended": 1796015149.606575,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "full",
+      "seed": 71,
+      "pid": 7884,
+      "started": 1796015144.5987582,
+      "available": {
+        "ram": 13981323264,
+        "commit": 10972045312
+      },
+      "ended": 1796015160.1199942,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "hgnn",
+      "seed": 71,
+      "pid": 4600,
+      "started": 1796015124.5417686,
+      "available": {
+        "ram": 13944627200,
+        "commit": 10979803136
+      },
+      "ended": 1796015139.0785432,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "mean_return_ppo",
+      "seed": 71,
+      "pid": 39224,
+      "started": 1796015035.8549738,
+      "available": {
+        "ram": 15284871168,
+        "commit": 12558798848
+      },
+      "ended": 1796015084.4160717,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "no_posterior_ppo",
+      "seed": 71,
+      "pid": 24928,
+      "started": 1796015045.877485,
+      "available": {
+        "ram": 13773926400,
+        "commit": 9354571776
+      },
+      "ended": 1796015066.8987472,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "paired_ppo",
+      "seed": 71,
+      "pid": 31224,
+      "started": 1796014973.7932942,
+      "available": {
+        "ram": 14361104384,
+        "commit": 6637903872
+      },
+      "ended": 1796015035.840241,
+      "returncode": 0
+    },
+    {
+      "stage": "train",
+      "method": "ppo",
+      "seed": 71,
+      "pid": 2916,
+      "started": 1796015114.5122893,
+      "available": {
+        "ram": 13397090304,
+        "commit": 9931718656
+      },
+      "ended": 1796015128.0508945,
+      "returncode": 0
+    }
+  ],
+  "first_verification": {
+    "mode": "engineering",
+    "methods": 15,
+    "cases": 4,
+    "training_epochs": 120,
+    "replayed_episodes": 60,
+    "replayed_decisions": 1267,
+    "settled_orders": 360,
+    "timing_samples": 60,
+    "offline_cases": 1,
+    "assets": "89d34fd603159cd2eb78eb89e5956a14bc8a699667362945717617369b9368c0"
+  },
+  "fixed_training_steps": 7242,
+  "auxiliary_training_steps": 829,
+  "offline": {
+    "status": "OPTIMAL",
+    "assignment_operations": 18,
+    "replay": {
+      "eta_solver": 1.0,
+      "eta_replay": 1.0,
+      "n_orders_checked": 6,
+      "replay_scope": "physical_schedule_not_online_policy_reachability",
+      "eta_env": 1.0,
+      "match": true,
+      "n_issues": 0,
+      "issues": []
+    }
+  },
+  "application_source_files": 137,
+  "freeze_sha256": "c1e985aff33782f7ccf6b434c87fbff272eca53ba1c8e8ab8f85d090a930975e",
+  "matching_source_and_dependency_file_hashes": true,
+  "engineering_and_formal_seeds": [
+    [
+      71
+    ],
+    [
+      11,
+      12,
+      13
+    ]
+  ],
+  "repeat": {
+    "unchanged_files": {
+      "files": 780,
+      "contents_sha256": "4de2ce425a88b7d3dd87cc2a5153fb8d852f6212bc83b2ba9b60d40a90af3c60",
+      "timestamps_sha256": "bc5fffcd7b822301c84da768516ae8df393aaa16217a1ac25072ebb921aca170"
+    },
+    "identical_receipt": true
+  },
+  "independent_runs": {
+    "equal_networks": 10,
+    "equal_online_traces": 60,
+    "observed_peak_workers": [
+      1,
+      3
+    ],
+    "networks": {
+      "policies/a2c/s71/complete.json": "bbccdea6022da1f065e6210c3d26a0ccfa6e7e3c2621659f3b5811b8909d915f",
+      "policies/ddqn/s71/complete.json": "c4db8a5187f574889668bcc333e9ba3de0eb33a77094d9ee0cfadb016fc4dc0b",
+      "policies/dqn/s71/complete.json": "33f892e4a9436ae3c9da12bf1b59ffa6d5bdea5318509df08710411cf505e8fb",
+      "policies/dual_attention/s71/complete.json": "d2445bd2405009380bf8359c8516459e6af9d0861a8104ca61e3cf2d3d79e7d8",
+      "policies/full/s71/complete.json": "38e421f2cba2e8e7761b4512d3550eb954f70dca233bbdfb8e99a0d63c899f69",
+      "policies/hgnn/s71/complete.json": "3e1feaf6095af8a03df152c436958a2cbcdf9afcff441d05a086730ea43bce82",
+      "policies/mean_return_ppo/s71/complete.json": "ec43047a1d3a4e8a4f0f4a3e97becff9b9df23059bb282f97e82d1f610f7bfe3",
+      "policies/no_posterior_ppo/s71/complete.json": "988b864b9aad5761208fbe6136e006e79527ab8a12170840a6d1b275a671568e",
+      "policies/paired_ppo/s71/complete.json": "1a9d8fd8c8f6ecab5c0037d33afa9fba7331daeb59d2c5fcfabe8f9b8e736100",
+      "policies/ppo/s71/complete.json": "36a61e149b933cbb9c85d2338f73a25ee097c896b315c16765e3ae932d70552f"
+    }
+  },
+  "paper_artifacts": {
+    "ranking.csv": "0e486bb775cd3f846a6a5da90e859c51aed2a4166a29b631e1b3c0e67c53a25b",
+    "paired_effects.csv": "7338aaafd8f47e9124353de2012a7625b319d5b52e1ca4f96be4501c10d583eb",
+    "case_means.csv": "57cb21cdcea188630ff46242ad9451abee054843de5d38eeb7499eda70a67933",
+    "conditions.csv": "adb311e9515a7d0252c5f72ae027f90a79a0fe5c38f6f53e12b88f8b749f3033",
+    "seed_scores.csv": "c403b20216bab847da607435341742be4da71d03431fe8ae1c35787d3e5b35ac",
+    "training_epochs.csv": "a0dbeaf3bee68575dcf04c6ef8eb329300be63004886dfc198881bd481d22ef4",
+    "optimization.csv": "94555cd20097a19773dbef6e9385accee35707a465f4d932aed62711dccef78f",
+    "training_costs.csv": "dc21d0b4e95e779ee395e954e689e2c7f20e50eb5158e17d165de3300bad2b0f",
+    "latency_samples.csv": "61e7853e0882150a0ba431cad522297a1816b0ddf9793ed62eaadc01e670bcab",
+    "latency.csv": "5bcc8a6617b6dcc494a262a7552bf206575491259818dcf0a74d66a54d55e6e1",
+    "offline_gaps.csv": "eb980e330ec1cb31654e1290cf07dffade12cad2a1ab48afa3623d934afd20fe",
+    "ranking.png": "8e863b3580836d216741012d8c207ac8429fb2bbe3e4fbacb856ef7941137107",
+    "ranking.svg": "1185429ee3bc4530e71b0c0e6fa56aaad03a6678066102f3603996891fb55ec8",
+    "training.png": "dbc81c279aeca8446b488cbd3e1048375c9a1e0873499bcbacdb9b2b6c7d0cf1",
+    "training.svg": "0c9640ea26539d1bbaa5e4505492515d33033431587b0704cfe1c183ec84be1f",
+    "optimization.png": "c8edc02eba1a5a3ab7471a3adbaf518f7eb1cd66de0e4602a14545ea69e61c97",
+    "optimization.svg": "418befcd5be614e87bc3023874f86048a351eaea6b4bd2c8aa2dedbd9c1e3f40",
+    "REPORT.md": "05e6727efdbce46917975ff2eae9b0fc78a2464ebf4e5272db5357a655b65fd4",
+    "verdict.json": "d697cd04e8c872831a75b8b8a5598d3e42ef03e36027076a8f17c6326248e8dc"
+  }
+}

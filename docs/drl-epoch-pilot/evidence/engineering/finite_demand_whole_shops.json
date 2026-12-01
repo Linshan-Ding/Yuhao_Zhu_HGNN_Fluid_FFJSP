@@ -1,0 +1,132 @@
+{
+  "shops": 108,
+  "cells": 18,
+  "scope": "New independent training-domain catalogs, complete official episodes, action controller receives only the public state.",
+  "source_sha256": "037516326f13e604a53e1fa5c3639c0cc791f73b1e9ca444f6655a3949b9dc6f",
+  "methods": {
+    "r5": 0.7025510049499366,
+    "r8": 0.703765555662296,
+    "r9": 0.7070735217679257,
+    "r10": 0.7042073149357919,
+    "r10_more": 0.7060129343075416,
+    "population_more": 0.7058562766368356,
+    "population": 0.7060808018531338,
+    "common_prefix": 0.7036804665010742,
+    "both": 0.7071225836672225,
+    "mixed": 0.7059161093190915,
+    "neural": 0.7059161093190915,
+    "neutral_quarter": 0.7018289971883696,
+    "terminal_count": 0.7069809417565389,
+    "quiet_count": 0.7069809417565389
+  },
+  "pairs": {
+    "r10_vs_both": {
+      "mean": -0.0029152687314304396,
+      "stratified_95": [
+        -0.006479238392529444,
+        0.0006279550345382871
+      ],
+      "win_tie_loss": [
+        18,
+        60,
+        30
+      ],
+      "paired_stratified_t95": [
+        -0.006903966984581343,
+        0.001073429521720464
+      ],
+      "satterthwaite_df": 52.95485457693957,
+      "signflip_one_sided": 0.9378031098445078
+    },
+    "r9_vs_both": {
+      "mean": -4.9061899296816475e-05,
+      "stratified_95": [
+        -0.004170733840711383,
+        0.004113734026987085
+      ],
+      "win_tie_loss": [
+        27,
+        54,
+        27
+      ],
+      "paired_stratified_t95": [
+        -0.004684389176168962,
+        0.0045862653775753295
+      ],
+      "satterthwaite_df": 58.15237366146172,
+      "signflip_one_sided": 0.5070746462676866
+    },
+    "r10_more_vs_both": {
+      "mean": -0.001109649359680633,
+      "stratified_95": [
+        -0.004412769145470788,
+        0.002072838659659808
+      ],
+      "win_tie_loss": [
+        22,
+        63,
+        23
+      ],
+      "paired_stratified_t95": [
+        -0.0046845568621130635,
+        0.002465258142751798
+      ],
+      "satterthwaite_df": 47.22826099683333,
+      "signflip_one_sided": 0.7307634618269087
+    },
+    "mixed_vs_neutral_quarter": {
+      "mean": 0.0040871121307220325,
+      "stratified_95": [
+        5.711193542976339e-06,
+        0.008188616002433953
+      ],
+      "win_tie_loss": [
+        31,
+        53,
+        24
+      ],
+      "paired_stratified_t95": [
+        -0.00046264972162647806,
+        0.008636873983070543
+      ],
+      "satterthwaite_df": 61.86229320779493,
+      "signflip_one_sided": 0.041947902604869754
+    },
+    "mixed_vs_neural": {
+      "mean": 0.0,
+      "stratified_95": [
+        0.0,
+        0.0
+      ],
+      "win_tie_loss": [
+        0,
+        108,
+        0
+      ],
+      "paired_stratified_t95": [
+        0.0,
+        0.0
+      ],
+      "satterthwaite_df": null,
+      "signflip_one_sided": 1.0
+    },
+    "mixed_vs_quiet_count": {
+      "mean": -0.0010648324374474703,
+      "stratified_95": [
+        -0.0022546252659418333,
+        -5.515387511408005e-06
+      ],
+      "win_tie_loss": [
+        3,
+        98,
+        7
+      ],
+      "paired_stratified_t95": [
+        -0.0024613139099960114,
+        0.00033164903510107097
+      ],
+      "satterthwaite_df": 10.609364680469184,
+      "signflip_one_sided": 0.9291535423228838
+    }
+  }
+}

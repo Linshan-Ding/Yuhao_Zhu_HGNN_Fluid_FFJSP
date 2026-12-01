@@ -35,7 +35,7 @@ DQN/DDQN的scores是Q值，probabilities和value为空；规则没有神经分�
 
 收益差为挑战动作分支减锚点分支的按时完成订单数（整数，不再按队列规模归一；cohort_sizes 仅记录队列规模）。查询只在争用状态发出：候选承诺后“无法按时完成的订单集合”不同；共享未来逐个加入，直到 |mean|>2·standard_error、全部为零或达到 scenario.max_count。配对分支共享同一未来及冻结策略延续；reliability=|mean|/(|mean|+se+reliability_floor) 是训练启发式，不是统计置信保证。只有 winner=challenger 且 reliability≥scenario.reliability_threshold 的标签作为改进动作交叉熵目标进入更新；未完成分支的complete=false，保留成本与轨迹，不进入监督缓冲。训练日志的 usable_labels 累计可用标签数，contested_checks 累计争用判定次数。
 
-训练日志每个 epoch 一行：total_steps=real_steps+scenario_steps+demonstration_steps+lost_upper_bound；eta_validation 为监控评测（争用验证集；单算例研究为该算例本身）的贪心履约率；episodes 为已完成的训练采样回合数，best_episode_eta 为其中到目前为止的最佳履约率，epoch_episode_eta 为本 epoch 内完成回合的平均履约率（无则为空）。记录器steps还包括该运行中的验证评测，不能直接当训练预算。预留账本在执行前持久化，恢复时未提交预留保守计费；未提交块和failed_raw清单保留但不混入已提交轨迹。
+交互预算模式的训练日志每个优化循环一行（历史字段名 epoch）；单算例 epoch 模式见下节：total_steps=real_steps+scenario_steps+demonstration_steps+lost_upper_bound；eta_validation 为监控评测（争用验证集；单算例研究为该算例本身）的贪心履约率；episodes 为已完成的训练采样回合数，best_episode_eta 为其中到目前为止的最佳履约率，epoch_episode_eta 为本 epoch 内完成回合的平均履约率（无则为空）。记录器steps还包括该运行中的验证评测，不能直接当训练预算。预留账本在执行前持久化，恢复时未提交预留保守计费；未提交块和failed_raw清单保留但不混入已提交轨迹。
 
 工程账本采用 engineering-accounting-2：`limit=null` 表示无累计硬上限，`historical_charged` 是原样保留的旧账本基数；`accounting/sessions/*.json` 每个进程独立写入 committed 与 charged_upper_bound，未正常结束的预留保守保留。汇总账本不会覆盖其他进程的消耗。该计数包含自检中的训练、监测、失败尝试和离线回放，不能当作正式训练预算。
 
@@ -55,7 +55,23 @@ latency.csv为SPT固定公共状态面板上的原始计时，不重复生成算
 
 ## 单算例收敛研究
 
-`result/instance/` 下：instance.csv 为各作业里程碑/最终检查点与七条规则在各自算例上的缓存评测；instance_curves.csv 为逐作业曲线（steps 已计费交互、epoch、real_steps、greedy_eta、best_episode_eta、epoch_episode_eta、episodes）；instance_final.csv 为每个作业的最终贪心履约率、最佳回合履约率、CP-SAT 可行解/上界与差距（gap_to_incumbent、gap_to_bound）；instance_summary.csv 按方法与指标给出 12 例均值的种子向量自助区间；instance_effects.csv 为 full 相对各对照的配对效应；instance_per_instance.csv 为逐算例的种子均值。exact 记录与试点根同身份时直接复用并标注 reused_from。
+新协议根目录为 `result/instance_epochs/`，旧 10 万交互作业保存在 `result/instance/`。指定 `--instance` 后在根目录下再嵌套算例 ID。新协议 `instance_study.epochs=1500`，正式矩阵的交互预算不变。
+
+一个 epoch 是固定算例中所有订单都获得最终结果、环境正常终止的一次训练回合；失败订单可因已无法满足交期而终止，不要求继续加工无意义的剩余工序。截断、示范和情景/评测分支均不计入。8 个环境的完成事件按执行顺序合计计数，完成 1,500 回合后停止。对新模式，预算账本的 `limit=null`、`target_epochs=1500`、`completed_epochs` 表示停止目标和进度；`charged_upper_bound`、`committed` 继续记录实际交互和失败预留，不充当停止条件。
+
+`runs/.../epochs.json` 包含 target 和 rows：每行 `epoch, episode_id, eta, real_steps, total_steps, update`。`eta` 为该训练采样回合的最终履约率；`update` 为收集该回合最后动作的优化批次。`log.jsonl` 每次优化循环一行：`update` 是循环序号，`epoch=episodes` 是此时累计完成回合数；一个回合可能跨多次策略更新，也可能一次更新前完成多个回合。最终模型保存于 `checkpoint_final.pt`，恢复状态还保存完整回合历史。训练不产生周期性或初始化评测；完成后管线只评测最终贪心模型一次。
+
+`paper_assets/instance_training_epochs.csv` 每个完整回合一行：run、method、instance_id、seed、epoch、episode_id、eta、real_steps。由原始 `orders` 的 resolved 结果与 `decisions` 的正常终止事件重建；新模式同时与 epochs.json 一一核对。未完成与 truncated 回合不计入。旧日志的 epoch 继续表示旧优化循环，不能直接改标签；重建曲线可能比旧日志 episodes 多出最后一次更新内已终止但尚未重置的环境。
+
+`paper_assets/instance_curve_summary.csv` 字段为 `instance_id, method, metric, axis, x, mean, seed_sd, n_seeds`：`metric=training_eta`、`axis=epoch`、`x` 为完整训练回合序号。每个方法只对完整种子集合的共有 epoch 取均值，省略不完整尾部，不插值、不前向填充。seed_sd 是原始逐回合指标的样本标准差，单种子为 0；不代表置信区间。
+
+主图 `instance_convergence_epoch` 在逐 epoch 种子均值上绘制 50 回合向后移动均值（前 49 点按已有回合计算），CSV 保留未平滑值；不展示累计交互图。`instance_epoch_seeds` 每个点对应一个完整回合，线为逐种子 50 回合移动均值。透明度和点大小用于控制重叠，没有删除中间回合。
+
+`paper_assets/instance_epoch_diagnostics.csv` 为 `run, method, instance_id, seed, epoch, update, metric, value`；指标为 value_loss、entropy、kl、accepted_preference_steps，最后一个为累计接受的偏好更新。历史日志通过 `real_steps` 和原始完成事件映射到完整回合序号；新日志核对 epoch。图中每条路径为一个种子，保留真实更新位置，不按错位种子取均值。故诊断点不必每个 epoch 都有；value loss 用对称对数刻度。
+
+旧统计与 `instance_curves.csv` 留作历史审计，不再作为主图输入。`instance.csv` 是最终模型及七条规则的缓存评测（旧协议含里程碑），`instance_final.csv` 是最终贪心与最佳采样回合及离线差距；其余 summary/effects/per_instance 仍描述所选固定算例上的种子统计。泛化、等交互效率和等计算成本不能从同算例训练曲线推出。
+
+纯导出读取冻结 matrix/config/source 身份，校验实际检查点、日志、原始分块和统计文件，不调用模拟器或教师选择。`paper_assets/manifest.json` 记录输入清单和绘图代码哈希；旧 complete.json 只刷新 assets/更新时间，保留历史训练源码、消耗与完成时间。
 
 ## 离线与来源
 

@@ -1,0 +1,267 @@
+{
+  "scope": "New independent training-domain catalogs, complete official episodes, action controller receives only the public state.",
+  "cases": 54,
+  "equal_case": true,
+  "development_fixed": [
+    16
+  ],
+  "development_mean": 0.6990740740740741,
+  "means": {
+    "r5": 0.705588483309999,
+    "r8": 0.7086955720121261,
+    "r9": 0.7122042654331885,
+    "r10": 0.7088160451075919,
+    "r10_more": 0.7097038077015873,
+    "r10_four": 0.7107960865755863,
+    "both": 0.7090845644379259,
+    "causal_short": 0.7161135733802578,
+    "causal_full": 0.7072951648078876,
+    "causal_physical_four": 0.7081000699100595,
+    "causal_learned_four": 0.7097435318324942,
+    "causal_physical_eight": 0.7121400729457984,
+    "r10_cpu_40": 0.7109530724621158
+  },
+  "pairs": {
+    "causal_short_vs_r5": {
+      "mean": 0.01052509007025878,
+      "stratified_95": [
+        0.005496636339824407,
+        0.01567573395795549
+      ],
+      "win_tie_loss": [
+        24,
+        24,
+        6
+      ],
+      "paired_stratified_t95": [
+        0.003496453631624173,
+        0.017553726508893388
+      ],
+      "satterthwaite_df": 11.38223258457109,
+      "signflip_one_sided": 0.00034998250087495624
+    },
+    "causal_short_vs_r8": {
+      "mean": 0.0074180013681316975,
+      "stratified_95": [
+        0.002920494492903646,
+        0.011761018284889704
+      ],
+      "win_tie_loss": [
+        19,
+        28,
+        7
+      ],
+      "paired_stratified_t95": [
+        0.0013078296492342314,
+        0.013528173087029163
+      ],
+      "satterthwaite_df": 13.08260193403948,
+      "signflip_one_sided": 0.006949652517374131
+    },
+    "causal_short_vs_r9": {
+      "mean": 0.003909307947069297,
+      "stratified_95": [
+        -0.0004854971082010199,
+        0.008292029056294215
+      ],
+      "win_tie_loss": [
+        17,
+        29,
+        8
+      ],
+      "paired_stratified_t95": [
+        -0.00204268757139095,
+        0.009861303465529544
+      ],
+      "satterthwaite_df": 13.344842841955177,
+      "signflip_one_sided": 0.06334683265836707
+    },
+    "causal_short_vs_r10": {
+      "mean": 0.007297528272666011,
+      "stratified_95": [
+        0.0023459813020446883,
+        0.012423210108450938
+      ],
+      "win_tie_loss": [
+        19,
+        28,
+        7
+      ],
+      "paired_stratified_t95": [
+        0.000509835063392557,
+        0.014085221481939464
+      ],
+      "satterthwaite_df": 13.539640754755743,
+      "signflip_one_sided": 0.007499625018749062
+    },
+    "causal_short_vs_r10_more": {
+      "mean": 0.006409765678670619,
+      "stratified_95": [
+        0.001044940405285792,
+        0.011934128394042846
+      ],
+      "win_tie_loss": [
+        19,
+        28,
+        7
+      ],
+      "paired_stratified_t95": [
+        -0.0011290226346525071,
+        0.013948553991993747
+      ],
+      "satterthwaite_df": 12.463742675394258,
+      "signflip_one_sided": 0.029148542572871357
+    },
+    "causal_short_vs_r10_four": {
+      "mean": 0.005317486804671495,
+      "stratified_95": [
+        6.0904564638264785e-05,
+        0.010581999404420917
+      ],
+      "win_tie_loss": [
+        19,
+        28,
+        7
+      ],
+      "paired_stratified_t95": [
+        -0.0019373593146760253,
+        0.012572332924019016
+      ],
+      "satterthwaite_df": 11.001352470931211,
+      "signflip_one_sided": 0.03809809509524524
+    },
+    "causal_short_vs_both": {
+      "mean": 0.00702900894233159,
+      "stratified_95": [
+        0.0033641074869358812,
+        0.010610589236031342
+      ],
+      "win_tie_loss": [
+        14,
+        35,
+        5
+      ],
+      "paired_stratified_t95": [
+        0.0022505542308488913,
+        0.011807463653814288
+      ],
+      "satterthwaite_df": 15.04638631868742,
+      "signflip_one_sided": 0.008299585020748963
+    },
+    "causal_short_vs_causal_full": {
+      "mean": 0.008818408572370116,
+      "stratified_95": [
+        0.005879659857799143,
+        0.011780130948824248
+      ],
+      "win_tie_loss": [
+        20,
+        29,
+        5
+      ],
+      "paired_stratified_t95": [
+        0.0048781108266362115,
+        0.01275870631810402
+      ],
+      "satterthwaite_df": 17.51933087567407,
+      "signflip_one_sided": 0.0013499325033748313
+    },
+    "causal_short_vs_causal_physical_four": {
+      "mean": 0.00801350347019816,
+      "stratified_95": [
+        0.00353315102398131,
+        0.012332015241935624
+      ],
+      "win_tie_loss": [
+        24,
+        25,
+        5
+      ],
+      "paired_stratified_t95": [
+        0.002153876440569461,
+        0.013873130499826858
+      ],
+      "satterthwaite_df": 14.791168088017677,
+      "signflip_one_sided": 0.0014499275036248187
+    },
+    "causal_short_vs_causal_learned_four": {
+      "mean": 0.006370041547763445,
+      "stratified_95": [
+        0.0029679688491516566,
+        0.009673511345925753
+      ],
+      "win_tie_loss": [
+        18,
+        32,
+        4
+      ],
+      "paired_stratified_t95": [
+        0.0018685488371947175,
+        0.010871534258332172
+      ],
+      "satterthwaite_df": 14.377726124872211,
+      "signflip_one_sided": 0.0026998650067496625
+    },
+    "causal_short_vs_causal_physical_eight": {
+      "mean": 0.003973500434459177,
+      "stratified_95": [
+        0.0006279682287805798,
+        0.007413789968010758
+      ],
+      "win_tie_loss": [
+        14,
+        34,
+        6
+      ],
+      "paired_stratified_t95": [
+        -0.0005897590297951625,
+        0.008536759898713515
+      ],
+      "satterthwaite_df": 14.693210209961729,
+      "signflip_one_sided": 0.03144842757862107
+    },
+    "causal_short_vs_r10_cpu_40": {
+      "mean": 0.005160500918141937,
+      "stratified_95": [
+        -5.36344427821443e-05,
+        0.010273444658390847
+      ],
+      "win_tie_loss": [
+        20,
+        26,
+        8
+      ],
+      "paired_stratified_t95": [
+        -0.0017816402595658932,
+        0.012102642095849766
+      ],
+      "satterthwaite_df": 14.264130235774788,
+      "signflip_one_sided": 0.04769761511924404
+    },
+    "causal_learned_four_vs_causal_physical_four": {
+      "mean": 0.0016434619224347145,
+      "stratified_95": [
+        -0.0017432623907188494,
+        0.005257063488438086
+      ],
+      "win_tie_loss": [
+        11,
+        34,
+        9
+      ],
+      "paired_stratified_t95": [
+        -0.003143525347206466,
+        0.006430449192075895
+      ],
+      "satterthwaite_df": 11.587750218491625,
+      "signflip_one_sided": 0.22018899055047247
+    }
+  },
+  "sources": {
+    "matched_transfer_summary.json": "37a7cf801b7ab373be4adbb86eb7c556ff06d76616c344185ea7ac24661216b5",
+    "causal_transfer_summary.json": "83b20e548a40e3783711610966995c465d193b1afb287feb9d6e8a6249cb51a8",
+    "dense_budget_choice.json": "e21ed3fc3a77a66311ee198ae8e09abdc6d28ff624751ef61783437a93f57f0e",
+    "causal_cost_18.json": "cdb2750b41c795228dfdbdbe36f9253f006e65cdc806db162e8c5250c1b09b6c"
+  },
+  "cost_match": "Pure-search integration budget selected on interleaved CPU time for 144 public roots before its complete-shop results."
+}
