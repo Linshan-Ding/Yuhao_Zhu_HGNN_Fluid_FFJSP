@@ -1,6 +1,7 @@
-# 稿件题目、摘要与大纲（建议稿 v0.1）
+# 稿件题目、摘要与大纲（建议稿 v0.2）
 
 - 状态：draft，待作者确认（2026-12-03）。
+- 已定：不再补充实验（2026-12-03）。大纲只保留正式结果能支撑的小节，修订记录见文末。
 - 依据：代码仓库的主方法 `paired_ppo` 与正式结果 `docs/paired-paper/formal/paper_assets/`。事实与数字的出处见 `docs/paper-writing/code-analysis.md`。
 - 版式：沿用 v1 稿件的 Elsevier CAS 单栏模板（`cas-sc`，以 JMS 为参照），章节按 `opt-paper-manuscript` 的默认结构排。
 - 用法：每条都有编号（T 题目、S 摘要句、§ 章节、D 待定事项），提修改意见时报编号即可。
@@ -10,7 +11,7 @@
 | 编号 | 题目 | 词数 | 侧重与取舍 |
 |---|---|---:|---|
 | T1（推荐） | Calibrating scenario lookahead with reinforcement learning for on-time order fulfillment in dynamic flexible flow shops | 15 | 写明强化学习的角色是校准前瞻。学习增量大或小，题目都成立 |
-| T2 | Posterior scenario planning with learned confidence calibration for order fulfillment in dynamic flexible flow shops | 15 | 规划在前、不出现 reinforcement learning。补充实验若显示学习增量很小，改用这个 |
+| T2 | Posterior scenario planning with learned confidence calibration for order fulfillment in dynamic flexible flow shops | 15 | 规划在前、不出现 reinforcement learning，更保守 |
 | T3 | Paired posterior-return actor–critic for on-time order fulfillment in dynamic flexible flow shops | 12 | 方法名直接作题目，与仓库命名一致 |
 | T4 | Scenario-assisted reinforcement learning for on-time order fulfillment in dynamic flexible flow shops | 12 | 与 v1 题目只差一个词。现在部署时也做情景模拟，assisted 偏弱 |
 
@@ -53,7 +54,7 @@ T1 的中文对照：用强化学习校准情景前瞻的动态柔性流水车�
 
 ## 3. 大纲
 
-三级标题都给了编号，方便指认。第 5 节的三级条目按 `opt-paper-manuscript` 的默认做法排成段首引导词，不单列编号标题（见 D4）。标 `[待补]` 的条目需要补充实验，其余都有正式结果支撑。
+三级标题都给了编号，方便指认。第 5 节的三级条目按 `opt-paper-manuscript` 的默认做法排成段首引导词，不单列编号标题（见 D4）。所有小节都有正式结果支撑。
 
 ### 1 Introduction（引言，不设小节，六段）
 
@@ -130,12 +131,8 @@ T1 的中文对照：用强化学习校准情景前瞻的动态柔性流水车�
   - 5.5.1 Paired posterior evaluation removed：`no_posterior_ppo`，−0.517 个百分点。
   - 5.5.2 Disagreement discount removed：`mean_return_ppo`，−0.166 个百分点，区间跨零。
   - 5.5.3 Reference planner alone：`six_arrival`，−0.359 个百分点。
-  - 5.5.4 Contribution of learning `[待补]`：零初始化网络、仅预拟合、最终模型三者对比。
-  - 5.5.5 Reference assignment without the planner `[待补]`：参照派工换成不依赖规划器的选择。
-  - 5.5.6 Deviations from the reference assignment `[待补]`：偏离频率与偏离处的配对收益。
-- **5.6 Sensitivity analysis**
-  - 5.6.1 Effects of order volume, load and due-date tightness：18 个工况的因子效应。`conditions.csv`
-  - 5.6.2 Scenario budget and scoring constants `[待补]`：情景数、查询动作数、增益尺度。不补则本节改名为 Effects of instance factors。
+  - 边界：学习部分的单独贡献没有对应实验，正文不下论断，写进结论的局限段。
+- **5.6 Effects of instance factors**：订单数、负荷和交期松紧对履约率及相对优势的影响，共 18 个工况，配 Fig. 6。`conditions.csv`
 - **5.7 Computational efficiency**
   - 5.7.1 Decision time：同一批 180 个状态上的延迟分布。`latency.csv`、`latency_samples.csv`
   - 5.7.2 Training cost：训练时长与辅助决策步。`training_costs.csv`
@@ -149,7 +146,7 @@ T1 的中文对照：用强化学习校准情景前瞻的动态柔性流水车�
 
 - 做了什么。
 - 主要结果。
-- 局限（一段，写成可判定的条件）：只在本生成器分布上测试；3 个训练种子；对最强规划器的增益为 0.36 个百分点且 51/90 例平局；长订单流上胜负各半；训练车间上贪心成绩不变；决策时间约为参考规划器的 5 倍；开发阶段依次打开过多个选型面板。
+- 局限（一段，写成可判定的条件）：只在本生成器分布上测试；3 个训练种子；对最强规划器的增益为 0.36 个百分点且 51/90 例平局；长订单流上胜负各半；训练车间上贪心成绩不变；决策时间约为参考规划器的 5 倍；开发阶段依次打开过多个选型面板；与参考规划器的差距没有把模拟预算和学习两部分分开；学习型对照只在固定训练车间上训练，没有用生成车间的辅助数据；情景数、查询动作数和打分常数没有做敏感性分析。
 - 未来方向（两到三条）：突发到达下的后验失配、订单价值不等、有限缓冲与加工时间不确定。
 
 ### Appendix（附录）
@@ -178,5 +175,10 @@ v1 稿件带五项：CRediT authorship contribution statement、Declaration of c
 - **D3 摘要 S9 是否写出对规划器的差距。** 建议保留“0.4 to 1.9 points above the planners”，正文表格里读者看得到这个数。删掉则 S9 更有冲击力，但容易被认为摘要说过头。
 - **D4 结构。** 不设 Discussion，实践启示写成 §5.8，局限并入结论；第 5 节的三级条目排成段首引导词。v1 稿件有 Discussion 和实验节三级标题，要沿用 v1 的排法请指出。
 - **D5 声明小节与目标刊物。** 五项声明保留哪几项；目标刊物是否仍是 JMS（兼顾 RCIM）。
-- **D6 补充实验。** §5.5.4 至 §5.5.6 和 §5.6.2 做哪些，决定这些小节是否保留。
+- **D6 补充实验（已定，2026-12-03）。** 不再补充实验。原 §5.5.4 至 §5.5.6 和 §5.6.2 已删除，§5.6 改名为 Effects of instance factors。
 - **D7 摘要 S3 的缺口表述。** “learned policies choose from the current shop state alone”需要文献综述支撑，文献核查后可能要收紧措辞。
+
+## 6. 修订记录
+
+- v0.2（2026-12-03）：作者决定不再补充实验。删除 §5.5.4 至 §5.5.6 和 §5.6.2；§5.6 由 Sensitivity analysis 改名为 Effects of instance factors；§5.5 加一条论断边界；结论的局限段增加三条没有实验回答的问题。
+- v0.1（2026-12-03）：初稿。
