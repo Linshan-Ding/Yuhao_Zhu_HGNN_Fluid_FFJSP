@@ -1,0 +1,44 @@
+% Fig. framework: one decision epoch of PPR-AC (top row) and the two learned or sampled inputs (bottom row).
+% Grid: five columns 34 mm apart, two rows 20 mm apart; the feedback line uses the lane above the top row.
+% keyblock = the two contributions of the method (posterior paired evaluation; confidence-calibrated actor-critic).
+\documentclass[border=1pt]{standalone}
+\input{scifig-preamble}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  cell/.style={block, text width=25mm, minimum height=11mm},
+  keycell/.style={keyblock, text width=25mm, minimum height=11mm},
+  datacell/.style={block, text width=25mm, minimum height=11mm, fill=oigreen!15, rounded corners=0pt}]
+\setlength{\colw}{34mm}\setlength{\rowh}{21mm}
+% ---- top row: one decision epoch
+\node[datacell] (state) at (0,0) {Public shop state $\mathcal H_t$:\\arrived orders\\and machines};
+\node[cell]     (ref)   at (1\colw,0) {Reference planner\\$a^0$ and challengers\\from four rankings};
+\node[keycell]  (sim)   at (2\colw,0) {Paired closed-loop\\simulation with\\state merging};
+\node[keycell]  (ac)    at (3\colw,0) {Confidence-calibrated\\actor--critic};
+\node[datacell] (act)   at (4\colw,0) {Dispatch or wait\\$\arg\max_a z_\theta(a)$};
+% ---- bottom row: posterior scenarios (left) and training (right)
+\node[cell]     (post)  at (1\colw,-\rowh) {Posterior of the\\remaining\\order stream};
+\node[cell]     (scen)  at (2\colw,-\rowh) {16 scenarios in two\\groups $\Omega_1,\Omega_2$};
+\node[cell]     (ppo)   at (3\colw,-\rowh) {PPO, paired-return\\advantage and\\self-imitation};
+\node[datacell] (shops) at (4\colw,-\rowh) {Training shop and\\generated shops};
+% ---- main flow
+\draw[main] (state) -- node[lbl, above=1.1mm, pos=0.33] {$\mathcal A_t$} (ref);
+\draw[main] (ref) -- node[lbl, above=1.1mm] {$\mathcal Q_t$} (sim);
+\draw[main] (sim) -- node[lbl, above=1.1mm] {$\hat\mu,\hat\ell$} (ac);
+\draw[main] (ac) -- node[lbl, above=1.1mm, pos=0.68] {$z_\theta$} (act);
+\draw[main] (post) -- (scen);
+\draw[main] (scen) -- (sim);
+\draw[main] (shops) -- (ppo);
+\draw[main] (ppo) -- node[lbl, right=1.1mm] {$\theta$} (ac);
+\draw[main] (state.south) |- (post.west);
+% ---- feedback through the lane above the top row
+\draw[feedback] (act.north) -- ++(0,7mm) -| node[lbl, pos=0.25] {next arrival or completion} (state.north);
+% ---- groups
+\begin{scope}[on background layer]
+  \node[group, fit=(ref)(sim)(post)(scen), inner sep=2.2mm] (g1) {};
+  \node[group, fit=(ac)(ppo), inner sep=2.2mm] (g2) {};
+\end{scope}
+\node[grouptab] at ([yshift=-0.2mm]g1.south west) [anchor=north west] {posterior paired evaluation};
+\node[grouptab] at ([yshift=-0.2mm]g2.south west) [anchor=north west] {learned calibration};
+\end{tikzpicture}
+\end{document}

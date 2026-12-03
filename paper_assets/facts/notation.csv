@@ -1,0 +1,99 @@
+symbol,meaning,defined_in
+J,number of stages,problem
+j,stage index,problem
+\mathcal M_j,machines of stage j,problem
+\mathcal R,product types,problem
+r,product index,problem
+m,machine index,problem
+\mathcal M_{rj},machines eligible for product r at stage j,problem
+p_{rjm},processing time of product r at stage j on machine m,problem
+N,number of orders in an episode,problem
+s,order index,problem
+s',second order index in the offline model,problem
+a_s,arrival time of order s,problem
+d_s,due date of order s,problem
+r_s,product of order s,problem
+j_s,current stage of order s,problem
+C_s,completion time of order s,problem
+\eta,fulfillment rate (share of orders on time),problem
+\underline P_{rj},optimistic remaining route time from stage j,problem
+v_s,selection variable of the offline model,problem
+S_{sj},start time of operation (s j) in the offline model,problem
+m_{sj},machine of operation (s j) in the offline model,problem
+p_{sj},duration of operation (s j) in the offline model,problem
+\varpi_r,product proportion,problem
+x_{rjm},fluid routing fraction,problem
+L^\star,fluid workload per order,problem
+\rho,offered load,problem
+\lambda,arrival rate,problem
+\kappa,due date factor,problem
+u_s,due date jitter,problem
+\pi,scheduling policy,problem
+\mathcal H_t,public history at epoch t,method
+t,time of a decision epoch,method
+\mathcal A_t,legal actions at epoch t,method
+a,legal action,method
+F_{m'},time at which busy machine m' becomes free,method
+\mathcal I_s,idle eligible machines of a waiting order s,method
+n,number of arrived orders,method
+n_r,arrived orders of product r,method
+Y,time between first and last arrival,method
+Z,time since the last arrival,method
+\lambda_k,rate grid point,method
+w_k,prior weight of rate grid point,method
+\hat\varpi_r,posterior mean of product proportion,method
+\bar\varpi_r,prior product mix,method
+c,Dirichlet concentration,method
+\vartheta,due date allowance scale,method
+\delta,half width of the allowance jitter,method
+U_s,uniform variate of the allowance model,method
+q,prior density of the allowance scale,method
+H,scenario horizon,method
+\bar g,smoothed mean time between arrivals,method
+T_{\mathrm{ref}},mean optimistic route time,method
+\Omega_1,first scenario group,method
+\Omega_2,second scenario group,method
+\omega,posterior scenario,method
+a^0,reference assignment,method
+\sigma,reference planner score,method
+\mathcal Q_t,query set,method
+\pi_c,causal continuation policy,method
+G,on-time orders of a closed-loop simulation,method
+\Delta_\omega,paired difference in scenario omega,method
+"\bar\Delta_1,\ \bar\Delta_2",mean paired differences over the two scenario groups,method
+\hat\mu,paired mean,method
+\hat\ell,conservative value,method
+f_a,feature vector of action a,method
+h_a,embedding of action a,method
+\xi,state context of the network,method
+\psi,learned residual preference,method
+\alpha,learned confidence,method
+\beta,learned disagreement discount,method
+V_\theta,critic,method
+\theta,network parameters,method
+z_\theta,action logit,method
+\pi_b,behavior policy,method
+\hat a,selected action,method
+\tau,sampling temperature,method
+\epsilon,exploration rate,method
+\mathcal L,training loss,method
+\hat A_{\mathrm{paired}},paired-return advantage,method
+G_\pi,on-time orders of a sampled episode,method
+G_{\mathrm{ref}},on-time orders of the reference policy,method
+\mathcal L_{\mathrm{PPO}}^{\mathrm{fix}},PPO loss on the training shop,method
+\mathcal L_{\mathrm{PPO}}^{\mathrm{gen}},PPO loss on the generated shops,method
+\mathcal L_{\mathrm{paired}},paired-return policy gradient loss,method
+\mathcal L_{\mathrm{pop}},prefitting loss on the corpus,method
+\mathcal L_{\mathrm{guide}},cross-entropy toward the best schedule,method
+I_0,training shop,method
+b,index of a training batch,method
+I_b,generated shop of batch b,method
+\mathcal B_{\mathrm{fix}},sampled episodes of a batch on the training shop,method
+\mathcal B_{\mathrm{gen}},sampled episodes of a batch on the generated shop,method
+\mathcal D,corpus of measured decisions,method
+\mathcal G,experience graph of the training shop,method
+\mathcal W,best schedule found so far on the training shop,method
+\mathcal C,calibration shops,method
+\theta^\ast,retained parameters,method
+\Delta\bar\eta,difference in mean fulfillment rate (pp),experiments
+\bar\eta,mean fulfillment rate of a panel,experiments

@@ -1,0 +1,97 @@
+% 字体与正文一致(Times 系):优先 newtx,受限环境回退 mathptmx
+\IfFileExists{newtxtext.sty}{\usepackage{newtxtext,newtxmath}}{\usepackage{mathptmx}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---------- 尺寸预设 ----------
+\newlength{\figwidth}\newlength{\figheight}
+\setlength{\figwidth}{84mm}          % 默认按"单栏/栏宽"设计
+\setlength{\figheight}{52mm}         % 高 ≈ 宽 × 0.62
+\newlength{\colw}\setlength{\colw}{29mm}   % 框架图网格:列距(节点 20mm + 间隙 9mm)
+\newlength{\rowh}\setlength{\rowh}{22mm}   % 行距(节点 8mm + 反馈通道 6mm + 两侧余量)
+\newlength{\lane}\setlength{\lane}{6mm}    % 反馈通道:回流线只走行与行之间的这条带
+
+% ---------- Okabe–Ito 色盲友好配色(与 scifig_style.py 同值) ----------
+\definecolor{oiblue}{RGB}{0,114,178}      \definecolor{oiorange}{RGB}{230,159,0}
+\definecolor{oigreen}{RGB}{0,158,115}     \definecolor{oivermilion}{RGB}{213,94,0}
+\definecolor{oipurple}{RGB}{204,121,167}  \definecolor{oisky}{RGB}{86,180,233}
+\definecolor{oiyellow}{RGB}{240,228,66}   \definecolor{oigray}{RGB}{110,110,110}
+
+% ---------- 内嵌小数据轴时的统一外观 ----------
+\pgfplotsset{scifig/.style={
+  width=\figwidth, height=\figheight,
+  every axis plot/.append style={line width=0.8pt, mark size=1.6pt},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize, draw=none, fill=none}, legend cell align=left,
+  axis lines=box, tick align=inside,      % 封闭矩形坐标框(与路线 A 的四脊全显一致)
+  axis line style={line width=0.5pt},
+  grid=major, grid style={gray!25, line width=0.3pt},
+  tick style={black, line width=0.4pt}}}
+
+% ---------- 框架图/示意图统一样式 ----------
+\tikzset{
+  % 节点:文字宽度三档,标签 ≤3 行,长词手动 \\ 断 —— 框不再被文字撑变形
+  block/.style={draw, rounded corners=2pt, text width=20mm, minimum height=8mm, inner sep=2pt,
+                align=center, font=\footnotesize, fill=oisky!18, line width=0.6pt},
+  narrow/.style={text width=14mm}, wide/.style={text width=28mm},
+  keyblock/.style={block, fill=oiorange!25, line width=0.8pt},     % 创新模块:只用于承载创新点的模块,标签写编号
+  data/.style={block, fill=oigreen!15, rounded corners=0pt, trapezium,
+               trapezium left angle=75, trapezium right angle=105, text width=16mm},
+  op/.style={draw, circle, inner sep=1.5pt, font=\footnotesize, fill=oiyellow!35, line width=0.6pt},
+  % 线宽三级:主流 / 反馈 / 注释 —— 黑白打印也分得出主次
+  main/.style={-{Stealth[length=2.2mm]}, line width=0.9pt},
+  feedback/.style={-{Stealth[length=2mm]}, line width=0.6pt, dashed, rounded corners=2pt},
+  annot/.style={line width=0.4pt, oigray},
+  % 边标签:一律白底,永远不会被线穿过
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt, rounded corners=1pt},
+  % 组框 + 左上角标签页(不再让标题漂在节点上)
+  group/.style={draw=oigray, dashed, rounded corners=3pt, inner sep=3.5mm},
+  grouptab/.style={fill=oigray!15, draw=oigray, line width=0.4pt, font=\scriptsize\itshape,
+                   inner sep=1.5pt, anchor=west},
+  note/.style={font=\scriptsize, text=oigray}}
+
+% ---------- 图元库:自绘矢量图元(6–8mm,单色线条 + 一点配色,黑白可辨) ----------
+% 用法: \tikz[baseline=-0.6ex]\pic{machine};  放在节点文字里,或 \pic at (x,y) {job};
+\tikzset{
+  pics/machine/.style={code={                       % 机器:方块 + 齿轮圆
+    \draw[line width=0.5pt, fill=oisky!12] (-3mm,-2.4mm) rectangle (3mm,2.4mm);
+    \draw[line width=0.5pt, fill=white] (0,0) circle (1.2mm);
+    \foreach \a in {0,45,...,315} \draw[line width=0.5pt] (\a:1.2mm) -- (\a:1.8mm);}},
+  pics/job/.style={code={                           % 工件:三道工序条,长短递减
+    \draw[line width=0.4pt, fill=oiblue!40]   (-3mm,-2.4mm) rectangle (3mm,-1.0mm);
+    \draw[line width=0.4pt, fill=oiorange!45] (-3mm,-0.7mm) rectangle (1.6mm,0.7mm);
+    \draw[line width=0.4pt, fill=oigreen!40]  (-3mm,1.0mm)  rectangle (0.4mm,2.4mm);}},
+  pics/policy/.style={code={                        % 策略网络:三层小圆点
+    \foreach \i in {1,2,3} \foreach \j in {1,...,4}
+      \draw[line width=0.2pt, oigray!70] (-2.6mm,{(\i-2)*1.4mm}) -- (0,{(\j-2.5)*1.4mm});
+    \foreach \j in {1,...,4} \foreach \k in {1,2}
+      \draw[line width=0.2pt, oigray!70] (0,{(\j-2.5)*1.4mm}) -- (2.6mm,{(\k-1.5)*1.4mm});
+    \foreach \i in {1,2,3} \fill[oiblue] (-2.6mm,{(\i-2)*1.4mm}) circle (0.45mm);
+    \foreach \j in {1,...,4} \fill[oiblue] (0,{(\j-2.5)*1.4mm}) circle (0.45mm);
+    \foreach \k in {1,2} \fill[oiorange] (2.6mm,{(\k-1.5)*1.4mm}) circle (0.45mm);}},
+  pics/instances/.style={code={                     % 算例集:圆柱数据库
+    \draw[line width=0.5pt, fill=oigreen!15] (-2.4mm,-1.8mm) -- (-2.4mm,1.8mm)
+      arc (180:0:2.4mm and 0.8mm) -- (2.4mm,-1.8mm) arc (0:-180:2.4mm and 0.8mm) -- cycle;
+    \draw[line width=0.5pt] (-2.4mm,1.8mm) arc (180:360:2.4mm and 0.8mm);
+    \draw[line width=0.4pt] (-2.4mm,0.2mm) arc (180:360:2.4mm and 0.8mm);}},
+  pics/solver/.style={code={                        % 求解器:方块 + Σ
+    \draw[line width=0.5pt, fill=oigray!10] (-3mm,-2.4mm) rectangle (3mm,2.4mm);
+    \node[font=\footnotesize] at (0,0) {$\Sigma$};}},
+  pics/gpu/.style={code={                           % GPU:芯片 + 针脚
+    \draw[line width=0.5pt, fill=oigray!15] (-3mm,-2mm) rectangle (3mm,2mm);
+    \draw[line width=0.4pt] (-1.5mm,-0.9mm) rectangle (1.5mm,0.9mm);
+    \foreach \x in {-2.2,-1.1,0,1.1,2.2} \draw[line width=0.4pt] (\x mm,2mm)--(\x mm,2.8mm) (\x mm,-2mm)--(\x mm,-2.8mm);}},
+  pics/clock/.style={code={                         % 时钟
+    \draw[line width=0.5pt, fill=white] (0,0) circle (2.4mm);
+    \draw[line width=0.5pt] (0,0) -- (0,1.6mm) (0,0) -- (1.1mm,0);}},
+  pics/truck/.style={code={                         % 车辆(VRP)
+    \draw[line width=0.5pt, fill=oisky!15] (-3.2mm,-1.2mm) rectangle (0.8mm,1.6mm);
+    \draw[line width=0.5pt, fill=oisky!30] (0.8mm,-1.2mm) -- (0.8mm,0.8mm) -- (2.2mm,0.8mm) -- (3.2mm,-0.3mm) -- (3.2mm,-1.2mm) -- cycle;
+    \fill (-2.2mm,-1.4mm) circle (0.6mm); \fill (2.1mm,-1.4mm) circle (0.6mm);}},
+  pics/depot/.style={code={                         % 仓库(房形)
+    \draw[line width=0.5pt, fill=oiorange!25] (-2.6mm,-2.2mm) -- (-2.6mm,0.6mm) -- (0,2.4mm) -- (2.6mm,0.6mm) -- (2.6mm,-2.2mm) -- cycle;
+    \draw[line width=0.4pt] (-0.7mm,-2.2mm) rectangle (0.7mm,-0.4mm);}},
+  pics/tick/.style={code={\draw[line width=0.8pt, oigreen] (-1.8mm,0) -- (-0.5mm,-1.4mm) -- (2mm,1.6mm);}},
+  pics/cross/.style={code={\draw[line width=0.8pt, oivermilion] (-1.6mm,-1.6mm) -- (1.6mm,1.6mm) (-1.6mm,1.6mm) -- (1.6mm,-1.6mm);}}}
