@@ -1,0 +1,3 @@
+tier,method,role,cases,seeds,exact,mean_eta,seed_sd
+main,paired_ppo,main,90,3,18983/25920,0.7323688271604938,0.0003535938036231386
+main,fixed_posterior_head,ablation,90,1,6323/8640,0.7318287037037037,

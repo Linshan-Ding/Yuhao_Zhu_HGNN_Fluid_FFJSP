@@ -1,0 +1,42 @@
+{
+  "version": "fixed-head-ablation-1",
+  "plan": {
+    "panel": "published",
+    "mode": "supplement",
+    "methods": [
+      "paired_ppo",
+      "mean_return_ppo",
+      "no_posterior_ppo",
+      "SPT",
+      "SPT-mixed",
+      "EDD",
+      "dqn",
+      "ddqn",
+      "a2c",
+      "ppo",
+      "hgnn",
+      "dual_attention",
+      "full",
+      "legal_rollout",
+      "six_arrival",
+      "fixed_posterior_head"
+    ],
+    "method_count": 16,
+    "policies_per_case": 36,
+    "cases": 118,
+    "new_training_jobs": 0,
+    "archived_scores": 4130,
+    "new_episodes": 118,
+    "total_scores": 4248
+  },
+  "panel_domain": 41783059,
+  "publication_sha256": "5263650ec76de52784352503f0d5d11a31b68510a6e11a0aa731d0ea1df27dd6",
+  "study": "7543ce1200c643cf0d2e02eafc7bf00dbc86bfac59741fc12eb477814ac03671",
+  "files": {
+    "configs/fixed_head_ablation.json": "488e2b358583351979d1bfc6f1db52415f2ecb84d983109018598000140cda2c",
+    "scripts/fixed_head_design.py": "8c3f6b822510ac2c225e0278e4a0587902204b4eb5a7eee80e50478ec32b3e78",
+    "agent/fixed_posterior_head.py": "229e012a99cc623e9c2981d71cb5245a4b92918134d5c2598f83b60060202e17",
+    "scripts/run_fixed_head_ablation.py": "4399056bac75ceb66af80a9119ec3f8d76edc26ae5357df119df775cdfe04f52",
+    "scripts/publish_paper_results.py": "b1d0a3a4e1357d486f82310647eb71a08f27927a0c24a17d1596f542e92dc5f4"
+  }
+}
