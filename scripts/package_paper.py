@@ -6,6 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from _bootstrap import ROOT
 from paper_study.design import FIXED, Study, prepare_panel
+
 from result.storage import replace_file
 
 
@@ -40,6 +41,11 @@ def build(output):
             ROOT / ".gitignore",
             ROOT / "tests/test_paired_paper.py",
             ROOT / "tests/test_paired_dispatch.py",
+            ROOT / "tests/test_fixed_head_ablation.py",
+            ROOT / "agent/fixed_posterior_head.py",
+            ROOT / "configs/fixed_head_ablation.json",
+            ROOT / "scripts/fixed_head_design.py",
+            ROOT / "scripts/run_fixed_head_ablation.py",
             ROOT / "scripts/check_paper_parity.py",
             ROOT / "scripts/publish_paper_results.py",
             ROOT / "configs/requirements-formal-linux.txt",

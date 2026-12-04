@@ -1,8 +1,10 @@
 # 动态订单柔性流水车间调度 · 配对后验回报 PPO
 
-本仓库实现论文主方法 **配对后验回报演员–评论家**（`paired_ppo`）。车间在订单陆续到达时决定把哪张订单派给哪台机器，目标是提高整单按期履约率。正式实验已经完成。10 个学习方法各用种子 **11、12、13**，在 `CS24-R1.3-K1.5-r1` 上完成 **1,500 个完整 epoch**。15 个方法在 118 个独立车间产生 4,130 条在线轨迹，已通过集群和本地全量回放。[正式协议](docs/paired-paper/experiment-spec.md) · [复验凭证](docs/paired-paper/formal/verified.json)
+本仓库实现论文主方法 **配对后验回报演员–评论家**（`paired_ppo`）。车间在订单陆续到达时决定把哪张订单派给哪台机器，目标是提高整单按期履约率。已发布的正式实验包含 15 个方法。10 个学习方法各用种子 **11、12、13**，在 `CS24-R1.3-K1.5-r1` 上完成 **1,500 个完整 epoch**。15 个方法在 118 个独立车间产生 4,130 条在线轨迹，已通过集群和本地全量回放。[正式协议](docs/paired-paper/experiment-spec.md) · [复验凭证](docs/paired-paper/formal/verified.json)
 
-主方法在主面板 90 例上平均履约率为 **71.701%**，排名第一。相对最强外部对照六单规划器，均值高 **0.359 个百分点**，逐例为 **22 胜、51 平、17 负**。长订单流、消融、最优差、训练曲线与推断代价的证据一并列在结果页。[正式结果与论文结论](docs/claim-verdicts.md) · [论文表图](docs/paired-paper/formal/paper_assets/REPORT.md) · [4,130 条逐策略逐例成绩](docs/paired-paper/formal/paper_assets/seed_scores.csv)
+主方法在原 15 法的主面板 90 例上平均履约率为 **71.701%**，排名第一。相对最强外部对照六单规划器，均值高 **0.359 个百分点**，逐例为 **22 胜、51 平、17 负**。长订单流、消融、最优差、训练曲线与推断代价的证据一并列在结果页。[正式结果与论文结论](docs/claim-verdicts.md) · [论文表图](docs/paired-paper/formal/paper_assets/REPORT.md) · [4,130 条逐策略逐例成绩](docs/paired-paper/formal/paper_assets/seed_scores.csv)
+
+**补充实验将比较扩展至 16 个完整方法。** 第三个消融 `fixed_posterior_head` 使用与主方法相同的后验模拟预算，检验学得的动作评分头对履约率的贡献。下载公开仓库即可补跑原面板并生成扩展排名。[补充实验命令](#补充实验)
 
 ## 1. 方法和代码导航
 
@@ -31,6 +33,7 @@ flowchart LR
 | [策略网络](agent/paired_dispatch.py) · [训练循环](scripts/paper_study/training.py) · [PPO 更新](scripts/resource_price_learning.py) | 后验模拟、注意力、回报分布、真实轨迹与校准 |
 | [评估](scripts/paper_study/evaluation.py) · [统计与绘图](scripts/paper_study/reporting.py) | 同车间比较、推理成本、逐例复验、图表导出 |
 | [统一入口](scripts/run_paper.py) | 按阶段调度、并发、重试和日志 |
+| [固定评分头](agent/fixed_posterior_head.py) · [补充协议](configs/fixed_head_ablation.json) · [补充实验入口](scripts/run_fixed_head_ablation.py) | 同预算消融、扩展至 16 法的排名与独立算例配对验证 |
 
 ## 2. 运行环境
 
@@ -56,11 +59,46 @@ python scripts/run_paper.py smoke
 
 训练开始前的工程验收通过了全部 183 项测试。独立源码包重放了 60 条工程轨迹、1,267 次决策和 360 张订单，两次独立冒烟产生了相同的 10 组网络张量和全部动作序列。正式作业完成后的本地复核另有记录。[工程验收](docs/paired-paper/validation.md) · [正式结果复核](docs/paired-paper/validation/formal-recheck.json)
 
-**以下一条命令从头训练全部 30 个作业，生成所有正式实验表图并复验。** 已完成的相同步骤可校验复用。无需预先复制任何历史运行目录或历史训练检查点。
+**以下命令从头训练原正式协议的 30 个作业，生成 15 法论文表图并复验。** 已完成的相同步骤可校验复用。第 16 个方法使用下节的独立入口。
 
 ```powershell
 python scripts/run_paper.py all
 ```
+
+## 补充实验
+
+**在原 118 个车间补跑固定评分头并生成 16 法表图**。在仓库根目录执行。第一行显示矩阵，第二行逐例运行并回放新增策略，第三行从原始记录复核表图。这个面板直接读取公开的逐例成绩，无需下载网络权重。
+
+```powershell
+python scripts/run_fixed_head_ablation.py plan
+python scripts/run_fixed_head_ablation.py run
+python scripts/run_fixed_head_ablation.py verify
+```
+
+原 15 法的 4,130 行逐例成绩通过归档哈希校验后并入分析；新增确定性策略在每例运行一次，共补跑 118 条，合计 **4,248 条、每例 36 个策略实例**。种子 0 标识确定性策略。两个原 PPO 消融和全部规则、学习与规划对照均参与排名。主方法种子 11、12、13 先在同例上取均值，再与固定头计算逐例胜／平／负及分工况的 95% 自助区间。主表使用 90 个主面板车间，长订单流、新布局和小车间各自单列。
+
+固定头复用主方法的公开状态、参考动作、至多 5 个候选的配对模拟、两组各 8 个共享未来，以及全体合法动作和等机选项。它将神经偏好残差置零，两个门控固定为 0.5。若 `m` 是两组平均增益的均值，`l` 是较低一组的平均增益，终局增益项为 `3.8 × [m − 0.425 × (m − l)]`，再加原参考动作奖励与公共先验评分。公共先验沿用原标定值。固定头无需单独训练，对应产物是逐例履约率和推理成本。相同公开状态上的模拟预算一致，两种策略在整例运行中可以访问不同状态。[固定评分实现](agent/fixed_posterior_head.py) · [主方法评分与模拟实现](agent/paired_dispatch.py)
+
+**先做工程自检**可运行以下命令。它在原面板取一个主例和一个小例，从公开成绩读入 70 行，实际生成并回放 2 条；输出独立存放在 `result/fixed_head_ablation/published_smoke/`。
+
+```powershell
+python scripts/run_fixed_head_ablation.py run --smoke
+python scripts/run_fixed_head_ablation.py verify --smoke
+```
+
+**在新车间上独立验证评分头的贡献（可选）**。补充消融是在原正式结果公布后提出的。独立面板沿用原主面板的 18 种工况，每种生成 5 个新车间，固定生成域为 `41783062`。同一批 90 例上逐一评估主方法三个已训练种子和固定头，得到 360 条新轨迹。该面板单独报告两个方法的差值。以下命令使用本地原正式运行目录中的三个主模型。
+
+```powershell
+python scripts/run_fixed_head_ablation.py plan --panel independent
+python scripts/run_fixed_head_ablation.py run --panel independent --model-run result/paired_paper
+python scripts/run_fixed_head_ablation.py verify --panel independent --model-run result/paired_paper
+```
+
+只有公开仓库时，可先执行 `python scripts/run_paper.py prepare` 和 `python scripts/run_paper.py train-main`，再用上面三行命令评估自行复现的模型。补充协议记录每个模型的张量哈希以及封存记录与正式归档的匹配情况。给独立面板命令加 `--smoke` 可在专用工程生成域 `41783061` 取一个车间检查全流程。
+
+默认输出在 `result/fixed_head_ablation/published/` 和 `result/fixed_head_ablation/independent/`。成功后根目录有 `verified.json`，逐步轨迹在 `evaluations/`。在 `paper_assets/` 查看 `ranking.csv`、`paired_effects.csv`、`case_means.csv`、`conditions.csv`、`seed_scores.csv` 以及 `fixed_head_effect.png` 和 SVG 版。效果图的正值表示主方法履约率较高，单位为百分点。每个面板在 SPT 共同状态上另采集本次运行策略的串行延迟，`latency_samples.csv` 对应的机器和软件版本在 `timing.json`。独立面板适合在同一台机器上比较两个方法的推理成本。中断可重跑相同命令；若改变面板、程序或模型，请用 `--output` 指定新的目录。
+
+Windows 上，若仓库解压在很深的临时目录，写入 `.json.*.tmp` 时可能超过系统路径长度限制。可为 `run` 和 `verify` 同时传入相同的短路径，例如 `--output D:\runs\fixed-head`。
 
 ## 4. 正式数据
 
