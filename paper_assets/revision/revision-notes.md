@@ -1,4 +1,4 @@
-# Revision notes: review, restructure and polish rounds (2026-12-03)
+# Revision notes: review, restructure and polish rounds (2026-12-03 to 2026-12-04)
 
 Scope: the manuscript `main.tex` with `sections/01-07`, and the supplement `supplementary/supplementary.tex`, in the
 LaTeX repository. Standing decisions are in `decisions.md`. Every number comes from `scripts/make_tables.py`, and the
@@ -76,9 +76,41 @@ Items that need new experiments are recorded, not done:
 
 All of these appear as limitations or future work in Section 6.
 
+## Round 4: code-fact check of the implementation details
+
+A separate pass compared every implementation statement with the code (`environment/env.py`, `agent/rules.py`,
+`agent/causal_six.py`, `agent/resource_prices.py`, `agent/paired_dispatch.py`, `agent/_causal_six_population.py`,
+`scripts/experience_graph_learning.py`, `scripts/resource_price_learning.py`, `scripts/paper_study/training.py`,
+`scripts/build_tree_corpus.py`, `scripts/intervention_learning.py`, `environment/offline_cpsat.py`). Corrections:
+
+- SPT-CR. Ties follow the list order of the simulator (product and stage, then critical ratio at least 1.5 first,
+  then slack). The old wording "critical-ratio tie-breaking" and the old Table S4 row put the ratio the wrong way
+  round. EDD and SPT rows now state their full tie order.
+- Corpus. 18,034 is the number of candidate actions, of which 7,124 have a measured number of later on-time
+  orders. The counts are macros (`CorpusShops`, `CorpusStates`, `CorpusActions`, `CorpusMeasured`) read from
+  `price_returns.{json,npz}`.
+- Training. All twelve fixed-shop episodes of a batch, the two greedy ones included, enter the experience graph.
+  PPO returns are undiscounted returns to go divided by sqrt(N) (the reason, comparable 24- and 96-order shops, is
+  now stated), the paired loss is a clipped policy gradient on 48 drawn decisions with advantage x T/32, and
+  L_pop uses 72 states online. Algorithm 2 starts from the best score (-1, -1), so the first checkpoint is always
+  kept, and the selection rule is lexicographic.
+- pi_c. A state without a legal wait and without two assignments that share an order or a machine is resolved by
+  the list order. Otherwise the beam search ranks actions by the shaped value of Eq. (S2).
+- Supplement S3 is now "Implementation details" with five subsections: network sizes, pi_c and the shaped value,
+  the eight price profiles, the PSL prior score (Eq. S3, referenced from Table S4), scenario sampling (Sobol seeds,
+  39 dimensions, stream-end probability, g-bar with the catalog takt), the prefitting and PPO losses, and the timing
+  protocol (first and last contested state of every SPT schedule, timed call includes the observation build).
+- Supplement S5 now reports the perturbation of the 720 prior shops (rebuilt by `audit_population_splits.py`),
+  the rate grid, the order-count prior (`PriorSizeMass` = 97.9 % on 21 to 104 orders), the rule that makes 71 of
+  the 125 generated shops of a seed exact main-panel conditions (`GenShopsExact`), the integer time map with its
+  proof sketch, and the CP-SAT settings (one worker, 300 deterministic units, 1,800 s, OR-Tools 9.11.4210, replay
+  check of every schedule).
+- Section 5 notes that the shared order-count prior puts 0.2 % of its mass on streams of 128 or more orders, and
+  Section 6 that 71 of the 125 generated training shops use main-panel conditions exactly.
+
 ## Final machine checks
 
-- `make_tables.py`: 323+ macros, all assertions hold.
+- `make_tables.py`: 331 macros, all assertions hold.
 - `check.py`: all checks passed.
 - Main text: 17 pages including the highlights page. Limit 20.
-- Supplement: 16 pages, no overfull boxes or float warnings.
+- Supplement: 18 pages, no overfull boxes, undefined references or float warnings.

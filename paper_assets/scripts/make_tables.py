@@ -410,7 +410,7 @@ METHOD_ROWS = [
     ("", "PPR-AC w/o PE", "As PPR-AC, without the paired evaluation", "As PPR-AC"),
     ("Planners", "PSL", "Paired evaluation of up to three actions on eight posterior scenarios, fixed switching rule", "None"),
     ("", "KOR", "Rollout of the arrived orders by three greedy experts, no future arrivals", "None"),
-    ("Rules", "SPT-CR, SPT, EDD", "Shortest processing time with critical ratio ties, shortest processing time, earliest due date", "None"),
+    ("Rules", "SPT-CR, SPT, EDD", "Shortest processing time with ties in a critical-ratio list order, shortest processing time, earliest due date", "None"),
     ("DRL", "PPO, A2C, DQN, DDQN", "Candidate network with pooled context \\citep{schulman2017ppo,mnih2016a2c,mnih2015dqn,vanhasselt2016double}", DRL_TRAIN),
     ("", "HGNN, DAN", "Heterogeneous graph attention \\citep{song2023flexible} and attention over operations and machines \\citep{wang2024dual}", DRL_TRAIN),
     ("", "SA-GRL", "Graph attention with a contention correction, paired scenarios used only in training", DRL_TRAIN + ", SPT demonstrations"),
@@ -567,6 +567,18 @@ write(SUP / "tab-s-features.tex", tabular("r>{\\raggedright\\arraybackslash}p{14
 # (agent/paired_dispatch.py, scripts/experience_graph_learning.py, scripts/resource_price_learning.py,
 # scripts/paper_study/training.py), listed in docs/paper-writing/code-analysis.md, section 3.8.
 assert actor["epochs"] % actor["episodes_per_batch"] == 0
+corpus_meta = json.loads((CODE / "configs" / "drl_rounds" / "assets" / "price_returns.json").read_text(encoding="utf-8"))
+corpus_measured = int((np.load(CODE / "configs" / "drl_rounds" / "assets" / "price_returns.npz")["returns"] != -32768).sum())
+# one generated shop per batch, index b; scripts/build_tree_corpus.py:population_shop uses the main panel condition
+# b mod 18 exactly when floor(b / 18) is even and a perturbed shop otherwise
+n_gen = actor["epochs"] // actor["episodes_per_batch"]
+n_gen_exact = sum(1 for b in range(n_gen) if (b // 18) % 2 == 0)
+define("CorpusShops", len(corpus_meta["shops"]))
+define("CorpusStates", f"{corpus_meta['nodes']:,}".replace(",", "{,}"))
+define("CorpusActions", f"{corpus_meta['actions']:,}".replace(",", "{,}"))
+define("CorpusMeasured", f"{corpus_measured:,}".replace(",", "{,}"))
+define("GenShops", n_gen)
+define("GenShopsExact", n_gen_exact)
 hyper = [
     ("Posterior", [
         ("Prior fitting shops", f"{prior_meta['training_shops']:,} ({prior_meta['shops_per_cell']} per condition)"),
@@ -587,7 +599,8 @@ hyper = [
          f"{actor['gain_scale']}, {actor['neural_scale']}, {actor['anchor_bonus']}, {actor['prior_weight']}"),
     ]),
     ("Prefitting", [
-        ("Generated shops, decision states, measured actions", "108, 5,444, 18,034"),
+        ("Generated shops, decision states, candidate actions, actions with a measured outcome",
+         f"{len(corpus_meta['shops'])}, {corpus_meta['nodes']:,}, {corpus_meta['actions']:,}, {corpus_measured:,}"),
         ("AdamW steps, learning rate, states per step", f"{actor['prefit_steps']}, ${actor['prefit_learning_rate'] * 1e4:g}\\times10^{{-4}}$, 96"),
         ("Weights of the atom and best-action cross-entropies", "0.35 and 0.85"),
     ]),
@@ -600,10 +613,13 @@ hyper = [
         ("Critic and entropy weights", "0.22 and 0.009"),
         ("Loss weights of the fixed-shop PPO, generated-shop PPO, paired, prefitting and guide terms", "0.30, 0.40, 0.45, 1.0, 0.40"),
         ("Temperature $\\tau$ and exploration rate $\\epsilon$, linear over the batches", "0.85 to 0.50 and 0.065 to 0.015"),
-        ("Decisions per trajectory in $\\mathcal L_{\\mathrm{paired}}$, states per update in $\\mathcal L_{\\mathrm{guide}}$", "48 and 40"),
+        ("Samples per update in $\\mathcal L_{\\mathrm{paired}}$ (per episode), $\\mathcal L_{\\mathrm{guide}}$ and $\\mathcal L_{\\mathrm{pop}}$", "48, 40 and 72"),
+        ("Advantage of a sampled decision in $\\mathcal L_{\\mathrm{paired}}$", "$\\hat A_{\\mathrm{paired}}\\,T/32$, with $T$ the decisions of the episode"),
+        ("Generated shops per seed, of which at a main panel condition", f"{n_gen} and {n_gen_exact}"),
     ]),
     ("Selection", [
         ("Calibration shops", f"{actor['calibration_shops']}, one per condition of the main panel"),
+        ("Selection score", "Calibration mean, then greedy on-time orders on the training shop. The first checkpoint is always kept"),
         ("Checkpoints (training episodes)", "12, 300, 600, 900, 1,200, 1,500"),
         ("Training seeds", "11, 12, 13"),
     ]),
@@ -619,9 +635,9 @@ write(SUP / "tab-s-hyper.tex", tabular(">{\\raggedright\\arraybackslash}p{82mm}>
 # Table S4: baseline settings (configs/experiment.yaml, agent/rules.py, agent/learning.py, agent/ppo.py,
 # agent/graph_layers.py, agent/dispatch_redesign.py, agent/causal_six.py; code-analysis.md, section 4)
 BASELINES = [
-    ("SPT-CR", "Shortest normalized processing time. Ties go to the order the shop lists first, which puts orders with a critical ratio below 1.5 first and then sorts them by slack"),
-    ("SPT", "Shortest normalized processing time, ties broken by arrival time, order index and machine"),
-    ("EDD", "Earliest due date first"),
+    ("SPT-CR", "Shortest processing time over all pairs of a waiting order and an idle eligible machine. Ties go to the pair that the shop lists first, ordered by product and stage, then with orders whose ratio of slack to optimistic remaining time is at least 1.5 ahead of the others, then by slack and machine"),
+    ("SPT", "Shortest processing time over all pairs of a waiting order and an idle eligible machine, ties broken by arrival time, order index and machine"),
+    ("EDD", "Earliest due date first, ties broken by arrival time, order index and processing time, so the fastest idle eligible machine is chosen"),
     ("DQN", "Q-value per candidate, replay buffer of 50,000 transitions, batch 128, learning after 2,048 steps, one update every 4 steps, target copy every 1,000 updates, $\\epsilon$ from 1 to 0.05 over 50,000 steps, Huber loss, width 128, learning rate $3\\times10^{-4}$ \\citep{mnih2015dqn}"),
     ("DDQN", "As DQN, with double Q-learning targets \\citep{vanhasselt2016double}"),
     ("A2C", "Update every 256 steps, generalized advantage estimation with parameter 0.95 \\citep{schulman2016gae}, undiscounted returns, value weight 0.5, entropy weight 0.01, width 128, learning rate $3\\times10^{-4}$ \\citep{mnih2016a2c}"),
@@ -630,7 +646,7 @@ BASELINES = [
     ("DAN", "As HGNN, with separate attention for operation and machine relations and competition edges between the eligible machines of an operation \\citep{wang2024dual}"),
     ("SA-GRL", "HGNN with a gated contention correction, pretraining on SPT demonstrations (10 rounds of 2,000 steps, learning rate $10^{-3}$) and preference learning on paired scenarios with 2 to 8 future orders (weight 0.1, KL weight 0.01, 20\\% of the steps)"),
     ("KOR", "For each legal action, three greedy experts (urgency, workload and capacity) schedule the arrived orders without new arrivals. The score is 0.75 times the best and 0.25 times the median expert result, with machine prices from the dual of the fluid relaxation"),
-    ("PSL", "Prior score from a beam search of width 12 and depth 4 over the arrived orders and an estimate on 32 posterior scenarios. The leading action and up to two conflicting rivals are simulated on 8 scenarios in two groups of 4, with at most 6 future orders and continuation beam width 4 and depth 3. A rival replaces the leading action when both group means favor it by at least 0.25 orders"),
+    ("PSL", "Prior score of Eq.~\\eqref{eq:s-psl} from a beam search of width 12 and depth 4 over the arrived orders, a greedy estimate on 32 posterior scenarios and a beam estimate on 8 further scenarios. The leading action and up to two conflicting rivals are simulated on 8 scenarios in two groups of 4, with at most 6 future orders and continuation beam width 4 and depth 3. A rival replaces the leading action when both group means favor it by at least 0.25 orders"),
 ]
 assert {b for b, _ in BASELINES} == {METHODS[k][0] for k in EXTERNAL}, "every external baseline has a settings row"
 write(SUP / "tab-s-baselines.tex", tabular("l>{\\raggedright\\arraybackslash}p{145mm}", "Method & Settings",
@@ -643,6 +659,11 @@ define("PriorConcentration", f"{float(prior['concentration']):,.0f}")
 define("PriorHalfWidth", f"{float(prior['half_width']):.3f}")
 define("PriorRateMin", f"{prior['rate'].min():.2f}")
 define("PriorRateMax", f"{prior['rate'].max():.2f}")
+# order-count prior: index N holds the prior probability of a stream with N orders
+size_mass = prior["size"] / prior["size"].sum()
+assert size_mass[21:105].sum() > 0.95 and size_mass[128:].sum() < 0.01, "the prior concentrates on 21 to 104 orders"
+define("PriorSizeMass", f"{100 * size_mass[21:105].sum():.1f}")
+define("PriorSizeLong", f"{100 * size_mass[128:].sum():.1f}")
 define("PriorGridMin", f"{prior['grid'].min():.2f}")
 define("PriorGridMax", f"{prior['grid'].max():.2f}")
 define("PriorGridPoints", prior["grid"].size)
