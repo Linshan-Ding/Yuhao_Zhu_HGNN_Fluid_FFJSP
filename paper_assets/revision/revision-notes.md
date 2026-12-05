@@ -186,3 +186,20 @@ curves; (7) remove or move redundant content and tighten wording. Decisions are 
   item (iii) on the due-date dependence of the strongest rule or DRL scheduler.
 - hyperref `hypertexnames=false` removes the duplicate link targets that the CAS float code produced (25 warnings),
   and microtype removes the last underfull line. The log has no overfull, underfull or undefined warnings.
+
+## (8) Float placement (page map checked after compilation)
+
+- Cause of the delayed floats in Section 5: the float barrier before Section 5 had to flush Algorithm 1 onto a page
+  of its own, so Section 5 began on a fresh page on which placeins suppresses top floats. Algorithm 1 now follows the
+  first paragraph of Section 4.5 and is set before the barrier is reached.
+- Sources moved up to the paragraph that first cites them: Table 1 (after the first paragraph of Section 2.1), Table 3
+  (directly after Table 2), Fig. comparison (directly after Table 4). No float carries a position specifier.
+- Fig. training reduced from 99 mm to 91 mm in height, and the caption of Table 5 shortened, so that Fig. conditions
+  and Fig. training, and Table 5 and Fig. generalization, each share a page.
+- Appendices: Table A.1 uses wider meaning columns (fewer wrapped rows), and Table F.1 names the panel in its own
+  column instead of a group row, with a shorter caption; both now fit at the top of a page. The float barriers
+  between the appendices were removed (the one before Appendix A and the one before the references remain), which
+  removed three part-empty pages; check.py reports the resulting appendix floats as notes only.
+- Result: 32 pages; every main-text float is set on the page of its first citation or the next one, except Table 6,
+  which is first cited in the last lines of a page and set two pages later, on the page after most of its
+  discussion. The only part-filled page is the last page of appendix text before the two table pages.

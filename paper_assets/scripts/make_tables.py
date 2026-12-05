@@ -328,12 +328,18 @@ define("LatMedDRLMin", f"{min(drl_lat):.1f}")
 define("LatMedDRLMax", f"{max(drl_lat):.1f}")
 define("NLatSamples", f"{int(lat.samples.sum()):,}".replace(",", "{,}"))
 define("NLatStates", 180)
-# time per decision recorded in the test runs (Fig. efficiency c): mean over seeds per instance, median over instances
-tpd = scores[scores.tier.isin(["main", "long"])].assign(ms=lambda d: 1000 * d.decision_seconds / d.steps)
-tpd = tpd.groupby(["method", "case", "orders"]).ms.mean().groupby(["method", "orders"]).median()
-define("TimeOursFirst", f"{tpd.loc[(OURS, 24)]:.0f}")
-define("TimeOursLast", f"{tpd.loc[(OURS, 192)]:.0f}")
-assert tpd.loc[(OURS, 192)] < 3 * tpd.loc[(OURS, 24)], "A23: time per decision grows less than threefold from 24 to 192 orders"
+# time per decision recorded in the test runs (Fig. efficiency c, plot_efficiency.py): mean time per decision of a
+# run, instances with load 1.3 (the load of the long streams), median over the runs (instances x training seeds)
+tpd = scores[scores.tier.isin(["main", "long"])].merge(index[["case", "tier", "rho"]], on=["case", "tier"])
+tpd = tpd[np.isclose(tpd.rho, 1.3)].assign(ms=lambda d: 1000 * d.decision_seconds / d.steps)
+tpd = tpd.groupby(["method", "orders"]).ms.median()
+t_ours = tpd.loc[OURS]
+define("TimeOursFirst", f"{t_ours.loc[24]:.0f}")
+define("TimeOursLast", f"{t_ours.loc[192]:.0f}")
+define("TimeOursPeak", f"{t_ours.max():.0f}")
+define("TimeOursPeakOrders", int(t_ours.idxmax()))
+assert list(t_ours.index) == [24, 48, 96, 128, 192]
+assert t_ours.loc[192] < 3 * t_ours.loc[24], "A23: time per decision grows less than threefold from 24 to 192 orders"
 ch = cost.groupby("method").training_seconds.agg(["sum", "min", "max"]) / 3600
 define("TrainHoursOurs", f"{ch.loc[OURS, 'sum']:.1f}")
 define("TrainHoursOursMin", f"{ch.loc[OURS, 'min']:.1f}")
@@ -490,16 +496,22 @@ for p in PANELS:
     sub = eff[(eff.tier == p) & (eff.main == OURS)].copy()
     sub["eta_other"] = [eta(p, k) for k in sub.other]
     sub = sub.sort_values("eta_other", ascending=False)
-    erows.append(f"\\addlinespace[2pt]\\multicolumn{{7}}{{@{{}}l}}{{\\textit{{{PANEL_LABEL[p]} ({macros['N' + PANELS[p]]} instances)}}}}\\\\")
-    for _, e in sub.iterrows():
+    # the panel is named in its own column over the first two rows of its block, which keeps the table short
+    # enough to be set at the top of a page instead of being pushed to the end of the appendices
+    head, tail = PANEL_LABEL[p].split(" ", 1)
+    tag = [head, f"{tail} ({macros['N' + PANELS[p]]})"]
+    if erows:
+        erows.append("\\midrule")
+    for i, (_, e) in enumerate(sub.iterrows()):
         pv = e.wilcoxon_p_unadjusted
         ptxt = f"{pv:.3f}" if pv >= 1e-3 else "$<$0.001"
         sp = binomtest(int(e.wins), int(e.wins + e.losses), 0.5).pvalue if e.wins + e.losses else 1.0
         stxt = f"{sp:.3f}" if sp >= 1e-3 else "$<$0.001"
-        erows.append(f"\\quad {METHODS[e.other][0]} & {num(100 * e.delta)} & {ci(e.ci_low, e.ci_high)} & {wtl(e)} & "
-                     f"{'Yes' if bool(e.superior) else 'No'} & {ptxt} & {stxt}\\\\")
+        erows.append(f"{tag[i] if i < len(tag) else ''} & {METHODS[e.other][0]} & {num(100 * e.delta)} & "
+                     f"{ci(e.ci_low, e.ci_high)} & {wtl(e)} & {'Yes' if bool(e.superior) else 'No'} & {ptxt} & {stxt}\\\\")
 write(APP / "tab-app-effects.tex", tabular(
-    "lrcccrr", "Comparison & $\\Delta\\bar\\eta$ (pp) & 95\\% CI & W/T/L & Criterion met & Wilcoxon $p$ & Sign $p$", erows))
+    "llrcccrr", "Panel & Comparison & $\\Delta\\bar\\eta$ (pp) & 95\\% CI & W/T/L & Criterion met & Wilcoxon $p$ & Sign $p$",
+    erows, colsep="4pt"))
 
 trow = []
 cg = cost.groupby("method").agg(h=("training_seconds", "sum"), fixed=("fixed_steps", "mean"),
@@ -553,7 +565,7 @@ def ncell(c, first: bool) -> str:
 nrow = [ncell(a, True) + " & " + ncell(b, False) + "\\\\"
         for a, b in zip(left + [None] * (len(right) - len(left)), right + [None] * (len(left) - len(right)))]
 write(APP / "tab-app-notation.tex", tabular(
-    "l>{\\raggedright\\arraybackslash}p{58mm}l>{\\raggedright\\arraybackslash}p{58mm}",
+    "l>{\\raggedright\\arraybackslash}p{64mm}l>{\\raggedright\\arraybackslash}p{64mm}",
     "Symbol & Meaning & Symbol & Meaning", nrow))
 
 # Feature table: the 37 action features (paper_assets/facts/features.csv, read from agent/recourse_features.py,

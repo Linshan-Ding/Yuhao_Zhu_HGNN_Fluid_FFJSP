@@ -16,3 +16,4 @@ Read this file before every revision round. One line per decision, dated, in the
 - 2026-12-05  One algorithm, "Training procedure of PPR-AC", which contains the decision function DECIDE.
 - 2026-12-05  Six method schematics in icon mode (fontawesome5, one icon per entity type) and seven data figures, including the training curves. Every plotted value is exported to paper_assets/figures/data/fig-*.csv.
 - 2026-12-05  No new training or evaluation runs. All added figures and numbers are derived from the frozen formal results in docs/paired-paper/formal.
+- 2026-12-05  Float placement is tuned only through the order of float sources and the size of figures and tables, never through position specifiers. Float barriers stand before every main-text section, before the appendices and before the references, but not between appendices.

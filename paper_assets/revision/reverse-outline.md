@@ -14,7 +14,7 @@
 - (03-problem.tex) The shop has   stages in series, and stage   holds a set   of parallel machines (Fig.~ ).
 - (03-problem.tex) Operations are not preempted and buffers between stages are unlimited.
 - (03-problem.tex) At time   the scheduler observes the public history  .
-- (03-problem.tex) With the whole stream known in advance, the problem becomes a deterministic selection and scheduling model, which serves
+- (03-problem.tex) When the entire order stream is known in advance, the problem reduces to a deterministic selection and scheduling model,
 - (03-problem.tex) The offered load follows from a fluid relaxation of the routing.
 - (04-method.tex) PPR-AC combines simulated evidence with a learned calibration at every decision epoch (Fig.~ ).
 - (04-method.tex) A decision epoch occurs whenever a machine is idle and an eligible order waits.
@@ -53,7 +53,7 @@
 - (05-experiments.tex) Fig.~ traces the training of all learned methods on the training instance.
 - (05-experiments.tex) The fit to the training instance does not predict the test performance (Fig.~ d).
 - (05-experiments.tex) All methods were timed on the same \NLatStates{} public states of the main panel, \NLatSamples{} timings in total.
-- (05-experiments.tex) Fig.~ (c) reports the time per decision recorded in the test runs.
+- (05-experiments.tex) Fig.~ (c) reports the time per decision recorded in the test runs at load  , the load of the longer streams.
 - (05-experiments.tex) Five observations translate the results into guidance for production planning.
 - (06-conclusions.tex) This paper formulated the online scheduling of a flexible flow shop, in which orders arrive over time and count only whe
 - (06-conclusions.tex) On \NMain{} test instances, PPR-AC achieved a mean fulfillment rate of \EtaOursShort\% and met the success criterion aga
