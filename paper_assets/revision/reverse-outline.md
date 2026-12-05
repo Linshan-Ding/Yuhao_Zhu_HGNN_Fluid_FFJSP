@@ -1,0 +1,55 @@
+# Reverse outline (first sentence of every paragraph)
+
+- (01-introduction.tex) Manufacturers that produce to order start each order only after the customer has placed it, and they promise a due date 
+- (01-introduction.tex) Three properties make this decision hard.
+- (01-introduction.tex) Existing approaches handle parts of this problem.
+- (01-introduction.tex) This paper proposes the paired posterior-return actor--critic (PPR-AC).
+- (02-literature.tex) Flexible or hybrid flow shops route every job through the same sequence of stages with parallel machines at each stage, 
+- (02-literature.tex) Two features of the present problem receive less attention.
+- (02-literature.tex) DRL schedulers learn a policy that maps the shop state to a dispatching decision.
+- (02-literature.tex) The training signal has also moved beyond plain rewards.
+- (02-literature.tex) Rollout algorithms evaluate each first decision by simulating a base heuristic to the end and choose the decision with t
+- (02-literature.tex) Learning and search have been combined in other ways.
+- (02-literature.tex) Table~ contrasts this study with representative work.
+- (03-problem.tex) The shop has   stages in series, and stage   holds a set   of parallel machines.
+- (03-problem.tex) Operations are not preempted and buffers between stages are unlimited.
+- (03-problem.tex) At time   the scheduler observes the public history  .
+- (03-problem.tex) With the whole stream known in advance the problem becomes a deterministic selection and scheduling model, which serves 
+- (03-problem.tex) The offered load follows from a fluid relaxation of the routing.
+- (04-method.tex) PPR-AC combines simulated evidence with a learned calibration at every decision epoch (Fig.~ ).
+- (04-method.tex) A decision epoch occurs whenever a machine is idle and an eligible order waits.
+- (04-method.tex) Scenarios are drawn from a Bayesian posterior over four properties of the order stream, namely the arrival rate, the rem
+- (04-method.tex) Let   be the number of arrived orders,   the time between the first and the last arrival and   the time elapsed since th
+- (04-method.tex) The product mix follows a Dirichlet posterior with mean  , where   counts the arrived orders of product  ,   is the prio
+- (04-method.tex) A scenario   draws a rate, a stream length and an allowance scale, followed by up to 12 future orders, each with an inte
+- (04-method.tex) The reference planner is PSL, the strongest planning baseline of this study (Section~ ).
+- (04-method.tex) The query set   starts with   and adds up to four challengers, taken in turn from four rankings of the legal actions and
+- (04-method.tex) Every queried action   is applied in every scenario  , and the shop is then simulated until all orders of   are resolved
+- (04-method.tex) All branches face the same arrivals, and they often reach the same public state after a few decisions, for instance when
+- (04-method.tex) The mean differences   and   over the eight scenarios of   and   give the paired mean   and the conservative value   in 
+- (04-method.tex) Each legal action   is described by a vector   of 37 features.
+- (04-method.tex) A two-layer embedding with layer normalization and GELU activation maps every   to a vector   of width 64.
+- (04-method.tex) The first term is the simulated gain.
+- (04-method.tex) Training has a prefitting stage and an online stage (Algorithm~ ).
+- (04-method.tex) Online training runs 125 batches of 12 complete episodes on a fixed training shop with 24 orders.
+- (04-method.tex) After 12, 300, 600, 900, 1,200 and 1,500 training episodes, the greedy policy schedules 18 calibration shops, one for ea
+- (05-experiments.tex) All shops come from the generator of Section~ .
+- (05-experiments.tex) Table~ lists the \NExternal{} external baselines and the two variants of PPR-AC.
+- (05-experiments.tex) Every learned method completed exactly 1,500 episodes on the training shop per seed.
+- (05-experiments.tex) The fulfillment rate   of an episode is computed as an exact fraction.
+- (05-experiments.tex) PPR-AC reached a mean fulfillment rate of \EtaOurs\% on the main panel, the highest of all methods (Table~ ), and it met
+- (05-experiments.tex) Lookahead separates the methods into two groups (Table~ ).
+- (05-experiments.tex) PPR-AC has the highest mean on each of the four panels (Table~ ).
+- (05-experiments.tex) On the longer streams with 128 and 192 orders, PPR-AC and PSL are not separated.
+- (05-experiments.tex) On the \NSmall{} small shops, CP-SAT proved all \NOptimalStatus{} full-information schedules optimal, with a mean optimu
+- (05-experiments.tex) Table~ removes one part of PPR-AC at a time while keeping the network, the training and the seeds.
+- (05-experiments.tex) Replacing the conservative value   by the paired mean   removes the disagreement discount at the same computational cost
+- (05-experiments.tex) The fulfillment rate of every method falls with the load and rises with the due date factor (Fig.~ ).
+- (05-experiments.tex) Across the \NCells{} conditions, PPR-AC had a higher mean than PSL in \NCondHigher, the same in \NCondTied{} and a lower
+- (05-experiments.tex) All methods were timed on the same \NLatStates{} public states of the main panel, \NLatSamples{} timings in total (Fig.~
+- (05-experiments.tex) Four observations translate the results into guidance for production planning.
+- (06-conclusions.tex) This paper treated the online scheduling of a flexible flow shop, where orders arrive over time and count only when thei
+- (06-conclusions.tex) On \NMain{} test shops, PPR-AC reached a mean fulfillment rate of \EtaOursShort\% and met the success criterion against 
+- (06-conclusions.tex) The evidence has limits.
+- (06-conclusions.tex) Three directions follow.
+- (07-declarations.tex) During the preparation of this work the authors used OpenAI Codex and Anthropic Claude in order to draft and revise the 

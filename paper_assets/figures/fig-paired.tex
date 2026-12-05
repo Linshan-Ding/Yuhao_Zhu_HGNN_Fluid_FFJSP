@@ -1,0 +1,55 @@
+% Fig. paired: paired closed-loop evaluation of three first actions on one posterior scenario.
+% Left = input (decision epoch with a reference assignment and two challengers), middle = mechanism
+% (common future arrivals, causal continuation, state merging), right = output (exact differences and the
+% two group statistics). The integers are illustrative.
+\documentclass[border=1pt]{standalone}
+\input{scifig-preamble}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  start/.style={circle, draw, fill=white, line width=0.6pt, inner sep=0pt, minimum size=2.6mm},
+  merge/.style={circle, draw, fill=oiyellow!45, line width=0.6pt, inner sep=0pt, minimum size=3mm},
+  lane/.style={line width=0.9pt},
+  arr/.style={-{Stealth[length=1.8mm]}, line width=0.6pt},
+  arrival/.style={isosceles triangle, isosceles triangle apex angle=60, shape border rotate=-90, draw=oigreen!70!black,
+                  fill=oigreen!35, inner sep=0pt, minimum size=2.4mm, line width=0.5pt},
+  outbox/.style={block, text width=36mm, minimum height=7mm, fill=white}]
+% ---------------- left: decision epoch
+\node[block, text width=23mm, minimum height=31mm, fill=oisky!10, anchor=north west] (epoch) at (0,13) {};
+\node[font=\footnotesize, anchor=north] at ([yshift=-1mm]epoch.north) {Decision epoch $t$};
+\pic at (5.5,4) {machine};  \node[font=\scriptsize, anchor=west] at (9.5,4) {$m_1$ busy};
+\pic at (5.5,-4) {machine}; \node[font=\scriptsize, anchor=west] at (9.5,-4) {$m_2$ idle};
+\pic at (5.5,-12) {job};    \node[font=\scriptsize, anchor=west, align=left] at (9.5,-12) {two orders\\waiting};
+% ---------------- middle: one posterior scenario
+\def\xs{34}\def\xe{94}\def\xm{67}
+\node[font=\scriptsize, anchor=west] at (\xs-1,13.5) {future arrivals of scenario $\omega\in\Omega_1\cup\Omega_2$, shared by all branches};
+\foreach \x in {46,58,81} {
+  \draw[annot, densely dotted] (\x,7.5) -- (\x,-21);
+  \node[arrival] at (\x,8.6) {};
+}
+\node[start] (s0) at (\xs,0) {};
+\node[start] (s1) at (\xs,-9) {};
+\node[start] (s2) at (\xs,-18) {};
+\node[font=\footnotesize, anchor=south] at ([yshift=0.4mm]s0.north) {$a^0$};
+\node[font=\footnotesize, anchor=south] at ([yshift=0.4mm]s1.north) {$a^1$};
+\node[font=\footnotesize, anchor=south] at ([yshift=0.4mm]s2.north) {$a^2$};
+\draw[arr] (epoch.east |- s0) -- (s0);
+\draw[arr] (epoch.east |- s1) -- (s1);
+\draw[arr] (epoch.east |- s2) -- (s2);
+\node[merge] (mg) at (\xm,0) {};
+\draw[lane, oiblue] (s0) -- (mg) -- (\xe,0);
+\draw[lane, oivermilion] (s1) -- (\xe,-9);
+\draw[lane, oipurple] (s2) -- (\xm,-18) -- (mg);
+\node[lbl, anchor=north west] at (\xm+1.5,-12) {same public state: merged};
+\node[lbl] at (52,-4.6) {causal continuation $\pi_c$};
+\node[font=\scriptsize, anchor=west, fill=white, inner sep=1pt] (g0) at (\xe+1,0) {$G(a^0,\omega)=17$};
+\node[font=\scriptsize, anchor=west, fill=white, inner sep=1pt] (g1) at (\xe+1,-9) {$G(a^1,\omega)=18$};
+\draw[annot, -{Stealth[length=1.6mm]}] (\xs,-24) -- (\xe,-24) node[font=\scriptsize, text=black, anchor=west] {time};
+% ---------------- right: exact differences and group statistics
+\draw[annot, line width=0.6pt, black] (114,1.5) -- (115.5,1.5) -- (115.5,-10.5) -- (114,-10.5);
+\node[outbox, anchor=west] (d) at (124,-4.5) {Exact differences\\$\Delta_\omega(a^1)=+1$, $\Delta_\omega(a^2)=0$};
+\draw[arr] (115.5,-4.5) -- (d.west);
+\node[outbox, anchor=north] (s) at ([yshift=-5mm]d.south) {Group means $\bar\Delta_1,\bar\Delta_2$:\\$\hat\mu(a)=(\bar\Delta_1+\bar\Delta_2)/2$\\$\hat\ell(a)=\min(\bar\Delta_1,\bar\Delta_2)$};
+\draw[arr] (d) -- (s);
+\end{tikzpicture}
+\end{document}

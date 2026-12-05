@@ -1,0 +1,113 @@
+{
+  "_source": "Rows of prior studies are those of the v1 manuscript's positioning table (verified against the consulted sources); NR = not reported in the consulted source, not evidence of absence.",
+  "columns": [
+    "Study",
+    "Shop",
+    "New arrivals",
+    "Objective",
+    "Decision",
+    "Future scenarios at decision time",
+    "Learning signal"
+  ],
+  "rows": [
+    [
+      "\\citet{luo2020dynamic}",
+      "F",
+      "Yes",
+      "Tardiness",
+      "Rule selection",
+      "NR",
+      "Reward"
+    ],
+    [
+      "\\citet{song2023flexible}",
+      "F",
+      "NR",
+      "Makespan",
+      "Assignment",
+      "NR",
+      "Reward"
+    ],
+    [
+      "\\citet{wang2024dual}",
+      "F",
+      "NR",
+      "Makespan",
+      "Assignment",
+      "NR",
+      "Reward"
+    ],
+    [
+      "\\citet{qiu2024multi}",
+      "H + assembly",
+      "Yes",
+      "Total tardiness",
+      "Coupled rules",
+      "NR",
+      "Priority experience replay"
+    ],
+    [
+      "\\citet{zheng2025dynamic}",
+      "H",
+      "Yes",
+      "NR",
+      "Job and machine agents",
+      "NR",
+      "Reward"
+    ],
+    [
+      "\\citet{liu2025reward}",
+      "H",
+      "Yes",
+      "Weighted tardiness",
+      "Scheduling agents",
+      "NR",
+      "Differential reward"
+    ],
+    [
+      "\\citet{infantes2024uncertainty}",
+      "J",
+      "NR",
+      "Expected makespan",
+      "Constructive policy",
+      "NR",
+      "Uncertain-duration training"
+    ],
+    [
+      "\\citet{corsini2024self}",
+      "J",
+      "NR",
+      "Makespan",
+      "Solution generation",
+      "NR",
+      "Self-labeling"
+    ],
+    [
+      "\\citet{bertsekas1997rollout}",
+      "--",
+      "--",
+      "Generic cost",
+      "Sequential choice",
+      "Base-heuristic rollout",
+      "None"
+    ],
+    [
+      "This study",
+      "H",
+      "Yes",
+      "On-time order fulfillment",
+      "Assignment or wait",
+      "Posterior scenarios, paired closed-loop simulation",
+      "PPO with paired-return advantage"
+    ]
+  ],
+  "widths_mm": [
+    23,
+    11,
+    11,
+    20,
+    19,
+    28,
+    26
+  ]
+}

@@ -1,0 +1,45 @@
+"""Fig. factors: on-time rate by instance factor on the main panel (90 shops).
+
+Mean on-time rate at each level of the order count, the load and the due-date factor, for PPR-AC, the two
+lookahead planners and the best rule and DRL scheduler (marginal means of conditions.csv, the table the formal
+report uses). The differences to PSL by level, with intervals, are in fig-s-cells (plot_s_cells.py).
+"""
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from paperdata import METHODS, RES
+from scifig_style import MM, save, use_scifig
+
+use_scifig(width_mm=164, height_mm=50)
+SHOW = ["paired_ppo", "six_arrival", "legal_rollout", "SPT-mixed", "ppo"]
+FACTORS = [("orders", "Orders per shop", [24, 48, 96], "{:d}"),
+           ("rho", r"Load $\rho$", [1.0, 1.3, 1.6], "{:.1f}"),
+           ("due", r"Due date factor $\kappa$", [1.5, 2.0], "{:.1f}")]
+
+cond = pd.read_csv(RES / "conditions.csv")
+cond = cond[cond.tier == "main"]
+fig, axes = plt.subplots(1, 3, gridspec_kw=dict(wspace=0.08), sharey=True)
+for col, (f, label, levels, fmt) in enumerate(FACTORS):
+    ax = axes[col]
+    x = np.arange(len(levels))
+    for k in SHOW:
+        name, _, color, marker, ls = METHODS[k]
+        s = cond[(cond.method == k) & (cond.factor == f)].set_index("level").mean_eta * 100
+        ax.plot(x, [s[float(v)] for v in levels], color=color, marker=marker, ls=ls, label=name,
+                lw=1.1 if k == "paired_ppo" else 0.9, ms=3.4 if k == "paired_ppo" else 2.8, zorder=3 if k == "paired_ppo" else 2)
+    ax.set_xticks(x, [fmt.format(v) for v in levels])
+    ax.set_xlabel(label)
+    ax.set_xlim(-0.35, len(levels) - 0.65)
+    ax.set_ylim(46, 84)
+    ax.set_yticks([50, 60, 70, 80])
+    if col == 0:
+        ax.set_ylabel("Fulfillment rate (%)")
+    ax.text(0.035, 0.94, f"({'abc'[col]})", transform=ax.transAxes, ha="left", va="top",
+            bbox=dict(fc="white", ec="none", pad=0.8))
+
+
+handles, labels = axes[0].get_legend_handles_labels()
+fig.legend(handles, labels, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.06), handlelength=2.6, columnspacing=1.4)
+fig.subplots_adjust(left=0.062, right=0.995, bottom=0.2, top=0.86)
+save(fig, "fig-factors")

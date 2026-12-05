@@ -1,0 +1,38 @@
+index,group,description
+0,Dispatch and order,1 for the wait action and 0 for a dispatch
+1,Dispatch and order,Index of the stage of the operation divided by $J-1$
+2,Dispatch and order,"Optimistic remaining route time of the order, current stage included"
+3,Dispatch and order,Processing time on the chosen machine
+4,Dispatch and order,Processing time on the chosen machine minus the fastest eligible processing time of the operation
+5,Dispatch and order,Time since the order arrived
+6,Dispatch and order,"Due date minus the current time, negative for an overdue order"
+7,Dispatch and order,"Projected slack of the order under the action, due date minus projected completion"
+8,Dispatch and order,"Delay of the projected completion of the order relative to its earliest finishing eligible machine, idle or busy"
+9,Dispatch and order,Share of the eligible machines of the operation that are idle
+10,Dispatch and order,"Load price of the chosen machine, 0.5 plus half its expected load per order relative to the mean machine load"
+11,Dispatch and order,Processing time multiplied by the load price of column 10
+12,"Effect on the other orders, from the projection",Number of other orders that are on time in the reference projection and late under the action
+13,"Effect on the other orders, from the projection",Number of other orders whose projected completion is later than in the reference projection
+14,"Effect on the other orders, from the projection",Mean projected delay of the other orders
+15,"Effect on the other orders, from the projection",Summed loss of the soft on-time indicator $[0.5+2\times\text{slack}]_0^1$ over the other orders
+16,"Effect on the other orders, from the projection",Share of the active orders with nonnegative projected slack under the action
+17,"Effect on the other orders, from the projection",Mean projected slack of the active orders under the action
+18,Shop state and capacity,"Time until the first busy machine becomes free, 0 if no machine is busy"
+19,Shop state and capacity,Share of busy machines
+20,Shop state and capacity,"Logarithm of one plus the number of arrived, unfinished orders"
+21,Shop state and capacity,Smoothed estimate of the offered load from the arrivals so far
+22,Shop state and capacity,"Fastest processing time of the orders waiting at the stage of the operation, per machine of that stage"
+23,Shop state and capacity,Share of the machines of the stage that are eligible for the operation
+24,Shop state and capacity,Soft on-time indicator of the order under the action times the share of its remaining route time covered by the operation
+25,Shop state and capacity,"Mean remaining busy time of the machines after the action, weighted by their load prices"
+26,Shop state and capacity,Share of the active orders that wait rather than being processed
+27,Shop state and capacity,"For the wait action, the time until the first busy machine becomes free, and 0 for a dispatch"
+28,Lookahead scores under machine price profiles,Shadow prices of machine time from the fluid relaxation
+29,Lookahead scores under machine price profiles,"As column 28, with 0.42 times the capacity pressure"
+30,Lookahead scores under machine price profiles,"As column 28, with 2.15 times the capacity pressure"
+31,Lookahead scores under machine price profiles,Fluid prices spread over the stages close to the bottleneck
+32,Lookahead scores under machine price profiles,Equal prices for all machines
+33,Reference planner and paired evaluation,"Score $\sigma(a)$ of PSL relative to its best action, with 0.045 added for its choice"
+34,Reference planner and paired evaluation,"Paired mean $\hat\mu(a)$, zero for $a^0$ and for actions outside $\mathcal Q_t$"
+35,Reference planner and paired evaluation,"Conservative value $\hat\ell(a)$, zero for $a^0$ and for actions outside $\mathcal Q_t$"
+36,Reference planner and paired evaluation,Indicator $\mathbf 1[a=a^0]$ of the reference assignment
