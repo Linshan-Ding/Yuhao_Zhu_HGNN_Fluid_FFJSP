@@ -16,6 +16,11 @@ evaluation with learned calibration. The variant PPR-AC w/o LC (the untrained ru
 independent panel of 90 new instances enter 5.1, 5.3, 5.4, 5.7, 5.8, the conclusions and Appendices B, C, D and F;
 5.4 gains Fig. ablation (Fig. 10), so the figures after it are numbered one higher; Table F.1 is split into F.1 and F.2.
 
+Changes of 2026-12-05 (round 7): title "Deep reinforcement learning grounded in Bayesian scenario simulation for on-time
+order fulfillment in dynamic flexible flow shops"; abstract, highlights and keywords reframed around a DRL scheduler
+grounded in Bayesian scenario simulation; one framing sentence each in the introduction, contribution 2 and the
+conclusions. Sections, figures and tables unchanged.
+
 ## Sections
 1. Introduction
 2. Literature review

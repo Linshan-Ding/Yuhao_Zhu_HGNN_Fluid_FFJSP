@@ -231,6 +231,9 @@ define("DRuleDRLMin", f"{min(d_rd):.1f}")
 define("DRuleDRLMax", f"{max(d_rd):.1f}")
 define("DRuleDRLFloor", int(math.floor(min(d_rd))))   # abstract: "by more than N percentage points" stays true
 assert min(d_rd) > math.floor(min(d_rd))
+d_rd_layout = [100 * effect("layout", k).delta for k in RULES + DRL]
+define("DRuleDRLFloorLayout", int(math.floor(min(d_rd_layout))))   # abstract: "its lead over them exceeded N pp" stays true
+assert min(d_rd_layout) > math.floor(min(d_rd_layout))
 define("CILowRuleDRL", f"{math.floor(1000 * min(effect('main', k).ci_low for k in RULES + DRL)) / 10:.1f}")   # rounded down: "every interval lies above" stays true
 define("DPlannerMin", f"{min(d_pl):.1f}")
 define("DPlannerMax", f"{max(d_pl):.1f}")
@@ -329,6 +332,7 @@ define("EtaOptSmall", pc(optimum))
 define("NOptimalStatus", int((g.groupby("case").status.first() == "OPTIMAL").sum()))
 gmo = gm.set_index("method")
 define("GapSmallOurs", pc(gmo.loc[OURS, "gap"]))
+define("GapSmallOursShort", pc(gmo.loc[OURS, "gap"], 1))
 define("NOptSmallOurs", int(gmo.loc[OURS, "nopt"]))
 define("GapSmallPSL", pc(gmo.loc["six_arrival", "gap"]))
 define("GapSmallKOR", pc(gmo.loc["legal_rollout", "gap"]))
@@ -805,6 +809,7 @@ assert all(effect("main", k).losses == 0 for k in RULES + DRL), "A3: no main-pan
 assert all(eta("layout", k) < eta("main", k) for k in RULES + DRL) and \
        all(eta("layout", k) > eta("main", k) for k in [OURS] + PLANNERS + VARIANTS), \
     "A4: every rule and DRL scheduler has a lower mean on the new layouts, PPR-AC, its variants and both planners a higher one"
+assert set(gmo.index) == {OURS, *EXTERNAL, *VARIANTS}, "A5: the gaps to the optimum cover every method"
 assert gmo.gap.idxmin() == OURS and gmo.nopt.idxmax() == OURS and macros["NOptimalStatus"] == "8", \
     "A5: smallest gap to the proved optimum and most instances at the optimum"
 assert effect("main", "no_posterior_ppo").ci_low > 0 and effect("layout", "no_posterior_ppo").ci_low > 0, \

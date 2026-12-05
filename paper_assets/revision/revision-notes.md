@@ -275,3 +275,33 @@ highlights, contributions and conclusions follow.
   restrictions, contributions without parentheses or references).
 - Page map: every main-text float is set on the page of its first citation or the next one. Page 31 (the end of
   Appendix F text) is about three quarters full; the appendix tables follow on their own pages.
+
+# Round 7 (2026-12-05): title and abstract
+
+Request of the authors: a title that names the main method with its learning element, and a title and abstract built
+on the highlights of the paper. Three titles and one abstract were proposed; the authors chose title C and asked that
+the abstract not report the untrained network.
+
+- Title "Deep reinforcement learning grounded in Bayesian scenario simulation for on-time order fulfillment in dynamic
+  flexible flow shops" (17 words), short title "Deep reinforcement learning grounded in Bayesian scenario
+  simulation"; submission.yaml and the title page follow.
+- Abstract (249 of 250 words), in the order background, need, gap, "Here we", two method sentences, results,
+  implication. Gap: DRL schedulers react to the current state, rollout planners rely on a few noisy sampled futures.
+  Results: higher mean than all 12 baselines on each of the four test sets (A1); a lead of more than 10 pp over every
+  rule and DRL scheduler on the main test set with no instance lost to them (A3) at a median decision time of 35.9 ms;
+  a lead of more than 22 pp over them on unseen layouts; the smallest mean gap to the full-information optimum on the
+  small instances, 5.9 pp (A5); the ablations' attribution of the lead over the lookahead planners to the paired
+  posterior simulation. Closing sentence: grounding learned policies in simulated futures yields schedulers that
+  remain effective beyond their training layouts.
+- New macros DRuleDRLFloorLayout (the lead over every rule and DRL scheduler on the new layouts, rounded down, with an
+  assertion that "more than" stays true) and GapSmallOursShort; A5 now also checks that the gaps cover every method,
+  so "smallest of all methods" includes the variants. 405 macros, all assertions hold.
+- Highlights: "Deep reinforcement learning grounded in Bayesian scenarios of the order stream" replaces the first
+  highlight, and "An actor-critic learns in each state how far to trust the simulated gains" replaces "Learning to weigh
+  the simulated evidence adds only a small, uncertain gain". Keywords: Deep reinforcement learning, Actor-critic,
+  Bayesian posterior, Scenario lookahead, Paired simulation, Dynamic flexible flow shop, On-time order fulfillment.
+- Introduction, contribution 2 and the first paragraph of the conclusions name PPR-AC a DRL scheduler grounded in
+  Bayesian scenario simulation. Contribution 4, Section 5.4 and the conclusions still report the learned calibration
+  as a small gain not separated from zero.
+- Checks: latexmk 33 pages without overfull, underfull or undefined warnings; check.py all checks passed (abstract
+  249/250, highlights at most 78/85 characters, 7 keywords, title 17 words); page map unchanged.

@@ -3,7 +3,7 @@
 - (01-introduction.tex) Manufacturers that produce to order release an order to production only after the customer has placed it, and they promi
 - (01-introduction.tex) Three properties make this decision difficult.
 - (01-introduction.tex) Existing approaches address only part of this problem.
-- (01-introduction.tex) This paper proposes the paired posterior-return actor--critic (PPR-AC).
+- (01-introduction.tex) This paper proposes the paired posterior-return actor--critic (PPR-AC), a DRL scheduler grounded in Bayesian scenario si
 - (02-literature.tex) Flexible or hybrid flow shops route every job through the same sequence of stages with parallel machines at each stage, 
 - (02-literature.tex) Two characteristics of the present problem have received less attention.
 - (02-literature.tex) DRL schedulers learn a policy that maps the shop state to a dispatching decision.
