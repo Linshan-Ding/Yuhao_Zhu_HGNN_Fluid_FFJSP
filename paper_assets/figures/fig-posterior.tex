@@ -1,0 +1,61 @@
+% Fig. posterior: Bayesian posterior of the remaining order stream and the two scrambled Sobol scenario groups.
+% Left = input (public history and fitted priors), middle = mechanism (the four posterior components, Eqs. rate
+% and allowance of Section 4.2, and the quasi-random sampler), right = effect (two groups of eight scenarios, each a
+% stream of at most 12 future orders up to the horizon H). Icon mode (scifig-icons.tex).
+% v1 topology -> v2 labels, buses and group tabs -> v3 icons and the timeline; figcheck after each.
+\documentclass[border=1pt]{standalone}
+\input{scifig-preamble}
+\input{scifig-icons}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  inbox/.style={block, fill=oigreen!15, rounded corners=0pt, text width=27mm, align=left, font=\scriptsize, inner sep=1.6pt},
+  comp/.style={block, fill=oipurple!10, text width=55mm, minimum height=8.6mm, align=left, font=\scriptsize, inner sep=1.6pt},
+  outbox/.style={block, fill=oigreen!15, rounded corners=0pt, text width=19mm, minimum height=9mm, font=\scriptsize, inner sep=1.6pt},
+  arr/.style={-{Stealth[length=1.8mm]}, line width=0.7pt},
+  bus/.style={line width=0.7pt},
+  arrival/.style={isosceles triangle, isosceles triangle apex angle=60, shape border rotate=-90, draw=oigreen!70!black,
+                  fill=oigreen!35, inner sep=0pt, minimum size=2.4mm, line width=0.5pt}]
+% ---------------- left: inputs
+\node[inbox] (hist) at (14.5,-5) {\icShop\ Public history $\mathcal H_t$\\$n$ arrived orders,\\gaps $Y$, silence $Z$,\\product counts $n_r$,\\allowance ratios};
+\node[inbox] (prior) at (14.5,-27) {\icPrior\ Priors fitted once\\on generated instances,\\fixed in training and test};
+% ---------------- middle: the four posterior components (box, title line and formula line as separate nodes)
+\newcommand{\comp}[4]{%
+  \node[comp] (#1) at (72,#2) {};
+  \node[font=\scriptsize, anchor=north west, inner sep=0pt] at ([shift={(1.6mm,-1.3mm)}]#1.north west) {#3};
+  \node[font=\scriptsize, anchor=south west, inner sep=0pt] at ([shift={(1.6mm,1.1mm)}]#1.south west) {#4};}
+\comp{rate}{0}{\icPost\ Arrival rate, grid of 48}{$\Pr(\lambda_k\mid\mathcal H_t)\propto w_k\,\lambda_k{}^{n-1}\exp\bigl(-\lambda_k(Y+Z)\bigr)$}
+\comp{end}{-10.5}{End of the stream and remaining length}{by Bayes' rule on the order-count prior}
+\comp{mix}{-21}{Product mix, Dirichlet posterior}{with mean $\hat\varpi_r=(n_r+c\,\bar\varpi_r)/(n+c)$}
+\comp{alw}{-31.5}{Allowance scale on 32 grid points}{$\Pr(\vartheta\mid\mathcal H_t)\propto q(\vartheta)\,\vartheta^{-n}$}
+% ---------------- sampler and outputs
+\node[block, text width=19mm, minimum height=13mm, font=\scriptsize] (sobol) at (119,-15.75) {\icSobol\\Two scrambled\\Sobol sequences};
+\node[outbox] (om1) at (149,-6.5)  {\icScen\\Group $\Omega_1$,\\8 scenarios};
+\node[outbox] (om2) at (149,-25) {\icScen\\Group $\Omega_2$,\\8 scenarios};
+% ---------------- flows: inputs to the components through a bus, components to the sampler through a bus
+\draw[bus] (hist.east) -| (38,-27);
+\draw[bus] (prior.east) -- (38,-27);
+\draw[bus] (38,0) -- (38,-31.5);
+\foreach \c in {rate, end, mix, alw} \draw[arr] (38,0 |- \c.west) -- (\c.west);
+\foreach \c in {rate, end, mix, alw} \draw[bus] (\c.east) -- (103.5,0 |- \c.east);
+\draw[bus] (103.5,0) -- (103.5,-31.5);
+\draw[arr] (103.5,-15.75) -- (sobol.west);
+\draw[arr] (sobol.east) -- ++(3mm,0) |- (om1.west);
+\draw[arr] (sobol.east) -- ++(3mm,0) |- (om2.west);
+\node[font=\scriptsize, align=center] at (149,-15.75) {independent\\estimates};
+% ---------------- one scenario: future orders up to the horizon
+\draw[annot, -{Stealth[length=1.6mm]}] (124,-41) -- (159,-41);
+\draw[annot, line width=0.6pt, black] (126,-39.6) -- (126,-42.4);
+\draw[annot, line width=0.6pt, black] (153,-39.6) -- (153,-42.4);
+\node[font=\scriptsize, anchor=north] at (126,-42.6) {$t$};
+\node[font=\scriptsize, anchor=north] at (153,-42.6) {$t+H$};
+\foreach \x in {131,136.5,145,150} \node[arrival] at (\x,-38.6) {};
+\node[font=\scriptsize, anchor=south west] at (124,-36.8) {scenario $\omega$: at most 12 future orders};
+% ---------------- groups
+\begin{scope}[on background layer]
+  \node[group, fit=(rate)(alw), inner sep=2.2mm] (g1) {};
+  \node[group, fit=(om1)(om2), inner sep=2.2mm] (g2) {};
+\end{scope}
+\node[grouptab] at ([yshift=-0.2mm]g1.south west) [anchor=north west] {posterior of the remaining order stream};
+\end{tikzpicture}
+\end{document}

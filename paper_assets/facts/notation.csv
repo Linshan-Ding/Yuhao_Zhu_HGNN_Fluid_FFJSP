@@ -80,20 +80,20 @@ z_\theta,action logit,method
 \hat A_{\mathrm{paired}},paired-return advantage,method
 G_\pi,on-time orders of a sampled episode,method
 G_{\mathrm{ref}},on-time orders of the reference policy,method
-\mathcal L_{\mathrm{PPO}}^{\mathrm{fix}},PPO loss on the training shop,method
-\mathcal L_{\mathrm{PPO}}^{\mathrm{gen}},PPO loss on the generated shops,method
+\mathcal L_{\mathrm{PPO}}^{\mathrm{fix}},PPO loss on the training instance,method
+\mathcal L_{\mathrm{PPO}}^{\mathrm{gen}},PPO loss on the generated instances,method
 \mathcal L_{\mathrm{paired}},paired-return policy gradient loss,method
 \mathcal L_{\mathrm{pop}},prefitting loss on the corpus,method
 \mathcal L_{\mathrm{guide}},cross-entropy toward the best schedule,method
-I_0,training shop,method
+I_0,training instance,method
 b,index of a training batch,method
-I_b,generated shop of batch b,method
-\mathcal B_{\mathrm{fix}},sampled episodes of a batch on the training shop,method
-\mathcal B_{\mathrm{gen}},sampled episodes of a batch on the generated shop,method
+I_b,generated instance of batch b,method
+\mathcal B_{\mathrm{fix}},sampled episodes of a batch on the training instance,method
+\mathcal B_{\mathrm{gen}},sampled episodes of a batch on the generated instance,method
 \mathcal D,corpus of measured decisions,method
-\mathcal G,experience graph of the training shop,method
-\mathcal W,best schedule found so far on the training shop,method
-\mathcal C,calibration shops,method
+\mathcal G,experience graph of the training instance,method
+\mathcal W,best schedule found so far on the training instance,method
+\mathcal C,calibration instances,method
 \theta^\ast,retained parameters,method
 \Delta\bar\eta,difference in mean fulfillment rate (pp),experiments
 \bar\eta,mean fulfillment rate of a panel,experiments

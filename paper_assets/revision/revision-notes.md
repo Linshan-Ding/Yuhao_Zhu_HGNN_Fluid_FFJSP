@@ -114,3 +114,75 @@ A separate pass compared every implementation statement with the code (`environm
 - `check.py`: all checks passed.
 - Main text: 17 pages including the highlights page. Limit 20.
 - Supplement: 18 pages, no overfull boxes, undefined references or float warnings.
+
+# Round 5 (2026-12-05): seven requests of the authors
+
+Requests: (1) no supplementary material, no 20-page limit; (2) formal vocabulary of SCI papers; (3) abstract in
+the style of Nature and top journals, possibly without specific numbers; (4) one merged and more detailed algorithm,
+"Training procedure of PPR-AC"; (5) more method schematics with icons; (6) more data figures, including training
+curves; (7) remove or move redundant content and tighten wording. Decisions are recorded in decisions.md.
+
+## (1) One manuscript with appendices
+
+- supplementary/ is deleted. Its content moves to `appendix/a-f` of main.tex in the Elsevier style ("Appendix A.",
+  equations (A.1), Table A.1): A Notation, B Properties of the paired evaluation (three propositions with proofs),
+  C Implementation details (C.1 to C.5), D Instances, priors and offline model (D.1 to D.3), E Baseline
+  specifications and training cost, F Paired statistics on all panels.
+- The table of the four panels (formerly tab-generalization) becomes tab-overall with the gap to the CP-SAT optimum
+  and the median decision time, so the former Tables S8 and S10 are no longer needed. Tables S7 (ranking) and S9
+  (conditions) are replaced by Figs. comparison and conditions.
+- The training curves (former S4) return to the main text as Section 5.6 Training dynamics.
+- Result: 34 pages including the title and highlights pages, about 20 pages of main text.
+
+## (2) Vocabulary
+
+- "shop" for a problem instance becomes "instance" everywhere (text, tables, figure labels, fact lists, glossary,
+  notation and feature tables). The physical system remains "the shop".
+- Informal verbs and phrases replaced (e.g. "keeps" by "enforces" or "renders", "earns nothing" by "contributes
+  nothing to the objective", "the goal is the largest" by "the objective is to maximize"). The style checks of
+  check.py pass (no hyphen chains, list budget, ", so" density).
+
+## (3) Abstract
+
+- Seven steps of a Nature summary: background, need, gap ("However"), "Here we" with the method name, two method
+  sentences, results, implication. 248 of 250 words.
+- Partly adopted: results are summary claims ("highest mean ... against 12 baselines", "performed best on unseen
+  layouts") plus two anchor numbers that need no explanation, the lead over every rule and DRL scheduler (more than
+  `DRuleDRLFloor` = 10 pp, rounded down so that the claim stays true) and the median decision time. Reason: the skill
+  rule and applied-journal practice; a claim of superiority without any magnitude invites the reviewer to ask for one,
+  and Nature-family abstracts also state one or two key quantities.
+- Highlights rewritten (longest 78 of 85 characters); no term defined only in the main text.
+
+## (4) Algorithm
+
+- Algorithms 1 and 2 merge into Algorithm 1 "Training procedure of PPR-AC" (48 lines, one page): the function
+  DECIDE (query set, posterior update, Sobol groups, branch loop with union-find merging, statistics, network, logit)
+  and the two training stages (750 prefitting steps; 125 online batches with fixed and generated episodes, experience
+  graph, eight AdamW updates of the five loss terms, checkpoint selection with a lexicographic score). Every step was
+  checked against scripts/paper_study/training.py and scripts/resource_price_learning.py.
+
+## (5) Method schematics
+
+- Icon library `paper_assets/figures/scifig-icons.tex` (fontawesome5, one icon per entity type).
+- New: Fig. problem (Section 3), Fig. posterior, Fig. network, Fig. pipeline. Redrawn: Fig. framework and Fig.
+  paired. All six pass figcheck with 0 FAIL and 0 notes and are designed at most 162 mm wide.
+
+## (6) Data figures
+
+- New scripts with exported data (`paper_assets/figures/data/fig-*.csv`): plot_comparison (forest plot and W/T/L
+  bars), plot_instances (per-instance scatter against PSL, KOR, SPT-CR and PPO), plot_generalization (layout
+  dumbbell, gap to the optimum per small instance), plot_conditions (heat maps of the 18 conditions), plot_training
+  (training curves, diagnostics, training fit against test result), plot_efficiency (fulfillment against time, time
+  distributions, time against the order count). plot_factors keeps its design with the new wording.
+- Superseded: plot_transfer, plot_s_cells, plot_s_training and their outputs.
+- New guarded claims A18 to A23 in facts/results.md, each with an assertion in make_tables.py, and the macros
+  TrainFirst/LastDRLMin/Max, WitnessFirstOurs, NDRLFitAbove, LeadCondMin/Max, NCondDRLTight, NCondRuleLoose,
+  TimeOursFirst/Last and DRuleDRLFloor.
+- No new training or evaluation runs: every figure reads the frozen formal results.
+
+## (7) Redundancy and typesetting
+
+- Section 5 rewritten around the figures; repeated statements across 5.2 to 5.7 removed; the managerial insights gain
+  item (iii) on the due-date dependence of the strongest rule or DRL scheduler.
+- hyperref `hypertexnames=false` removes the duplicate link targets that the CAS float code produced (25 warnings),
+  and microtype removes the last underfull line. The log has no overfull, underfull or undefined warnings.

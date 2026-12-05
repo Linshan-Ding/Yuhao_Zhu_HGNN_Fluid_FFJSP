@@ -1,8 +1,8 @@
-"""Fig. factors: on-time rate by instance factor on the main panel (90 shops).
+"""Fig. factors: on-time rate by instance factor on the main panel (90 instances).
 
 Mean on-time rate at each level of the order count, the load and the due-date factor, for PPR-AC, the two
 lookahead planners and the best rule and DRL scheduler (marginal means of conditions.csv, the table the formal
-report uses). The differences to PSL by level, with intervals, are in fig-s-cells (plot_s_cells.py).
+report uses). The differences to PSL per condition are in fig-conditions (plot_conditions.py).
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -13,7 +13,7 @@ from scifig_style import MM, save, use_scifig
 
 use_scifig(width_mm=164, height_mm=50)
 SHOW = ["paired_ppo", "six_arrival", "legal_rollout", "SPT-mixed", "ppo"]
-FACTORS = [("orders", "Orders per shop", [24, 48, 96], "{:d}"),
+FACTORS = [("orders", "Orders per instance", [24, 48, 96], "{:d}"),
            ("rho", r"Load $\rho$", [1.0, 1.3, 1.6], "{:.1f}"),
            ("due", r"Due date factor $\kappa$", [1.5, 2.0], "{:.1f}")]
 

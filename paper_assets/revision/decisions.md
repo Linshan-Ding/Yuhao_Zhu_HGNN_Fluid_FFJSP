@@ -10,3 +10,9 @@ Read this file before every revision round. One line per decision, dated, in the
 - 2026-12-03  The main text discloses selectively to foreground novelty, appeal and effectiveness. Every limitation stays stated factually in the Conclusions, and full tables, training diagnostics and the development history stay in the supplement.
 - 2026-12-03  The LaTeX repository holds only the files that compilation needs. Generators, working files and checks stay in paper_assets/ of the code repository.
 - 2026-12-03  Literature: no automatic literature search. Citations come only from the existing bibliography until the authors decide on a literature check.
+- 2026-12-05  No supplementary material and no page limit (replaces the two supplement decisions of 2026-12-03). Material beyond the argument goes to the appendices A to F of the manuscript, and the main text keeps the training dynamics.
+- 2026-12-05  Formal vocabulary of SCI papers throughout. A problem instance is an "instance" (training instance, test instances, generated instances), never a "shop". The physical system stays "the shop".
+- 2026-12-05  Abstract in the order of Nature summaries (background, need, gap, "Here we", two method sentences, results, implication). Results as summary claims with at most two anchor numbers that need no explanation: the lead over every rule and DRL scheduler and the median decision time.
+- 2026-12-05  One algorithm, "Training procedure of PPR-AC", which contains the decision function DECIDE.
+- 2026-12-05  Six method schematics in icon mode (fontawesome5, one icon per entity type) and seven data figures, including the training curves. Every plotted value is exported to paper_assets/figures/data/fig-*.csv.
+- 2026-12-05  No new training or evaluation runs. All added figures and numbers are derived from the frozen formal results in docs/paired-paper/formal.

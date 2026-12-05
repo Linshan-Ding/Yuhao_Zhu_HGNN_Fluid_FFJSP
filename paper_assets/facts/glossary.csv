@@ -10,6 +10,6 @@ closed_margins,paired evaluation,no
 dominating_wait,dominating wait,no
 witness_replay,self-imitation of the best discovered schedule,no
 TrajectoryGraph,experience graph,no
-CS24,training shop,no
-population_shop,generated auxiliary shop,no
+CS24,training instance,no
+population_shop,generated instance,no
 anchor,reference assignment,no

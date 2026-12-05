@@ -56,3 +56,45 @@ def case_means() -> pd.DataFrame:
     c = pd.read_csv(RES / "case_means.csv")
     ix = pd.read_csv(INDEX)[["case", "tier", "cell", "orders", "rho", "due"]]
     return c.merge(ix, on=["case", "tier"], how="left")
+
+
+# ---- helpers for the data figures (appended; the definitions above are unchanged) --------------------------------
+def name(key: str) -> str:
+    """Name of a method in the paper."""
+    return METHODS[key][0]
+
+
+def best_of(family: str, panel: str = "main") -> str:
+    """Key of the member of a family ('Rule', 'DRL', ...) with the highest mean fulfillment rate on a panel."""
+    e = eta(panel)
+    return max((k for k, v in METHODS.items() if v[1] == family), key=lambda k: e[k])
+
+
+def write_data(stem: str, frame: pd.DataFrame) -> Path:
+    """Write the exact numbers a figure draws to data/<stem>.csv, relative to the working folder as save() is."""
+    out = Path("data") / f"{stem}.csv"
+    out.parent.mkdir(exist_ok=True)
+    frame.to_csv(out, index=False, float_format="%.6g")
+    return out
+
+
+def signed(v: float, digits: int = 1) -> str:
+    """Value label with an explicit sign and a typographic minus ('+1.2', '−0.3'); an exact zero is '0'."""
+    return "0" if abs(v) < 1e-9 else f"{v:+.{digits}f}".replace("-", "−")
+
+
+def left_edge(fig, *axes) -> float:
+    """Figure-fraction x of the leftmost element drawn for these axes (tick labels, axis label, texts)."""
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    x0 = min(ax.get_tightbbox(renderer).x0 for ax in axes)
+    return fig.transFigure.inverted().transform((x0, 0))[0]
+
+
+def panel_label(fig, ax, letter: str, x: float | None = None, top: float | None = None, dy_mm: float = 1.4):
+    """'(a)' above the top-left corner of a panel, left-aligned with the panel's leftmost element (x in figure
+    fraction, default left_edge(fig, ax)) and dy_mm above the axes frame (or above `top`, in figure fraction)."""
+    from scifig_style import MM
+    x = left_edge(fig, ax) if x is None else x
+    y = (ax.get_position().y1 if top is None else top) + dy_mm * MM / fig.get_figheight()
+    return fig.text(x, y, f"({letter})", ha="left", va="bottom")

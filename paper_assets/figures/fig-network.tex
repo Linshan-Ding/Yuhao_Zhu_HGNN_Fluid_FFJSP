@@ -1,0 +1,49 @@
+% Fig. network: the confidence-calibrated actor-critic of Section 4.4 and Appendix C.1 (icon mode).
+% Row A = per-action path (features -> embedding -> self-attention -> transition block -> residual preference psi),
+% row B = state path (pooling -> heads of alpha and beta) and the logit with the policy, row C = critic.
+% Edge labels give the widths; the group tab gives the parameter count of Section 4.4.
+% v1 topology -> v2 widths, groups -> v3 icons; figcheck after each.
+\documentclass[border=1pt]{standalone}
+\input{scifig-preamble}
+\input{scifig-icons}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  cell/.style={block, text width=19mm, minimum height=12mm},
+  keycell/.style={keyblock, text width=19mm, minimum height=12mm},
+  datacell/.style={block, text width=19mm, minimum height=12mm, fill=oigreen!15, rounded corners=0pt}]
+\setlength{\colw}{27.5mm}\setlength{\rowh}{19.5mm}
+% ---- row A: per-action path
+\node[datacell] (feat)  at (0,0)        {\icFeat\\Features $f_a$\\of each action};
+\node[cell]     (emb)   at (1\colw,0)   {\icEncoder\\Embedding,\\LN and GELU};
+\node[cell]     (attn)  at (2\colw,0)   {\icAttn\\Self-attention,\\four heads};
+\node[cell]     (trans) at (3\colw,0)   {\icEncoder\\Transition\\block};
+\node[cell]     (psi)   at (4\colw,0)   {\icNet\\Preference\\and five atoms};
+% ---- row B: state path, logit and policy
+\node[cell]     (pool)  at (1\colw,-\rowh)  {Mean and\\max pooling};
+\node[cell]     (heads) at (2\colw,-\rowh)  {\icCalib\\Heads of\\$\alpha$ and $\beta$};
+\node[keycell]  (logit) at (4\colw,-\rowh)  {Logit $z_\theta(a)$\\gain, residual\\and priors};
+\node[datacell] (pol)   at (5\colw,-\rowh)  {\icAction\\$\pi_b$ in training,\\arg max in use};
+% ---- row C: critic
+\node[cell]     (critic) at (2\colw,-2\rowh) {\icCritic\\Critic $V_\theta$};
+\node[cell]     (loss)   at (4\colw,-2\rowh) {\icLoss\\Critic term of\\the PPO losses};
+% ---- flows with widths
+\draw[main] (feat) -- node[lbl, above=2mm, pos=0.72] {37} (emb);
+\draw[main] (emb) -- node[lbl, above=2mm] {64} (attn);
+\draw[main] (attn) -- node[lbl, above=2mm] {64} (trans);
+\draw[main] (trans) -- node[lbl, above=2mm] {64} (psi);
+\draw[main] (emb) -- node[lbl, right=0.8mm] {$h_a$} (pool);
+\draw[main] (pool) -- node[lbl, above=2mm] {$\xi$} (heads);
+\draw[main] (heads) -- node[lbl, above=2mm] {$\alpha,\beta\in(0,1)$} (logit);
+\draw[main] (psi) -- node[lbl, right=0.8mm] {$\psi(a)$} (logit);
+\draw[main] (logit) -- (pol);
+\draw[main] (pool.south) |- (critic.west);
+\draw[main] (critic) -- node[lbl, above=2mm] {$V_\theta(\mathcal H_t)$} (loss);
+\draw[feedback] (feat.south) |- node[lbl, pos=0.75] {$\hat\mu(a)$, $\hat\ell(a)$, $\sigma(a)$ and $\mathbf 1[a=a^0]$ enter the logit directly} ([yshift=-3.2mm]logit.south) -- (logit.south);
+% ---- group: the trainable network
+\begin{scope}[on background layer]
+  \node[group, fit=(emb)(psi)(pool)(critic), inner sep=2.2mm] (g) {};
+\end{scope}
+\node[grouptab] at ([yshift=-0.2mm]g.south west) [anchor=north west] {attention actor--critic, 52,905 parameters};
+\end{tikzpicture}
+\end{document}

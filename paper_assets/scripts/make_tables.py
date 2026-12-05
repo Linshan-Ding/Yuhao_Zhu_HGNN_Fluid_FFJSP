@@ -4,11 +4,11 @@
     python paper_assets/scripts/make_tables.py        # manuscript folder: PAPER_ROOT, else the sibling checkout
 
 Reads   docs/paired-paper/formal/paper_assets/*.csv   (formal results, see docs/claim-verdicts.md)
-        data/instances/paired_paper/index.csv          (factor levels of every test shop)
+        data/instances/paired_paper/index.csv          (factor levels of every test instance)
 Writes, in the manuscript folder,
         macros/results.tex           every number quoted in the prose, as \\Name{} macros
-        tables/tab-*.tex             the main-text tables
-        supplementary/tables/*.tex   the supplementary tables
+        tables/tab-*.tex             the tables of the main text
+        tables/tab-app-*.tex         the tables of the appendices
 No number in the manuscript is typed by hand. The qualitative claims of paper_assets/facts/*.md
 are guarded by the assertions at the end of this script ([A1], [A2], ...).
 """
@@ -73,6 +73,7 @@ gaps = pd.read_csv(RES / "offline_gaps.csv")
 lat = pd.read_csv(RES / "latency.csv")
 cost = pd.read_csv(RES / "training_costs.csv")
 epochs = pd.read_csv(RES / "training_epochs.csv")
+scores = pd.read_csv(RES / "seed_scores.csv")
 verdict = json.loads((RES / "verdict.json").read_text(encoding="utf-8"))
 index = pd.read_csv(INDEX)
 
@@ -175,6 +176,8 @@ d_rd = [100 * effect("main", k).delta for k in RULES + DRL]
 d_pl = [100 * effect("main", k).delta for k in PLANNERS]
 define("DRuleDRLMin", f"{min(d_rd):.1f}")
 define("DRuleDRLMax", f"{max(d_rd):.1f}")
+define("DRuleDRLFloor", int(math.floor(min(d_rd))))   # abstract: "by more than N percentage points" stays true
+assert min(d_rd) > math.floor(min(d_rd))
 define("CILowRuleDRL", f"{math.floor(1000 * min(effect('main', k).ci_low for k in RULES + DRL)) / 10:.1f}")   # rounded down: "every interval lies above" stays true
 define("DPlannerMin", f"{min(d_pl):.1f}")
 define("DPlannerMax", f"{max(d_pl):.1f}")
@@ -289,6 +292,16 @@ for f, label in (("orders", "Orders"), ("rho", "Rho"), ("due", "Due")):
 heavy96 = [c for c in cells.index if int(cells.loc[c, "orders"]) == 96 and float(cells.loc[c, "rho"]) == 1.6]
 assert len(heavy96) == 2 and worst in heavy96
 define("DCondWorstSecond", f"{abs(dcell[[c for c in heavy96 if c != worst][0]]):.2f}")
+# lead of PPR-AC over the strongest rule or DRL scheduler of each condition (Fig. conditions b)
+ce_all = {k: cell_eta(k) for k in RULES + DRL}
+strongest = pd.DataFrame(ce_all).idxmax(axis=1)
+lead = 100 * (ce_o - pd.DataFrame(ce_all).max(axis=1))
+define("LeadCondMin", f"{lead.min():.1f}")
+define("LeadCondMax", f"{lead.max():.1f}")
+tight = [c for c in cells.index if float(cells.loc[c, "due"]) == 1.5]
+loose = [c for c in cells.index if float(cells.loc[c, "due"]) == 2.0]
+define("NCondDRLTight", int(sum(strongest[c] in DRL for c in tight)))
+define("NCondRuleLoose", int(sum(strongest[c] in RULES for c in loose)))
 fr = factor(OURS, "rho")
 define("EtaOursRhoLow", pc(fr[1.0], 1))
 define("EtaOursRhoHigh", pc(fr[1.6], 1))
@@ -315,6 +328,12 @@ define("LatMedDRLMin", f"{min(drl_lat):.1f}")
 define("LatMedDRLMax", f"{max(drl_lat):.1f}")
 define("NLatSamples", f"{int(lat.samples.sum()):,}".replace(",", "{,}"))
 define("NLatStates", 180)
+# time per decision recorded in the test runs (Fig. efficiency c): mean over seeds per instance, median over instances
+tpd = scores[scores.tier.isin(["main", "long"])].assign(ms=lambda d: 1000 * d.decision_seconds / d.steps)
+tpd = tpd.groupby(["method", "case", "orders"]).ms.mean().groupby(["method", "orders"]).median()
+define("TimeOursFirst", f"{tpd.loc[(OURS, 24)]:.0f}")
+define("TimeOursLast", f"{tpd.loc[(OURS, 192)]:.0f}")
+assert tpd.loc[(OURS, 192)] < 3 * tpd.loc[(OURS, 24)], "A23: time per decision grows less than threefold from 24 to 192 orders"
 ch = cost.groupby("method").training_seconds.agg(["sum", "min", "max"]) / 3600
 define("TrainHoursOurs", f"{ch.loc[OURS, 'sum']:.1f}")
 define("TrainHoursOursMin", f"{ch.loc[OURS, 'min']:.1f}")
@@ -329,7 +348,7 @@ define("AuxStepsOurs", f"{aux.mean() / 1000:.0f}")
 fix = cost[cost.method == OURS].fixed_steps
 define("FixedStepsOurs", f"{fix.mean() / 1000:.0f}")
 
-# ------------------------------------------------------------------ training diagnostics (supplement)
+# ------------------------------------------------------------------ training diagnostics
 ep = epochs[epochs.method == OURS]
 maxe = int(ep.epoch.max())
 samp = ep[ep.role == "on_policy_ppo"]
@@ -341,6 +360,18 @@ wit = ep[ep.role == "witness_replay"]
 define("WitnessLastOurs", pc(wit[wit.epoch > maxe - 300].eta.mean()))
 ppo_tr = epochs[(epochs.method == "ppo")]
 define("TrainLastPPO", pc(ppo_tr[ppo_tr.epoch > maxe - 300].eta.mean()))
+define("WitnessFirstOurs", pc(wit[wit.epoch <= 300].eta.mean()))
+# training fit of every learned method: mean on-time rate of its last 300 training episodes on the training instance
+# (sampled episodes for PPR-AC and its variants, the training episodes for the DRL schedulers), as in Fig. training (d)
+fit_last = {k: epochs[(epochs.method == k) & (epochs.role.isin(["training", "on_policy_ppo"])) & (epochs.epoch > maxe - 300)].eta.mean()
+            for k in DRL + [OURS, "mean_return_ppo", "no_posterior_ppo"]}
+fit_first = {k: epochs[(epochs.method == k) & (epochs.role == "training") & (epochs.epoch <= 300)].eta.mean() for k in DRL}
+define("TrainFirstDRLMin", pc(min(fit_first.values())))
+define("TrainFirstDRLMax", pc(max(fit_first.values())))
+define("TrainLastDRLMin", pc(min(fit_last[k] for k in DRL)))
+define("TrainLastDRLMax", pc(max(fit_last[k] for k in DRL)))
+n_fit_above = sum(fit_last[k] > greedy.eta.mean() for k in DRL)
+define("NDRLFitAbove", {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}[n_fit_above])
 
 # ------------------------------------------------------------------ main-text tables
 FAM_ORDER = ["Planner", "Rule", "DRL", "Variant"]
@@ -360,23 +391,33 @@ write(PAPER / "tables" / "tab-main.tex", tabular(
     "Method & $\\bar\\eta$ (\\%) & Seed SD & $\\Delta\\bar\\eta$ (pp) & 95\\% CI & W/T/L & Criterion met",
     rows))
 
-PANEL_LABEL = {"main": "Main panel", "long": "Longer streams", "layout": "New layouts", "small": "Small shops"}
-prow = []
-for p in ("main", "long", "layout", "small"):
-    e = effect(p, "six_arrival")
-    rules_p = {k: eta(p, k) for k in RULES}
-    drl_p = {k: eta(p, k) for k in DRL}
-    br, bd = max(rules_p, key=rules_p.get), max(drl_p, key=drl_p.get)
-    if p == "long":
-        prow.append("\\addlinespace[2pt]")
-    prow.append(f"{PANEL_LABEL[p]} & {macros['N' + PANELS[p]]} & \\textbf{{{pc(eta(p, OURS))}}} & {pc(eta(p, 'six_arrival'))} & "
-                f"{pc(eta(p, 'legal_rollout'))} & {pc(rules_p[br])} & {pc(drl_p[bd])} & {num(100 * e.delta)} {ci(e.ci_low, e.ci_high)} & {wtl(e)}\\\\")
-write(PAPER / "tables" / "tab-generalization.tex", tabular(
-    "lrrrrrrcc",
-    "Panel & Shops & PPR-AC & PSL & KOR & Best rule & Best DRL & $\\Delta\\bar\\eta$ to PSL (pp) [95\\% CI] & W/T/L",
-    prow))
+PANEL_LABEL = {"main": "Main panel", "long": "Longer streams", "layout": "New layouts", "small": "Small instances"}
+# overall performance: every method on the four panels, its gap to the proved optimum on the small instances
+# and its median decision time (offline_gaps.csv, latency.csv); best value of each column in bold
+best_gap = gmo.gap.min()
+best_nopt = gmo.nopt.max()
+orow = []
+for fam in ["Proposed"] + FAM_ORDER:
+    ks = sorted([k for k, v in METHODS.items() if v[2] == fam], key=lambda k: -eta("main", k))
+    if fam != "Proposed":
+        orow.append(f"\\addlinespace[2pt]\\multicolumn{{8}}{{@{{}}l}}{{\\textit{{{FAM_NAME[fam]}}}}}\\\\")
+    for k in ks:
+        bold = lambda txt, flag: f"\\textbf{{{txt}}}" if flag else txt
+        rates = [bold(pc(eta(p, k)), eta(p, k) == max(eta(p, m) for m in METHODS)) for p in PANELS]
+        r = gmo.loc[k]
+        name = "\\textbf{PPR-AC (ours)}" if k == OURS else f"\\quad {METHODS[k][0]}"
+        orow.append(f"{name} & " + " & ".join(rates) + f" & {bold(pc(r.gap), abs(r.gap - best_gap) < 1e-12)} & "
+                    f"{bold(f'{int(r.nopt)}/{int(r.cases)}', r.nopt == best_nopt)} & {lt.loc[k, 'median_ms']:.2f}\\\\")
+assert all(max(METHODS, key=lambda m: eta(p, m)) == OURS for p in PANELS) and gmo.gap.idxmin() == OURS
+write(PAPER / "tables" / "tab-overall.tex", tabular(
+    "lrrrrrrr",
+    "& \\multicolumn{4}{c}{Mean fulfillment rate $\\bar\\eta$ (\\%)} & \\multicolumn{2}{c}{Full-information optimum} & Median\\\\\n"
+    "\\cmidrule(lr){2-5}\\cmidrule(lr){6-7}\n"
+    "& Main & Longer & New & Small & Gap & At & time\\\\\n"
+    "Method & panel & streams & layouts & instances & (pp) & optimum & (ms)",
+    orow, colsep="4pt"))
 
-# test panels: design of the four panels and of the training shop (configs/paired_paper.json, index.csv)
+# test panels: design of the four panels and of the training instance (configs/paired_paper.json, index.csv)
 cfg = json.loads((CODE / "configs" / "paired_paper.json").read_text(encoding="utf-8"))
 PANEL_ROLE = {"main": "Comparison, ablation and factor effects", "long": "Order streams longer than in training",
               "layout": "Unseen stages, products and machines", "small": "Gap to the full-information optimum"}
@@ -389,7 +430,7 @@ def levels(values, fmt="{:g}") -> str:
 tc = cfg["training_case"]                                      # e.g. CS24-R1.3-K1.5-r1
 t_orders, t_rho, t_due = int(tc.split("-")[0][2:]), float(tc.split("-")[1][1:]), float(tc.split("-")[2][1:])
 main_ix = index[index.tier == "main"]
-drow = [f"Training shop (1) & {t_orders} & {levels(main_ix.stages)} & {levels(main_ix.machines)} & {levels(main_ix.products)} & "
+drow = [f"Training instance (1) & {t_orders} & {levels(main_ix.stages)} & {levels(main_ix.machines)} & {levels(main_ix.products)} & "
         f"{t_rho:.1f} & {t_due:.1f} & Training of all learned methods\\\\", "\\addlinespace[2pt]"]
 for p in ("main", "long", "layout", "small"):
     s_ = index[index.tier == p]
@@ -398,14 +439,14 @@ for p in ("main", "long", "layout", "small"):
 assert t_orders == 24 and len(main_ix) == 90
 write(PAPER / "tables" / "tab-panels.tex", tabular(
     "lrrrrrr>{\\raggedright\\arraybackslash}p{36mm}",
-    "Shops (number) & Orders $N$ & Stages $J$ & Machines & Products & Load $\\rho$ & $\\kappa$ & Purpose",
+    "Instance set (number) & Orders $N$ & Stages $J$ & Machines & Products & Load $\\rho$ & $\\kappa$ & Purpose",
     drow, colsep="4pt"))
 
 # compared methods: what each method uses at a decision and how it is trained (descriptive, no results)
-DRL_TRAIN = "1,500 episodes on the training shop, final parameters"
+DRL_TRAIN = "1,500 episodes on the training instance, final parameters"
 METHOD_ROWS = [
     ("Proposed", "PPR-AC", "Paired evaluation of up to five actions on 16 posterior scenarios, learned calibration",
-     "Prefitting on 108 generated shops, 1,500 episodes on the training shop and 125 generated shops, selection on 18 calibration shops"),
+     "Prefitting on 108 generated instances, 1,500 episodes on the training instance and 125 generated instances, selection on 18 calibration instances"),
     ("", "PPR-AC w/o DD", "As PPR-AC, with the conservative value replaced by the paired mean", "As PPR-AC"),
     ("", "PPR-AC w/o PE", "As PPR-AC, without the paired evaluation", "As PPR-AC"),
     ("Planners", "PSL", "Paired evaluation of up to three actions on eight posterior scenarios, fixed switching rule", "None"),
@@ -442,25 +483,14 @@ write(PAPER / "tables" / "tab-ablation.tex", tabular(
     "Variant & Removed component & Main panel (pp) & W/T/L & New layouts (pp) & Median (ms)",
     arow, colsep="4pt"))
 
-# ------------------------------------------------------------------ supplementary tables
-SUP = PAPER / "supplementary" / "tables"
-order = rank[rank.tier == "main"].sort_values("mean_eta", ascending=False).method.tolist()
-srows = []
-for k in order:
-    cells_ = []
-    for p in PANELS:
-        s = sd(p, k)
-        cells_.append(f"{pc(eta(p, k))}" + ("" if np.isnan(s) else f" ({100 * s:.2f})"))
-    srows.append(f"{METHODS[k][0]} & {METHODS[k][2]} & " + " & ".join(cells_) + "\\\\")
-write(SUP / "tab-s-ranking.tex", tabular(
-    "llrrrr", "Method & Family & Main (90) & Longer streams (12) & New layouts (8) & Small shops (8)", srows))
-
+# ------------------------------------------------------------------ tables of the appendices
+APP = PAPER / "tables"
 erows = []
 for p in PANELS:
     sub = eff[(eff.tier == p) & (eff.main == OURS)].copy()
     sub["eta_other"] = [eta(p, k) for k in sub.other]
     sub = sub.sort_values("eta_other", ascending=False)
-    erows.append(f"\\addlinespace[2pt]\\multicolumn{{7}}{{@{{}}l}}{{\\textit{{{ {'main': 'Main panel', 'long': 'Longer streams', 'layout': 'New layouts', 'small': 'Small shops'}[p] }}}}}\\\\")
+    erows.append(f"\\addlinespace[2pt]\\multicolumn{{7}}{{@{{}}l}}{{\\textit{{{PANEL_LABEL[p]} ({macros['N' + PANELS[p]]} instances)}}}}\\\\")
     for _, e in sub.iterrows():
         pv = e.wilcoxon_p_unadjusted
         ptxt = f"{pv:.3f}" if pv >= 1e-3 else "$<$0.001"
@@ -468,31 +498,8 @@ for p in PANELS:
         stxt = f"{sp:.3f}" if sp >= 1e-3 else "$<$0.001"
         erows.append(f"\\quad {METHODS[e.other][0]} & {num(100 * e.delta)} & {ci(e.ci_low, e.ci_high)} & {wtl(e)} & "
                      f"{'Yes' if bool(e.superior) else 'No'} & {ptxt} & {stxt}\\\\")
-write(SUP / "tab-s-effects.tex", tabular(
+write(APP / "tab-app-effects.tex", tabular(
     "lrcccrr", "Comparison & $\\Delta\\bar\\eta$ (pp) & 95\\% CI & W/T/L & Criterion met & Wilcoxon $p$ & Sign $p$", erows))
-
-crow = []
-ce_k = cell_eta("legal_rollout")
-ce_drl = cell_eta(best_drl)
-for c in cells.index:
-    o, r_, d_ = cells.loc[c, ["orders", "rho", "due"]]
-    crow.append(f"{int(o)} & {r_:.1f} & {d_:.1f} & {pc(ce_o[c])} & {pc(ce_p[c])} & {pc(ce_k[c])} & {pc(ce_drl[c])} & {num(dcell[c])}\\\\")
-write(SUP / "tab-s-cells.tex", tabular(
-    "rrrrrrrr", f"Orders & $\\rho$ & $\\kappa$ & PPR-AC & PSL & KOR & {METHODS[best_drl][0]} & $\\Delta\\bar\\eta$ to PSL (pp)", crow))
-
-grow = []
-for k in gm.sort_values("gap").method:
-    r = gmo.loc[k]
-    grow.append(f"{METHODS[k][0]} & {pc(r.online)} & {pc(r.gap)} & {int(r.nopt)}/{int(r.cases)}\\\\")
-write(SUP / "tab-s-offline.tex", tabular(
-    "lrrr", "Method & Online $\\bar\\eta$ (\\%) & Gap to optimum (pp) & Shops at optimum", grow,
-    f"CP-SAT proved all {macros['NOptimalStatus']} full-information schedules optimal. The mean optimum is {pc(optimum)}\\%."))
-
-lrow = []
-for k in lat.sort_values("median_ms", ascending=False).method:
-    r = lt.loc[k]
-    lrow.append(f"{METHODS[k][0]} & {int(r.samples):,} & {r.mean_ms:.2f} & {r.median_ms:.2f} & {r.p95_ms:.2f}\\\\".replace(",", "{,}", 1))
-write(SUP / "tab-s-latency.tex", tabular("lrrrr", "Method & Samples & Mean (ms) & Median (ms) & P95 (ms)", lrow))
 
 trow = []
 cg = cost.groupby("method").agg(h=("training_seconds", "sum"), fixed=("fixed_steps", "mean"),
@@ -500,11 +507,11 @@ cg = cost.groupby("method").agg(h=("training_seconds", "sum"), fixed=("fixed_ste
 for k in sorted(cg.index, key=lambda k: -cg.loc[k, "h"]):
     r = cg.loc[k]
     trow.append(f"{METHODS[k][0]} & {r.h / 3600:.2f} & {r.fixed / 1000:.1f} & {r.aux / 1000:.1f} & {r.ret}\\\\")
-write(SUP / "tab-s-costs.tex", tabular(
+write(APP / "tab-app-costs.tex", tabular(
     "l>{\\raggedleft\\arraybackslash}p{24mm}>{\\raggedleft\\arraybackslash}p{30mm}>{\\raggedleft\\arraybackslash}p{30mm}>{\\raggedleft\\arraybackslash}p{30mm}",
-    "Method & Training time (h) & Training-shop steps ($10^3$) & Auxiliary steps ($10^3$) & Retained checkpoint (episodes)", trow))
+    "Method & Training time (h) & Training-instance steps ($10^3$) & Auxiliary steps ($10^3$) & Retained checkpoint (episodes)", trow))
 
-# ------------------------------------------------------------------ descriptive supplementary tables (settings, no results)
+# ------------------------------------------------------------------ descriptive tables of the appendices (settings, no results)
 import csv
 import re
 
@@ -522,7 +529,7 @@ def math_words(text: str) -> str:
     return t.replace("@SJ@", "$(s,j)$")
 
 
-# Table S1: notation, problem and experiments first, then the method, set in two balanced panels
+# Notation table: problem and experiments first, then the method, set in two balanced panels
 notation_rows = list(csv.DictReader((FACTS / "notation.csv").open(encoding="utf-8")))
 cells = []
 for key, title in (("problem", "Problem"), ("experiments", "Experiments"), ("method", "Method")):
@@ -545,11 +552,11 @@ def ncell(c, first: bool) -> str:
 
 nrow = [ncell(a, True) + " & " + ncell(b, False) + "\\\\"
         for a, b in zip(left + [None] * (len(right) - len(left)), right + [None] * (len(left) - len(right)))]
-write(SUP / "tab-s-notation.tex", tabular(
+write(APP / "tab-app-notation.tex", tabular(
     "l>{\\raggedright\\arraybackslash}p{58mm}l>{\\raggedright\\arraybackslash}p{58mm}",
     "Symbol & Meaning & Symbol & Meaning", nrow))
 
-# Table S2: the 37 action features (paper_assets/facts/features.csv, read from agent/recourse_features.py,
+# Feature table: the 37 action features (paper_assets/facts/features.csv, read from agent/recourse_features.py,
 # agent/price_actor.py and agent/paired_dispatch.py)
 feat = list(csv.DictReader((FACTS / "features.csv").open(encoding="utf-8")))
 assert [int(r["index"]) for r in feat] == list(range(37)), "features.csv lists the 37 columns in order"
@@ -561,16 +568,16 @@ for r in feat:
         frow.append(f"\\multicolumn{{2}}{{@{{}}l}}{{\\textit{{{r['group']}}}}}\\\\")
         last = r["group"]
     frow.append(f"{r['index']} & {r['description']}\\\\")
-write(SUP / "tab-s-features.tex", tabular("r>{\\raggedright\\arraybackslash}p{140mm}", "Column & Content", frow))
+write(APP / "tab-app-features.tex", tabular("r>{\\raggedright\\arraybackslash}p{140mm}", "Column & Content", frow))
 
-# Table S3: settings of PPR-AC. Values in the config file are read from it; the others are code constants
+# Settings of PPR-AC. Values in the config file are read from it; the others are code constants
 # (agent/paired_dispatch.py, scripts/experience_graph_learning.py, scripts/resource_price_learning.py,
 # scripts/paper_study/training.py), listed in docs/paper-writing/code-analysis.md, section 3.8.
 assert actor["epochs"] % actor["episodes_per_batch"] == 0
 corpus_meta = json.loads((CODE / "configs" / "drl_rounds" / "assets" / "price_returns.json").read_text(encoding="utf-8"))
 corpus_measured = int((np.load(CODE / "configs" / "drl_rounds" / "assets" / "price_returns.npz")["returns"] != -32768).sum())
-# one generated shop per batch, index b; scripts/build_tree_corpus.py:population_shop uses the main panel condition
-# b mod 18 exactly when floor(b / 18) is even and a perturbed shop otherwise
+# one generated instance per batch, index b; scripts/build_tree_corpus.py:population_shop uses the main panel condition
+# b mod 18 exactly when floor(b / 18) is even and a perturbed instance otherwise
 n_gen = actor["epochs"] // actor["episodes_per_batch"]
 n_gen_exact = sum(1 for b in range(n_gen) if (b // 18) % 2 == 0)
 define("CorpusShops", len(corpus_meta["shops"]))
@@ -581,7 +588,7 @@ define("GenShops", n_gen)
 define("GenShopsExact", n_gen_exact)
 hyper = [
     ("Posterior", [
-        ("Prior fitting shops", f"{prior_meta['training_shops']:,} ({prior_meta['shops_per_cell']} per condition)"),
+        ("Instances for prior fitting", f"{prior_meta['training_shops']:,} ({prior_meta['shops_per_cell']} per condition)"),
         ("Grid points of the arrival rate and of the allowance scale", f"{prior['rate'].size} and 32"),
         ("Scenarios per decision", "16, in two scrambled Sobol groups of 8"),
         ("Future orders per scenario, at most", f"{actor['forecast_offers']}"),
@@ -599,27 +606,27 @@ hyper = [
          f"{actor['gain_scale']}, {actor['neural_scale']}, {actor['anchor_bonus']}, {actor['prior_weight']}"),
     ]),
     ("Prefitting", [
-        ("Generated shops, decision states, candidate actions, actions with a measured outcome",
+        ("Generated instances, decision states, candidate actions, actions with a measured outcome",
          f"{len(corpus_meta['shops'])}, {corpus_meta['nodes']:,}, {corpus_meta['actions']:,}, {corpus_measured:,}"),
         ("AdamW steps, learning rate, states per step", f"{actor['prefit_steps']}, ${actor['prefit_learning_rate'] * 1e4:g}\\times10^{{-4}}$, 96"),
         ("Weights of the atom and best-action cross-entropies", "0.35 and 0.85"),
     ]),
     ("Online training", [
-        ("Batches $\\times$ episodes per batch on the training shop",
+        ("Batches $\\times$ episodes per batch on the training instance",
          f"{actor['epochs'] // actor['episodes_per_batch']} $\\times$ {actor['episodes_per_batch']} (8 sampled, 1 branch exploration, 1 replay of the best schedule, 2 greedy)"),
-        ("Generated shops per batch", "1, with one reference run and two sampled episodes"),
+        ("Generated instances per batch", "1, with one reference run and two sampled episodes"),
         ("Updates per batch, learning rate, weight decay", f"{actor['update_steps']}, ${actor['learning_rate'] * 1e4:g}\\times10^{{-4}}$, 0.005"),
         ("PPO clip range, samples per update, gradient norm limit", "$[0.82, 1.18]$, 96, 1.0"),
         ("Critic and entropy weights", "0.22 and 0.009"),
-        ("Loss weights of the fixed-shop PPO, generated-shop PPO, paired, prefitting and guide terms", "0.30, 0.40, 0.45, 1.0, 0.40"),
+        ("Loss weights of $\\mathcal L_{\\mathrm{PPO}}^{\\mathrm{fix}}$, $\\mathcal L_{\\mathrm{PPO}}^{\\mathrm{gen}}$, $\\mathcal L_{\\mathrm{paired}}$, $\\mathcal L_{\\mathrm{pop}}$ and $\\mathcal L_{\\mathrm{guide}}$", "0.30, 0.40, 0.45, 1.0, 0.40"),
         ("Temperature $\\tau$ and exploration rate $\\epsilon$, linear over the batches", "0.85 to 0.50 and 0.065 to 0.015"),
         ("Samples per update in $\\mathcal L_{\\mathrm{paired}}$ (per episode), $\\mathcal L_{\\mathrm{guide}}$ and $\\mathcal L_{\\mathrm{pop}}$", "48, 40 and 72"),
         ("Advantage of a sampled decision in $\\mathcal L_{\\mathrm{paired}}$", "$\\hat A_{\\mathrm{paired}}\\,T/32$, with $T$ the decisions of the episode"),
-        ("Generated shops per seed, of which at a main panel condition", f"{n_gen} and {n_gen_exact}"),
+        ("Generated instances per seed, of which at a main panel condition", f"{n_gen} and {n_gen_exact}"),
     ]),
     ("Selection", [
-        ("Calibration shops", f"{actor['calibration_shops']}, one per condition of the main panel"),
-        ("Selection score", "Calibration mean, then greedy on-time orders on the training shop. The first checkpoint is always kept"),
+        ("Calibration instances", f"{actor['calibration_shops']}, one per condition of the main panel"),
+        ("Selection score", "Calibration mean, then greedy on-time orders on the training instance. The first checkpoint is always kept"),
         ("Checkpoints (training episodes)", "12, 300, 600, 900, 1,200, 1,500"),
         ("Training seeds", "11, 12, 13"),
     ]),
@@ -630,12 +637,12 @@ for g, items in hyper:
         hrow.append("\\addlinespace[2pt]")
     hrow.append(f"\\multicolumn{{2}}{{@{{}}l}}{{\\textit{{{g}}}}}\\\\")
     hrow += [f"\\quad {a} & {b}\\\\" for a, b in items]
-write(SUP / "tab-s-hyper.tex", tabular(">{\\raggedright\\arraybackslash}p{82mm}>{\\raggedright\\arraybackslash}p{72mm}", "Setting & Value", hrow))
+write(APP / "tab-app-hyper.tex", tabular(">{\\raggedright\\arraybackslash}p{82mm}>{\\raggedright\\arraybackslash}p{72mm}", "Setting & Value", hrow))
 
-# Table S4: baseline settings (configs/experiment.yaml, agent/rules.py, agent/learning.py, agent/ppo.py,
+# Baseline settings (configs/experiment.yaml, agent/rules.py, agent/learning.py, agent/ppo.py,
 # agent/graph_layers.py, agent/dispatch_redesign.py, agent/causal_six.py; code-analysis.md, section 4)
 BASELINES = [
-    ("SPT-CR", "Shortest processing time over all pairs of a waiting order and an idle eligible machine. Ties go to the pair that the shop lists first, ordered by product and stage, then with orders whose ratio of slack to optimistic remaining time is at least 1.5 ahead of the others, then by slack and machine"),
+    ("SPT-CR", "Shortest processing time over all pairs of a waiting order and an idle eligible machine. Ties go to the pair listed first, ordered by product and stage, then with orders whose ratio of slack to optimistic remaining time is at least 1.5 ahead of the others, then by slack and machine"),
     ("SPT", "Shortest processing time over all pairs of a waiting order and an idle eligible machine, ties broken by arrival time, order index and machine"),
     ("EDD", "Earliest due date first, ties broken by arrival time, order index and processing time, so the fastest idle eligible machine is chosen"),
     ("DQN", "Q-value per candidate, replay buffer of 50,000 transitions, batch 128, learning after 2,048 steps, one update every 4 steps, target copy every 1,000 updates, $\\epsilon$ from 1 to 0.05 over 50,000 steps, Huber loss, width 128, learning rate $3\\times10^{-4}$ \\citep{mnih2015dqn}"),
@@ -646,10 +653,10 @@ BASELINES = [
     ("DAN", "As HGNN, with separate attention for operation and machine relations and competition edges between the eligible machines of an operation \\citep{wang2024dual}"),
     ("SA-GRL", "HGNN with a gated contention correction, pretraining on SPT demonstrations (10 rounds of 2,000 steps, learning rate $10^{-3}$) and preference learning on paired scenarios with 2 to 8 future orders (weight 0.1, KL weight 0.01, 20\\% of the steps)"),
     ("KOR", "For each legal action, three greedy experts (urgency, workload and capacity) schedule the arrived orders without new arrivals. The score is 0.75 times the best and 0.25 times the median expert result, with machine prices from the dual of the fluid relaxation"),
-    ("PSL", "Prior score of Eq.~\\eqref{eq:s-psl} from a beam search of width 12 and depth 4 over the arrived orders, a greedy estimate on 32 posterior scenarios and a beam estimate on 8 further scenarios. The leading action and up to two conflicting rivals are simulated on 8 scenarios in two groups of 4, with at most 6 future orders and continuation beam width 4 and depth 3. A rival replaces the leading action when both group means favor it by at least 0.25 orders"),
+    ("PSL", "Prior score of Eq.~\\eqref{eq:app-psl} from a beam search of width 12 and depth 4 over the arrived orders, a greedy estimate on 32 posterior scenarios and a beam estimate on 8 further scenarios. The leading action and up to two conflicting rivals are simulated on 8 scenarios in two groups of 4, with at most 6 future orders and continuation beam width 4 and depth 3. A rival replaces the leading action when both group means favor it by at least 0.25 orders"),
 ]
 assert {b for b, _ in BASELINES} == {METHODS[k][0] for k in EXTERNAL}, "every external baseline has a settings row"
-write(SUP / "tab-s-baselines.tex", tabular("l>{\\raggedright\\arraybackslash}p{145mm}", "Method & Settings",
+write(APP / "tab-app-baselines.tex", tabular("l>{\\raggedright\\arraybackslash}p{145mm}", "Method & Settings",
                                            [f"{b} & {s}\\\\" for b, s in BASELINES]))
 
 define("PriorShops", f"{prior_meta['training_shops']:,}")
@@ -673,12 +680,12 @@ for p in PANELS:
     top = rank[rank.tier == p].sort_values("mean_eta", ascending=False).method.iloc[0]
     assert top == OURS, f"A1: PPR-AC has the highest mean on panel {p}"
 assert verdict["externals_met"] == verdict["externals"] == len(EXTERNAL), "A2: the preregistered criterion holds against every external baseline"
-assert all(effect("main", k).losses == 0 for k in RULES + DRL), "A3: no main-panel shop is lost to a rule or a DRL scheduler"
+assert all(effect("main", k).losses == 0 for k in RULES + DRL), "A3: no main-panel instance is lost to a rule or a DRL scheduler"
 assert all(eta("layout", k) < eta("main", k) for k in RULES + DRL) and \
        all(eta("layout", k) > eta("main", k) for k in [OURS] + PLANNERS), \
     "A4: every rule and DRL scheduler has a lower mean on the new layouts, PPR-AC and both planners a higher one"
 assert gmo.gap.idxmin() == OURS and gmo.nopt.idxmax() == OURS and macros["NOptimalStatus"] == "8", \
-    "A5: smallest gap to the proved optimum and most shops at the optimum"
+    "A5: smallest gap to the proved optimum and most instances at the optimum"
 assert effect("main", "no_posterior_ppo").ci_low > 0 and effect("layout", "no_posterior_ppo").ci_low > 0, \
     "A6: removing the posterior paired evaluation lowers fulfillment on both panels"
 assert effect("main", "mean_return_ppo").ci_low < 0 < effect("main", "mean_return_ppo").ci_high, \
@@ -689,13 +696,23 @@ assert e_long.ci_low < 0 < e_long.ci_high and e_long.wins == e_long.losses, "A9:
 assert fr[1.0] > fr[1.3] > fr[1.6], "A10: fulfillment falls as the load rises"
 assert all(dcell[c] < 0 for c in heavy96), "A11: PSL has the higher mean in both conditions with 96 orders at rho = 1.6"
 assert n_sd_above >= 6, "A12: seed spread smaller than six of the seven DRL schedulers"
-assert abs(greedy.eta.mean() - greedy.eta.iloc[0]) < 1e-12, "A13: the greedy schedule on the training shop does not change"
+assert abs(greedy.eta.mean() - greedy.eta.iloc[0]) < 1e-12, "A13: the greedy schedule on the training instance does not change"
 assert gap_rho[1.6] > max(gap_rho[1.0], gap_rho[1.3]), "A14: the lead over the best rule and the best DRL scheduler is largest at the highest load"
 assert eta("main", best_drl) < eta("main", best_rule), "A15: the best DRL scheduler stays below the best rule on the main panel"
 assert all(factor(k, "rho")[1.0] > factor(k, "rho")[1.3] > factor(k, "rho")[1.6] and factor(k, "due")[1.5] < factor(k, "due")[2.0]
            for k in METHODS), "A16: every method loses with the load and gains with looser due dates"
 _rng = {f: factor(OURS, f).max() - factor(OURS, f).min() for f in ("orders", "rho", "due")}
 assert _rng["orders"] < 0.25 * min(_rng["rho"], _rng["due"]), "A16: the order count moves PPR-AC far less than load and due dates"
+assert fit_last["ppo"] > max(samp[samp.epoch > maxe - 300].eta.mean(), greedy.eta.mean()) and n_fit_above >= 3 and \
+    all(eta("main", k) < eta("main", OURS) for k in DRL), \
+    "A18: several DRL schedulers fit the training instance better than PPR-AC, yet all of them trail it on the main panel"
+assert all(eta("main", k) < fit_last[k] for k in DRL) and all(eta("main", k) > fit_last[k] for k in [OURS] + VARIANTS), \
+    "A22: every DRL scheduler lies below the diagonal of Fig. training (d), PPR-AC and its variants above it"
+assert lead.min() > 0 and len(tight) == len(loose) == 9, "A20: PPR-AC leads the strongest rule or DRL scheduler in every condition"
+assert sum(strongest[c] in DRL for c in tight) > len(tight) / 2 and sum(strongest[c] in RULES for c in loose) > len(loose) / 2, \
+    "A21: the strongest competitor is mostly a DRL scheduler at tight and mostly a rule at loose due dates"
+assert wit[wit.epoch > maxe - 300].eta.mean() > wit[wit.epoch <= 300].eta.mean(), \
+    "A19: the best schedule found on the training instance improves during online training"
 assert min(eta("main", k) for k in PLANNERS) > max(eta("main", k) for k in RULES + DRL), \
     "A17: every lookahead planner is above every rule and DRL scheduler on the main panel"
 

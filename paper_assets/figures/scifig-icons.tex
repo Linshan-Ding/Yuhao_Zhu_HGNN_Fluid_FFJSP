@@ -1,0 +1,43 @@
+% figures/scifig-icons.tex -- icon mode of the schematics: one Font Awesome 5 Free icon per entity, defined once here
+% and used by every fig-*.tex schematic of the paper (\input after scifig-preamble). Icons come from the fontawesome5
+% package (icons CC BY 4.0, font SIL OFL 1.1). One line per entity: \ic<Entity> = Okabe-Ito colour + icon.
+% Rules: at most one icon per node, on its first line, always next to text; no self-drawn pics in icon mode.
+\usepackage{fontawesome5}
+% ---- problem entities
+\newcommand{\icOrder}{\textcolor{oiblue}{\faClipboardList}}          % order (one workpiece, due date)
+\newcommand{\icMachine}{\textcolor{oigray}{\faCogs}}                 % machine of a stage
+\newcommand{\icShop}{\textcolor{oigray}{\faIndustry}}                % flexible flow shop / simulator
+\newcommand{\icClock}{\textcolor{oigray}{\faClock}}                  % decision epoch, event time
+\newcommand{\icDue}{\textcolor{oivermilion}{\faHourglassHalf}}       % due date
+\newcommand{\icYes}{\textcolor{oigreen}{\faCheckCircle}}             % order fulfilled on time
+\newcommand{\icNo}{\textcolor{oivermilion}{\faTimesCircle}}          % order late or removed
+\newcommand{\icWait}{\textcolor{oigray}{\faPauseCircle}}             % wait action
+\newcommand{\icAction}{\textcolor{oiorange}{\faHandPointer}}         % selected dispatch or wait
+% ---- posterior and scenarios
+\newcommand{\icPost}{\textcolor{oipurple}{\faChartArea}}             % Bayesian posterior
+\newcommand{\icPrior}{\textcolor{oigray}{\faArchive}}                % fitted priors
+\newcommand{\icSobol}{\textcolor{oigray}{\faBraille}}                % scrambled Sobol points
+\newcommand{\icScen}{\textcolor{oigreen}{\faStream}}                 % future scenario of the order stream
+% ---- paired evaluation
+\newcommand{\icPlanner}{\textcolor{oigreen}{\faCompass}}             % reference planner PSL
+\newcommand{\icRank}{\textcolor{oipurple}{\faSortAmountDown}}        % rankings, query set
+\newcommand{\icBranch}{\textcolor{oiblue}{\faCodeBranch}}            % closed-loop simulation branches
+\newcommand{\icMerge}{\textcolor{oiorange}{\faCompress}}    % merging of equal public states
+\newcommand{\icDiff}{\textcolor{oiorange}{\faBalanceScale}}          % exact paired differences
+\newcommand{\icStats}{\textcolor{oigray}{\faCalculator}}             % group statistics
+% ---- network and training
+\newcommand{\icFeat}{\textcolor{oigray}{\faTable}}                   % feature vectors
+\newcommand{\icEncoder}{\textcolor{oiblue}{\faLayerGroup}}           % embedding layers
+\newcommand{\icAttn}{\textcolor{oiblue}{\faEye}}                     % self-attention
+\newcommand{\icNet}{\textcolor{oiblue}{\faBrain}}                    % actor-critic network
+\newcommand{\icCalib}{\textcolor{oipurple}{\faSlidersH}}             % confidence and discount
+\newcommand{\icCritic}{\textcolor{oigray}{\faThermometerHalf}}         % critic value
+\newcommand{\icInst}{\textcolor{oigreen}{\faTh}}                     % instance set
+\newcommand{\icData}{\textcolor{oigray}{\faDatabase}}                % corpus of measured decisions
+\newcommand{\icGraph}{\textcolor{oiblue}{\faProjectDiagram}}         % experience graph
+\newcommand{\icBest}{\textcolor{oiorange}{\faTrophy}}                % best schedule found so far
+\newcommand{\icLoss}{\textcolor{oivermilion}{\faChartLine}}          % training loss
+\newcommand{\icUpdate}{\textcolor{oiblue}{\faSync*}}               % parameter update
+\newcommand{\icValid}{\textcolor{oigreen}{\faCheckDouble}}           % checkpoint selection
+% the editable build (build_editable.py) defines \editablebuild and replaces the font glyphs by outlines
+\ifdefined\editablebuild\input{icons-outline}\fi
