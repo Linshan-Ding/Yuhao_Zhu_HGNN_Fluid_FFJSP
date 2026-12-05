@@ -1,0 +1,9 @@
+{
+  "version": "fixed-head-ablation-1",
+  "method": {"id": "fixed_posterior_head", "role": "ablation", "policy": "fixed_posterior_head", "label": "同预算固定评分后验规划器"},
+  "main": "paired_ppo",
+  "independent_panel_domain": 41783062,
+  "independent_smoke_domain": 41783061,
+  "published_smoke_cases": ["main-00-r1", "small-00-r1"],
+  "independent_smoke_cases": ["main-00-r1"]
+}

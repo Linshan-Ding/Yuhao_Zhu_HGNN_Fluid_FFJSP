@@ -1,0 +1,2 @@
+tier,main,other,cases,delta,exact,ci_low,ci_high,wins,ties,losses,superior,wilcoxon_p_unadjusted
+main,paired_ppo,fixed_posterior_head,90,0.0005401234567901234,7/12960,-0.002083333333333333,0.00316358024691358,17,54,19,False,0.5598672063798016

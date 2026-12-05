@@ -1,0 +1,32 @@
+{
+  "panel": "independent",
+  "mode": "supplement",
+  "methods": [
+    "paired_ppo",
+    "fixed_posterior_head"
+  ],
+  "method_count": 2,
+  "policies_per_case": 4,
+  "cases": 90,
+  "new_training_jobs": 0,
+  "archived_scores": 0,
+  "new_episodes": 360,
+  "total_scores": 360,
+  "selection": "f54f94abd22c22e178ffee8b6b8682853d7af4d473d2d4758e09bd1d38a172c2",
+  "imported": 0,
+  "replayed_episodes": 360,
+  "replayed_decisions": 52595,
+  "timing_samples": 3600,
+  "timing_sha256": "f0efe6c485ae76fda80fca4fae5bfff2b34df83088f5b9a882d429f7e2f05911",
+  "tables_sha256": "78e52327d5a2c2b5e6f2aee88701fabf95e9e6860d30aca935f133aa8e8d3e10",
+  "assets": {
+    "seed_scores.csv": "a17a0b7eaccf6982e4513e135236f1749c383804cb402221e9ce45381bfa6a8e",
+    "ranking.csv": "0b829535236a1630d9aa6093daa0f7d28d3de58827a26e94172482881b8fa243",
+    "paired_effects.csv": "7760565612a3845f73bcca363574334197f55a41c7cf81059e1c62cfd00901c1",
+    "case_means.csv": "4c9301078e635243a537678332686168c5470cab6399fa4837107e341521c40a",
+    "conditions.csv": "c286293bd5826fb226838fd0ad59afa0de57863933023afc40bbfa397aea645f",
+    "latency_samples.csv": "eea841f954287db6f8e5f12c2962f27c26807dce68f29f4be56a95aa7f4c530a",
+    "fixed_head_effect.svg": "8e8c9aeae3333a74a21edfc0c939da05d25408a838f4abc4470be9d32b8f312f",
+    "fixed_head_effect.png": "c6e429032f59d71cbc1d407618982b52ec3cb783fb4d03d9224869ebe7bc1987"
+  }
+}

@@ -5,7 +5,9 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from _bootstrap import ROOT
-from paper_study.design import FIXED, Study, prepare_panel
+from paper_study.design import FIXED, Study, prepare_panel, read
+
+from result.acceptance import verify_files
 from result.storage import replace_file
 
 
@@ -34,12 +36,24 @@ def build(output):
         files.update(
             (publication / "publication.json", ROOT / "docs/claim-verdicts.md")
         )
+    supplement = ROOT / "docs/paired-paper/fixed-head-ablation"
+    if supplement.is_dir():
+        manifest = supplement / "publication.json"
+        inventory = read(manifest)["files"]
+        verify_files(supplement, inventory)
+        files.add(manifest)
+        files.update(supplement / name for name in inventory)
     files.update(
         [
             ROOT / ".gitattributes",
             ROOT / ".gitignore",
             ROOT / "tests/test_paired_paper.py",
             ROOT / "tests/test_paired_dispatch.py",
+            ROOT / "tests/test_fixed_head_ablation.py",
+            ROOT / "agent/fixed_posterior_head.py",
+            ROOT / "configs/fixed_head_ablation.json",
+            ROOT / "scripts/fixed_head_design.py",
+            ROOT / "scripts/run_fixed_head_ablation.py",
             ROOT / "scripts/check_paper_parity.py",
             ROOT / "scripts/publish_paper_results.py",
             ROOT / "configs/requirements-formal-linux.txt",
