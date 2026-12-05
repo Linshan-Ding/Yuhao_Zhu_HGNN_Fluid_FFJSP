@@ -35,17 +35,18 @@
 - (04-method.tex) After 12, 300, 600, 900, 1,200 and 1,500 training episodes, the greedy policy schedules 18 calibration instances, one fo
 - (04-method.tex) Algorithm~ states the complete procedure.
 - (05-experiments.tex) All instances were produced by the generator of Section~ .
-- (05-experiments.tex) Table~ lists the \NExternal{} external baselines and the two variants of PPR-AC.
+- (05-experiments.tex) Table~ lists the \NExternal{} external baselines and the three variants of PPR-AC, which Section~ describes.
 - (05-experiments.tex) Every learned method completed exactly 1,500 episodes on the training instance per seed.
 - (05-experiments.tex) The fulfillment rate   of an episode is computed as an exact fraction.
 - (05-experiments.tex) PPR-AC achieved a mean fulfillment rate of \EtaOurs\% on the main panel, the highest among all methods (Table~ ), and it
 - (05-experiments.tex) Fig.~ orders all paired differences by size.
 - (05-experiments.tex) Lookahead separates the methods into two groups (Fig.~ a).
 - (05-experiments.tex) Fig.~ resolves the comparison to single instances.
-- (05-experiments.tex) PPR-AC achieved the highest mean on each of the four panels (Table~ ).
+- (05-experiments.tex) PPR-AC achieved a higher mean than every external baseline on each of the four panels (Table~ ).
 - (05-experiments.tex) On the longer streams with 128 and 192 orders, PPR-AC and PSL are not separated.
 - (05-experiments.tex) On the \NSmall{} small instances, CP-SAT proved all \NOptimalStatus{} full-information schedules optimal, with a mean op
-- (05-experiments.tex) Table~ removes one component of PPR-AC at a time while keeping the network, the training and the seeds.
+- (05-experiments.tex) Table~ and Fig.~ remove one component of PPR-AC at a time.
+- (05-experiments.tex) PPR-AC w/o LC removes the learning instead.
 - (05-experiments.tex) Replacing the conservative value   by the paired mean   removes the disagreement discount at the same computational cost
 - (05-experiments.tex) The fulfillment rate of every method declines with the load and increases with the due date factor (Fig.~ ).
 - (05-experiments.tex) Fig.~ resolves the main panel into its \NCells{} conditions.
@@ -87,5 +88,6 @@ Let   be the number of arrived orders that are unresolved at   and   the number 
 - (d-instances.tex) Model~ is solved on an integer time axis.
 - (d-instances.tex) PPR-AC resulted from a development process on instances of the same generator.
 - (d-instances.tex) After the selection, a written specification fixed the formal study.
+- (d-instances.tex) After the formal study, a supplementary study evaluated PPR-AC w/o LC on the four test panels and, together with the thr
 - (e-baselines.tex) Table~ lists the settings of the baselines.
-- (f-statistics.tex) Table~ compares PPR-AC with every other method on each panel.
+- (f-statistics.tex) Tables~ and~ compare PPR-AC with every other method on each panel, and Table~ closes with the comparison with PPR-AC w/o

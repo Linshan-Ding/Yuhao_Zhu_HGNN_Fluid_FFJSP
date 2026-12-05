@@ -203,3 +203,75 @@ curves; (7) remove or move redundant content and tighten wording. Decisions are 
 - Result: 32 pages; every main-text float is set on the page of its first citation or the next one, except Table 6,
   which is first cited in the last lines of a page and set two pages later, on the page after most of its
   discussion. The only part-filled page is the last page of appendix text before the two table pages.
+
+# Round 6 (2026-12-05): the supplementary ablation, reported as it is
+
+Decision of the authors (revision/decisions.md): the untrained network rule enters the ablation as PPR-AC w/o LC, the
+independent panel of 90 new instances enters the manuscript, and the main line becomes posterior paired evaluation plus
+a learned calibration, with the learned part stated as a small gain that is not separated from zero. Title, abstract,
+highlights, contributions and conclusions follow.
+
+## Data and generator
+
+- make_tables.py reads docs/paired-paper/fixed-head-ablation: published/paper_assets (ranking, paired effects,
+  conditions, case means, seed scores, latency samples) and independent/paper_assets with independent/panel/index.csv.
+  Every formal row must recur unchanged in the published files, whose only extra rows belong to PPR-AC w/o LC, and
+  the streams of the independent panel must be disjoint from those of the formal panels; the script stops otherwise.
+- PPR-AC w/o LC is a third variant in Tables 3 to 6 and F.1 to F.2; the training rows (Table E.2, Fig. training)
+  exclude it, because it is not trained. Its decision times come from the same 180 common states and are added to
+  the formal timings, not merged into them (NLatSamples still counts the formal timings only).
+- Guarded claims: A1 now compares PPR-AC with the external baselines and fixes the best method of each panel
+  (PPR-AC w/o LC leads on the longer streams by less than 0.05 pp, so it is bold in Table 5); A4 and A22 include the
+  variants; A24 to A29 are new (facts/results.md). 403 macros, all assertions hold.
+
+## Manuscript
+
+- Title "Posterior paired scenario evaluation with learned calibration for on-time order fulfillment in dynamic
+  flexible flow shops", short title and submission.yaml changed together; the title page was regenerated.
+- Abstract (249 of 250 words): the result sentences now give the cost of removing the paired simulation (main panel
+  and new layouts) and the small, non-separated gap of the untrained network (main panel and the 90 new instances),
+  and the last sentence draws the conclusion that simulation on posterior scenarios, more than the learning, drives
+  on-time fulfillment. Highlights 4 and 5 state the same.
+- Introduction: one sentence on why the untrained network allows the separation; contribution 3 restricted to the
+  external baselines; contribution 4 on the ablations at equal simulation budget.
+- Sections 4.4 and Appendix B name the untrained rule as the variant without learned calibration and say that it was
+  evaluated after the formal study.
+- 5.1 introduces the independent panel and the three variants; 5.3 states the ranking against the external baselines
+  and among all methods; 5.4 is rewritten with Table 6 and the new Fig. ablation: removal of the posterior paired
+  evaluation, removal of the learned calibration on all five panels (with the two small instances of one condition
+  and the win/loss record on the new layouts stated separately), the disagreement discount, and the split of the gap
+  to PSL into the learned calibration and the untrained rule minus PSL (A27 checks that the printed numbers add up).
+- 5.6, 5.7 and 5.8: the training section notes that the result rests mainly on the shared simulation, 5.7 gives the
+  decision time of the untrained rule, and managerial insight (iii) recommends deploying the untrained rule before
+  training, with the training time per seed and the expected gain of training.
+- Conclusions: the summary of the ablation and five new limitations (learned calibration not separated from zero,
+  small-instance result on two instances, post-hoc evaluation, independent panel limited to the main design,
+  prefitting and online training not separated) and one direction for further work.
+- Appendices C (timing of the untrained rule), D (the supplementary study in the development history) and F (Table F.1
+  split into F.1 and F.2, with a note on the zero-width interval of the small instances).
+- Signed macros used as magnitudes after "exceeded ... by" or "gain is" were replaced by unsigned ones
+  (DAbsPSL, new DAbsLayoutPSL).
+
+## Figures
+
+- New plot_ablation.py (Fig. 10): (a) change of the mean when one component is removed, with intervals, one marker
+  per panel; (b) win/tie/loss counts on the main panel and, for PPR-AC w/o LC, on the independent panel. Data in
+  data/fig-ablation.csv.
+- plot_comparison and plot_generalization include PPR-AC w/o LC (paperdata.METHODS_ALL, effects_all, eta_all);
+  fig-generalization is 58 mm instead of 60 mm high, so that it shares a page with Table 5 (at 56 mm the tick labels
+  of panel (a) collide).
+- All figures pass figcheck with 0 FAIL.
+
+## Float placement
+
+- Table 5 and Fig. generalization, and Table 6 and Fig. ablation, each share a page after shorter captions.
+- The two added sentences in Section 4 pushed Fig. pipeline two pages behind its citation; its source now precedes the
+  paragraph on the behavior policy, and it is set on the page where Section 4.5 begins.
+
+## Final checks
+
+- latexmk: 33 pages, no error, no overfull or underfull box, no undefined reference.
+- check.py with PAPER_ROOT: all checks passed (abstract 249/250 words, highlights within 85 characters, glossary
+  restrictions, contributions without parentheses or references).
+- Page map: every main-text float is set on the page of its first citation or the next one. Page 31 (the end of
+  Appendix F text) is about three quarters full; the appendix tables follow on their own pages.

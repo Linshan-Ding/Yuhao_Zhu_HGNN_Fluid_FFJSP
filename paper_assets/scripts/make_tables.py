@@ -5,6 +5,11 @@
 
 Reads   docs/paired-paper/formal/paper_assets/*.csv   (formal results, see docs/claim-verdicts.md)
         data/instances/paired_paper/index.csv          (factor levels of every test instance)
+        docs/paired-paper/fixed-head-ablation/         (supplementary ablation: the untrained decision rule of PPR-AC,
+                                                        method fixed_posterior_head, on the four formal panels in
+                                                        published/ and on 90 new instances in independent/)
+The supplementary tables of published/ repeat every formal row unchanged (checked below) and add the rows of
+fixed_posterior_head, so ranking, paired effects, case means, conditions and seed scores are read from there.
 Writes, in the manuscript folder,
         macros/results.tex           every number quoted in the prose, as \\Name{} macros
         tables/tab-*.tex             the tables of the main text
@@ -27,6 +32,7 @@ import pandas as pd
 CODE = Path(__file__).resolve().parents[2]
 RES = CODE / "docs" / "paired-paper" / "formal" / "paper_assets"
 INDEX = CODE / "data" / "instances" / "paired_paper" / "index.csv"
+SUP = CODE / "docs" / "paired-paper" / "fixed-head-ablation"
 
 
 def paper_root() -> Path:
@@ -45,6 +51,7 @@ METHODS = {
     "paired_ppo": ("PPR-AC", "Ours", "Proposed"),
     "mean_return_ppo": ("PPR-AC w/o DD", "NoDD", "Variant"),
     "no_posterior_ppo": ("PPR-AC w/o PE", "NoPE", "Variant"),
+    "fixed_posterior_head": ("PPR-AC w/o LC", "NoLC", "Variant"),
     "six_arrival": ("PSL", "PSL", "Planner"),
     "legal_rollout": ("KOR", "KOR", "Planner"),
     "SPT-mixed": ("SPT-CR", "SPTCR", "Rule"),
@@ -59,23 +66,69 @@ METHODS = {
     "full": ("SA-GRL", "SAGRL", "DRL"),
 }
 OURS = "paired_ppo"
+FIXED = "fixed_posterior_head"          # PPR-AC w/o LC: the decision rule of the untrained network (Proposition B.1)
 RULES = [k for k, v in METHODS.items() if v[2] == "Rule"]
 DRL = [k for k, v in METHODS.items() if v[2] == "DRL"]
 PLANNERS = [k for k, v in METHODS.items() if v[2] == "Planner"]
 VARIANTS = [k for k, v in METHODS.items() if v[2] == "Variant"]
+TRAINED_VARIANTS = [k for k in VARIANTS if k != FIXED]        # the variants with a training run (Fig. training)
 EXTERNAL = RULES + DRL + PLANNERS
 PANELS = {"main": "Main", "long": "Long", "layout": "Layout", "small": "Small"}
 
-rank = pd.read_csv(RES / "ranking.csv")
-eff = pd.read_csv(RES / "paired_effects.csv")
-cond = pd.read_csv(RES / "conditions.csv")
+
+def superset(name: str) -> pd.DataFrame:
+    """A formal table extended by the supplementary ablation; every formal row must recur there unchanged."""
+    formal = pd.read_csv(RES / f"{name}.csv")
+    sup = pd.read_csv(SUP / "published" / "paper_assets" / f"{name}.csv")
+    keys = [c for c in ("tier", "method", "main", "other", "case", "seed", "factor", "level") if c in formal.columns]
+    assert list(sup.columns) == list(formal.columns), name
+    m = formal.merge(sup, on=keys, how="left", suffixes=("", "_sup"), indicator=True)
+    assert (m["_merge"] == "both").all() and len(m) == len(formal), f"{name}: a formal row is missing from the supplement"
+    for c in formal.columns:
+        if c not in keys:
+            a, b = m[c], m[f"{c}_sup"]
+            assert ((a.astype(str) == b.astype(str)) | (a.isna() & b.isna())).all(), f"{name}.{c}: supplement differs"
+    extra = sup.merge(formal[keys], on=keys, how="left", indicator=True)
+    assert set(extra[extra["_merge"] == "left_only"].filter(items=["method", "other"]).stack()) <= {FIXED}, name
+    return sup
+
+
+rank = superset("ranking")
+eff = superset("paired_effects")
+cond = superset("conditions")
+case_tab = superset("case_means")
 gaps = pd.read_csv(RES / "offline_gaps.csv")
 lat = pd.read_csv(RES / "latency.csv")
 cost = pd.read_csv(RES / "training_costs.csv")
 epochs = pd.read_csv(RES / "training_epochs.csv")
-scores = pd.read_csv(RES / "seed_scores.csv")
+scores = superset("seed_scores")
 verdict = json.loads((RES / "verdict.json").read_text(encoding="utf-8"))
 index = pd.read_csv(INDEX)
+# independent panel: 90 new instances of the main panel design, PPR-AC and the untrained rule only
+irank = pd.read_csv(SUP / "independent" / "paper_assets" / "ranking.csv")
+ieff = pd.read_csv(SUP / "independent" / "paper_assets" / "paired_effects.csv")
+iindex = pd.read_csv(SUP / "independent" / "panel" / "index.csv")
+assert set(irank.method) == {OURS, FIXED} and len(ieff) == 1 and len(iindex) == 90
+assert set(iindex.stream).isdisjoint(set(index.stream)), "the independent panel shares no order stream with the formal panels"
+# the untrained rule was timed in a separate session on the same public states as every formal method
+lat_fixed = pd.read_csv(SUP / "published" / "paper_assets" / "latency_samples.csv")
+lat_formal = pd.read_csv(RES / "latency_samples.csv")
+assert set(lat_fixed.method) == {FIXED}
+assert set(map(tuple, lat_fixed[["case", "step"]].drop_duplicates().to_numpy())) == \
+       set(map(tuple, lat_formal[["case", "step"]].drop_duplicates().to_numpy()))
+N_LAT_FORMAL = int(lat.samples.sum())
+lat = pd.concat([lat, pd.DataFrame([{"method": FIXED, "samples": len(lat_fixed), "mean_ms": lat_fixed.milliseconds.mean(),
+                                     "median_ms": lat_fixed.milliseconds.median(),
+                                     "p95_ms": float(np.percentile(lat_fixed.milliseconds, 95))}])], ignore_index=True)
+# gap of the untrained rule to the full-information optimum on the small panel, from its instance means
+_small = case_tab[(case_tab.tier == "small") & (case_tab.method == FIXED)].set_index("case").mean_eta
+_ref = gaps[gaps.method == OURS].set_index("case")
+assert set(_small.index) == set(_ref.index)
+gaps = pd.concat([gaps, pd.DataFrame({"case": _ref.index, "method": FIXED, "status": _ref.status,
+                                      "online_eta": _small.loc[_ref.index].to_numpy(),
+                                      "offline_feasible_eta": _ref.offline_feasible_eta, "solver_upper": _ref.solver_upper,
+                                      "optimal_difference": _ref.solver_upper - _small.loc[_ref.index].to_numpy()})],
+                 ignore_index=True)
 
 macros: dict[str, str] = {}
 
@@ -208,15 +261,27 @@ n_sd_above = sum(s > 100 * sd("main", OURS) for s in drl_sd)
 define("NDRLNoisier", {6: "six", 7: "all seven", 5: "five"}.get(n_sd_above, str(n_sd_above)))
 
 # ------------------------------------------------------------------ other panels
+def pval(v: float) -> str:
+    return f"{v:.2f}" if v >= 0.01 else (f"{v:.3f}" if v >= 1e-3 else "<0.001")
+
+
 for p in ("long", "layout", "small"):
     stem = PANELS[p]
     define(f"Eta{stem}Ours", pc(eta(p, OURS)))
-    for k in ("six_arrival", "legal_rollout", "mean_return_ppo", "no_posterior_ppo"):
+    for k in ("six_arrival", "legal_rollout", "mean_return_ppo", "no_posterior_ppo", FIXED):
         define(f"Eta{stem}{METHODS[k][1]}", pc(eta(p, k)))
         e = effect(p, k)
         define(f"D{stem}{METHODS[k][1]}", num(100 * e.delta))
         define(f"CI{stem}{METHODS[k][1]}", ci(e.ci_low, e.ci_high))
         define(f"WTL{stem}{METHODS[k][1]}", wtl(e))
+    e = effect(p, FIXED)
+    define(f"DAbs{stem}NoLC", f"{100 * abs(e.delta):.2f}")
+    define(f"W{stem}NoLC", int(e.wins))
+    define(f"T{stem}NoLC", int(e.ties))
+    define(f"L{stem}NoLC", int(e.losses))
+    define(f"P{stem}NoLC", pval(e.wilcoxon_p_unadjusted))
+    # the untrained rule against PSL: same posterior and continuation, wider simulation, no switching threshold
+    define(f"DFixPSL{stem}", bare(100 * (eta(p, FIXED) - eta(p, "six_arrival"))))
     others = rank[(rank.tier == p) & (rank.method != OURS)].sort_values("mean_eta", ascending=False)
     define(f"Second{stem}", METHODS[others.method.iloc[0]][0])
     define(f"EtaSecond{stem}", pc(others.mean_eta.iloc[0]))
@@ -225,6 +290,25 @@ for p in ("long", "layout", "small"):
     define(f"EtaDRLMax{stem}", pc(max(drl_p.values())))
     define(f"WorstDRL{stem}", METHODS[min(drl_p, key=drl_p.get)][0])
     define(f"BestDRL{stem}", METHODS[max(drl_p, key=drl_p.get)][0])
+define("DFixPSLMain", bare(100 * (eta("main", FIXED) - eta("main", "six_arrival"))))
+define("DAbsFixPSLSmall", f"{100 * abs(eta('small', FIXED) - eta('small', 'six_arrival')):.2f}")
+define("DAbsLayoutNoPE", f"{100 * abs(effect('layout', 'no_posterior_ppo').delta):.2f}")
+define("DAbsLayoutPSL", f"{100 * abs(effect('layout', 'six_arrival').delta):.2f}")
+define("PMainNoLC", pval(effect("main", FIXED).wilcoxon_p_unadjusted))
+# independent panel of 90 new instances: PPR-AC against the untrained rule
+ie = ieff[(ieff.main == OURS) & (ieff.other == FIXED)].iloc[0]
+ir = irank.set_index("method").mean_eta
+define("NInd", int(len(iindex)))
+define("EtaIndOurs", pc(ir[OURS]))
+define("EtaIndNoLC", pc(ir[FIXED]))
+define("DIndNoLC", num(100 * ie.delta))
+define("DAbsIndNoLC", f"{100 * abs(ie.delta):.2f}")
+define("CIIndNoLC", ci(ie.ci_low, ie.ci_high))
+define("WIndNoLC", int(ie.wins))
+define("TIndNoLC", int(ie.ties))
+define("LIndNoLC", int(ie.losses))
+define("PIndNoLC", pval(ie.wilcoxon_p_unadjusted))
+define("NLatFixed", f"{len(lat_fixed):,}".replace(",", "{,}"))
 e_long = effect("long", "six_arrival")
 define("WLongPSL", int(e_long.wins))
 define("LLongPSL", int(e_long.losses))
@@ -322,11 +406,12 @@ define("LatPPSL", f"{lt.loc['six_arrival', 'p95_ms']:.1f}")
 define("LatMedKOR", f"{lt.loc['legal_rollout', 'median_ms']:.2f}")
 define("LatMedNoPE", f"{lt.loc['no_posterior_ppo', 'median_ms']:.1f}")
 define("LatMedNoDD", f"{lt.loc['mean_return_ppo', 'median_ms']:.1f}")
+define("LatMedNoLC", f"{lt.loc[FIXED, 'median_ms']:.1f}")
 define("LatRatioPSL", f"{lt.loc[OURS, 'median_ms'] / lt.loc['six_arrival', 'median_ms']:.0f}")
 drl_lat = [lt.loc[k, "median_ms"] for k in DRL]
 define("LatMedDRLMin", f"{min(drl_lat):.1f}")
 define("LatMedDRLMax", f"{max(drl_lat):.1f}")
-define("NLatSamples", f"{int(lat.samples.sum()):,}".replace(",", "{,}"))
+define("NLatSamples", f"{N_LAT_FORMAL:,}".replace(",", "{,}"))
 define("NLatStates", 180)
 # time per decision recorded in the test runs (Fig. efficiency c, plot_efficiency.py): mean time per decision of a
 # run, instances with load 1.3 (the load of the long streams), median over the runs (instances x training seeds)
@@ -414,7 +499,10 @@ for fam in ["Proposed"] + FAM_ORDER:
         name = "\\textbf{PPR-AC (ours)}" if k == OURS else f"\\quad {METHODS[k][0]}"
         orow.append(f"{name} & " + " & ".join(rates) + f" & {bold(pc(r.gap), abs(r.gap - best_gap) < 1e-12)} & "
                     f"{bold(f'{int(r.nopt)}/{int(r.cases)}', r.nopt == best_nopt)} & {lt.loc[k, 'median_ms']:.2f}\\\\")
-assert all(max(METHODS, key=lambda m: eta(p, m)) == OURS for p in PANELS) and gmo.gap.idxmin() == OURS
+# best mean of each panel: PPR-AC, except on the longer streams, where its untrained rule is ahead by a few hundredths
+best_by_panel = {p: max(METHODS, key=lambda m: eta(p, m)) for p in PANELS}
+assert best_by_panel == {"main": OURS, "long": FIXED, "layout": OURS, "small": OURS} and gmo.gap.idxmin() == OURS, best_by_panel
+assert 0 < eta("long", FIXED) - eta("long", OURS) < 0.0005
 write(PAPER / "tables" / "tab-overall.tex", tabular(
     "lrrrrrrr",
     "& \\multicolumn{4}{c}{Mean fulfillment rate $\\bar\\eta$ (\\%)} & \\multicolumn{2}{c}{Full-information optimum} & Median\\\\\n"
@@ -442,7 +530,14 @@ for p in ("main", "long", "layout", "small"):
     s_ = index[index.tier == p]
     drow.append(f"{PANEL_LABEL[p]} ({len(s_)}) & {levels(s_.orders)} & {levels(s_.stages)} & {levels(s_.machines)} & {levels(s_.products)} & "
                 f"{levels(s_.rho, '{:.1f}')} & {levels(s_.due, '{:.1f}')} & {PANEL_ROLE[p]}\\\\")
+drow.append("\\addlinespace[2pt]")
+drow.append(f"Independent panel ({len(iindex)}) & {levels(iindex.orders)} & {levels(iindex.stages)} & {levels(iindex.machines)} & "
+            f"{levels(iindex.products)} & {levels(iindex.rho, '{:.1f}')} & {levels(iindex.due, '{:.1f}')} & "
+            "Replication of the ablation of the learned calibration\\\\")
 assert t_orders == 24 and len(main_ix) == 90
+assert iindex.groupby("cell").size().eq(5).all() and iindex.cell.nunique() == 18 and \
+    (iindex.groupby("cell")[["orders", "rho", "due"]].first() == main_ix.groupby("cell")[["orders", "rho", "due"]].first()).all().all(), \
+    "the independent panel repeats the design of the main panel"
 write(PAPER / "tables" / "tab-panels.tex", tabular(
     "lrrrrrr>{\\raggedright\\arraybackslash}p{36mm}",
     "Instance set (number) & Orders $N$ & Stages $J$ & Machines & Products & Load $\\rho$ & $\\kappa$ & Purpose",
@@ -455,6 +550,7 @@ METHOD_ROWS = [
      "Prefitting on 108 generated instances, 1,500 episodes on the training instance and 125 generated instances, selection on 18 calibration instances"),
     ("", "PPR-AC w/o DD", "As PPR-AC, with the conservative value replaced by the paired mean", "As PPR-AC"),
     ("", "PPR-AC w/o PE", "As PPR-AC, without the paired evaluation", "As PPR-AC"),
+    ("", "PPR-AC w/o LC", "As PPR-AC, with $\\alpha$, $\\beta$ and $\\psi$ at their initial values", "None"),
     ("Planners", "PSL", "Paired evaluation of up to three actions on eight posterior scenarios, fixed switching rule", "None"),
     ("", "KOR", "Rollout of the arrived orders by three greedy experts, no future arrivals", "None"),
     ("Rules", "SPT-CR, SPT, EDD", "Shortest processing time with ties in a critical-ratio list order, shortest processing time, earliest due date", "None"),
@@ -474,8 +570,9 @@ write(PAPER / "tables" / "tab-methods.tex", tabular(
     "Family & Method & Decision at an epoch & Training and data", mrow))
 
 arow = []
-spec_rows = [(OURS, "None"), ("mean_return_ppo", "Disagreement discount"),
-             ("no_posterior_ppo", "Posterior paired evaluation"), ("six_arrival", "Learned calibration and wider simulation")]
+spec_rows = [(OURS, "None"), ("no_posterior_ppo", "Posterior paired evaluation"),
+             (FIXED, "Learned calibration (prefitting and online training)"), ("mean_return_ppo", "Disagreement discount"),
+             ("six_arrival", "Learned calibration and wider simulation")]
 for k, removed in spec_rows:
     name = METHODS[k][0]
     if k == OURS:
@@ -491,27 +588,37 @@ write(PAPER / "tables" / "tab-ablation.tex", tabular(
 
 # ------------------------------------------------------------------ tables of the appendices
 APP = PAPER / "tables"
-erows = []
-for p in PANELS:
-    sub = eff[(eff.tier == p) & (eff.main == OURS)].copy()
-    sub["eta_other"] = [eta(p, k) for k in sub.other]
-    sub = sub.sort_values("eta_other", ascending=False)
-    # the panel is named in its own column over the first two rows of its block, which keeps the table short
-    # enough to be set at the top of a page instead of being pushed to the end of the appendices
-    head, tail = PANEL_LABEL[p].split(" ", 1)
-    tag = [head, f"{tail} ({macros['N' + PANELS[p]]})"]
-    if erows:
-        erows.append("\\midrule")
+PANEL_LABEL["independent"] = "Independent panel"
+
+
+def effect_rows(sub: pd.DataFrame, label: str, n: int) -> list[str]:
+    """Rows of one panel block; the panel is named in its own column over the first two rows of its block."""
+    head, tail = label.split(" ", 1)
+    tag = [head, f"{tail} ({n})"]
+    out = []
     for i, (_, e) in enumerate(sub.iterrows()):
         pv = e.wilcoxon_p_unadjusted
         ptxt = f"{pv:.3f}" if pv >= 1e-3 else "$<$0.001"
         sp = binomtest(int(e.wins), int(e.wins + e.losses), 0.5).pvalue if e.wins + e.losses else 1.0
         stxt = f"{sp:.3f}" if sp >= 1e-3 else "$<$0.001"
-        erows.append(f"{tag[i] if i < len(tag) else ''} & {METHODS[e.other][0]} & {num(100 * e.delta)} & "
-                     f"{ci(e.ci_low, e.ci_high)} & {wtl(e)} & {'Yes' if bool(e.superior) else 'No'} & {ptxt} & {stxt}\\\\")
-write(APP / "tab-app-effects.tex", tabular(
-    "llrcccrr", "Panel & Comparison & $\\Delta\\bar\\eta$ (pp) & 95\\% CI & W/T/L & Criterion met & Wilcoxon $p$ & Sign $p$",
-    erows, colsep="4pt"))
+        out.append(f"{tag[i] if i < len(tag) else ''} & {METHODS[e.other][0]} & {num(100 * e.delta)} & "
+                   f"{ci(e.ci_low, e.ci_high)} & {wtl(e)} & {'Yes' if bool(e.superior) else 'No'} & {ptxt} & {stxt}\\\\")
+    return out
+
+
+# two tables of two panels each, short enough to be set at the top of a page; the independent panel closes the second
+blocks = {}
+for p in PANELS:
+    sub = eff[(eff.tier == p) & (eff.main == OURS)].copy()
+    sub["eta_other"] = [eta(p, k) for k in sub.other]
+    blocks[p] = effect_rows(sub.sort_values("eta_other", ascending=False), PANEL_LABEL[p], int(macros["N" + PANELS[p]]))
+blocks["independent"] = effect_rows(ieff[ieff.main == OURS], PANEL_LABEL["independent"], len(iindex))
+EFFECT_HEAD = "Panel & Comparison & $\\Delta\\bar\\eta$ (pp) & 95\\% CI & W/T/L & Criterion met & Wilcoxon $p$ & Sign $p$"
+for name, panels in (("tab-app-effects.tex", ("main", "long")), ("tab-app-effects-b.tex", ("layout", "small", "independent"))):
+    erows = []
+    for p in panels:
+        erows += (["\\midrule"] if erows else []) + blocks[p]
+    write(APP / name, tabular("llrcccrr", EFFECT_HEAD, erows, colsep="4pt"))
 
 trow = []
 cg = cost.groupby("method").agg(h=("training_seconds", "sum"), fixed=("fixed_steps", "mean"),
@@ -689,13 +796,15 @@ define("PriorGridPoints", prior["grid"].size)
 
 # ------------------------------------------------------------------ guarded qualitative claims (paper_assets/facts/results.md)
 for p in PANELS:
-    top = rank[rank.tier == p].sort_values("mean_eta", ascending=False).method.iloc[0]
-    assert top == OURS, f"A1: PPR-AC has the highest mean on panel {p}"
+    top = rank[(rank.tier == p) & rank.method.isin([OURS] + EXTERNAL)].sort_values("mean_eta", ascending=False).method.iloc[0]
+    assert top == OURS, f"A1: PPR-AC has a higher mean than every external baseline on panel {p}"
+assert best_by_panel == {"main": OURS, "long": FIXED, "layout": OURS, "small": OURS}, \
+    "A1: among all methods PPR-AC is first on the main, layout and small panels, its untrained rule on the longer streams"
 assert verdict["externals_met"] == verdict["externals"] == len(EXTERNAL), "A2: the preregistered criterion holds against every external baseline"
 assert all(effect("main", k).losses == 0 for k in RULES + DRL), "A3: no main-panel instance is lost to a rule or a DRL scheduler"
 assert all(eta("layout", k) < eta("main", k) for k in RULES + DRL) and \
-       all(eta("layout", k) > eta("main", k) for k in [OURS] + PLANNERS), \
-    "A4: every rule and DRL scheduler has a lower mean on the new layouts, PPR-AC and both planners a higher one"
+       all(eta("layout", k) > eta("main", k) for k in [OURS] + PLANNERS + VARIANTS), \
+    "A4: every rule and DRL scheduler has a lower mean on the new layouts, PPR-AC, its variants and both planners a higher one"
 assert gmo.gap.idxmin() == OURS and gmo.nopt.idxmax() == OURS and macros["NOptimalStatus"] == "8", \
     "A5: smallest gap to the proved optimum and most instances at the optimum"
 assert effect("main", "no_posterior_ppo").ci_low > 0 and effect("layout", "no_posterior_ppo").ci_low > 0, \
@@ -718,7 +827,7 @@ assert _rng["orders"] < 0.25 * min(_rng["rho"], _rng["due"]), "A16: the order co
 assert fit_last["ppo"] > max(samp[samp.epoch > maxe - 300].eta.mean(), greedy.eta.mean()) and n_fit_above >= 3 and \
     all(eta("main", k) < eta("main", OURS) for k in DRL), \
     "A18: several DRL schedulers fit the training instance better than PPR-AC, yet all of them trail it on the main panel"
-assert all(eta("main", k) < fit_last[k] for k in DRL) and all(eta("main", k) > fit_last[k] for k in [OURS] + VARIANTS), \
+assert all(eta("main", k) < fit_last[k] for k in DRL) and all(eta("main", k) > fit_last[k] for k in [OURS] + TRAINED_VARIANTS), \
     "A22: every DRL scheduler lies below the diagonal of Fig. training (d), PPR-AC and its variants above it"
 assert lead.min() > 0 and len(tight) == len(loose) == 9, "A20: PPR-AC leads the strongest rule or DRL scheduler in every condition"
 assert sum(strongest[c] in DRL for c in tight) > len(tight) / 2 and sum(strongest[c] in RULES for c in loose) > len(loose) / 2, \
@@ -727,6 +836,48 @@ assert wit[wit.epoch > maxe - 300].eta.mean() > wit[wit.epoch <= 300].eta.mean()
     "A19: the best schedule found on the training instance improves during online training"
 assert min(eta("main", k) for k in PLANNERS) > max(eta("main", k) for k in RULES + DRL), \
     "A17: every lookahead planner is above every rule and DRL scheduler on the main panel"
+# claims about the ablation of the learned calibration (Section 5.4, Fig. ablation)
+e_fix = {p: effect(p, FIXED) for p in PANELS}
+e_pe = {p: effect(p, "no_posterior_ppo") for p in PANELS}
+assert e_fix["main"].ci_low < 0 < e_fix["main"].ci_high and ie.ci_low < 0 < ie.ci_high, \
+    "A24: the interval for the learned calibration includes zero on the main panel and on the independent panel"
+assert e_fix["long"].ci_low < 0 < e_fix["long"].ci_high and e_fix["layout"].ci_low < 0 < e_fix["layout"].ci_high, \
+    "A24: the interval for the learned calibration also includes zero on the longer streams and the new layouts"
+assert 0 < e_fix["main"].delta < e_pe["main"].delta and 0 < ie.delta < e_fix["main"].delta and \
+    0 < e_fix["layout"].delta < e_pe["layout"].delta, \
+    "A25: the learned calibration adds less than the posterior paired evaluation on the main panel and the new layouts"
+for p in ("main", "layout"):
+    assert e_pe[p].ci_low > 0 and e_fix[p].ci_low < 0 < e_fix[p].ci_high and \
+        effect(p, "mean_return_ppo").ci_low < 0 < effect(p, "mean_return_ppo").ci_high, \
+        f"A25: on panel {p} only the removal of the posterior paired evaluation has an interval that excludes zero"
+assert e_fix["layout"].wins < e_fix["layout"].losses and e_fix["small"].losses == 0 and e_fix["small"].wins == 2 and \
+    e_fix["small"].wilcoxon_p_unadjusted > 0.05 and e_fix["long"].delta < 0, \
+    "A26: on the new layouts the untrained rule wins more instances, on the small panel it loses two and ties the rest, " \
+    "and on the longer streams it has the higher mean"
+assert all(eta(p, FIXED) > eta(p, "six_arrival") for p in ("main", "long", "layout")) and \
+    eta("small", FIXED) < eta("small", "six_arrival"), \
+    "A27: the untrained rule is above PSL on the main, long and layout panels and below it on the small panel"
+assert eta("main", FIXED) > max(eta("main", k) for k in EXTERNAL) and eta("main", FIXED) < eta("main", "mean_return_ppo"), \
+    "A27: on the main panel the untrained rule is above every external baseline and below PPR-AC w/o DD"
+_num = lambda name: float(macros[name].replace("$+$", "").replace("$-$", "-"))
+assert abs(_num("DAbsNoLC") + _num("DFixPSLMain") - _num("DAbsPSL")) < 1e-9 and \
+    abs(_num("DAbsLayoutNoLC") + _num("DFixPSLLayout") - _num("DAbsLayoutPSL")) < 1e-9, \
+    "A27: the printed gap to PSL splits exactly into the learned calibration and the untrained rule minus PSL"
+_small = case_tab[case_tab.tier == "small"].pivot(index="case", columns="method", values="mean_eta")
+_dsmall = (_small[OURS] - _small[FIXED]).round(9)
+_cells = index.set_index("case").loc[_dsmall.index, "cell"]
+assert _dsmall[_dsmall != 0].nunique() == 1 and _cells[_dsmall != 0].nunique() == 1 and (_dsmall >= 0).all() and \
+    set(scores[(scores.tier == "small") & (scores.method == OURS)].groupby("case").completed.nunique()) == {1}, \
+    "A26: on the small panel PPR-AC completes the same number of orders with every seed and differs from the untrained " \
+    "rule only on the two instances of one condition, by the same amount"
+_d_orders = (scores[(scores.tier == "small") & (scores.method == OURS)].groupby("case").completed.first()
+             - scores[(scores.tier == "small") & (scores.method == FIXED)].set_index("case").completed)
+assert set(_d_orders) == {0, 1} and int((_d_orders == 1).sum()) == 2, "A26: one more on-time order on each of the two instances"
+assert max(effect("main", k).delta for k in PLANNERS + VARIANTS) == effect("main", "legal_rollout").delta and \
+    all(effect("main", k).losses > 0 for k in PLANNERS + VARIANTS), \
+    "A29: KOR is the farthest of the planners and variants behind PPR-AC, and PPR-AC loses instances only to these five"
+assert lt.loc[FIXED, "median_ms"] < lt.loc[OURS, "median_ms"] < lt.loc[FIXED, "median_ms"] * 1.1, \
+    "A28: the untrained rule decides slightly faster than PPR-AC, by less than a tenth"
 
 # ------------------------------------------------------------------ macros file
 lines = ["% generated by paper_assets/scripts/make_tables.py from docs/paired-paper/formal -- do not edit"]

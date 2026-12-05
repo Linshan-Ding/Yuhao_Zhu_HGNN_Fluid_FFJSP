@@ -11,6 +11,11 @@ Section 3 gains a problem illustration; Algorithms 1 and 2 merge into one algori
 small instances with their full-information optimum; 5.6 Training dynamics reports the training curves and the relation
 between training fit and test performance.
 
+Changes of 2026-12-05 (round 6, see revision/decisions.md): the title names the main line, posterior paired scenario
+evaluation with learned calibration. The variant PPR-AC w/o LC (the untrained rule of Proposition B.2) and the
+independent panel of 90 new instances enter 5.1, 5.3, 5.4, 5.7, 5.8, the conclusions and Appendices B, C, D and F;
+5.4 gains Fig. ablation (Fig. 10), so the figures after it are numbered one higher; Table F.1 is split into F.1 and F.2.
+
 ## Sections
 1. Introduction
 2. Literature review
@@ -64,10 +69,10 @@ F. Paired statistics on all panels
 - Schematics (TikZ, icon mode): Fig. 1 problem illustration, Fig. 2 framework, Fig. 3 posterior and scenario groups,
   Fig. 4 paired evaluation and branch merging, Fig. 5 actor-critic architecture, Fig. 6 training pipeline
 - Data figures (matplotlib): Fig. 7 paired differences and win/tie/loss counts, Fig. 8 per-instance comparison,
-  Fig. 9 generalization to new layouts and the gap to the optimum, Fig. 10 effects of instance factors, Fig. 11 results
-  by condition, Fig. 12 training dynamics, Fig. 13 decision time and its scaling
-- Main text: Table 1 positioning, Table 2 training instance and test panels, Table 3 compared methods, Table 4 main
-  panel, Table 5 four panels with the gap to the optimum, Table 6 ablation
+  Fig. 9 generalization to new layouts and the gap to the optimum, Fig. 10 ablation on all panels, Fig. 11 effects of
+  instance factors, Fig. 12 results by condition, Fig. 13 training dynamics, Fig. 14 decision time and its scaling
+- Main text: Table 1 positioning, Table 2 training instance, test panels and independent panel, Table 3 compared
+  methods, Table 4 main panel, Table 5 four panels with the gap to the optimum, Table 6 ablation
 - Main text: Algorithm 1 training procedure of PPR-AC (with the decision function)
 - Appendices: Table A.1 notation, Table C.1 features, Table C.2 hyperparameters, Table E.1 baseline settings, Table E.2
-  training cost, Table F.1 paired effects with Wilcoxon and sign tests
+  training cost, Tables F.1 and F.2 paired effects with Wilcoxon and sign tests

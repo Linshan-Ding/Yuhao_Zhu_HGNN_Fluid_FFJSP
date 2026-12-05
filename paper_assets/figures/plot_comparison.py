@@ -1,8 +1,10 @@
-"""Fig. comparison: PPR-AC against each of the other 14 methods on the main panel (90 instances).
+"""Fig. comparison: PPR-AC against each of the other 15 methods on the main panel (90 instances), PPR-AC w/o LC
+(the untrained decision rule) from the supplementary ablation included.
 
 (a) Mean difference in fulfillment rate, PPR-AC minus the method, in percentage points, with the 95% stratified
-    bootstrap interval of the formal analysis (paired_effects.csv: delta, ci_low, ci_high), one row per method,
-    sorted by the difference; the column at the right edge of the panel repeats the mean difference.
+    bootstrap interval (paired_effects.csv of the supplementary ablation, whose rows for the formal methods equal
+    those of the formal analysis: delta, ci_low, ci_high), one row per method, sorted by the difference; the column
+    at the right edge of the panel repeats the mean difference.
 (b) Instances on which PPR-AC is better than, equal to or worse than the method (paired_effects.csv: wins, ties,
     losses, from the instance means over the training seeds), in the row order of (a); the numbers are the counts.
 The data drawn are written to data/fig-comparison.csv.
@@ -13,12 +15,12 @@ import pandas as pd
 from matplotlib.patches import Patch
 from matplotlib.transforms import blended_transform_factory
 
-from paperdata import METHODS, RES, panel_label, signed, write_data
+from paperdata import METHODS_ALL as METHODS, effects_all, panel_label, signed, write_data
 from scifig_style import OI, save, use_scifig
 
 W, H = 160.5, 62                       # mm; with the 0.5 mm save margins the PDF stays within 162 mm
 use_scifig(W, H)
-eff = pd.read_csv(RES / "paired_effects.csv")
+eff = effects_all()
 eff = eff[(eff.tier == "main") & (eff.main == "paired_ppo")].copy()
 for col in ("delta", "ci_low", "ci_high"):
     eff[f"{col}_pp"] = 100 * eff[col]

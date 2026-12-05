@@ -34,6 +34,15 @@ METHODS = {
     "dual_attention": ("DAN", "DRL", OI["green"], "v", (0, (1, 1))),
     "full": ("SA-GRL", "DRL", OI["green"], "v", (0, (1, 1))),
 }
+# The supplementary ablation adds PPR-AC w/o LC, the decision rule of the untrained network, to the four panels
+# (docs/paired-paper/fixed-head-ablation/published: the formal tables with its rows added, every formal row unchanged)
+# and evaluates it with PPR-AC on an independent panel of 90 new instances (.../independent). Figures that show every
+# method read these tables with METHODS_ALL; the others keep the formal methods.
+SUPPLEMENT = CODE / "docs" / "paired-paper" / "fixed-head-ablation"
+SUP_RES = SUPPLEMENT / "published" / "paper_assets"
+IND_RES = SUPPLEMENT / "independent" / "paper_assets"
+FIXED = "fixed_posterior_head"
+METHODS_ALL = {**METHODS, FIXED: ("PPR-AC w/o LC", "Variant", "#000000", "h", "--")}
 FAMILY_STYLE = {  # legend entries by family
     "Proposed": ("PPR-AC (ours)", OI["vermilion"], "o"),
     "Variant": ("PPR-AC variants", OI["orange"], "P"),
@@ -50,6 +59,21 @@ def ranking() -> pd.DataFrame:
 def eta(panel: str) -> pd.Series:
     r = ranking()
     return r[r.tier == panel].set_index("method").mean_eta * 100
+
+
+def ranking_all() -> pd.DataFrame:
+    """Ranking of the four panels with PPR-AC w/o LC added."""
+    return pd.read_csv(SUP_RES / "ranking.csv")
+
+
+def eta_all(panel: str) -> pd.Series:
+    r = ranking_all()
+    return r[r.tier == panel].set_index("method").mean_eta * 100
+
+
+def effects_all() -> pd.DataFrame:
+    """Paired effects of PPR-AC against every other method on the four panels, PPR-AC w/o LC included."""
+    return pd.read_csv(SUP_RES / "paired_effects.csv")
 
 
 def case_means() -> pd.DataFrame:

@@ -4,6 +4,7 @@ six_arrival,posterior scenario lookahead (PSL),no
 legal_rollout,known-order rollout (KOR),no
 mean_return_ppo,PPR-AC w/o DD,no
 no_posterior_ppo,PPR-AC w/o PE,no
+fixed_posterior_head,PPR-AC w/o LC,no
 SPT-mixed,SPT-CR,no
 dual_attention,DAN,no
 closed_margins,paired evaluation,no
