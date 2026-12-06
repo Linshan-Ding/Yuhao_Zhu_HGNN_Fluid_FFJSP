@@ -3,7 +3,7 @@
 
 Run from the code repository root, after `latexmk -pdf main.tex` in the manuscript folder:
 
-    python paper_assets/scripts/check.py                       # manuscript: PAPER_ROOT, else ../paper, else ./paper
+    python paper_assets/scripts/check.py                       # manuscript: PAPER_ROOT, else the sibling checkout
     python paper_assets/scripts/check.py --paper ../my-paper --venue ieee-trans
     python paper_assets/scripts/check.py --zh ../paper/zh-draft.tex      # Chinese blueprint: style checks only
     python paper_assets/scripts/check.py --submission ../paper/submission
@@ -75,16 +75,17 @@ TITLE_WORDS = 18
 
 
 def default_paper() -> Path:
-    """PAPER_ROOT, else the sibling checkout ../paper, else paper/ inside the code repository."""
+    """PAPER_ROOT, else the sibling checkout (../yuhao_zhu_ffjsp_order_gnn_fluid_model or ../paper), else ./paper."""
     if os.environ.get("PAPER_ROOT"):
         return Path(os.environ["PAPER_ROOT"])
     repo = Path(__file__).resolve().parents[2]
-    return next((c for c in (repo.parent / "paper", repo / "paper") if (c / "main.tex").exists()), repo.parent / "paper")
+    return next((c for c in (repo.parent / "yuhao_zhu_ffjsp_order_gnn_fluid_model", repo.parent / "paper", repo / "paper")
+                 if (c / "main.tex").exists()), repo.parent / "paper")
 
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--paper", type=Path, default=default_paper(),
-                help="the manuscript directory (default: PAPER_ROOT, else ../paper, else ./paper)")
+                help="the manuscript directory (default: PAPER_ROOT, else the sibling checkout, else ./paper)")
 ap.add_argument("--venue", default=None, choices=sorted(VENUE),
                 help=f"submission limits to apply (default: {TARGET}; ieee-trans when main.tex uses IEEEtran)")
 ap.add_argument("--zh", type=Path, default=None,
