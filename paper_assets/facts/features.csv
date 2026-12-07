@@ -17,16 +17,16 @@ index,group,description
 15,"Effect on the other orders, from the projection",Summed loss of the soft on-time indicator $[0.5+2\times\text{slack}]_0^1$ over the other orders
 16,"Effect on the other orders, from the projection",Share of the active orders with nonnegative projected slack under the action
 17,"Effect on the other orders, from the projection",Mean projected slack of the active orders under the action
-18,Shop state and capacity,"Time until the first busy machine becomes free, 0 if no machine is busy"
-19,Shop state and capacity,Share of busy machines
-20,Shop state and capacity,"Logarithm of one plus the number of arrived, unfinished orders"
-21,Shop state and capacity,Smoothed estimate of the offered load from the arrivals so far
-22,Shop state and capacity,"Fastest processing time of the orders waiting at the stage of the operation, per machine of that stage"
-23,Shop state and capacity,Share of the machines of the stage that are eligible for the operation
-24,Shop state and capacity,Soft on-time indicator of the order under the action times the share of its remaining route time covered by the operation
-25,Shop state and capacity,"Mean remaining busy time of the machines after the action, weighted by their load prices"
-26,Shop state and capacity,Share of the active orders that wait rather than being processed
-27,Shop state and capacity,"For the wait action, the time until the first busy machine becomes free, and 0 for a dispatch"
+18,Shop-floor state and capacity,"Time until the first busy machine becomes free, 0 if no machine is busy"
+19,Shop-floor state and capacity,Share of busy machines
+20,Shop-floor state and capacity,"Logarithm of one plus the number of arrived, unfinished orders"
+21,Shop-floor state and capacity,Smoothed estimate of the offered load from the arrivals so far
+22,Shop-floor state and capacity,"Fastest processing time of the orders waiting at the stage of the operation, per machine of that stage"
+23,Shop-floor state and capacity,Share of the machines of the stage that are eligible for the operation
+24,Shop-floor state and capacity,Soft on-time indicator of the order under the action times the share of its remaining route time covered by the operation
+25,Shop-floor state and capacity,"Mean remaining busy time of the machines after the action, weighted by their load prices"
+26,Shop-floor state and capacity,Share of the active orders that wait rather than being processed
+27,Shop-floor state and capacity,"For the wait action, the time until the first busy machine becomes free, and 0 for a dispatch"
 28,Lookahead scores under machine price profiles,Shadow prices of machine time from the fluid relaxation
 29,Lookahead scores under machine price profiles,"As column 28, with 0.42 times the capacity pressure"
 30,Lookahead scores under machine price profiles,"As column 28, with 2.15 times the capacity pressure"

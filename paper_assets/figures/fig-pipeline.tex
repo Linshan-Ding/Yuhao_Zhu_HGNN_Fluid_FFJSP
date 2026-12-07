@@ -1,0 +1,49 @@
+% Fig. pipeline: training of PPR-AC (Section 4.5, Algorithm 1). Row A = episodes on the training instance and the
+% experience graph, row B = prefitting on the corpus, the parameter update and the checkpoint selection, row C =
+% generated instances and the paired-return advantage. The tall loss node collects the five terms of the loss; the
+% feedback lanes above row A and below row C return the parameters to the two episode generators. Icon mode.
+% v1 topology -> v2 labels and feedback lanes -> v3 icons; figcheck after each.
+\documentclass[border=1pt]{standalone}
+\input{scifig-preamble}
+\input{scifig-icons}
+\begin{document}
+\begin{tikzpicture}[
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  cell/.style={block, text width=19mm, minimum height=12mm},
+  keycell/.style={keyblock, text width=19mm, minimum height=12mm},
+  datacell/.style={block, text width=19mm, minimum height=12mm, fill=oigreen!15, rounded corners=0pt}]
+\setlength{\colw}{27.5mm}\setlength{\rowh}{20mm}
+% ---- row A: training instance
+\node[datacell] (i0)    at (0,0)        {\icInst\\Training\\instance $I_0$};
+\node[cell]     (epA)   at (1\colw,0)   {\icBranch\\Episodes from\\$\pi_b$ and $\mathcal W$};
+\node[keycell]  (graph) at (2\colw,0)   {\icGraph\\Experience\\graph, $\mathcal W$};
+% ---- row B: corpus, prefitting, update and selection
+\node[datacell] (corp)  at (0,-\rowh)       {\icData\\Corpus of\\measured decisions};
+\node[cell]     (pre)   at (1\colw,-\rowh)  {\icNet\\Prefitting\\on $\mathcal L_{\mathrm{pop}}$};
+\node[cell]     (upd)   at (4\colw,-\rowh)  {\icUpdate\\Eight AdamW\\updates};
+\node[datacell] (sel)   at (5\colw,-\rowh)  {\icValid\\Selection on\\calibration set};
+% ---- row C: generated instances
+\node[datacell] (ib)    at (0,-2\rowh)      {\icInst\\Generated\\instance $I_b$};
+\node[cell]     (epC)   at (1\colw,-2\rowh) {\icAction\\Reference run,\\two sampled};
+\node[keycell]  (adv)   at (2\colw,-2\rowh) {\icDiff\\Paired\\advantage};
+% ---- the loss, one tall node over the three rows
+\node[cell, minimum height=52mm, text width=17mm] (loss) at (3\colw,-\rowh) {\icLoss\\Weighted\\loss of\\five terms};
+% ---- flows
+\draw[main] (i0) -- (epA);
+\draw[main] (epA) -- (graph);
+\draw[main] (graph.east) -- node[lbl, above=2mm] {guide} (graph.east -| loss.west);
+\draw[main] (corp) -- (pre);
+\draw[main] (pre.east) -- node[lbl, above=2mm] {corpus $\mathcal D$, prefitting term} (pre.east -| loss.west);
+\draw[main] (ib) -- (epC);
+\draw[main] (epC) -- (adv);
+\draw[main] (adv.east) -- node[lbl, above=2mm] {paired} (adv.east -| loss.west);
+\draw[main] (loss.east |- upd.west) -- (upd.west);
+\draw[main] (upd) -- node[lbl, above=2mm] {$\theta$} (sel);
+\draw[main] (pre) -- node[lbl, right=0.8mm] {$\theta_0$} (epA);
+\draw[main] (pre) -- node[lbl, right=0.8mm] {$\theta_0$} (epC);
+% ---- feedback: parameters return to the episode generators through the lanes above row A and below row C
+\draw[feedback] (upd.north) |- node[lbl, pos=0.75] {next batch with $\theta$, 125 batches in total} (1\colw,11mm) -- (epA.north);
+\draw[feedback] (upd.south) |- (1\colw,-2\rowh-11mm) -- (epC.south);
+\node[font=\scriptsize, anchor=north] at ([yshift=-1.5mm]sel.south) {retained $\theta^\ast$};
+\end{tikzpicture}
+\end{document}

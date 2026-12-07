@@ -3,8 +3,8 @@ each PDF, write the PNG proofs, and send the finished PDFs to the manuscript rep
 
     python paper_assets/figures/build_all.py        # manuscript folder: PAPER_ROOT, else the sibling checkout
 
-Main-text figures (fig-*.pdf) go to <paper>/figures, supplementary ones (fig-s-*.pdf) to
-<paper>/supplementary/figures. Sources, PNG proofs and check images stay here.
+Every figure (fig-*.pdf) goes to <paper>/figures. Sources, derived data (data/fig-*.csv), PNG proofs and
+check images stay here.
 """
 import os
 import shutil
@@ -34,7 +34,7 @@ for py in sorted(HERE.glob("plot_*.py")):
     if stale([py, *shared], pdf):
         run([sys.executable, py.name], py.name)
 for tex in sorted(HERE.glob("fig-*.tex")):
-    if stale([tex, HERE / "scifig-preamble.tex"], tex.with_suffix(".pdf")):
+    if stale([tex, HERE / "scifig-preamble.tex", HERE / "scifig-icons.tex"], tex.with_suffix(".pdf")):
         run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", tex.name], tex.name)
 for pdf in sorted(HERE.glob("fig-*.pdf")):
     run([sys.executable, "figcheck.py"] + (["--allow-open"] if pdf.name in OPEN_FRAME_OK else []) + [pdf.name],
@@ -49,9 +49,9 @@ for junk in HERE.glob("fig-*.*"):
 paper = Path(os.environ["PAPER_ROOT"]) if os.environ.get("PAPER_ROOT") else next(
     (c for c in (HERE.parents[2] / "yuhao_zhu_ffjsp_order_gnn_fluid_model", HERE.parents[2] / "paper") if (c / "main.tex").exists()), None)
 if paper is not None:
+    target = paper / "figures"
+    target.mkdir(parents=True, exist_ok=True)
     for pdf in sorted(HERE.glob("fig-*.pdf")):
-        target = paper / ("supplementary/figures" if pdf.name.startswith("fig-s-") else "figures")
-        target.mkdir(parents=True, exist_ok=True)
         shutil.copy2(pdf, target / pdf.name)
-    print(f"[SYNC] fig-*.pdf -> {paper}/figures, fig-s-*.pdf -> {paper}/supplementary/figures", flush=True)
+    print(f"[SYNC] fig-*.pdf -> {target}", flush=True)
 print("[ALL OK] figures up to date, no collisions, closed axes frames; inspect the PNG proofs", flush=True)

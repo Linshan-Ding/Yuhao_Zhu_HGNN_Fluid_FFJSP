@@ -114,3 +114,194 @@ A separate pass compared every implementation statement with the code (`environm
 - `check.py`: all checks passed.
 - Main text: 17 pages including the highlights page. Limit 20.
 - Supplement: 18 pages, no overfull boxes, undefined references or float warnings.
+
+# Round 5 (2026-12-05): seven requests of the authors
+
+Requests: (1) no supplementary material, no 20-page limit; (2) formal vocabulary of SCI papers; (3) abstract in
+the style of Nature and top journals, possibly without specific numbers; (4) one merged and more detailed algorithm,
+"Training procedure of PPR-AC"; (5) more method schematics with icons; (6) more data figures, including training
+curves; (7) remove or move redundant content and tighten wording. Decisions are recorded in decisions.md.
+
+## (1) One manuscript with appendices
+
+- supplementary/ is deleted. Its content moves to `appendix/a-f` of main.tex in the Elsevier style ("Appendix A.",
+  equations (A.1), Table A.1): A Notation, B Properties of the paired evaluation (three propositions with proofs),
+  C Implementation details (C.1 to C.5), D Instances, priors and offline model (D.1 to D.3), E Baseline
+  specifications and training cost, F Paired statistics on all panels.
+- The table of the four panels (formerly tab-generalization) becomes tab-overall with the gap to the CP-SAT optimum
+  and the median decision time, so the former Tables S8 and S10 are no longer needed. Tables S7 (ranking) and S9
+  (conditions) are replaced by Figs. comparison and conditions.
+- The training curves (former S4) return to the main text as Section 5.6 Training dynamics.
+- Result: 34 pages including the title and highlights pages, about 20 pages of main text.
+
+## (2) Vocabulary
+
+- "shop" for a problem instance becomes "instance" everywhere (text, tables, figure labels, fact lists, glossary,
+  notation and feature tables). The physical system remains "the shop".
+- Informal verbs and phrases replaced (e.g. "keeps" by "enforces" or "renders", "earns nothing" by "contributes
+  nothing to the objective", "the goal is the largest" by "the objective is to maximize"). The style checks of
+  check.py pass (no hyphen chains, list budget, ", so" density).
+
+## (3) Abstract
+
+- Seven steps of a Nature summary: background, need, gap ("However"), "Here we" with the method name, two method
+  sentences, results, implication. 248 of 250 words.
+- Partly adopted: results are summary claims ("highest mean ... against 12 baselines", "performed best on unseen
+  layouts") plus two anchor numbers that need no explanation, the lead over every rule and DRL scheduler (more than
+  `DRuleDRLFloor` = 10 pp, rounded down so that the claim stays true) and the median decision time. Reason: the skill
+  rule and applied-journal practice; a claim of superiority without any magnitude invites the reviewer to ask for one,
+  and Nature-family abstracts also state one or two key quantities.
+- Highlights rewritten (longest 78 of 85 characters); no term defined only in the main text.
+
+## (4) Algorithm
+
+- Algorithms 1 and 2 merge into Algorithm 1 "Training procedure of PPR-AC" (48 lines, one page): the function
+  DECIDE (query set, posterior update, Sobol groups, branch loop with union-find merging, statistics, network, logit)
+  and the two training stages (750 prefitting steps; 125 online batches with fixed and generated episodes, experience
+  graph, eight AdamW updates of the five loss terms, checkpoint selection with a lexicographic score). Every step was
+  checked against scripts/paper_study/training.py and scripts/resource_price_learning.py.
+
+## (5) Method schematics
+
+- Icon library `paper_assets/figures/scifig-icons.tex` (fontawesome5, one icon per entity type).
+- New: Fig. problem (Section 3), Fig. posterior, Fig. network, Fig. pipeline. Redrawn: Fig. framework and Fig.
+  paired. All six pass figcheck with 0 FAIL and 0 notes and are designed at most 162 mm wide.
+
+## (6) Data figures
+
+- New scripts with exported data (`paper_assets/figures/data/fig-*.csv`): plot_comparison (forest plot and W/T/L
+  bars), plot_instances (per-instance scatter against PSL, KOR, SPT-CR and PPO), plot_generalization (layout
+  dumbbell, gap to the optimum per small instance), plot_conditions (heat maps of the 18 conditions), plot_training
+  (training curves, diagnostics, training fit against test result), plot_efficiency (fulfillment against time, time
+  distributions, time against the order count). plot_factors keeps its design with the new wording.
+- Superseded: plot_transfer, plot_s_cells, plot_s_training and their outputs.
+- New guarded claims A18 to A23 in facts/results.md, each with an assertion in make_tables.py, and the macros
+  TrainFirst/LastDRLMin/Max, WitnessFirstOurs, NDRLFitAbove, LeadCondMin/Max, NCondDRLTight, NCondRuleLoose,
+  TimeOursFirst/Last and DRuleDRLFloor.
+- No new training or evaluation runs: every figure reads the frozen formal results.
+
+## (7) Redundancy and typesetting
+
+- Section 5 rewritten around the figures; repeated statements across 5.2 to 5.7 removed; the managerial insights gain
+  item (iii) on the due-date dependence of the strongest rule or DRL scheduler.
+- hyperref `hypertexnames=false` removes the duplicate link targets that the CAS float code produced (25 warnings),
+  and microtype removes the last underfull line. The log has no overfull, underfull or undefined warnings.
+
+## (8) Float placement (page map checked after compilation)
+
+- Cause of the delayed floats in Section 5: the float barrier before Section 5 had to flush Algorithm 1 onto a page
+  of its own, so Section 5 began on a fresh page on which placeins suppresses top floats. Algorithm 1 now follows the
+  first paragraph of Section 4.5 and is set before the barrier is reached.
+- Sources moved up to the paragraph that first cites them: Table 1 (after the first paragraph of Section 2.1), Table 3
+  (directly after Table 2), Fig. comparison (directly after Table 4). No float carries a position specifier.
+- Fig. training reduced from 99 mm to 91 mm in height, and the caption of Table 5 shortened, so that Fig. conditions
+  and Fig. training, and Table 5 and Fig. generalization, each share a page.
+- Appendices: Table A.1 uses wider meaning columns (fewer wrapped rows), and Table F.1 names the panel in its own
+  column instead of a group row, with a shorter caption; both now fit at the top of a page. The float barriers
+  between the appendices were removed (the one before Appendix A and the one before the references remain), which
+  removed three part-empty pages; check.py reports the resulting appendix floats as notes only.
+- Result: 32 pages; every main-text float is set on the page of its first citation or the next one, except Table 6,
+  which is first cited in the last lines of a page and set two pages later, on the page after most of its
+  discussion. The only part-filled page is the last page of appendix text before the two table pages.
+
+# Round 6 (2026-12-05): the supplementary ablation, reported as it is
+
+Decision of the authors (revision/decisions.md): the untrained network rule enters the ablation as PPR-AC w/o LC, the
+independent panel of 90 new instances enters the manuscript, and the main line becomes posterior paired evaluation plus
+a learned calibration, with the learned part stated as a small gain that is not separated from zero. Title, abstract,
+highlights, contributions and conclusions follow.
+
+## Data and generator
+
+- make_tables.py reads docs/paired-paper/fixed-head-ablation: published/paper_assets (ranking, paired effects,
+  conditions, case means, seed scores, latency samples) and independent/paper_assets with independent/panel/index.csv.
+  Every formal row must recur unchanged in the published files, whose only extra rows belong to PPR-AC w/o LC, and
+  the streams of the independent panel must be disjoint from those of the formal panels; the script stops otherwise.
+- PPR-AC w/o LC is a third variant in Tables 3 to 6 and F.1 to F.2; the training rows (Table E.2, Fig. training)
+  exclude it, because it is not trained. Its decision times come from the same 180 common states and are added to
+  the formal timings, not merged into them (NLatSamples still counts the formal timings only).
+- Guarded claims: A1 now compares PPR-AC with the external baselines and fixes the best method of each panel
+  (PPR-AC w/o LC leads on the longer streams by less than 0.05 pp, so it is bold in Table 5); A4 and A22 include the
+  variants; A24 to A29 are new (facts/results.md). 403 macros, all assertions hold.
+
+## Manuscript
+
+- Title "Posterior paired scenario evaluation with learned calibration for on-time order fulfillment in dynamic
+  flexible flow shops", short title and submission.yaml changed together; the title page was regenerated.
+- Abstract (249 of 250 words): the result sentences now give the cost of removing the paired simulation (main panel
+  and new layouts) and the small, non-separated gap of the untrained network (main panel and the 90 new instances),
+  and the last sentence draws the conclusion that simulation on posterior scenarios, more than the learning, drives
+  on-time fulfillment. Highlights 4 and 5 state the same.
+- Introduction: one sentence on why the untrained network allows the separation; contribution 3 restricted to the
+  external baselines; contribution 4 on the ablations at equal simulation budget.
+- Sections 4.4 and Appendix B name the untrained rule as the variant without learned calibration and say that it was
+  evaluated after the formal study.
+- 5.1 introduces the independent panel and the three variants; 5.3 states the ranking against the external baselines
+  and among all methods; 5.4 is rewritten with Table 6 and the new Fig. ablation: removal of the posterior paired
+  evaluation, removal of the learned calibration on all five panels (with the two small instances of one condition
+  and the win/loss record on the new layouts stated separately), the disagreement discount, and the split of the gap
+  to PSL into the learned calibration and the untrained rule minus PSL (A27 checks that the printed numbers add up).
+- 5.6, 5.7 and 5.8: the training section notes that the result rests mainly on the shared simulation, 5.7 gives the
+  decision time of the untrained rule, and managerial insight (iii) recommends deploying the untrained rule before
+  training, with the training time per seed and the expected gain of training.
+- Conclusions: the summary of the ablation and five new limitations (learned calibration not separated from zero,
+  small-instance result on two instances, post-hoc evaluation, independent panel limited to the main design,
+  prefitting and online training not separated) and one direction for further work.
+- Appendices C (timing of the untrained rule), D (the supplementary study in the development history) and F (Table F.1
+  split into F.1 and F.2, with a note on the zero-width interval of the small instances).
+- Signed macros used as magnitudes after "exceeded ... by" or "gain is" were replaced by unsigned ones
+  (DAbsPSL, new DAbsLayoutPSL).
+
+## Figures
+
+- New plot_ablation.py (Fig. 10): (a) change of the mean when one component is removed, with intervals, one marker
+  per panel; (b) win/tie/loss counts on the main panel and, for PPR-AC w/o LC, on the independent panel. Data in
+  data/fig-ablation.csv.
+- plot_comparison and plot_generalization include PPR-AC w/o LC (paperdata.METHODS_ALL, effects_all, eta_all);
+  fig-generalization is 58 mm instead of 60 mm high, so that it shares a page with Table 5 (at 56 mm the tick labels
+  of panel (a) collide).
+- All figures pass figcheck with 0 FAIL.
+
+## Float placement
+
+- Table 5 and Fig. generalization, and Table 6 and Fig. ablation, each share a page after shorter captions.
+- The two added sentences in Section 4 pushed Fig. pipeline two pages behind its citation; its source now precedes the
+  paragraph on the behavior policy, and it is set on the page where Section 4.5 begins.
+
+## Final checks
+
+- latexmk: 33 pages, no error, no overfull or underfull box, no undefined reference.
+- check.py with PAPER_ROOT: all checks passed (abstract 249/250 words, highlights within 85 characters, glossary
+  restrictions, contributions without parentheses or references).
+- Page map: every main-text float is set on the page of its first citation or the next one. Page 31 (the end of
+  Appendix F text) is about three quarters full; the appendix tables follow on their own pages.
+
+# Round 7 (2026-12-05): title and abstract
+
+Request of the authors: a title that names the main method with its learning element, and a title and abstract built
+on the highlights of the paper. Three titles and one abstract were proposed; the authors chose title C and asked that
+the abstract not report the untrained network.
+
+- Title "Deep reinforcement learning grounded in Bayesian scenario simulation for on-time order fulfillment in dynamic
+  flexible flow shops" (17 words), short title "Deep reinforcement learning grounded in Bayesian scenario
+  simulation"; submission.yaml and the title page follow.
+- Abstract (249 of 250 words), in the order background, need, gap, "Here we", two method sentences, results,
+  implication. Gap: DRL schedulers react to the current state, rollout planners rely on a few noisy sampled futures.
+  Results: higher mean than all 12 baselines on each of the four test sets (A1); a lead of more than 10 pp over every
+  rule and DRL scheduler on the main test set with no instance lost to them (A3) at a median decision time of 35.9 ms;
+  a lead of more than 22 pp over them on unseen layouts; the smallest mean gap to the full-information optimum on the
+  small instances, 5.9 pp (A5); the ablations' attribution of the lead over the lookahead planners to the paired
+  posterior simulation. Closing sentence: grounding learned policies in simulated futures yields schedulers that
+  remain effective beyond their training layouts.
+- New macros DRuleDRLFloorLayout (the lead over every rule and DRL scheduler on the new layouts, rounded down, with an
+  assertion that "more than" stays true) and GapSmallOursShort; A5 now also checks that the gaps cover every method,
+  so "smallest of all methods" includes the variants. 405 macros, all assertions hold.
+- Highlights: "Deep reinforcement learning grounded in Bayesian scenarios of the order stream" replaces the first
+  highlight, and "An actor-critic learns in each state how far to trust the simulated gains" replaces "Learning to weigh
+  the simulated evidence adds only a small, uncertain gain". Keywords: Deep reinforcement learning, Actor-critic,
+  Bayesian posterior, Scenario lookahead, Paired simulation, Dynamic flexible flow shop, On-time order fulfillment.
+- Introduction, contribution 2 and the first paragraph of the conclusions name PPR-AC a DRL scheduler grounded in
+  Bayesian scenario simulation. Contribution 4, Section 5.4 and the conclusions still report the learned calibration
+  as a small gain not separated from zero.
+- Checks: latexmk 33 pages without overfull, underfull or undefined warnings; check.py all checks passed (abstract
+  249/250, highlights at most 78/85 characters, 7 keywords, title 17 words); page map unchanged.

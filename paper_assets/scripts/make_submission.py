@@ -85,7 +85,7 @@ lines.append(f"\\shortauthors{{{first[0][0]}. {first[-1]} et~al.}}")
 funding_list = cfg.get("funding") or []
 funding_text = ("This work was supported by " + esc(", ".join(funding_list[:-1]) + (" and " if len(funding_list) > 1 else "")
                 + funding_list[-1]) + ".") if funding_list else "\\missing{funding statement}"
-roles = [f"{esc(a['name'])}, {esc(a['credit'])}." for a in authors if a.get("credit")]
+roles = [f"\\textbf{{{esc(a['name'])}:}} {esc(a['credit'])}." for a in authors if a.get("credit")]   # Elsevier: "Name: roles."
 credit_text = " ".join(roles) if len(roles) == len(authors) else "\\missing{CRediT roles of every author (submission.yaml, field credit)}"
 lines.append(f"\\newcommand{{\\paperfunding}}{{{funding_text}}}")
 lines.append(f"\\newcommand{{\\paperrepo}}{{{cfg.get('repository') or ''}}}")

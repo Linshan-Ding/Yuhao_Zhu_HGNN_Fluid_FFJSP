@@ -1,0 +1,67 @@
+% Fig. problem: online order fulfillment in a dynamic flexible flow shop (icon mode, scifig-icons.tex).
+% Left = input (arriving orders, the future ones unobserved), middle = the system (stages in series with parallel
+% eligible machines and a decision epoch at stage 2), right = effect (an order counts only if its last operation
+% ends by its due date, and the fulfillment rate). Three stages and seven machines are illustrative.
+% v1 topology (cards, stage boxes, machines, main flow) -> v2 labels and group tabs -> v3 icons; figcheck after each.
+\documentclass[border=1pt]{standalone}
+\input{scifig-preamble}
+\input{scifig-icons}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  card/.style={draw, rounded corners=1pt, fill=oiblue!8, line width=0.5pt, text width=29mm, minimum height=6.2mm,
+               inner sep=1.4pt, align=left, font=\scriptsize},
+  future/.style={card, dashed, fill=white, draw=oigray},
+  stage/.style={draw=oigray, fill=oigray!6, rounded corners=2pt, line width=0.5pt, minimum width=21mm, minimum height=35mm},
+  mach/.style={draw, fill=white, rounded corners=1pt, line width=0.5pt, minimum width=15mm, minimum height=6.2mm,
+               inner sep=1pt, font=\scriptsize},
+  idle/.style={mach, draw=oigreen!70!black, line width=0.9pt, fill=oigreen!12},
+  noelig/.style={mach, dashed, draw=oigray, text=oigray},
+  outc/.style={draw, rounded corners=1pt, line width=0.5pt, text width=27mm, minimum height=6.6mm, inner sep=1.4pt,
+               align=left, font=\scriptsize},
+  arr/.style={-{Stealth[length=1.8mm]}, line width=0.7pt}]
+% ---------------- left: order stream
+\node[card]   (o1) at (16,-6)  {\icOrder\ Order 1: $r_1$, $a_1$, $d_1$};
+\node[card]   (o2) at (16,-14) {\icOrder\ Order 2: $r_2$, $a_2$, $d_2$};
+\node[card]   (o3) at (16,-22) {\icOrder\ Order 3: $r_3$, $a_3$, $d_3$};
+\node[future] (o4) at (16,-31.5) {\icOrder\ Future orders, not yet\\observed, $N$ unknown};
+% ---------------- middle: three stages with parallel machines
+\node[stage] (st1) at (56,-18.5) {};
+\node[stage] (st2) at (84,-18.5) {};
+\node[stage] (st3) at (112,-18.5) {};
+\foreach \s/\j in {st1/1, st2/2, st3/3}
+  \node[font=\scriptsize, anchor=north] at ([yshift=-0.8mm]\s.north) {Stage \j};
+\node[mach]   (m11) at (56,-15) {\icMachine\ $m_{11}$};
+\node[mach]   (m12) at (56,-26) {\icMachine\ $m_{12}$};
+\node[idle]   (m21) at (84,-11.5) {\icMachine\ $m_{21}$};
+\node[noelig] (m22) at (84,-20.5) {\icMachine\ $m_{22}$};
+\node[mach]   (m23) at (84,-29.5) {\icMachine\ $m_{23}$};
+\node[mach]   (m31) at (112,-15) {\icMachine\ $m_{31}$};
+\node[mach]   (m32) at (112,-26) {\icMachine\ $m_{32}$};
+% ---------------- right: fulfillment
+\node[outc, fill=oigreen!12]     (ok)   at (145,-8)  {\icYes\ On time, $C_s\le d_s$};
+\node[outc, fill=oivermilion!10] (late) at (145,-18) {\icNo\ Late or removed};
+\node[outc, fill=white, align=center, minimum height=9mm] (eta) at (145,-29.5)
+     {Fulfillment rate\\$\eta={}$on-time orders$/N$};
+% ---------------- main flow: arrivals, stage to stage through unlimited buffers, completions
+\foreach \o in {o1, o2, o3} \draw[line width=0.7pt] (\o.east) -| (36,-18.5);
+\draw[arr] (36,-18.5) -- (st1.west |- 0,-18.5);
+\draw[arr] (st1.east |- 0,-18.5) -- (st2.west |- 0,-18.5);
+\draw[arr] (st2.east |- 0,-18.5) -- (st3.west |- 0,-18.5);
+\draw[arr] (st3.east |- ok.west) -- (ok.west);
+\draw[arr] (st3.east |- late.west) -- (late.west);
+% ---------------- decision epoch at stage 2
+\node[block, fill=oiorange!18, text width=84mm, minimum height=7mm, font=\scriptsize] (dec) at (84,-45.5)
+     {\icClock\ Decision epoch $t$: machine $m_{21}$ is idle while an eligible order waits,\\and the scheduler either dispatches an order $(s,m)$ or waits};
+\draw[feedback] (dec.north) -- (st2.south);
+% ---------------- groups with their tabs above
+\begin{scope}[on background layer]
+  \node[group, fit=(o1)(o4), inner sep=2.2mm] (g1) {};
+  \node[group, fit=(st1)(st3), inner sep=2.2mm] (g2) {};
+  \node[group, fit=(ok)(eta), inner sep=2.2mm] (g3) {};
+\end{scope}
+\node[grouptab, anchor=south west] at ([yshift=0.2mm]g1.north west) {arriving orders};
+\node[grouptab, anchor=south west] at ([yshift=0.2mm]g2.north west) {flexible flow shop with eligible parallel machines};
+\node[grouptab, anchor=south west] at ([yshift=0.2mm]g3.north west) {whole-order fulfillment};
+\end{tikzpicture}
+\end{document}
