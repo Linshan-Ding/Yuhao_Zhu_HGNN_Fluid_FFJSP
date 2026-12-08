@@ -21,6 +21,9 @@ order fulfillment in dynamic flexible flow shops"; abstract, highlights and keyw
 grounded in Bayesian scenario simulation; one framing sentence each in the introduction, contribution 2 and the
 conclusions. Sections, figures and tables unchanged.
 
+Changes of 2026-12-08 (round 8): Fig. 2 (framework) redrawn in illustrated mode with three zones, numbered steps 1 to 6
+and drawn glyphs; its caption names the steps. Sections, other figures and tables unchanged.
+
 ## Sections
 1. Introduction
 2. Literature review
@@ -71,8 +74,9 @@ F. Paired statistics on all panels
 - Declaration of generative AI and AI-assisted technologies in the writing process
 
 ## Figures, tables and algorithms
-- Schematics (TikZ, icon mode): Fig. 1 problem illustration, Fig. 2 framework, Fig. 3 posterior and scenario groups,
-  Fig. 4 paired evaluation and branch merging, Fig. 5 actor-critic architecture, Fig. 6 training pipeline
+- Schematics (TikZ, icon mode; Fig. 2 in illustrated mode): Fig. 1 problem illustration, Fig. 2 framework, Fig. 3
+  posterior and scenario groups, Fig. 4 paired evaluation and branch merging, Fig. 5 actor-critic architecture,
+  Fig. 6 training pipeline
 - Data figures (matplotlib): Fig. 7 paired differences and win/tie/loss counts, Fig. 8 per-instance comparison,
   Fig. 9 generalization to new layouts and the gap to the optimum, Fig. 10 ablation on all panels, Fig. 11 effects of
   instance factors, Fig. 12 results by condition, Fig. 13 training dynamics, Fig. 14 decision time and its scaling

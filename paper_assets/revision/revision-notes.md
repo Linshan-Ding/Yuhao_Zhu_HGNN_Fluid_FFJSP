@@ -305,3 +305,30 @@ the abstract not report the untrained network.
   as a small gain not separated from zero.
 - Checks: latexmk 33 pages without overfull, underfull or undefined warnings; check.py all checks passed (abstract
   249/250, highlights at most 78/85 characters, 7 keywords, title 17 words); page map unchanged.
+
+# Round 8 (2026-12-08): framework figure
+
+Request of the authors: give the framework figure (Fig. 2) richer, more pictorial elements than the other method
+schematics, because it introduces the whole method, and rebuild its layout so that it looks professional.
+
+- Layout: three tinted zones from left to right, the shop at epoch t (environment), the posterior paired evaluation
+  and the learned calibration. Each step is a white card with a header band, a numbered badge and a drawn glyph;
+  steps 1 to 4 (query set, posterior scenarios, paired closed-loop simulation, exact paired differences) fill a 2 x 2
+  grid, step 5 (calibrated actor-critic) sits below the card on the training of theta, and step 6 (arg max of the logit:
+  dispatch or wait) sits on a lane below the zones that closes the loop back to the shop at the next arrival or
+  completion.
+- Glyphs: arriving and future orders, three stages with busy machines, an idle machine and waiting orders; a dashed
+  prior and a filled posterior; two Sobol groups of scenario timelines with arrivals; three colour-coded branches with
+  shared arrivals, the continuation policy and a merge; group-mean bars with the formulas of mu-hat and l-hat; an
+  attention network with the outputs alpha, beta, psi and V. Branch colours match the action chips of step 1 and the
+  bars of step 4. Terms follow the manuscript (query set, guide term, paired advantage, checkpoint selection).
+- The one-icon-per-node rule of the schematics keeps holding for Figs. 1 and 3 to 6; scifig-icons.tex records the
+  exception for Fig. 2.
+- figcheck: 0 FAIL, 0 note. The first draft (80 mm high, six-line caption) pushed Fig. 3 and the floats of Section 5
+  back (35 pages, five floats two or three pages after their citation); the final figure is 71 mm high with a
+  four-line caption, and the page map is again that of round 7 except that Fig. 3 now sits on the page after its
+  citation.
+- Caption: the steps are named ("In steps 1 to 4 ...", "In step 5 ...", "in step 6 ...") instead of bare numbers in
+  parentheses, which could be read as equation numbers.
+- Checks: latexmk 33 pages without overfull or underfull boxes; check.py all checks passed; build_all.py all figures
+  0 FAIL.
