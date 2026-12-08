@@ -2,6 +2,8 @@
 % and used by every fig-*.tex schematic of the paper (\input after scifig-preamble). Icons come from the fontawesome5
 % package (icons CC BY 4.0, font SIL OFL 1.1). One line per entity: \ic<Entity> = Okabe-Ito colour + icon.
 % Rules: at most one icon per node, on its first line, always next to text; no self-drawn pics in icon mode.
+% Exception: fig-framework.tex, the overview of the method, is in illustrated mode: larger icons and small drawn
+% glyphs (shop, posterior, branches, bars, network) beside these icons, because it introduces the whole method.
 \usepackage{fontawesome5}
 % ---- problem entities
 \newcommand{\icOrder}{\textcolor{oiblue}{\faClipboardList}}          % order (one workpiece, due date)

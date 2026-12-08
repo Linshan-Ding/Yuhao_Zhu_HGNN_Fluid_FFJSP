@@ -1,53 +1,200 @@
-% Fig. framework: one decision epoch of PPR-AC (top row) and its two inputs (bottom row): the posterior scenarios on
-% the left and the training of the network parameters on the right. Icon mode (scifig-icons.tex).
-% Grid: six columns 28 mm apart, two rows 24 mm apart; the lane between the rows carries the state-to-posterior line,
-% the lane above the top row the feedback line. keyblock = the two contributions (paired evaluation, calibration).
-% v1 topology -> v2 edge labels, feedback lane, groups -> v3 icons; figcheck after each.
+% Fig. framework: PPR-AC at one decision epoch, the overview of Section 4 (illustrated mode).
+% Three zones from left to right: the shop at epoch t (environment), the posterior paired evaluation with steps 1-4
+% (query set, posterior scenarios, paired closed-loop simulation, exact differences) and the learned calibration with
+% step 5 (the calibrated actor-critic) and the training of its parameters theta. Step 6, the action, sits on the lane
+% below the zones, which closes the loop back to the shop. Grid: two rows of cards 26 mm high, columns at x = 31, 72
+% and 123 mm; every card is a white box with a header band, a step badge and a drawn glyph. Height about 71 mm, so
+% that Figs. 2 and 3 share a page of the manuscript.
+% Illustrated mode: as the overview of the method this figure carries larger icons and small drawn glyphs (shop,
+% posterior, branches, bars, network) beside the Font Awesome icons of scifig-icons.tex; the other schematics keep
+% the one-icon-per-node rule. Glyph numbers are illustrative.
+% v1 zones, cards and flows -> v2 glyphs -> v3 labels and icons -> v4 compact rows; figcheck after each.
 \documentclass[border=1pt]{standalone}
 \input{scifig-preamble}
 \input{scifig-icons}
 \begin{document}
-\begin{tikzpicture}[
+\begin{tikzpicture}[x=1mm, y=1mm,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  cell/.style={block, text width=19mm, minimum height=13mm},
-  keycell/.style={keyblock, text width=19mm, minimum height=13mm},
-  datacell/.style={block, text width=19mm, minimum height=13mm, fill=oigreen!15, rounded corners=0pt}]
-\setlength{\colw}{28mm}\setlength{\rowh}{25mm}
-% ---- top row: one decision epoch
-\node[datacell] (state) at (0,0)        {\icShop\\Public state\\$\mathcal H_t$, $\mathcal A_t$};
-\node[cell]     (ref)   at (1\colw,0)   {\icPlanner\\Reference\\planner PSL};
-\node[cell]     (qry)   at (2\colw,0)   {\icRank\\Query set $\mathcal Q_t$,\\at most five};
-\node[keycell]  (sim)   at (3\colw,0)   {\icBranch\\Paired closed-\\loop simulation};
-\node[keycell]  (ac)    at (4\colw,0)   {\icNet\\Calibrated\\actor--critic};
-\node[datacell] (act)   at (5\colw,0)   {\icAction\\Dispatch\\or wait};
-% ---- bottom row: posterior scenarios (left) and training (right)
-\node[datacell] (prior) at (0,-\rowh)       {\icPrior\\Priors fitted\\offline};
-\node[cell]     (post)  at (1\colw,-\rowh)  {\icPost\\Posterior of the\\order stream};
-\node[cell]     (scen)  at (2\colw,-\rowh)  {\icSobol\\16 scenarios in\\$\Omega_1$ and $\Omega_2$};
-\node[cell]     (diff)  at (3\colw,-\rowh)  {\icDiff\\Exact differences,\\$\hat\mu$ and $\hat\ell$};
-\node[cell]     (ppo)   at (4\colw,-\rowh)  {\icUpdate\\PPO with paired\\advantage};
-\node[datacell] (inst)  at (5\colw,-\rowh)  {\icInst\\Training and\\generated instances};
-% ---- main flow
-\draw[main] (state) -- (ref);
-\draw[main] (ref) -- node[lbl, above=2mm] {$a^0,\sigma$} (qry);
-\draw[main] (qry) -- (sim);
-\draw[main] (sim) -- (diff);
-\draw[main] (diff.east) -- ++(3.8mm,0) |- (ac.west);
-\draw[main] (ac) -- node[lbl, above=2mm, pos=0.4] {$z_\theta$} (act);
-\draw[main] (prior) -- (post);
-\draw[main] (post) -- (scen);
-\draw[main] (scen) -- node[lbl, above=2mm] {$\omega$} (diff);
-\draw[main] (inst) -- (ppo);
-\draw[main] (ppo) -- node[lbl, right=0.8mm] {$\theta$} (ac);
-\draw[main] (state.south) -- ++(0,-5.2mm) -| (post.north);
-% ---- feedback through the lane above the top row
-\draw[feedback] (act.north) -- ++(0,6mm) -| node[lbl, pos=0.25] {next arrival or completion} (state.north);
-% ---- groups
-\begin{scope}[on background layer]
-  \node[group, fit=(ref)(sim)(post)(diff), inner sep=2.2mm] (g1) {};
-  \node[group, fit=(ac)(ppo), inner sep=2.2mm] (g2) {};
+  zone/.style={rounded corners=3pt, line width=0.5pt},
+  ztitle/.style={font=\scriptsize\bfseries, anchor=west, inner sep=0pt},
+  head/.style={font=\scriptsize\bfseries, anchor=west, inner sep=0pt},
+  txt/.style={font=\scriptsize, inner sep=0.3pt},
+  badge/.style={circle, fill=#1, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=3.6mm},
+  chip/.style={draw=#1!80!black, fill=#1!20, rounded corners=1pt, line width=0.5pt, minimum width=5.4mm,
+               minimum height=3.5mm, inner sep=0pt, font=\scriptsize},
+  thin/.style={-{Stealth[length=1.3mm]}, line width=0.45pt},
+  lane/.style={line width=0.9pt},
+  start/.style={circle, draw, fill=white, line width=0.5pt, inner sep=0pt, minimum size=2.2mm},
+  merge/.style={circle, draw, fill=oiyellow!55, line width=0.5pt, inner sep=0pt, minimum size=2.6mm},
+  arrival/.style={isosceles triangle, isosceles triangle apex angle=60, shape border rotate=-90, draw=oigreen!70!black,
+                  fill=oigreen!35, inner sep=0pt, minimum size=2mm, line width=0.4pt},
+  mini/.style={isosceles triangle, isosceles triangle apex angle=60, shape border rotate=-90, draw=none,
+               fill=oigreen!70!black, inner sep=0pt, minimum size=1.2mm}]
+% a white card with a header band at the origin of the current scope: #1 width, #2 height, #3 frame, #4 header fill
+\newcommand{\card}[4]{%
+  \fill[white, rounded corners=2pt] (0,0) rectangle (#1,-#2);
+  \begin{scope}\clip[rounded corners=2pt] (0,0) rectangle (#1,-#2);\fill[#4] (0,0) rectangle (#1,-5.2);\end{scope}
+  \draw[#3, line width=0.6pt, rounded corners=2pt] (0,0) rectangle (#1,-#2);}
+% a machine at (#1,#2): gear and, when busy, the bar of the order in process in colour #3
+\newcommand{\mach}[3]{%
+  \draw[fill=white, draw=oigray!80!black, line width=0.4pt, rounded corners=0.6pt] (#1-2.7,#2-1.8) rectangle (#1+2.7,#2+1.8);
+  \node[font=\scriptsize, text=oigray, inner sep=0pt] at (#1-1.1,#2) {\faCog};
+  \fill[#3] (#1+0.6,#2-1.2) rectangle (#1+2.1,#2+1.2);}
+\colorlet{ink}{oiorange!80!black}\colorlet{inkB}{oiblue!85!black}
+% ---------------------------------------------------------------- zones
+\draw[zone, draw=oigreen!65!black, fill=oigreen!7] (0,0) rectangle (25,-64.6);
+\draw[zone, draw=ink, fill=oiorange!7] (28,0) rectangle (117,-64.6);
+\draw[zone, draw=inkB, fill=oisky!9] (120,0) rectangle (160,-64.6);
+\node[ztitle, text=oigreen!45!black] at (1.6,-2.6) {\icShop\ Shop at epoch $t$};
+\node[ztitle, text=oiorange!60!black] at (30.5,-2.6) {Posterior paired evaluation};
+\node[ztitle, text=inkB] at (122.5,-2.6) {Learned calibration};
+% ---------------------------------------------------------------- the shop: orders, three stages, outcomes, state
+\node[font=\normalsize, text=oiblue, inner sep=0pt] at (4.2,-7.6) {\faClipboardList};
+\node[font=\normalsize, text=oiorange, inner sep=0pt] at (8.6,-7.6) {\faClipboardList};
+\node[font=\normalsize, text=oigreen!80!black, inner sep=0pt] at (13,-7.6) {\faClipboardList};
+\draw[oigray, dashed, line width=0.4pt, rounded corners=0.6pt] (17.4,-9.5) rectangle (20.4,-5.7);
+\node[font=\scriptsize\bfseries, text=oigray, inner sep=0pt] at (18.9,-7.6) {?};
+\node[txt] at (12.5,-11.7) {orders arrive online};
+\draw[thin] (12.5,-13.1) -- (12.5,-15.75);
+\foreach \y in {-18.6,-28.2,-37.8}
+  \draw[draw=oigray, fill=oigray!10, rounded corners=1pt, line width=0.5pt] (2,\y+2.85) rectangle (23,\y-2.85);
+\mach{7.5}{-18.6}{oiblue!50}\mach{17.5}{-18.6}{oiorange!60}
+\mach{5.5}{-28.2}{oigreen!50}\mach{19.5}{-28.2}{oiblue!50}
+\draw[fill=oigreen!18, draw=oigreen!60!black, line width=0.9pt, rounded corners=0.6pt] (9.8,-30) rectangle (15.2,-26.4);
+\node[font=\scriptsize, text=oigreen!60!black, inner sep=0pt] at (12.5,-28.2) {\faCog};
+\mach{7.5}{-37.8}{oiorange!60}\mach{17.5}{-37.8}{oigreen!50}
+\fill[oivermilion!60] (11.5,-24.15) rectangle (13,-22.65);
+\fill[oiorange!60] (13.4,-24.15) rectangle (14.9,-22.65);
+\draw[thin] (4.5,-21.45) -- (4.5,-25.35);
+\draw[thin] (4.5,-31.05) -- (4.5,-34.95);
+\node[font=\scriptsize, text=oiorange, inner sep=0pt] at (12.5,-32.7) {\faHandPointer};
+\node[txt] at (12.5,-44.2) {\icYes\ on time\enspace\icNo\ late};
+\node[txt, align=center] at (12.5,-53.4) {public state $\mathcal H_t$,\\legal actions $\mathcal A_t$:\\dispatch $(s,m)$\\or wait};
+% ---------------------------------------------------------------- 1 query set
+\begin{scope}[shift={(31,-5.2)}]
+  \card{36}{26}{ink}{oiorange!22}
+  \node[badge=ink] at (3.2,-2.6) {1};
+  \node[head] at (5.8,-2.6) {\icRank\ Query set $\mathcal Q_t$};
+  \node[font=\large, text=oigreen, inner sep=0pt] at (4.4,-9.2) {\faCompass};
+  \node[font=\large, text=oipurple, inner sep=0pt] at (22.3,-9.2) {\faSortAmountDown};
+  \node[txt, anchor=west, align=left] at (7.1,-9.2) {reference\\planner PSL};
+  \node[txt, anchor=west, align=left] at (25,-9.2) {four\\rankings};
+  \foreach \i/\c/\x in {0/oiblue/4.4, 1/oivermilion/11.2, 2/oipurple/18, 3/oigray/24.8, 4/oigray/31.6}
+    \node[chip=\c] (q\i) at (\x,-17.6) {$a^{\i}$};
+  \draw[thin] (4.4,-12) -- (q0.north);
+  \draw[line width=0.45pt] (22.3,-12) -- (22.3,-13.9);
+  \draw[line width=0.45pt] (11.2,-13.9) -- (31.6,-13.9);
+  \foreach \i in {1,...,4} \draw[thin] (q\i.north |- 0,-13.9) -- (q\i.north);
+  \node[txt] at (18,-22.6) {at most five actions};
 \end{scope}
-\node[grouptab] at ([yshift=-0.2mm]g1.south west) [anchor=north west] {posterior paired evaluation};
-\node[grouptab] at ([yshift=-0.2mm]g2.south west) [anchor=north west] {learned calibration};
+% ---------------------------------------------------------------- 2 posterior scenarios
+\begin{scope}[shift={(31,-36.2)}]
+  \card{36}{26}{ink}{oiorange!22}
+  \node[badge=ink] at (3.2,-2.6) {2};
+  \node[head] at (5.8,-2.6) {\icPost\ Posterior scenarios};
+  \draw[oigray, line width=0.4pt] (1.8,-16.4) -- (15.6,-16.4);
+  \draw[oigray, densely dashed, line width=0.5pt, domain=1.8:15.6, samples=40] plot (\x, {-16.4+3.6*exp(-((\x-7.6)^2)/18)});
+  \fill[oipurple!30, domain=6.6:12.6, samples=40] plot (\x, {-16.4+7.2*exp(-((\x-9.6)^2)/3.4)}) -- cycle;
+  \draw[oipurple, line width=0.7pt, domain=6.6:12.6, samples=40] plot (\x, {-16.4+7.2*exp(-((\x-9.6)^2)/3.4)});
+  \node[txt, text=oigray, anchor=west] at (1.2,-10.2) {prior};
+  \node[txt, align=center] at (8.7,-21.3) {rate, length,\\mix, allowance};
+  \draw[thin] (16.2,-12.9) -- (19.4,-12.9);
+  \draw[line width=0.45pt] (19.4,-9.4) -- (19.4,-16.4);
+  \draw[thin] (19.4,-9.4) -- (21.6,-9.4);
+  \draw[thin] (19.4,-16.4) -- (21.6,-16.4);
+  \node[txt, anchor=west] at (21.7,-9.4) {$\Omega_1$};
+  \node[txt, anchor=west] at (21.7,-16.4) {$\Omega_2$};
+  \foreach \y/\a/\b in {-7.6/27.5/31.8, -9.4/26.3/33, -11.2/28.4/32.4, -14.6/26.8/31.2, -16.4/28/33.3, -18.2/26.4/30.4} {
+    \draw[oigray, line width=0.35pt] (25.6,\y) -- (34.6,\y);
+    \node[mini] at (\a,\y+0.45) {}; \node[mini] at (\b,\y+0.45) {};}
+  \node[txt] at (28.4,-22.6) {8 scenarios each};
+\end{scope}
+% ---------------------------------------------------------------- 3 paired closed-loop simulation
+\begin{scope}[shift={(72,-5.2)}]
+  \card{42}{26}{ink}{oiorange!22}
+  \node[badge=ink] at (3.2,-2.6) {3};
+  \node[head] at (5.8,-2.6) {\icBranch\ Paired closed-loop simulation};
+  \node[txt, anchor=west] at (1.6,-8.2) {arrivals of $\omega$};
+  \foreach \x in {21,28.5,36} {\draw[oigray, densely dotted, line width=0.4pt] (\x,-9.4) -- (\x,-22.2); \node[arrival] at (\x,-8.2) {};}
+  \node[start] (s1) at (6.6,-12.2) {};
+  \node[start] (s0) at (6.6,-16.8) {};
+  \node[start] (s2) at (6.6,-21.4) {};
+  \node[txt, anchor=east] at (5.2,-12.2) {$a^1$};
+  \node[txt, anchor=east] at (5.2,-16.8) {$a^0$};
+  \node[txt, anchor=east] at (5.2,-21.4) {$a^2$};
+  \node[merge] (mg) at (24.6,-16.8) {};
+  \draw[lane, oivermilion, -{Stealth[length=1.6mm]}] (s1) -- (39.6,-12.2);
+  \draw[lane, oiblue] (s0) -- (mg);
+  \draw[lane, oiblue, -{Stealth[length=1.6mm]}] (mg) -- (39.6,-16.8);
+  \draw[lane, oipurple] (s2) -- (22.2,-21.4) -- (mg);
+  \node[lbl] at (14,-14.5) {$\pi_c$};
+  \node[lbl, anchor=west] at (26.2,-19.3) {\icMerge\ merged};
+  \node[txt] at (21,-24) {on-time counts $G(a,\omega)$};
+\end{scope}
+% ---------------------------------------------------------------- 4 exact differences
+\begin{scope}[shift={(72,-36.2)}]
+  \card{42}{26}{ink}{oiorange!22}
+  \node[badge=ink] at (3.2,-2.6) {4};
+  \node[head] at (5.8,-2.6) {\icDiff\ Exact paired differences};
+  \node[txt] at (21,-8.2) {$\Delta_\omega(a)=G(a,\omega)-G(a^0,\omega)$};
+  \fill[oigray!85!black] (2.6,-12.4) rectangle (4.2,-10.8);
+  \node[txt, anchor=west] at (4.6,-11.6) {$\bar\Delta_1$};
+  \fill[oigray!35] (10.6,-12.4) rectangle (12.2,-10.8);
+  \node[txt, anchor=west] at (12.6,-11.6) {$\bar\Delta_2$};
+  \draw[oigray, line width=0.4pt] (2.4,-18.6) -- (21,-18.6);
+  \foreach \c/\cx/\u/\v in {oivermilion/6.2/4.4/3.4, oipurple/12.2/1.2/-1.2, oigray/18.2/-1.8/-3} {
+    \fill[\c!85!black] (\cx-2,-18.6) rectangle (\cx-0.15,-18.6+\u);
+    \fill[\c!35] (\cx+0.15,-18.6) rectangle (\cx+2,-18.6+\v);}
+  \node[txt] at (6.2,-23.6) {$a^1$};
+  \node[txt] at (12.2,-23.6) {$a^2$};
+  \node[txt] at (18.2,-23.6) {$a^3$};
+  \node[txt, anchor=west] at (22,-12.8) {$\hat\mu=(\bar\Delta_1+\bar\Delta_2)/2$};
+  \node[txt, anchor=west, text=oigray] at (22,-15.6) {paired mean};
+  \node[txt, anchor=west] at (22,-19.4) {$\hat\ell=\min(\bar\Delta_1,\bar\Delta_2)$};
+  \node[txt, anchor=west, text=oigray] at (22,-22.2) {conservative};
+\end{scope}
+% ---------------------------------------------------------------- training of theta, before scheduling
+\begin{scope}[shift={(123,-5.2)}]
+  \card{35}{26}{inkB}{oisky!30}
+  \node[head] at (2,-2.6) {\icUpdate\ Training of $\theta$};
+  \node[txt, anchor=west] at (2,-8.5)  {\icData\ prefitting on a corpus};
+  \node[txt, anchor=west] at (2,-11.9) {\icInst\ training, generated instances};
+  \node[txt, anchor=west] at (2,-15.3) {\icDiff\ PPO, paired advantage};
+  \node[txt, anchor=west] at (2,-18.7) {\icBest\ guide term toward $\mathcal W$};
+  \node[txt, anchor=west] at (2,-22.1) {\icValid\ checkpoint selection};
+\end{scope}
+% ---------------------------------------------------------------- 5 calibrated actor-critic
+\begin{scope}[shift={(123,-36.2)}]
+  \card{35}{26}{inkB}{oisky!30}
+  \node[badge=inkB] at (3.2,-2.6) {5};
+  \node[head] at (5.8,-2.6) {\icNet\ Calibrated actor--critic};
+  \foreach \i/\c in {0/oiblue, 1/oivermilion, 2/oipurple, 3/oigray}
+    \fill[\c!70] (2.6,-7.5-2.5*\i) rectangle (4.4,-9.3-2.5*\i);
+  \foreach \i in {0,...,3} \foreach \j in {0,...,3}
+    \draw[oigray!70, line width=0.25pt] (4.6,-8.4-2.5*\i) -- (11.4,-8.4-2.5*\j);
+  \foreach \i in {0,...,3} \fill[oiblue] (12,-8.4-2.5*\i) circle (0.55);
+  \node[txt] at (3.5,-18.4) {$f_a$};
+  \node[font=\scriptsize, text=oiblue, inner sep=0pt] at (8,-18.4) {\faEye};
+  \draw[thin] (13,-9.65) -- (18.6,-9.65);
+  \draw[thin] (13,-14.65) -- (18.6,-14.65);
+  \node[txt, anchor=west] at (19,-9.65) {\icCalib\ $\alpha,\beta$};
+  \node[txt, anchor=west] at (19,-14.65) {$\psi(a)$, $V_\theta$};
+  \node[txt, align=center] at (22,-21.4) {how far to trust\\$\hat\mu$ and $\hat\ell$ in each state};
+\end{scope}
+% ---------------------------------------------------------------- flows
+\draw[main] (25,-18.2) -- (31,-18.2);
+\draw[main] (25,-49.2) -- (31,-49.2);
+\draw[main] (67,-18.2) -- (72,-18.2);
+\draw[main] (67,-42.2) -- (69.5,-42.2) -- (69.5,-25.2) -- (72,-25.2);
+\draw[main] (93,-31.2) -- (93,-36.2);
+\draw[main] (114,-49.2) -- (123,-49.2);
+\draw[main] (140.5,-31.2) -- node[lbl, right=0.6mm] {$\theta$} (140.5,-36.2);
+% ---------------------------------------------------------------- 6 action, and the loop back to the shop
+\node[draw=ink, fill=oiyellow!30, rounded corners=2.5pt, line width=0.6pt, inner sep=1.2pt, font=\scriptsize] (act) at (84,-68.4)
+  {\hspace*{4.4mm}\icAction\ $\arg\max_a z_\theta(a)$: dispatch $(s,m)$ or wait};
+\node[badge=ink] at ([xshift=2.6mm]act.west) {6};
+\draw[main] (140.5,-62.2) |- (act.east);
+\node[lbl, anchor=west] at (141.1,-66.5) {$z_\theta(a)$};
+\draw[feedback] (act.west) -| node[lbl, pos=0.3] {next arrival or completion} (12.5,-64.6);
 \end{tikzpicture}
 \end{document}
