@@ -104,7 +104,7 @@ def fact(a: dict, key: str, label: str) -> str:
 def aff_lines(t: str) -> str:
     f = aff[t]
     if f.get("institution"):
-        head = f"{esc(f['department'])},\\\\\n"
+        head = f"{esc(f['department'])},\\\\\n" if f.get("department") else ""   # an institution without a department: one line
         rest = ", ".join(x for x in (esc(f["institution"]), esc(f.get("address", "")),
                                     " ".join(x for x in (esc(f.get("city", "")), esc(f.get("postcode", ""))) if x),
                                     esc(f.get("country", ""))) if x)
