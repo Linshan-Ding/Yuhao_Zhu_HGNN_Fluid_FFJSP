@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "panel": "shift",
+    "mode": "supplement",
+    "conditions": [
+      "control",
+      "burst",
+      "skew",
+      "load",
+      "drift",
+      "allowance"
+    ],
+    "blocks": 2,
+    "maximum_replicates": 10,
+    "cases": 120,
+    "methods": [
+      "fixed_posterior_head",
+      "six_arrival",
+      "legal_rollout",
+      "SPT-mixed",
+      "SPT",
+      "EDD"
+    ],
+    "new_training_jobs": 0,
+    "maximum_episodes": 720
+  },
+  "decision": {
+    "replicates": 10,
+    "conditions": [
+      "control",
+      "burst",
+      "skew",
+      "load",
+      "drift",
+      "allowance"
+    ],
+    "dropped": [],
+    "pilot_cpu_seconds": 140.20090041000185,
+    "projected_cpu_hours": 0.3894469455833385,
+    "within_budget": true,
+    "pilot_episodes": 72,
+    "pilot_costs": {
+      "control": 17.747805719999405,
+      "burst": 24.148203056000625,
+      "skew": 16.038817048001306,
+      "load": 20.155745996000746,
+      "drift": 13.537735986001394,
+      "allowance": 48.57259260399837
+    }
+  },
+  "selection": "16028f387640e17581a6d46f2ede7cbb93ca9168cface3383723f3e0483bb9bf",
+  "trained": [],
+  "imported": 0,
+  "replayed_episodes": 720,
+  "replayed_decisions": 79801,
+  "tables_sha256": "770bb556ad23cb707a1c5f1d9937a9bc7672d8a7e4c041c9107eb4bae815ce49",
+  "assets": {
+    "seed_scores.csv": "eab0cdc8958f617575daf9b63297fbe6e0250f84f547c9ea233b05a1bf64579f",
+    "ranking.csv": "7999efdf1a24c1e66c26c6ed8ad35fc0f2cf68efa220addb976659713c04c70f",
+    "paired_effects.csv": "52f04c179b03b271e69ce84c8b4c131847c52c944c18814e32d04252dda7055c",
+    "case_means.csv": "e493fc777ae096646211315549697dd15275e15a69000f6a963b85eb8507cb06",
+    "conditions.csv": "463e7998c56945c32c731949db69de4c86dda14615f8a60c3e79b6ef0f450444",
+    "condition_ranking.csv": "fb4a6a444cd8daa6074260695469109ad1d0ac3ee3526cf5f7e96032a626cf9f",
+    "condition_effects.csv": "e5cf8ea6bd79d9a76b3476fd46e76b3da1d151ca1e9af53c833db28279157572",
+    "change.csv": "f435c01f4c859e6735d272e4fd6c4a0d3e4dc24da100a40fcec3b1a045c4332a",
+    "decision_time.csv": "9e877da90ccef7a2db715870708ba238255f2aedd35d40547de9d809756c79ac",
+    "instances.csv": "c7aa9d7550a5b2c72c57133335bdba97995e8a7a3825c0e93b9666d3e9f9fae8"
+  },
+  "runner": "2306453abdf2fa1655b7d74e1429321c46d0c9afc48e3e97efdfab2d93a405f3"
+}
