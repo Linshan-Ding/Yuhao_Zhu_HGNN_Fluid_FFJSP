@@ -1,0 +1,22 @@
+{
+  "version": "prior-shift-1",
+  "panel": "independent",
+  "study": "7543ce1200c643cf0d2e02eafc7bf00dbc86bfac59741fc12eb477814ac03671",
+  "receipt_sha256": "c5f883f0809ec0e3bbae201b6d81059037a8c3dfbc00b3d9653a362f95a6274c",
+  "panel_manifest_sha256": "24c1abea69c78f85b927f81e71c6d40778e4072206c6645e3f8be213d17c776b",
+  "tables_sha256": "9e781042331fc3c5041b8a5442f9325c2edcdb17da904c983dc9881462e5a400",
+  "source_commit": "ff981fc6d97b9acf89b9934589a38fbaa189afa7",
+  "files": {
+    "gate.json": "ef1b9cc66e3e2b2d2912fd67c1661fca6ab73b7181193055e4099f6e732be140",
+    "paper_assets/case_means.csv": "03c24b3647fe1446a2491d5f20bb9e733781b7dc3f6d3c69b5430c0893446c82",
+    "paper_assets/conditions.csv": "76e0204d00e17180ba5bdb14c7e79b3306813ba2950da71696dacc26da450c4a",
+    "paper_assets/decision_time.csv": "11132ed1b0abd05a6b8b958980306905e5e4be4ee57dd59b6010727ca81a1f49",
+    "paper_assets/paired_effects.csv": "48e42f7195f7d7aa405df3d7d7cf9f118d77c1fb986fdb9be99ececc4ed7e35d",
+    "paper_assets/ranking.csv": "93d4d184a74619897a934863e0b0947e8af3fc459351bfc2c15bea0316ceac00",
+    "paper_assets/seed_scores.csv": "885112596e1d75821aac8e4f7dfb55e71999e2dafca6dc8c45a420d5561f76f1",
+    "paper_assets/untrained_effects.csv": "3ceaa716ac01dc44a401fc34aaa4c7f09b2651769c5ff0529b23deafb187f09f",
+    "protocol.json": "a07af2901b0284613e1c53fde7da93ec2de5e571d454aec6cd3cc556f86df983",
+    "runtime.json": "bba9df92a96decfe4d11ba8ced62f722c9acf9ab124fc19e07d5c684f230ddcf",
+    "verified.json": "c5f883f0809ec0e3bbae201b6d81059037a8c3dfbc00b3d9653a362f95a6274c"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "plan": {
+    "panel": "independent",
+    "mode": "supplement",
+    "methods": [
+      "paired_ppo",
+      "fixed_posterior_head",
+      "six_arrival",
+      "legal_rollout",
+      "SPT-mixed",
+      "SPT",
+      "EDD"
+    ],
+    "method_count": 7,
+    "policies_per_case": 9,
+    "cases": 90,
+    "new_training_jobs": 0,
+    "archived_scores": 360,
+    "new_episodes": 450,
+    "total_scores": 810
+  },
+  "decision": null,
+  "selection": "612100edde934f20647050509e2c4a13afeedf2f248b3f1676b49c8aee387a2d",
+  "trained": [],
+  "imported": 360,
+  "replayed_episodes": 450,
+  "replayed_decisions": 58894,
+  "tables_sha256": "9e781042331fc3c5041b8a5442f9325c2edcdb17da904c983dc9881462e5a400",
+  "assets": {
+    "seed_scores.csv": "885112596e1d75821aac8e4f7dfb55e71999e2dafca6dc8c45a420d5561f76f1",
+    "ranking.csv": "93d4d184a74619897a934863e0b0947e8af3fc459351bfc2c15bea0316ceac00",
+    "paired_effects.csv": "48e42f7195f7d7aa405df3d7d7cf9f118d77c1fb986fdb9be99ececc4ed7e35d",
+    "untrained_effects.csv": "3ceaa716ac01dc44a401fc34aaa4c7f09b2651769c5ff0529b23deafb187f09f",
+    "case_means.csv": "03c24b3647fe1446a2491d5f20bb9e733781b7dc3f6d3c69b5430c0893446c82",
+    "conditions.csv": "76e0204d00e17180ba5bdb14c7e79b3306813ba2950da71696dacc26da450c4a",
+    "decision_time.csv": "11132ed1b0abd05a6b8b958980306905e5e4be4ee57dd59b6010727ca81a1f49"
+  },
+  "runner": "2306453abdf2fa1655b7d74e1429321c46d0c9afc48e3e97efdfab2d93a405f3"
+}
