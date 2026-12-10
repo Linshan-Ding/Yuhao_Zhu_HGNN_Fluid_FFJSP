@@ -6,6 +6,8 @@
 
 **补充实验已完成。** 第三个消融 `fixed_posterior_head` 使用与主方法相同的后验模拟预算。原 118 个车间的 16 法扩展比较已发布 4,248 条逐例成绩，另有 90 个新车间的 360 条独立验证成绩。[补充结果与数据下载](docs/paired-paper/fixed-head-ablation/README.md) · [补充实验命令](#补充实验)
 
+**只评估的补充实验 E1、E2 已完成。** E1 是偏离先验的测试集：120 个新车间，720 局。E2 在 90 个独立车间上补跑 PSL、KOR 和三种规则，共 450 局。两者都在产生任何结果前预注册，不训练任何策略。[说明与命令](#只评估的补充实验e1e2)
+
 ## 1. 方法和代码导航
 
 策略只读取公开工艺目录、已到达订单和当前机器状态。它生成两组各 8 个假设未来，在相同未来中比较不同首动作能多完成几张订单。注意力网络结合配对履约差、两组分歧和学得的动作偏好，给全部合法派工及等机动作打分。PPO 使用实际排程的回报训练策略和评论家。完整方法、仅用组均值和移除额外模拟的两个消融分别初始化、采样和更新。
@@ -99,6 +101,71 @@ python scripts/run_fixed_head_ablation.py verify --panel independent --model-run
 默认输出在 `result/fixed_head_ablation/published/` 和 `result/fixed_head_ablation/independent/`。成功后根目录有 `verified.json`，逐步轨迹在 `evaluations/`。在 `paper_assets/` 查看 `ranking.csv`、`paired_effects.csv`、`case_means.csv`、`conditions.csv`、`seed_scores.csv` 以及 `fixed_head_effect.png` 和 SVG 版。效果图的正值表示主方法履约率较高，单位为百分点。每个面板在 SPT 共同状态上另采集本次运行策略的串行延迟，`latency_samples.csv` 对应的机器和软件版本在 `timing.json`。独立面板适合在同一台机器上比较两个方法的推理成本。中断可重跑相同命令；若改变面板、程序或模型，请用 `--output` 指定新的目录。
 
 Windows 上，若仓库解压在很深的临时目录，写入 `.json.*.tmp` 时可能超过系统路径长度限制。可为 `run` 和 `verify` 同时传入相同的短路径，例如 `--output D:\runs\fixed-head`。
+
+## 只评估的补充实验（E1、E2）
+
+设计见 [预注册配置](configs/prior_shift.json)，于 2026-12-09 提交，当时尚无任何结果。两项实验都只评估已发布的确定性策略（种子 0），不训练、不调参、不选模。冻结的正式研究文件和研究哈希保持不变。
+
+- **E1：偏离先验的测试集。**
+  - 车间：48 单，3 个产品，3 个阶段，每阶段 2 台机器。
+  - 两个区组：交期因子 1.5 和 2.0。每个区组有 6 个条件，每个条件 10 个车间：
+    - 对照：后验假设的泊松到达、均匀产品组合，负载 1.3；
+    - 突发到达；
+    - 产品组合倾斜（0.6、0.3、0.1）；
+    - 负载 2.0；
+    - 流中途变速（负载约 0.98，之后约 1.95）；
+    - 交期宽裕度 1.1 或 2.6，落在先验网格之外。
+  - 同一区组和重复号下，各条件共享其余随机抽样，因此每个偏离车间都与一个对照车间逐例配对。
+  - 生成域为 `41783064`。指纹检查确认其订单流与全部开发集、测试集和先验拟合车间都不相交。
+  - 方法：`fixed_posterior_head`（论文中的 PPR-AC w/o LC）、PSL、KOR、SPT-CR、SPT、EDD。
+- **E2：独立面板补跑。** 在已发布的 90 个独立车间上补跑 PSL、KOR 和三种规则。结果与已发布的主方法和固定头成绩一起排名；运行器断言后两者的已发布行原样不变。
+
+运行前先做可复现性门控 `gate`：在当前机器上重新生成全部已发布车间并逐字节比较，再重放 23 条已发布轨迹并比较决策序列。门控不通过时，`run` 拒绝运行。
+
+**E2。** 本机记录的新增 450 局决策时间合计约 4 CPU 分钟。
+
+```powershell
+python scripts/run_prior_shift.py gate
+python scripts/run_prior_shift.py prepare --panel independent
+python scripts/run_prior_shift.py run --panel independent
+python scripts/run_prior_shift.py report --panel independent
+python scripts/run_prior_shift.py verify --panel independent
+python scripts/run_prior_shift.py publish --panel independent
+```
+
+**E1。** 本机记录的 720 局决策时间合计约 0.7 CPU 小时。先用试点确定每个条件的车间数：`run --pilot` 只运行重复号 0（72 局），`decide` 按注册的预算规则选定。
+
+```powershell
+python scripts/run_prior_shift.py prepare
+python scripts/run_prior_shift.py run --pilot
+python scripts/run_prior_shift.py decide
+python scripts/run_prior_shift.py run
+python scripts/run_prior_shift.py report
+python scripts/run_prior_shift.py verify
+python scripts/run_prior_shift.py publish
+```
+
+运行说明：
+
+- `report` 之前，运行器只输出局数和 CPU 时间，不输出任何履约率。
+- `run` 可以中断，重跑同一命令即从断点续跑；每块不超过 25 分钟，可用 `--limit-minutes` 修改。
+- 加 `--smoke` 时，在工程生成域 `41783063` 上用 12 单的车间检查全流程，输出单独存放。
+- 中间结果在 `result/prior_shift/<面板>/`；`publish` 把通过复核的结果复制到 [E1 结果](docs/paired-paper/prior-shift/) 和 [E2 结果](docs/paired-paper/independent-planners/)。
+- 有正式权重时，`run --trained` 会在 E1 上加入主方法和 7 个 DRL 对照。运行前会核对 `models.json` 中的摘要；这部分记录使用单独的令牌，不影响未训练方法的记录。
+
+**证据阶梯与未训练版本的比较（不运行任何局）。** 下面的脚本从已发布的逐例成绩计算以下四类结果，写入 [docs/paired-paper/revision/](docs/paired-paper/revision/)：
+
+- 各面板逐级的证据阶梯：最强规则或 DRL → KOR → PSL → 固定头 → 主方法；
+- 固定头对 11 种外部方法的比较；
+- 与固定头决策完全相同的主方法运行数；
+- 测试运行中的每次决策时间。
+
+加 `--check` 只重算并比较，不写文件。
+
+```powershell
+python scripts/paper_decomposition.py
+python scripts/paper_decomposition.py --check
+```
 
 ## 4. 正式数据
 

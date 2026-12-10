@@ -1,0 +1,42 @@
+{
+  "version": "prior-shift-1",
+  "panel": "shift",
+  "plan": {
+    "panel": "shift",
+    "mode": "supplement",
+    "conditions": [
+      "control",
+      "burst",
+      "skew",
+      "load",
+      "drift",
+      "allowance"
+    ],
+    "blocks": 2,
+    "maximum_replicates": 10,
+    "cases": 120,
+    "methods": [
+      "fixed_posterior_head",
+      "six_arrival",
+      "legal_rollout",
+      "SPT-mixed",
+      "SPT",
+      "EDD"
+    ],
+    "new_training_jobs": 0,
+    "maximum_episodes": 720
+  },
+  "study": "7543ce1200c643cf0d2e02eafc7bf00dbc86bfac59741fc12eb477814ac03671",
+  "publication_sha256": "5263650ec76de52784352503f0d5d11a31b68510a6e11a0aa731d0ea1df27dd6",
+  "fixed_head_publication_sha256": "1e21a277b3f53a4eec62e0d4d51c5a63b22c64b9a6f6270554053c5134688d84",
+  "fixed_head_study": "fixed-head-ablation-1",
+  "main": "paired_ppo",
+  "files": {
+    "configs/prior_shift.json": "f201bac7e80c5c0cc56efd5e7554f300bf09f6ecfe824d57f4c335e4e6f3a52b",
+    "scripts/prior_shift_design.py": "b6d8c3aed4ebaead35a2db70a9698df4721dc0709cedf4735fb422fd7960a77b",
+    "agent/fixed_posterior_head.py": "229e012a99cc623e9c2981d71cb5245a4b92918134d5c2598f83b60060202e17",
+    "configs/fixed_head_ablation.json": "488e2b358583351979d1bfc6f1db52415f2ecb84d983109018598000140cda2c",
+    "scripts/fixed_head_design.py": "8c3f6b822510ac2c225e0278e4a0587902204b4eb5a7eee80e50478ec32b3e78",
+    "scripts/publish_paper_results.py": "b1d0a3a4e1357d486f82310647eb71a08f27927a0c24a17d1596f542e92dc5f4"
+  }
+}

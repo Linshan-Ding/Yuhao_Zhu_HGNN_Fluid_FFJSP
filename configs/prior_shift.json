@@ -1,0 +1,76 @@
+{
+  "version": "prior-shift-1",
+  "registered": "2026-12-09",
+  "question": "Do the untrained versions of Bayesian paired scenario simulation keep their lead over the external methods when the order stream departs from the fitted prior (E1), and do the planners and rules reproduce their published ranking on the independent panel (E2)?",
+  "evaluation_only": "No policy is trained, tuned or selected. Every arm is a published deterministic policy (seed 0) or, only with --trained, a sealed formal policy.",
+  "shift": {
+    "panel_domain": 41783064,
+    "smoke_domain": 41783063,
+    "streams": {"catalog": 0, "products": 1, "gaps": 2, "jitter": 3, "skew_order": 4, "burst": 5},
+    "pairing": "Each random draw has its own stream SeedSequence([domain, block, replicate, stream]). Within a block and replicate every condition shares the processing catalog, the uniform variates of the product draw, the unit exponential gaps and the deadline jitter, so a departure changes only its own factor.",
+    "shop": {
+      "orders": 48, "products": 3, "stages": 3, "machines": 2, "eligibility": 0.8,
+      "proc_time_range": [4, 30], "jitter": [0.9, 1.1], "rho": 1.3
+    },
+    "blocks": [{"due": 1.5, "allowance": 1.1}, {"due": 2.0, "allowance": 2.6}],
+    "conditions": ["control", "burst", "skew", "load", "drift", "allowance"],
+    "departures": {
+      "control": "Poisson arrivals, uniform product mix, load 1.3 and the block's due-date factor: the model the posterior assumes.",
+      "burst": "Two-state Markov-modulated arrivals of data.generator.sample_arrivals: intensities 0.2 and 1.8 times the mean rate, switching rate 0.2 times the mean rate, same mean rate as control; asymptotic index of dispersion 4.2 against 1 for Poisson.",
+      "skew": "Product shares 0.6, 0.3 and 0.1 assigned to the products in a random order; the mean gap is rescaled so the true load under these shares stays 1.3. The fitted prior's Dirichlet concentration (3,269) keeps the posterior mix near uniform.",
+      "load": "Load 2.0. The fitted arrival-rate prior (arrivals per takt, the load) puts 99% of its mass at or below 1.75 and 0.1% at or above 2.0.",
+      "drift": "The rate changes in mid-stream: the first half of the gaps is divided by 0.75 and the second half by 1.5 (load about 0.98, then 1.95), the same mean load over the stream.",
+      "allowance": "Due-date factor 1.1 in block 0 and 2.6 in block 1, outside the fitted allowance grid 1.27 to 2.24."
+    },
+    "skew_shares": [0.6, 0.3, 0.1],
+    "load_rho": 2.0,
+    "drift_rates": [0.75, 1.5],
+    "replicates": {
+      "maximum": 10,
+      "options": [10, 8, 6],
+      "pilot_replicate": 0,
+      "budget_cpu_hours": 4.0,
+      "drop_if_over_budget": "drift",
+      "rule": "Run replicate 0 of every condition and block with every registered method (the pilot). The pilot cost is the summed policy decision time of its episodes. Use the largest R in the options with R times the pilot cost within the budget. If none fits, drop the drift condition and apply the same rule to the remaining pilot cost; if still none fits, use the smallest option without drift. The rule reads decision times only; the pilot episodes count as replicate 0."
+    },
+    "methods": ["fixed_posterior_head", "six_arrival", "legal_rollout", "SPT-mixed", "SPT", "EDD"],
+    "main": "fixed_posterior_head",
+    "external": ["legal_rollout", "SPT-mixed", "SPT", "EDD"],
+    "primary": {
+      "tier": "departure",
+      "pooled": "All departure conditions and both blocks; strata are condition by block.",
+      "comparisons": ["legal_rollout", "SPT-mixed", "SPT", "EDD"],
+      "criterion": "The untrained version (fixed_posterior_head) keeps its lead over a comparison if, on the pooled departure tier, the mean difference in fulfillment rate is positive, wins exceed losses, and the lower end of the 95% stratified bootstrap interval is above zero. Each of the four comparisons is reported whatever its outcome."
+    },
+    "descriptive": [
+      "six_arrival against fixed_posterior_head on every tier (budget within the framework)",
+      "each departure condition separately, two strata of R instances, no superiority claim unless the interval excludes zero",
+      "the control tier",
+      "change from control to each departure per method, paired by block and replicate",
+      "decision time per method and condition",
+      "Wilcoxon signed-rank p-values are unadjusted and descriptive"
+    ],
+    "trained": {
+      "methods": ["paired_ppo", "ppo", "a2c", "dqn", "ddqn", "hgnn", "dual_attention", "full"],
+      "condition": "Added only with --trained, after the sealed formal policies are available and match docs/paired-paper/formal/models.json. Their records use a separate selection token, so the untrained records stay unchanged. The primary analysis keeps fixed_posterior_head as its reference; paired_ppo is reported against it descriptively."
+    },
+    "smoke": {"orders": 12, "replicates": 1, "bootstrap_draws": 100}
+  },
+  "independent": {
+    "publication": "docs/paired-paper/fixed-head-ablation",
+    "methods": ["six_arrival", "legal_rollout", "SPT-mixed", "SPT", "EDD"],
+    "imported": ["paired_ppo", "fixed_posterior_head"],
+    "main": "paired_ppo",
+    "untrained_main": "fixed_posterior_head",
+    "analysis": "Rank all seven methods on the 90 independent cases with the published procedure; report paired_ppo and fixed_posterior_head against each of the five new arms. The published paired_ppo against fixed_posterior_head comparison must be reproduced unchanged."
+  },
+  "statistics": {"bootstrap_seed": 229703, "bootstrap_draws": 10000, "interval": 0.95},
+  "gate": {
+    "formal_cases": ["main-00-r1", "main-03-r1", "main-09-r1", "main-16-r1"],
+    "formal_methods": ["six_arrival", "legal_rollout", "SPT-mixed", "SPT", "EDD"],
+    "fixed_head_cases": ["main-03-r1"],
+    "independent_cases": ["independent-main-03-r1", "independent-main-09-r1"],
+    "independent_methods": ["fixed_posterior_head"],
+    "rule": "Before any new episode, regenerate the 118 published and 90 independent cases (order streams and files must match) and replay the listed method and case pairs (trace hash, completed orders, decisions and waits must match the published rows). Any mismatch stops both experiments on this machine."
+  }
+}

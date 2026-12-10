@@ -1,8 +1,8 @@
 row,method,name,family,delta_pp,ci_low_pp,ci_high_pp,wins,ties,losses,cases,wilcoxon_p_unadjusted
-0,mean_return_ppo,PPR-AC w/o DD,Variant,0.165895,-0.0694444,0.408951,21,50,19,90,0.469762
-1,fixed_posterior_head,PPR-AC w/o LC,Variant,0.231481,-0.0655864,0.540123,22,47,21,90,0.540502
-2,six_arrival,PSL,Planner,0.358796,0.0270062,0.733025,22,51,17,90,0.0988756
-3,no_posterior_ppo,PPR-AC w/o PE,Variant,0.516975,0.277778,0.787037,39,39,12,90,0.000282711
+0,mean_return_ppo,PPR-AC w/o DD,Ablation,0.165895,-0.0694444,0.408951,21,50,19,90,0.469762
+1,fixed_posterior_head,PPR-AC w/o LC,Version,0.231481,-0.0655864,0.540123,22,47,21,90,0.540502
+2,six_arrival,PSL,Version,0.358796,0.0270062,0.733025,22,51,17,90,0.0988756
+3,no_posterior_ppo,PPR-AC w/o PE,Ablation,0.516975,0.277778,0.787037,39,39,12,90,0.000282711
 4,legal_rollout,KOR,Planner,1.875,1.33873,2.43065,56,23,11,90,4.13468e-08
 5,SPT-mixed,SPT-CR,Rule,10.4514,9.38272,11.5664,86,4,0,90,7.79685e-16
 6,ppo,PPO,DRL,10.6752,9.65664,11.7594,85,5,0,90,1.14325e-15

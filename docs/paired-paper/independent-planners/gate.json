@@ -1,0 +1,277 @@
+{
+  "version": "prior-shift-1",
+  "passed": true,
+  "environment": {
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.6.0+cpu",
+      "numpy": "2.2.6",
+      "scipy": "1.16.3",
+      "PyYAML": "6.0.4",
+      "matplotlib": "3.11.2",
+      "ortools": "9.11.4210",
+      "pytest": "9.2.0"
+    },
+    "os": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "logical_cpus": 4,
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "study": "7543ce1200c643cf0d2e02eafc7bf00dbc86bfac59741fc12eb477814ac03671",
+  "fixed_head_study": "fixed-head-ablation-1",
+  "generator": {
+    "formal": 118,
+    "independent": 90,
+    "mismatched": []
+  },
+  "replays": [
+    {
+      "source": "formal",
+      "method": "six_arrival",
+      "case": "main-00-r1",
+      "match": true,
+      "decisions": 48,
+      "local_seconds": 0.3898636999998075,
+      "published_seconds": 0.5615867041051388
+    },
+    {
+      "source": "formal",
+      "method": "legal_rollout",
+      "case": "main-00-r1",
+      "match": true,
+      "decisions": 47,
+      "local_seconds": 0.01801352500001485,
+      "published_seconds": 0.06514479219913483
+    },
+    {
+      "source": "formal",
+      "method": "SPT-mixed",
+      "case": "main-00-r1",
+      "match": true,
+      "decisions": 44,
+      "local_seconds": 0.04521170400005303,
+      "published_seconds": 0.08976957947015762
+    },
+    {
+      "source": "formal",
+      "method": "SPT",
+      "case": "main-00-r1",
+      "match": true,
+      "decisions": 46,
+      "local_seconds": 0.04689882699994996,
+      "published_seconds": 0.09761815890669823
+    },
+    {
+      "source": "formal",
+      "method": "EDD",
+      "case": "main-00-r1",
+      "match": true,
+      "decisions": 46,
+      "local_seconds": 0.04651280799981805,
+      "published_seconds": 0.09763632714748383
+    },
+    {
+      "source": "formal",
+      "method": "six_arrival",
+      "case": "main-03-r1",
+      "match": true,
+      "decisions": 67,
+      "local_seconds": 0.39671969299979537,
+      "published_seconds": 0.7271748073399067
+    },
+    {
+      "source": "formal",
+      "method": "legal_rollout",
+      "case": "main-03-r1",
+      "match": true,
+      "decisions": 69,
+      "local_seconds": 0.026312164000103166,
+      "published_seconds": 0.04616757482290268
+    },
+    {
+      "source": "formal",
+      "method": "SPT-mixed",
+      "case": "main-03-r1",
+      "match": true,
+      "decisions": 65,
+      "local_seconds": 0.06025322800007871,
+      "published_seconds": 0.12414200976490974
+    },
+    {
+      "source": "formal",
+      "method": "SPT",
+      "case": "main-03-r1",
+      "match": true,
+      "decisions": 65,
+      "local_seconds": 0.060659054999803175,
+      "published_seconds": 0.12604578211903572
+    },
+    {
+      "source": "formal",
+      "method": "EDD",
+      "case": "main-03-r1",
+      "match": true,
+      "decisions": 65,
+      "local_seconds": 0.061012695000044914,
+      "published_seconds": 0.12797794863581657
+    },
+    {
+      "source": "formal",
+      "method": "six_arrival",
+      "case": "main-09-r1",
+      "match": true,
+      "decisions": 139,
+      "local_seconds": 4.196426916000746,
+      "published_seconds": 8.891260232776403
+    },
+    {
+      "source": "formal",
+      "method": "legal_rollout",
+      "case": "main-09-r1",
+      "match": true,
+      "decisions": 134,
+      "local_seconds": 0.17622143799991363,
+      "published_seconds": 0.23701193928718567
+    },
+    {
+      "source": "formal",
+      "method": "SPT-mixed",
+      "case": "main-09-r1",
+      "match": true,
+      "decisions": 122,
+      "local_seconds": 0.21594253200021285,
+      "published_seconds": 0.28901364281773567
+    },
+    {
+      "source": "formal",
+      "method": "SPT",
+      "case": "main-09-r1",
+      "match": true,
+      "decisions": 121,
+      "local_seconds": 0.2203774759998396,
+      "published_seconds": 0.2910768538713455
+    },
+    {
+      "source": "formal",
+      "method": "EDD",
+      "case": "main-09-r1",
+      "match": true,
+      "decisions": 116,
+      "local_seconds": 0.170888585000057,
+      "published_seconds": 0.2992534525692463
+    },
+    {
+      "source": "formal",
+      "method": "six_arrival",
+      "case": "main-16-r1",
+      "match": true,
+      "decisions": 195,
+      "local_seconds": 2.3036828639999385,
+      "published_seconds": 4.892395757138729
+    },
+    {
+      "source": "formal",
+      "method": "legal_rollout",
+      "case": "main-16-r1",
+      "match": true,
+      "decisions": 180,
+      "local_seconds": 0.11192036199975064,
+      "published_seconds": 0.20413880795240402
+    },
+    {
+      "source": "formal",
+      "method": "SPT-mixed",
+      "case": "main-16-r1",
+      "match": true,
+      "decisions": 167,
+      "local_seconds": 0.2008667260004131,
+      "published_seconds": 0.4046744927763939
+    },
+    {
+      "source": "formal",
+      "method": "SPT",
+      "case": "main-16-r1",
+      "match": true,
+      "decisions": 169,
+      "local_seconds": 0.20108428000025924,
+      "published_seconds": 0.41059397906064987
+    },
+    {
+      "source": "formal",
+      "method": "EDD",
+      "case": "main-16-r1",
+      "match": true,
+      "decisions": 148,
+      "local_seconds": 0.24158139599990136,
+      "published_seconds": 0.3780922330915928
+    },
+    {
+      "source": "fixed_head",
+      "method": "fixed_posterior_head",
+      "case": "main-03-r1",
+      "match": true,
+      "decisions": 65,
+      "local_seconds": 1.271130140000139,
+      "published_seconds": 2.5473471768200397
+    },
+    {
+      "source": "independent",
+      "method": "fixed_posterior_head",
+      "case": "independent-main-03-r1",
+      "match": true,
+      "decisions": 57,
+      "local_seconds": 6.412088977999815,
+      "published_seconds": 13.327829271554947
+    },
+    {
+      "source": "independent",
+      "method": "fixed_posterior_head",
+      "case": "independent-main-09-r1",
+      "match": true,
+      "decisions": 136,
+      "local_seconds": 21.37173299100033,
+      "published_seconds": 38.7206602729857
+    }
+  ],
+  "speed": {
+    "six_arrival": {
+      "local_seconds": 7.2866931730002875,
+      "published_seconds": 15.072417501360178,
+      "ratio": 0.4834455502803525
+    },
+    "legal_rollout": {
+      "local_seconds": 0.3324674889997823,
+      "published_seconds": 0.5524631142616272,
+      "ratio": 0.6017912878113657
+    },
+    "SPT-mixed": {
+      "local_seconds": 0.5222741900007577,
+      "published_seconds": 0.9075997248291969,
+      "ratio": 0.5754455138238892
+    },
+    "SPT": {
+      "local_seconds": 0.529019637999852,
+      "published_seconds": 0.9253347739577293,
+      "ratio": 0.571706211512179
+    },
+    "EDD": {
+      "local_seconds": 0.5199954839998213,
+      "published_seconds": 0.9029599614441395,
+      "ratio": 0.5758787833384905
+    },
+    "fixed_posterior_head": {
+      "local_seconds": 29.054952109000283,
+      "published_seconds": 54.59583672136068,
+      "ratio": 0.532182559217606
+    }
+  },
+  "files": {
+    "configs/prior_shift.json": "f201bac7e80c5c0cc56efd5e7554f300bf09f6ecfe824d57f4c335e4e6f3a52b",
+    "scripts/prior_shift_design.py": "b6d8c3aed4ebaead35a2db70a9698df4721dc0709cedf4735fb422fd7960a77b",
+    "agent/fixed_posterior_head.py": "229e012a99cc623e9c2981d71cb5245a4b92918134d5c2598f83b60060202e17",
+    "configs/fixed_head_ablation.json": "488e2b358583351979d1bfc6f1db52415f2ecb84d983109018598000140cda2c",
+    "scripts/fixed_head_design.py": "8c3f6b822510ac2c225e0278e4a0587902204b4eb5a7eee80e50478ec32b3e78",
+    "scripts/publish_paper_results.py": "b1d0a3a4e1357d486f82310647eb71a08f27927a0c24a17d1596f542e92dc5f4",
+    "scripts/run_prior_shift.py": "2306453abdf2fa1655b7d74e1429321c46d0c9afc48e3e97efdfab2d93a405f3"
+  }
+}

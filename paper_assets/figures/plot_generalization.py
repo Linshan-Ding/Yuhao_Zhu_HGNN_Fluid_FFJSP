@@ -1,9 +1,9 @@
 """Fig. generalization: new layouts and the distance to the optimum on small instances.
 
-(a) Mean fulfillment rate of every method, PPR-AC w/o LC of the supplementary ablation included, on the main panel
-    (90 instances, hollow) and on the new layouts (8 instances with five or seven stages, six products and three
-    machines per stage, filled), from ranking.csv;
-    rows sorted by the new-layout mean.
+(a) Mean fulfillment rate of every method, PPR-AC w/o LC of the supplementary ablation included, on the 10 main
+    panel instances with the same order count, load and due date factors as the new layouts (48 orders, rho = 1.3,
+    kappa = 1.5 and 2.0; case_means.csv, hollow) and on the new layouts (8 instances with five or seven stages, six
+    products and three machines per stage, ranking.csv, filled); rows sorted by the new-layout mean.
 (b) Small instances (8, with 12 or 18 orders): gap between the optimal offline fulfillment rate that CP-SAT proves
     with full information and the online fulfillment rate of the method, in percentage points (offline_gaps.csv:
     optimal_difference; every instance solved to optimality), one point per instance, for PPR-AC, the two lookahead
@@ -16,7 +16,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.transforms import blended_transform_factory
 
-from paperdata import METHODS_ALL, RES, best_of, eta_all, panel_label, write_data
+from paperdata import INDEX, METHODS_ALL, RES, SUP_RES, best_of, eta_all, panel_label, write_data
 from scifig_style import save, use_scifig
 
 W, H = 160.5, 58                       # mm; with the 0.5 mm save margins the PDF stays within 162 mm
@@ -27,7 +27,13 @@ ax = fig.add_axes([20.5 / W, BOTTOM / H, 56 / W, HEIGHT / H])
 bx = fig.add_axes([92.5 / W, BOTTOM / H, 67 / W, HEIGHT / H])
 
 # (a) main panel against new layouts
-main, layout = eta_all("main"), eta_all("layout")
+layout = eta_all("layout")
+ix = pd.read_csv(INDEX)
+same = ix[(ix.tier == "main") & (ix.orders == 48) & (ix.rho == 1.3)].case
+lay_ix = ix[ix.tier == "layout"]
+assert len(same) == 10 and set(lay_ix.orders) == {48} and set(lay_ix.rho) == {1.3}
+cm = pd.read_csv(SUP_RES / "case_means.csv")
+main = cm[(cm.tier == "main") & cm.case.isin(same)].groupby("method").mean_eta.mean() * 100
 order = layout.sort_values(ascending=False).index.tolist()
 for i, k in enumerate(order):
     _, _, color, marker, _ = METHODS_ALL[k]
@@ -44,7 +50,8 @@ ax.set_xlim(30, 82)
 ax.set_xticks([30, 40, 50, 60, 70, 80])
 ax.set_xlabel("Fulfillment rate (%)")
 ax.grid(axis="y", visible=False)
-ax.legend(handles=[Line2D([], [], marker="o", mfc="white", mec="black", mew=0.8, ls="none", ms=3.6, label="Main panel"),
+ax.legend(handles=[Line2D([], [], marker="o", mfc="white", mec="black", mew=0.8, ls="none", ms=3.6,
+                          label="Main panel, same conditions"),
                    Line2D([], [], marker="o", color="black", ls="none", ms=3.6, label="New layouts")],
           loc="upper left", borderaxespad=0.4, handletextpad=0.2, labelspacing=0.3,
           frameon=True, framealpha=1, facecolor="white", edgecolor="none", borderpad=0.3)
@@ -82,7 +89,7 @@ bx.grid(axis="y", visible=False)
 panel_label(fig, ax, "a")
 panel_label(fig, bx, "b")
 save(fig, "fig-generalization")
-a = pd.DataFrame({"panel": "a", "method": order, "row": range(len(order)), "main_pct": main[order].to_numpy(),
+a = pd.DataFrame({"panel": "a", "method": order, "row": range(len(order)), "main_same_conditions_pct": main[order].to_numpy(),
                   "layout_pct": layout[order].to_numpy()})
 b = gaps.assign(panel="b", mean_gap_pp=gaps.method.map(mean), online_pct=100 * gaps.online_eta,
                 optimum_pct=100 * gaps.offline_feasible_eta, y_drawn=gaps.row + gaps.offset)

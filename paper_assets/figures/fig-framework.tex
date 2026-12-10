@@ -1,5 +1,5 @@
 % Fig. framework: PPR-AC at one decision epoch, the overview of Section 4 (illustrated mode).
-% Three zones from left to right: the shop at epoch t (environment), the posterior paired evaluation with steps 1-4
+% Three zones from left to right: the shop at epoch t (environment), the Bayesian paired scenario simulation with steps 1-4
 % (query set, posterior scenarios, paired closed-loop simulation, exact differences) and the learned calibration with
 % step 5 (the calibrated actor-critic) and the training of its parameters theta. Step 6, the action, sits on the lane
 % below the zones, which closes the loop back to the shop. Grid: two rows of cards 26 mm high, columns at x = 31, 72
@@ -46,7 +46,7 @@
 \draw[zone, draw=ink, fill=oiorange!7] (28,0) rectangle (117,-64.6);
 \draw[zone, draw=inkB, fill=oisky!9] (120,0) rectangle (160,-64.6);
 \node[ztitle, text=oigreen!45!black] at (1.6,-2.6) {\icShop\ Shop at epoch $t$};
-\node[ztitle, text=oiorange!60!black] at (30.5,-2.6) {Posterior paired evaluation};
+\node[ztitle, text=oiorange!60!black] at (30.5,-2.6) {Bayesian paired scenario simulation};
 \node[ztitle, text=inkB] at (122.5,-2.6) {Learned calibration};
 % ---------------------------------------------------------------- the shop: orders, three stages, outcomes, state
 \node[font=\normalsize, text=oiblue, inner sep=0pt] at (4.2,-7.6) {\faClipboardList};

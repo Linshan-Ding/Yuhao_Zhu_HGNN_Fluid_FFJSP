@@ -1,0 +1,24 @@
+{
+  "replicates": 10,
+  "conditions": [
+    "control",
+    "burst",
+    "skew",
+    "load",
+    "drift",
+    "allowance"
+  ],
+  "dropped": [],
+  "pilot_cpu_seconds": 140.20090041000185,
+  "projected_cpu_hours": 0.3894469455833385,
+  "within_budget": true,
+  "pilot_episodes": 72,
+  "pilot_costs": {
+    "control": 17.747805719999405,
+    "burst": 24.148203056000625,
+    "skew": 16.038817048001306,
+    "load": 20.155745996000746,
+    "drift": 13.537735986001394,
+    "allowance": 48.57259260399837
+  }
+}

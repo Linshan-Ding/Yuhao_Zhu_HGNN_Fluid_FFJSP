@@ -1,0 +1,8 @@
+tier,method,role,cases,seeds,exact,mean_eta,seed_sd
+main,paired_ppo,main,90,3,18983/25920,0.7323688271604938,0.0003535938036231386
+main,fixed_posterior_head,ablation,90,1,6323/8640,0.7318287037037037,
+main,six_arrival,other,90,1,1571/2160,0.7273148148148149,
+main,legal_rollout,other,90,1,1231/1728,0.7123842592592593,
+main,SPT-mixed,rule,90,1,535/864,0.6192129629629629,
+main,SPT,rule,90,1,5281/8640,0.6112268518518519,
+main,EDD,rule,90,1,847/1440,0.5881944444444445,

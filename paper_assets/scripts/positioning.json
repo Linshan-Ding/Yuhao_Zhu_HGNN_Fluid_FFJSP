@@ -98,7 +98,7 @@
       "On-time order fulfillment",
       "Assignment or wait",
       "Posterior scenarios, paired closed-loop simulation",
-      "PPO with paired-return advantage"
+      "PPO with paired-return advantage; none for the untrained version"
     ]
   ],
   "widths_mm": [

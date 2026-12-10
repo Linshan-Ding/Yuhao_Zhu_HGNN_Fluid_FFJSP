@@ -2,10 +2,12 @@
 the number of orders.
 
 (a) Main-panel mean fulfillment rate (ranking.csv) against the median decision time over the same 180 public states
-    of the main panel (latency.csv, the samples of all seeds pooled).
+    of the main panel (latency.csv, the samples of all seeds pooled); PPR-AC w/o LC from the supplementary ablation,
+    timed later on the same states (fixed-head-ablation/published: ranking.csv and latency_samples.csv).
 (b) Decision times of every method on those states (latency_samples.csv, all seeds and the five repeats pooled):
     box from the 25th to the 75th percentile with the median, whiskers from the 5th to the 95th percentile;
-    methods grouped by family (thin rules between the families).
+    methods grouped into the versions of the framework, the ablations of PPR-AC and the external planner, rules and
+    DRL schedulers (thin rules between the groups).
 (c) Mean time per decision of a run (seed_scores.csv: decision_seconds / steps) against the orders per instance,
     for instances with load rho = 1.3, the load of the long streams: 24, 48 and 96 orders from the main panel
     (10 instances each), 128 and 192 orders from the long streams (6 instances each); line: median over the runs
@@ -18,12 +20,12 @@ import pandas as pd
 from matplotlib.colors import to_rgb
 from matplotlib.ticker import LogLocator, NullLocator
 
-from paperdata import INDEX, METHODS, RES, best_of, eta, panel_label, write_data
+from paperdata import FIXED, INDEX, METHODS as FORMAL, METHODS_ALL as METHODS, RES, SUP_RES, best_of, eta_all, panel_label, write_data
 from scifig_style import save, use_scifig
 
 W, H = 160.5, 56                       # mm; with the 0.5 mm save margins the PDF stays within 162 mm
 use_scifig(W, H)
-SHORT = {"mean_return_ppo": "w/o DD", "no_posterior_ppo": "w/o PE"}     # variant names in tight spots
+SHORT = {"mean_return_ppo": "w/o DD", "no_posterior_ppo": "w/o PE", FIXED: "w/o LC"}     # variant names in tight spots
 LOAD, ORDERS = 1.3, [24, 48, 96, 128, 192]
 TIME_LIM = (0.05, 3000)
 BACK = dict(boxstyle="square,pad=0.15", fc="white", ec="none")      # label backing that masks the grid
@@ -40,17 +42,25 @@ bx = fig.add_axes([62.5 / W, BOTTOM / H, 40 / W, HEIGHT / H])
 cx = fig.add_axes([117 / W, BOTTOM / H, 32 / W, HEIGHT / H])
 
 # (a) fulfillment against median decision time
-main = eta("main")
+main = eta_all("main")
+samples = pd.concat([pd.read_csv(RES / "latency_samples.csv"), pd.read_csv(SUP_RES / "latency_samples.csv")],
+                    ignore_index=True)
+assert set(samples.method) == set(METHODS)
 lat = pd.read_csv(RES / "latency.csv").set_index("method")
+lat.loc[FIXED, "median_ms"] = samples.loc[samples.method == FIXED, "milliseconds"].median()
 for k, (name, fam, color, marker, _) in METHODS.items():
     big = k == "paired_ppo"
     ax.plot(lat.loc[k, "median_ms"], main[k], marker=marker, color=color, mec="white", mew=0.3, ls="none",
             ms=4.6 if big else 3.8, zorder=3 if big else 2)
-NOTE = {"paired_ppo": ((0, 7), "center"), "mean_return_ppo": ((6, -6), "left"), "no_posterior_ppo": ((-2, -8), "center"),
-        "six_arrival": ((-5, -6), "right"), "legal_rollout": ((5, 0), "left")}
-for k, (off, ha) in NOTE.items():
+# the versions and ablations lie within 0.6 pp of each other: labels set apart, with leader lines where they move far
+NOTE = {"paired_ppo": ((0, 11), "center", False), "mean_return_ppo": ((7, 1), "left", False),
+        FIXED: ((9, -10), "left", True), "no_posterior_ppo": ((-1, -13), "center", True),
+        "six_arrival": ((-9, 5), "right", True), "legal_rollout": ((5, 0), "left", False)}
+LEADER = dict(arrowstyle="-", color="#808080", lw=0.4, shrinkA=0, shrinkB=2)
+for k, (off, ha, lead) in NOTE.items():
     ax.annotate(short(k), (lat.loc[k, "median_ms"], main[k]), xytext=off, textcoords="offset points", ha=ha,
-                va="center", fontsize=7, fontweight="bold" if k == "paired_ppo" else "normal", bbox=BACK)
+                va="center", fontsize=7, fontweight="bold" if k == "paired_ppo" else "normal", bbox=BACK,
+                arrowprops=LEADER if lead else None)
 rules = [k for k, v in METHODS.items() if v[1] == "Rule"]
 ax.annotate("Dispatching rules", (lat.loc[rules, "median_ms"].median(), main[rules].max()), xytext=(0, 6),
             textcoords="offset points", ha="center", va="bottom", fontsize=7, bbox=BACK)
@@ -58,7 +68,7 @@ drl = [k for k, v in METHODS.items() if v[1] == "DRL"]
 ax.annotate("DRL\nschedulers", (lat.loc[drl, "median_ms"].max(), main[drl].mean()), xytext=(6, 0),
             textcoords="offset points", ha="left", va="center", fontsize=7, linespacing=1.0, bbox=BACK)
 ax.set_xscale("log")
-ax.set_xlim(0.1, 300)
+ax.set_xlim(0.1, 1000)
 ax.set_ylim(54, 76)
 ax.set_yticks([55, 60, 65, 70, 75])
 ax.xaxis.set_minor_locator(NullLocator())
@@ -66,8 +76,7 @@ ax.set_xlabel("Median decision time (ms)")
 ax.set_ylabel("Fulfillment rate, main panel (%)")
 
 # (b) distribution of the decision times, one row per method, families separated by thin rules
-samples = pd.read_csv(RES / "latency_samples.csv")
-GROUPS = [("Proposed", "Variant"), ("Planner",), ("Rule",), ("DRL",)]
+GROUPS = [("Proposed", "Version"), ("Ablation",), ("Planner",), ("Rule",), ("DRL",)]
 order = [k for g in GROUPS for k, v in METHODS.items() if v[1] in g]
 stats = []
 for k in order:
@@ -102,6 +111,7 @@ runs = runs.merge(pd.read_csv(INDEX)[["case", "tier", "rho"]], on=["case", "tier
 runs = runs[runs.tier.isin(["main", "long"]) & np.isclose(runs.rho, LOAD)].copy()
 runs["ms_per_decision"] = 1000 * runs.decision_seconds / runs.steps
 SCALE = ["paired_ppo", "six_arrival", best_of("DRL"), "legal_rollout"]
+assert all(k in FORMAL for k in SCALE)
 curves = []
 for k in SCALE:
     name, _, color, marker, ls = METHODS[k]

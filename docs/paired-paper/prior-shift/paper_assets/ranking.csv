@@ -1,0 +1,13 @@
+tier,method,role,cases,seeds,exact,mean_eta,seed_sd
+control,six_arrival,other,20,1,697/960,0.7260416666666667,
+control,fixed_posterior_head,ablation,20,1,139/192,0.7239583333333334,
+control,legal_rollout,other,20,1,683/960,0.7114583333333333,
+control,SPT,rule,20,1,589/960,0.6135416666666667,
+control,SPT-mixed,rule,20,1,583/960,0.6072916666666667,
+control,EDD,rule,20,1,37/64,0.578125,
+departure,fixed_posterior_head,ablation,100,1,1561/2400,0.6504166666666666,
+departure,six_arrival,other,100,1,389/600,0.6483333333333333,
+departure,legal_rollout,other,100,1,3037/4800,0.6327083333333333,
+departure,SPT-mixed,rule,100,1,2713/4800,0.5652083333333333,
+departure,SPT,rule,100,1,891/1600,0.556875,
+departure,EDD,rule,100,1,253/480,0.5270833333333333,
