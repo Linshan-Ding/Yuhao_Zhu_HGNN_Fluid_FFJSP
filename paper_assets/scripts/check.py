@@ -66,9 +66,11 @@ VENUE = {
     "elsevier":   dict(abstract=250, highlights=(3, 5, 85), keywords=(3, 8)),
     "rcim":       dict(abstract=250, highlights=(3, 5, 85), keywords=(3, 8)),
     "cii":        dict(abstract=250, highlights=(3, 5, 85), keywords=(3, 8)),    # Computers in Industry (double-anonymized)
+    # Expert Systems with Applications: provisional Elsevier limits until the authors confirm the journal's guide
+    "eswa":       dict(abstract=250, highlights=(3, 5, 85), keywords=(3, 8)),
     "ieee-trans": dict(abstract=250, highlights=None, keywords=(3, 8)),
 }
-TARGET = "elsevier"          # set to the target venue when the project is generated; IEEEtran sources switch to ieee-trans
+TARGET = "eswa"              # round 9: Expert Systems with Applications; IEEEtran sources switch to ieee-trans
 
 # Titles in this field run 9-15 words; a longer one is a warning, not a failure.
 TITLE_WORDS = 18

@@ -19,9 +19,9 @@ INDEX = CODE / "data" / "instances" / "paired_paper" / "index.csv"
 # key: (name in the paper, family, colour, marker, line style)
 METHODS = {
     "paired_ppo": ("PPR-AC", "Proposed", OI["vermilion"], "o", "-"),
-    "mean_return_ppo": ("PPR-AC w/o DD", "Variant", OI["orange"], "P", "--"),
-    "no_posterior_ppo": ("PPR-AC w/o PE", "Variant", OI["purple"], "X", "--"),
-    "six_arrival": ("PSL", "Planner", OI["blue"], "s", "-."),
+    "mean_return_ppo": ("PPR-AC w/o DD", "Ablation", OI["orange"], "P", "--"),
+    "no_posterior_ppo": ("PPR-AC w/o PE", "Ablation", OI["purple"], "X", "--"),
+    "six_arrival": ("PSL", "Version", OI["blue"], "s", "-."),
     "legal_rollout": ("KOR", "Planner", OI["sky"], "D", ":"),
     "SPT-mixed": ("SPT-CR", "Rule", OI["gray"], "^", (0, (4, 1.5))),
     "SPT": ("SPT", "Rule", OI["gray"], "^", (0, (4, 1.5))),
@@ -41,12 +41,16 @@ METHODS = {
 SUPPLEMENT = CODE / "docs" / "paired-paper" / "fixed-head-ablation"
 SUP_RES = SUPPLEMENT / "published" / "paper_assets"
 IND_RES = SUPPLEMENT / "independent" / "paper_assets"
+# E2 (round 9): PSL, KOR and the three rules on the same independent panel, next to the published rows of PPR-AC and
+# PPR-AC w/o LC (docs/paired-paper/independent-planners, scripts/run_prior_shift.py)
+E2_RES = CODE / "docs" / "paired-paper" / "independent-planners" / "paper_assets"
 FIXED = "fixed_posterior_head"
-METHODS_ALL = {**METHODS, FIXED: ("PPR-AC w/o LC", "Variant", "#000000", "h", "--")}
+METHODS_ALL = {**METHODS, FIXED: ("PPR-AC w/o LC", "Version", "#000000", "h", "--")}
 FAMILY_STYLE = {  # legend entries by family
     "Proposed": ("PPR-AC (ours)", OI["vermilion"], "o"),
-    "Variant": ("PPR-AC variants", OI["orange"], "P"),
-    "Planner": ("Lookahead planners", OI["blue"], "s"),
+    "Version": ("Fixed-rule versions", OI["blue"], "s"),
+    "Ablation": ("Ablations of PPR-AC", OI["orange"], "P"),
+    "Planner": ("External planner", OI["sky"], "D"),
     "Rule": ("Dispatching rules", OI["gray"], "^"),
     "DRL": ("DRL schedulers", OI["green"], "v"),
 }

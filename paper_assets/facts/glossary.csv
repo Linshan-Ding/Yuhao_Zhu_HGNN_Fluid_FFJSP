@@ -14,3 +14,6 @@ TrajectoryGraph,experience graph,no
 CS24,training instance,no
 population_shop,generated instance,no
 anchor,reference assignment,no
+paired_dispatch,Bayesian paired scenario simulation,yes
+prior_shift,demand departing from the prior,yes
+on-time rate,fulfillment rate,yes

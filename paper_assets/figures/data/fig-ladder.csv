@@ -1,0 +1,29 @@
+panel,key,row,y,upper,upper_name,lower,lower_name,delta_pp,ci_low_pp,ci_high_pp,wins,ties,losses,cases
+main,rollout,0,-0.3,legal_rollout,KOR,SPT-mixed,SPT-CR,8.57639,7.51157,9.66435,83,5,2,90
+main,posterior,1,0.7,six_arrival,PSL,legal_rollout,KOR,1.5162,1.03009,2.00231,48,30,12,90
+main,query,2,1.7,fixed_posterior_head,PPR-AC w/o LC,six_arrival,PSL,0.127315,-0.266204,0.532407,20,56,14,90
+main,calibration,3,2.7,paired_ppo,PPR-AC,fixed_posterior_head,PPR-AC w/o LC,0.231481,-0.0655864,0.540123,22,47,21,90
+long,rollout,0,0,legal_rollout,KOR,SPT-mixed,SPT-CR,12.0443,9.07118,15.7335,12,0,0,12
+long,posterior,1,1,six_arrival,PSL,legal_rollout,KOR,1.34549,0.737847,1.99653,9,0,3,12
+long,query,2,2,fixed_posterior_head,PPR-AC w/o LC,six_arrival,PSL,0.195312,-0.434028,0.889757,5,2,5,12
+long,calibration,3,3,paired_ppo,PPR-AC,fixed_posterior_head,PPR-AC w/o LC,-0.0289352,-0.549769,0.441262,7,2,3,12
+layout,rollout,0,0.15,legal_rollout,KOR,ppo,PPO,16.1458,14.2361,18.0556,8,0,0,8
+layout,posterior,1,1.15,six_arrival,PSL,legal_rollout,KOR,3.64583,1.04167,6.25,5,2,1,8
+layout,query,2,2.15,fixed_posterior_head,PPR-AC w/o LC,six_arrival,PSL,2.08333,0.520833,3.64583,5,2,1,8
+layout,calibration,3,3.15,paired_ppo,PPR-AC,fixed_posterior_head,PPR-AC w/o LC,0.347222,-0.694444,1.38889,2,1,5,8
+small,rollout,0,0.3,legal_rollout,KOR,ppo,PPO,7.87037,5.78704,9.9537,8,0,0,8
+small,posterior,1,1.3,six_arrival,PSL,legal_rollout,KOR,0,0,0,0,8,0,8
+small,query,2,2.3,fixed_posterior_head,PPR-AC w/o LC,six_arrival,PSL,-1.04167,-2.08333,0,0,7,1,8
+small,calibration,3,3.3,paired_ppo,PPR-AC,fixed_posterior_head,PPR-AC w/o LC,2.08333,2.08333,2.08333,2,6,0,8
+independent,rollout,0,-0.15,legal_rollout,KOR,SPT-mixed,SPT-CR,9.31713,8.15943,10.4748,83,5,2,90
+independent,posterior,1,0.85,six_arrival,PSL,legal_rollout,KOR,1.49306,1.03009,1.99074,41,41,8,90
+independent,query,2,1.85,fixed_posterior_head,PPR-AC w/o LC,six_arrival,PSL,0.451389,0.0810185,0.833333,26,47,17,90
+independent,calibration,3,2.85,paired_ppo,PPR-AC,fixed_posterior_head,PPR-AC w/o LC,0.0540123,-0.208333,0.316358,17,54,19,90
+main,mean_return_ppo,5,4.7,paired_ppo,PPR-AC,mean_return_ppo,PPR-AC w/o DD,0.165895,-0.0694444,0.408951,21,50,19,90
+main,no_posterior_ppo,4,3.7,paired_ppo,PPR-AC,no_posterior_ppo,PPR-AC w/o PE,0.516975,0.277778,0.787037,39,39,12,90
+long,mean_return_ppo,5,5,paired_ppo,PPR-AC,mean_return_ppo,PPR-AC w/o DD,0.20978,-0.122975,0.564236,7,1,4,12
+long,no_posterior_ppo,4,4,paired_ppo,PPR-AC,no_posterior_ppo,PPR-AC w/o PE,0.426794,-0.0289352,0.882523,8,0,4,12
+layout,mean_return_ppo,5,5.15,paired_ppo,PPR-AC,mean_return_ppo,PPR-AC w/o DD,0.347222,-0.260417,0.954861,3,4,1,8
+layout,no_posterior_ppo,4,4.15,paired_ppo,PPR-AC,no_posterior_ppo,PPR-AC w/o PE,2.08333,1.12847,3.03819,8,0,0,8
+small,mean_return_ppo,5,5.3,paired_ppo,PPR-AC,mean_return_ppo,PPR-AC w/o DD,2.5463,2.08333,3.00926,3,5,0,8
+small,no_posterior_ppo,4,4.3,paired_ppo,PPR-AC,no_posterior_ppo,PPR-AC w/o PE,1.50463,0.462963,2.5463,4,3,1,8

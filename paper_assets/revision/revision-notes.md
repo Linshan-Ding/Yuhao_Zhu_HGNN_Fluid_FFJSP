@@ -332,3 +332,98 @@ schematics, because it introduces the whole method, and rebuild its layout so th
   parentheses, which could be read as equation numbers.
 - Checks: latexmk 33 pages without overfull or underfull boxes; check.py all checks passed; build_all.py all figures
   0 FAIL.
+
+# Round 9 (2026-12-09 to 2026-12-10): simulated ESWA review
+
+Input: a simulated review by another model to the standard of Expert Systems with Applications, recommending major
+revision for five reasons. The authors approved a restructuring plan (decisions.md, 2026-12-09) with three choices:
+evaluation-only experiments without training, submission to ESWA, and PSL presented as the fixed-rule version of the
+framework, with claims of superiority restricted to the 11 external methods. Each point below reads comment, change,
+evidence.
+
+## Point by point
+
+1. The DRL claim exceeds the evidence (the learned calibration is not separated from zero). Accepted.
+   - Change: the paper is rebuilt around Bayesian paired scenario simulation. New title "Learning-calibrated Bayesian
+     paired scenario simulation for on-time order fulfillment in dynamic flexible flow shops", short title
+     "Learning-calibrated Bayesian paired scenario simulation"; Section 4 is titled the same, and 4.4 "Learned
+     calibration with an actor-critic". The learned calibration is reported as a calibrating layer whose net effect is
+     not separated from zero; "Deep reinforcement learning" leaves the keywords for "Scenario simulation" and "Learned
+     calibration".
+   - Evidence: the evidence ladder (Section 5.4, Fig. ladder, Table decomposition, Table app-ladder; docs/paired-paper/
+     revision/ladder.csv). On the main panel the lead of 10.45 pp over the strongest rule or DRL scheduler splits into
+     8.58 (closed-loop rollout of the arrived orders), 1.52 (posterior future orders simulated in pairs), 0.13 (wider
+     paired query) and 0.23 [-0.07, 0.54] (learned calibration); the steps add up exactly (A30, A40). The calibration
+     changes the decisions in 94% of the main-panel runs (A33) while the mean barely moves.
+2. The lead over PSL is small and bought with about five times the computation. Partly accepted.
+   - Change: PSL is the fixed-rule version with the narrow query, PPR-AC w/o LC the fixed-rule version with the wide
+     query (Table methods, Section 5.4). The 0.36 pp of PPR-AC over PSL is reported as the budget-accuracy trade of the
+     wider query and the calibration inside the framework; the text discloses that PSL was one of the 12 registered
+     comparisons and that the criterion holds in all 12 (A2), and the tables keep the criterion column. Decision times
+     of the test runs are now reported per panel (Section 5.8, Table resources): 167 ms on the main panel, 394 ms on the
+     longer streams and 27.3 s on the new layouts, five times PSL (A32).
+   - Evidence: the mechanism is supported by the external comparisons (KOR +1.88 pp, every rule and DRL scheduler more
+     than 10 pp) and by the independent panel (E2), where PPR-AC exceeds PSL by 0.51 [0.20, 0.83], KOR by 2.00
+     [1.53, 2.49] and the rules by 11.3 to 14.4 pp (A45).
+3. Training resources and model selection differ between PPR-AC and the DRL schedulers. Partly accepted.
+   - Change: a resource table (Table resources) lists prior fitting, training data, training, selection, hours per seed
+     and time per decision of every method; the 720 instances of the prior fit and the overlap of the generated training
+     instances with the test conditions are disclosed. No DRL scheduler was retrained.
+   - Evidence: the untrained PPR-AC w/o LC is above every rule and DRL scheduler on each panel, on the main panel by at
+     least 10.2 pp, and above KOR on three panels (A31); KOR uses neither prior nor training and is still 8.58 pp
+     ahead of the strongest of them on the main panel (Fig. ladder a).
+4. The prior was never tested against demand that departs from it. Accepted.
+   - Change: E1, a registered prior-departure panel (Section 5.5, Fig. shift, Table shift, Table app-shift; appendix D):
+     a control from the prior's own model and five departures (bursty arrivals, a skewed mix, a higher load, a load
+     drift, due-date allowances outside the prior), 20 paired instances each, run with PPR-AC w/o LC, PSL, KOR and the
+     three rules.
+   - Evidence: the registered primary criterion holds in 4 of 4 comparisons (A34). Pooled over the 100 departure
+     instances PPR-AC w/o LC exceeds KOR by 1.77 [1.31, 2.25] pp (56/35/9) and the rules by 8.5 to 12.3 pp, in every
+     departure the interval lies above zero (A36), and it is not separated from PSL, +0.21 [-0.17, 0.56] (A35). Bursts
+     and the higher load lower every method (A37) and KOR, which uses no prior, at least as much (A39). PPR-AC itself
+     was not run on E1; the trained runs can be added with run_prior_shift.py --trained once the formal weights are
+     available.
+5. The paper is not to be rejected. Accepted: the strengths stay (exact paired differences under the continuation
+   policy, the registered protocol, the full-information optimum on small instances) and are stated in the conclusions.
+
+Further corrections found while checking the review: contribution 4 no longer claims an equal simulation budget for
+PPR-AC w/o PE; the abstract attributes the lead through the evidence ladder instead of the comparison with PSL;
+highlight 2 is qualified by "under a continuation policy"; "on-time rate" is replaced by "fulfillment rate" throughout (glossary); Section 5.7 now agrees
+with Section 4.5 on the source of alpha and beta; the small-panel statements name the one condition they rest on.
+
+## Manuscript
+
+- Front matter: abstract 247 of 250 words without PSL, KOR or w/o terms; five highlights of at most 79 characters;
+  seven keywords; title page regenerated.
+- Section 5 has nine subsections: setup, comparison with external methods, generalization, versions and ablations,
+  demand departing from the prior (new), instance factors, training dynamics, computation, data and budgets (new) and
+  managerial insights. Section 5.3 closes with the four-panel comparison and the independent-panel replication (E2).
+- New floats: Fig. ladder (evidence ladder per panel), Fig. shift (E1), Table decomposition, Table resources, Table
+  shift and the appendix tables app-ladder, app-untrained and app-shift. Fig. ablation is removed; its content is in
+  Fig. ladder and Table ablation. Fig. 2 names its middle zone "Bayesian paired scenario simulation".
+- Deviation from the plan: Fig. generalization compares the new layouts with the main-panel instances of the same
+  conditions instead of adding the independent panel, which is a replication of the main design and appears in the
+  four-panel table, the ladder and appendix F (A4, A41).
+- Appendix C records the second machine of the later runs and its reproducibility gate (23 replays matched; times are
+  not comparable with the cluster); appendix D the E1 design and exclusions; appendix E the resources; appendix F the
+  new effect tables.
+
+## Experiments and records
+
+- Code commits: ff981fc6 (registration of E1 and E2 before any result), 9a1e0066 (E2 published), 45e8f573 (E1
+  published), 15ad363b (ladder and untrained comparisons from the published rows). The frozen files and the study
+  digest 7543ce12 are unchanged.
+- make_tables.py: methods grouped into external methods, versions and ablations; assertions A30 to A45 added and the
+  older messages reworded; facts/results.md lists all 45 claims.
+
+## Layout and checks
+
+- Five tables were too wide in the first build (tab-panels 50.7 pt, tab-ablation 30.5 pt, tab-shift 37.9 pt,
+  tab-decomposition 20.3 pt, tab-resources 3.7 pt); two-row headers and narrower columns fixed them.
+- Floats: the cas-sc class places tables and figures at the top only, and the FloatBarrier before Section 5 ends with
+  \suppressfloats[t], so three tables and one figure first landed two pages after their citation. Shorter purposes in
+  Table panels (244 pt to 156 pt high) and a later first citation of Table overall fixed this; every main-text float now
+  sits on its citing page or the next.
+- Figures: the labels of Fig. efficiency use leader lines and the legends of Fig. ladder sit on their own row.
+- Final state: build_all.py 15 figures 0 FAIL; make_tables.py 762 macros, all assertions hold; latexmk 40 pages without
+  overfull, underfull or undefined warnings; check.py (venue eswa) all checks passed.

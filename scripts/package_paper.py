@@ -36,13 +36,24 @@ def build(output):
         files.update(
             (publication / "publication.json", ROOT / "docs/claim-verdicts.md")
         )
-    supplement = ROOT / "docs/paired-paper/fixed-head-ablation"
-    if supplement.is_dir():
-        manifest = supplement / "publication.json"
-        inventory = read(manifest)["files"]
-        verify_files(supplement, inventory)
+    # supplements published after the formal study, each with the inventory of its files:
+    # the fixed-head ablation, E2 (planners and rules on the independent panel) and E1 (the prior-departure panel)
+    for folder in ("fixed-head-ablation", "independent-planners", "prior-shift"):
+        supplement = ROOT / "docs/paired-paper" / folder
+        if supplement.is_dir():
+            manifest = supplement / "publication.json"
+            inventory = read(manifest)["files"]
+            verify_files(supplement, inventory)
+            files.add(manifest)
+            files.update(supplement / name for name in inventory)
+    # tables derived from the published rows without new runs (evidence ladder, untrained comparisons)
+    derived = ROOT / "docs/paired-paper/revision"
+    if derived.is_dir():
+        manifest = derived / "manifest.json"
+        inventory = read(manifest)["outputs"]
+        verify_files(derived, inventory)
         files.add(manifest)
-        files.update(supplement / name for name in inventory)
+        files.update(derived / name for name in inventory)
     files.update(
         [
             ROOT / ".gitattributes",
@@ -56,6 +67,11 @@ def build(output):
             ROOT / "scripts/run_fixed_head_ablation.py",
             ROOT / "scripts/check_paper_parity.py",
             ROOT / "scripts/publish_paper_results.py",
+            ROOT / "configs/prior_shift.json",
+            ROOT / "scripts/prior_shift_design.py",
+            ROOT / "scripts/run_prior_shift.py",
+            ROOT / "scripts/paper_decomposition.py",
+            ROOT / "tests/test_prior_shift.py",
             ROOT / "configs/requirements-formal-linux.txt",
             Path(__file__).resolve(),
         ]

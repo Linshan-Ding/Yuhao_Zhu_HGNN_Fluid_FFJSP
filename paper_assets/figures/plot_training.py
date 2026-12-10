@@ -25,7 +25,7 @@ W, H = 160.5, 91                       # mm; with the 0.5 mm save margins the PD
 use_scifig(W, H)
 SMOOTH, DIAG_SMOOTH, LAST = 25, 5, 300
 DRL = [k for k, v in METHODS.items() if v[1] == "DRL"]
-LEARNED = [k for k, v in METHODS.items() if v[1] in ("Proposed", "Variant", "DRL")]
+LEARNED = [k for k, v in METHODS.items() if v[1] in ("Proposed", "Ablation", "DRL")]
 SHORT = {"mean_return_ppo": "w/o DD", "no_posterior_ppo": "w/o PE"}
 DRL_LS = ["-", "--", ":", "-.", (0, (5, 1.5, 1, 1.5, 1, 1.5)), (0, (6, 2)), (0, (1, 2.5))]
 ETA_LIM = (40, 85)

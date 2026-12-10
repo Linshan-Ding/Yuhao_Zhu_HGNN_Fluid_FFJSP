@@ -1,0 +1,58 @@
+panel,condition,method,name,x,value,ci_low,ci_high,wins,ties,losses,cases,series
+a,control,fixed_posterior_head,PPR-AC w/o LC,-0.25,72.3958,,,,,,,
+a,control,six_arrival,PSL,-0.15,72.6042,,,,,,,
+a,control,legal_rollout,KOR,-0.05,71.1458,,,,,,,
+a,control,SPT-mixed,SPT-CR,0.08,60.7292,,,,,,,
+a,control,SPT,SPT,0.17,61.3542,,,,,,,
+a,control,EDD,EDD,0.26,57.8125,,,,,,,
+a,burst,fixed_posterior_head,PPR-AC w/o LC,0.75,61.7708,,,,,,,
+a,burst,six_arrival,PSL,0.85,61.0417,,,,,,,
+a,burst,legal_rollout,KOR,0.95,59.7917,,,,,,,
+a,burst,SPT-mixed,SPT-CR,1.08,52.9167,,,,,,,
+a,burst,SPT,SPT,1.17,50.7292,,,,,,,
+a,burst,EDD,EDD,1.26,47.7083,,,,,,,
+a,skew,fixed_posterior_head,PPR-AC w/o LC,1.75,72.1875,,,,,,,
+a,skew,six_arrival,PSL,1.85,72.0833,,,,,,,
+a,skew,legal_rollout,KOR,1.95,70.1042,,,,,,,
+a,skew,SPT-mixed,SPT-CR,2.08,64.6875,,,,,,,
+a,skew,SPT,SPT,2.17,64.375,,,,,,,
+a,skew,EDD,EDD,2.26,61.9792,,,,,,,
+a,load,fixed_posterior_head,PPR-AC w/o LC,2.75,56.9792,,,,,,,
+a,load,six_arrival,PSL,2.85,56.5625,,,,,,,
+a,load,legal_rollout,KOR,2.95,54.1667,,,,,,,
+a,load,SPT-mixed,SPT-CR,3.08,48.125,,,,,,,
+a,load,SPT,SPT,3.17,46.4583,,,,,,,
+a,load,EDD,EDD,3.26,41.1458,,,,,,,
+a,drift,fixed_posterior_head,PPR-AC w/o LC,3.75,69.8958,,,,,,,
+a,drift,six_arrival,PSL,3.85,69.8958,,,,,,,
+a,drift,legal_rollout,KOR,3.95,68.8542,,,,,,,
+a,drift,SPT-mixed,SPT-CR,4.08,58.9583,,,,,,,
+a,drift,SPT,SPT,4.17,58.9583,,,,,,,
+a,drift,EDD,EDD,4.26,57.0833,,,,,,,
+a,allowance,fixed_posterior_head,PPR-AC w/o LC,4.75,64.375,,,,,,,
+a,allowance,six_arrival,PSL,4.85,64.5833,,,,,,,
+a,allowance,legal_rollout,KOR,4.95,63.4375,,,,,,,
+a,allowance,SPT-mixed,SPT-CR,5.08,57.9167,,,,,,,
+a,allowance,SPT,SPT,5.17,57.9167,,,,,,,
+a,allowance,EDD,EDD,5.26,55.625,,,,,,,
+b,control,six_arrival,PSL,-0.208333,-0.2,-0.9375,0.416667,3,13,4,20,six_arrival
+b,control,legal_rollout,KOR,1.25,0,0.3125,2.1875,9,9,2,20,legal_rollout
+b,control,SPT,SPT,11.0417,0.2,8.54167,13.8542,20,0,0,20,rule
+b,burst,six_arrival,PSL,0.729167,0.8,-0.3125,1.77083,8,7,5,20,six_arrival
+b,burst,legal_rollout,KOR,1.97917,1,0.9375,2.91667,12,6,2,20,legal_rollout
+b,burst,SPT-mixed,SPT-CR,8.85417,1.2,6.875,11.1458,20,0,0,20,rule
+b,skew,six_arrival,PSL,0.104167,1.8,-0.520833,0.729167,5,11,4,20,six_arrival
+b,skew,legal_rollout,KOR,2.08333,2,0.833333,3.54167,12,6,2,20,legal_rollout
+b,skew,SPT-mixed,SPT-CR,7.5,2.2,5.10417,9.89583,18,2,0,20,rule
+b,load,six_arrival,PSL,0.416667,2.8,-0.729167,1.5625,7,10,3,20,six_arrival
+b,load,legal_rollout,KOR,2.8125,3,1.66667,3.95833,15,4,1,20,legal_rollout
+b,load,SPT-mixed,SPT-CR,8.85417,3.2,6.875,10.7292,18,2,0,20,rule
+b,drift,six_arrival,PSL,0,3.8,-0.520833,0.520833,4,12,4,20,six_arrival
+b,drift,legal_rollout,KOR,1.04167,4,0.3125,1.77083,10,7,3,20,legal_rollout
+b,drift,SPT,SPT,10.9375,4.2,8.95833,12.9167,20,0,0,20,rule
+b,allowance,six_arrival,PSL,-0.208333,4.8,-0.833333,0.416667,3,13,4,20,six_arrival
+b,allowance,legal_rollout,KOR,0.9375,5,0.208333,1.875,7,12,1,20,legal_rollout
+b,allowance,SPT,SPT,6.45833,5.2,4.58333,8.4375,18,1,1,20,rule
+b,departure,six_arrival,PSL,0.208333,5.8,-0.166667,0.5625,27,53,20,100,six_arrival
+b,departure,legal_rollout,KOR,1.77083,6,1.3125,2.25,56,35,9,100,legal_rollout
+b,departure,SPT-mixed,SPT-CR,8.52083,6.2,7.625,9.41719,95,4,1,100,rule

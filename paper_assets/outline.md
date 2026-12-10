@@ -1,6 +1,6 @@
 # Outline
 
-status: v0.3 confirmed 2026-12-09 by the authors' approval of the round-9 restructuring plan; earlier: confirmed (2026-12-03, by the corresponding author: outline v0.2 in docs/paper-writing/title-abstract-outline.md, with the pending experiment subsections removed; revised 2026-12-05 at the author's request: no supplementary material, no page limit, appendices A to F in the manuscript, one merged algorithm, more method schematics and experiment figures)
+status: confirmed (2026-12-09: outline v0.3, by the authors' approval of the round-9 restructuring plan); earlier: confirmed (2026-12-03, by the corresponding author: outline v0.2 in docs/paper-writing/title-abstract-outline.md, with the pending experiment subsections removed; revised 2026-12-05 at the author's request: no supplementary material, no page limit, appendices A to F in the manuscript, one merged algorithm, more method schematics and experiment figures)
 template: cas-sc (Elsevier CAS single column), target journal: Expert Systems with Applications (until round 8: Journal of Manufacturing Systems)
 reference manuscript: v1 of this paper (repository Yuhao_Zhu_FFJSP_Order_GNN_Fluid_model, commit 2efd274): class files, author block, back matter
 
@@ -30,7 +30,10 @@ order fulfillment in dynamic flexible flow shops". PSL, PPR-AC w/o LC and PPR-AC
 superiority claims refer to the 11 external methods. Section 4 is named after the framework and 4.4 after the learned
 calibration. Section 5 gains 5.5 Demand departing from the prior (experiment E1) and 5.8 Computation, data and budgets;
 5.2 compares with the external methods, 5.3 adds PSL, KOR and the rules on the independent panel (experiment E2), and 5.4
-reads the versions and ablations as an evidence ladder. "Fulfillment rate" replaces "on-time rate".
+reads the versions and ablations as an evidence ladder, with PSL as a trade-off of simulation budget and the note that
+w/o PE also simulates less. "Fulfillment rate" replaces "on-time rate". As built (2026-12-10): Fig. 9 compares the new
+layouts with the main panel instances of the same conditions instead of showing the independent panel, which appears in
+the four-panel table, in the evidence ladder (Fig. 10 and its table) and in Appendix F.
 
 ## Sections
 1. Introduction
@@ -50,8 +53,8 @@ reads the versions and ablations as an evidence ladder. "Fulfillment rate" repla
 5. Computational experiments
    5.1 Experimental setup
    5.2 Comparison with external methods
-   5.3 Generalization (with PSL, KOR and the rules on the independent panel)
-   5.4 Versions and ablations (evidence ladder; PSL as a budget trade-off; w/o PE simulates less)
+   5.3 Generalization
+   5.4 Versions and ablations
    5.5 Demand departing from the prior
    5.6 Effects of instance factors
    5.7 Training dynamics
@@ -87,7 +90,7 @@ F. Paired statistics on all panels
   posterior and scenario groups, Fig. 4 paired evaluation and branch merging, Fig. 5 actor-critic architecture,
   Fig. 6 training pipeline
 - Data figures (matplotlib): Fig. 7 paired differences and win/tie/loss counts, Fig. 8 per-instance comparison,
-  Fig. 9 generalization to new layouts and the gap to the optimum (with the independent panel), Fig. 10 evidence
+  Fig. 9 generalization to new layouts (against the matched main panel instances) and the gap to the optimum, Fig. 10 evidence
   ladder of the versions and ablations on all panels, a new figure in 5.5 on the prior departures, then effects of
   instance factors, results by condition, training dynamics, and decision time grouped by version (numbers one higher)
 - Main text: Table 1 positioning, Table 2 training instance, test panels, independent panel and prior-departure panel,
