@@ -1,0 +1,16 @@
+panel,seed,runs,identical_decisions,same_completed
+main,11,90,3,59
+main,12,90,5,60
+main,13,90,7,57
+long,11,12,0,3
+long,12,12,0,4
+long,13,12,0,4
+layout,11,8,0,5
+layout,12,8,0,3
+layout,13,8,0,3
+small,11,8,4,6
+small,12,8,2,6
+small,13,8,4,6
+independent,11,90,4,59
+independent,12,90,4,61
+independent,13,90,1,60

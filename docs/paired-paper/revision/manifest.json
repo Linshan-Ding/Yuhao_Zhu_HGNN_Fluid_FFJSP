@@ -1,0 +1,26 @@
+{
+  "script": "7fdeeea1c1ce6cc445d60219a3f390defe8b49556cb81d9cda5de48a2b3345f8",
+  "sources": {
+    "fixed_head_publication": "1e21a277b3f53a4eec62e0d4d51c5a63b22c64b9a6f6270554053c5134688d84",
+    "e2_publication": "d9b3f319f8e4666bd68e7ff3c0febb3cbf8de84582e34282788daa04b69b1aae",
+    "formal_manifest": "aab1a057e0da3e1fbc994225921eb1d92a36a696c2437cef64836b3671c2a195",
+    "formal_scores": "f2e2e8fcf5100b013da2787a8f330ba0cbadcc940c008c06e729b8c6b354e99a",
+    "independent_scores": "885112596e1d75821aac8e4f7dfb55e71999e2dafca6dc8c45a420d5561f76f1"
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 229703
+  },
+  "checks": [
+    "every published PPR-AC comparison on the five panels is reproduced",
+    "the four steps of each ladder add up exactly to the total difference",
+    "the calibration step equals the published PPR-AC - w/o LC row"
+  ],
+  "tables_sha256": "47db7f840adf9c3ee1cc5dcce5e183a059cd6677a9dfd36180eb7f75ccf7bbb4",
+  "outputs": {
+    "ladder.csv": "eae7bf0bcdb0c74acc4441562c92245b4ead3dde6b9ea803e7070c787cb69f00",
+    "untrained_effects.csv": "45ffa1af1102c423780157f3ce5def575c58a3cc21b6b4f88a5e8eb4aa45faf9",
+    "identical.csv": "92d0ac473f5b4ca7f6ef4420efd05d72541ce7163a26e1ce9a7ddcd4380f1869",
+    "decision_time.csv": "d86b116a92550e7da684c4330dd82dbcbf756a7973f6c329f4b7dd7f83ce5214"
+  }
+}
