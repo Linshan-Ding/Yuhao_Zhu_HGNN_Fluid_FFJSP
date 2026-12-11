@@ -75,8 +75,6 @@
 - (06-conclusions.tex) On \NMain{} test instances, PPR-AC achieved a mean fulfillment rate of \EtaOursShort\% and met the success criterion aga
 - (06-conclusions.tex) This study has several limitations.
 - (06-conclusions.tex) Three directions merit further research.
-- (07-declarations.tex) The source code, the test instances and the result files of this study, including the independent panel, the prior-depar
-- (07-declarations.tex) During the preparation of this work the authors used OpenAI Codex and Anthropic Claude in order to draft and revise the 
 - (b-properties.tex) Fix a decision epoch  , a scenario   and the query set  .
 - (b-properties.tex) [Exact paired differences]
  

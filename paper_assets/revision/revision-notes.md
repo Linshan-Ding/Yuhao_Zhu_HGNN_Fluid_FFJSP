@@ -427,3 +427,23 @@ with Section 4.5 on the source of alpha and beta; the small-panel statements nam
 - Figures: the labels of Fig. efficiency use leader lines and the legends of Fig. ladder sit on their own row.
 - Final state: build_all.py 15 figures 0 FAIL; make_tables.py 762 macros, all assertions hold; latexmk 40 pages without
   overfull, underfull or undefined warnings; check.py (venue eswa) all checks passed.
+
+# Submission package (2026-12-11): cover letter
+
+- make_submission.py now also writes submission/Cover_Letter.tex from submission.yaml (template
+  paper_assets/templates/Cover_Letter.tpl.tex) and compiles it with the title page; submission/ holds the two .tex
+  files and their PDFs only. The letter loads macros/results.tex, so its numbers are those of the manuscript.
+- Letter: submission sentence, summary (problem, idea, three components, result), journal fit and significance,
+  declarations (originality, approval by all authors, competing interests), signature of Lei Yue as the first
+  corresponding author. Body 408 words (check.py item 28: at most 420); the generator now counts words as check.py does.
+- The fit paragraph cites the reviewed literature (Luo 2020, Song et al. 2023, Liu et al. 2025, Bertsekas et al.
+  1997), not papers of ESWA: refs.bib holds none, and citations come only from the bibliography until the authors
+  decide on a literature check. The significance follows Section 5.9 (ii) and (v).
+- Declarations have one source: competing interests, data availability and AI use moved from
+  sections/07-declarations.tex into submission.yaml and reach the manuscript as macros (the printed text is unchanged).
+  The letter repeats only the three statements listed under declarations.letter.
+- Contribution 4 of the introduction now counts the 100 instances that depart from the prior (NShiftDeparture), not
+  all 120 of E1, which include the 20 controls.
+- stylecheck.py accepts make-to-order, make-to-stock, assemble-to-order and engineer-to-order as fixed phrases.
+- The letter compiles in submission/ (make_submission.py) and from the repository root (Overleaf, latexmk with or
+  without -outdir=submission); the three builds give the same text.
