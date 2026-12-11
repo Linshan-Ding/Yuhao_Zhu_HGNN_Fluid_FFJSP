@@ -435,10 +435,18 @@ with Section 4.5 on the source of alpha and beta; the small-panel statements nam
   files and their PDFs only. The letter loads macros/results.tex, so its numbers are those of the manuscript.
 - Letter: submission sentence, summary (problem, idea, three components, result), journal fit and significance,
   declarations (originality, approval by all authors, competing interests), signature of Lei Yue as the first
-  corresponding author. Body 408 words (check.py item 28: at most 420); the generator now counts words as check.py does.
-- The fit paragraph cites the reviewed literature (Luo 2020, Song et al. 2023, Liu et al. 2025, Bertsekas et al.
-  1997), not papers of ESWA: refs.bib holds none, and citations come only from the bibliography until the authors
-  decide on a literature check. The significance follows Section 5.9 (ii) and (v).
+  corresponding author. Body 414 words (check.py item 28: at most 420); the generator now counts words as check.py does.
+- The fit paragraph cites papers of ESWA only (the authors' request of 2026-12-11; decisions.md): Zhang et al. (2026),
+  Liu et al. (2026) and Xu et al. (2026) for deep reinforcement learning schedulers that act on the current shop
+  state, and Battistotti et al. (2025) for rollout and Monte Carlo tree search. They replace the reviewed literature
+  of the first version (Luo 2020, Song et al. 2023, Liu et al. 2025, Bertsekas et al. 1997), which stays in refs.bib
+  because the manuscript cites it. The first sentence says "Several recent", because the search also found ESWA
+  methods that combine learning with search or simulation. Search, screening and verification are recorded in
+  docs/sota-search-log.md and docs/sota-table.csv. The significance follows Section 5.9 (ii) and (v).
+- make_submission.py writes hyphenated given names as Elsevier initials (Zi-Qi becomes Z.-Q.). check.py counts the
+  keys that the letter cites ({cite:key} in submission.yaml, comment lines skipped) as cited, fails on a letter key
+  missing from refs.bib and notes the keys cited only by the letter. The manuscript's bibliography is unchanged
+  (36 entries, byte-identical main.bbl, 40 pages).
 - Declarations have one source: competing interests, data availability and AI use moved from
   sections/07-declarations.tex into submission.yaml and reach the manuscript as macros (the printed text is unchanged).
   The letter repeats only the three statements listed under declarations.letter.

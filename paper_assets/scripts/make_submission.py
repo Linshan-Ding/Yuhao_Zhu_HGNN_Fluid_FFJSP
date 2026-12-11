@@ -246,13 +246,18 @@ def cite_inline(e: dict) -> str:
     return f"{who}, {e['year']}"
 
 
+def initials(given: str) -> str:
+    """Elsevier initials: Paolo -> P., J. N. -> J.N., Zi-Qi -> Z.-Q."""
+    return "".join("-".join(p[0] + "." for p in part.split("-") if p) for part in given.split())
+
+
 def harvard_ref(e: dict) -> str:
     """Elsevier author-year style: Surname, I., Surname, I., Year. Title. Journal Volume, pages."""
     names = []
     for a in e["author"].split(" and "):
         a = a.strip()
         sur, given = ([x.strip() for x in a.split(",", 1)] if "," in a else (a.split()[-1], " ".join(a.split()[:-1])))
-        names.append(f"{sur}, {''.join(g[0] + '.' for g in given.replace('-', ' ').split())}")
+        names.append(f"{sur}, {initials(given)}")
     where = " ".join(x for x in (e.get("journal") or e.get("booktitle", ""), e.get("volume", "")) if x)
     tail = ", ".join(x for x in (where, e.get("pages", "")) if x)
     return f"{', '.join(names)}, {e['year']}. {e['title'].rstrip('.')}." + (f" {tail}." if tail else "")

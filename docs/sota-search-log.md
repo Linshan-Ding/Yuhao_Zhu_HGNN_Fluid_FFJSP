@@ -1,0 +1,84 @@
+# Literature search for the cover letter (2026-12-11)
+
+The authors asked that the cover letter cite only papers of the target journal, Expert Systems with Applications
+(ESWA). This search supplies the journal-fit paragraph of the letter (`submission.yaml`, `cover_letter.fit`, in the
+manuscript repository) and nothing else: the citations of the manuscript are unchanged. Every paper screened in
+detail is a row of [`sota-table.csv`](sota-table.csv), the four cited ones first.
+
+All records come from live queries on 2026-12-11, none from memory. Repeat queries 1 to 3 shortly before submission
+to catch papers published since.
+
+## Scope
+
+- Journal: ESWA, OpenAlex source S13144211 (ISSN 0957-4174), works of type article.
+- Years: OpenAlex publication years 2024 to 2026, that is the year of online publication. Citations use the year of
+  the volume from Crossref (published-print), which can be one year later.
+- Sources: OpenAlex for search and filters, Crossref for bibliographic records, OpenAIRE for abstracts, web search
+  restricted to sciencedirect.com for abstracts as quoted in the results, and open full texts in institutional
+  repositories. ScienceDirect and SSRN refuse automated access, so a full text was read only where an open
+  repository copy exists.
+
+## Queries
+
+Counts are those of the OpenAlex works API with `search=<query>` and the filter
+`primary_location.source.id:S13144211,publication_year:2024-2026,type:article`, rerun on 2026-12-11 for this record.
+
+| # | Query | Hits | Purpose |
+|---|---|---|---|
+| 1 | deep reinforcement learning dynamic flexible job shop scheduling | 21 | learning schedulers for dynamic flexible job shops |
+| 2 | deep reinforcement learning dynamic hybrid flow shop scheduling | 16 | the same for hybrid flow shops |
+| 3 | ("Monte Carlo tree search" OR lookahead OR rollout OR "approximate dynamic programming") AND scheduling | 26 | lookahead and simulation-based scheduling |
+| 4 | rollout scheduling | 11 | the same, narrower |
+| 5 | eight queries pooled, first 50 hits of each (see below) | 91 unique | sweep of learning-based dynamic scheduling |
+| 6 | filter `title.search:reinforcement learning scheduling` and `is_oa:true` | 10 | readable full texts |
+| 7 | filter `locations.source.id:S4306400194` (a copy on arXiv), search "scheduling" | 140 | readable full texts |
+| 8 | arXiv API, journal reference "Expert Systems with Applications" with scheduling terms | none usable | readable full texts |
+| 9 | web search restricted to sciencedirect.com, one query per candidate title | – | abstracts of candidates without an open record |
+
+Query 5 pooled: deep reinforcement learning dynamic job shop scheduling (26 hits); reinforcement learning dynamic flow
+shop scheduling (20); reinforcement learning job arrivals scheduling (12); reinforcement learning new job insertion
+scheduling (6); proximal policy optimization dynamic scheduling (24); graph neural network reinforcement learning
+dynamic scheduling (64, of which the first 50 were taken); reinforcement learning order due date tardiness dynamic
+scheduling (2); multi-agent reinforcement learning dynamic scheduling manufacturing (30).
+
+## Screening
+
+1. Titles of all hits. Kept: dynamic or stochastic scheduling in manufacturing or intralogistics with a learning or
+   lookahead method. Dropped: other problems (routing, energy systems, medicine, language models and others) and
+   learning-based scheduling of static problems, that is with no dynamic event or uncertainty in the title. The 19
+   works kept are the rows of `sota-table.csv`.
+2. Abstracts where obtainable (OpenAIRE, abstracts quoted in search results) and the full text where an open copy
+   exists (Battistotti et al., 2025, open access, copy in the IRIS repository of Politecnico di Torino).
+3. Selection for the letter. Inclusion: (i) an ESWA volume of 2025 or 2026; (ii) dynamic scheduling with random
+   arrivals of orders or jobs, or a lookahead method for scheduling under uncertainty; (iii) what the letter says
+   about the paper is confirmed by its abstract or full text; (iv) three to five papers in all, those closest to the
+   setting of the manuscript first. Outcome: three deep reinforcement learning schedulers (Zhang et al., 2026;
+   Liu et al., 2026; Xu et al., 2026) for the first sentence of the fit paragraph and one lookahead study
+   (Battistotti et al., 2025) for the second. Within query 3, no other ESWA paper of 2024 to 2026 compares rollout
+   and Monte Carlo tree search for a scheduling decision under uncertainty.
+4. Stop: the last two rounds (queries 6 and 7) added no candidate that met the criteria.
+
+The reason for each paper that was screened but not cited is in the note column of `sota-table.csv`.
+
+## Verification of the cited papers
+
+- The Crossref record of each DOI: title, authors, volume, article number and year of the volume. The four refs.bib
+  entries were written from these records, and a field-by-field comparison on 2026-12-11 found no difference.
+- OpenAlex reference resolution: four exact matches, none retracted, no Crossref update notice.
+- What the letter says about each paper was checked against the full text (Battistotti et al.), the full abstract
+  (Xu et al., OpenAIRE) or the ScienceDirect abstract as quoted in search results (Zhang et al., Liu et al.). The full
+  texts of Zhang et al., Liu et al. and Xu et al. were not read.
+- The first sentence of the fit paragraph says "Several recent deep reinforcement learning schedulers". The search
+  found ESWA methods that combine learning with search or simulation (Zhang J. et al., 2026, with Monte Carlo tree
+  search; Xie, Li & Li, 2025, with simulation and optimization), so the sentence describes the cited schedulers, not
+  every learning scheduler of the journal.
+
+## For the authors
+
+- Xie, Li & Li (2025, ESWA 279, 127488) integrate simulation, optimization and reinforcement learning into a
+  closed-loop policy for stochastic scheduling. Its abstract was not readable during selection, so the letter does
+  not cite it. Read it before submission. A reviewer may ask how paired posterior simulation with a learned
+  calibration differs from it, and Section 2 may need to cite it.
+- Zhang J. et al. (2026, ESWA 299, 130243) combine a double DQN with Monte Carlo tree search, a second
+  learning-plus-search hybrid for Section 2.
+- The manuscript does not cite the four papers of the letter. If it should, they belong in Section 2 and Table 1.

@@ -405,10 +405,23 @@ if not ZH:
     for group in re.findall(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]+)\}", body):
         cited.update(k.strip() for k in group.split(","))
 
+    # the cover letter cites refs.bib through {cite:key,...} in submission.yaml (make_submission.py)
+    ya_path = ROOT / "submission.yaml"
+    letter_keys = set()
+    if ya_path.exists():
+        # the sentences only: comment lines describe the {cite:key,...} syntax itself
+        ya_text = "\n".join(ln for ln in ya_path.read_text(encoding="utf-8").splitlines() if not ln.lstrip().startswith("#"))
+        for group in re.findall(r"\{cite:([^}]*)\}", ya_text):
+            letter_keys.update(k.strip() for k in group.split(",") if k.strip())
+
     for k in sorted(cited - bibkeys):
         problems.append(f"citation with no bibliography entry: {k}")
-    for k in sorted(bibkeys - cited):
+    for k in sorted(letter_keys - bibkeys):
+        problems.append(f"cover-letter citation with no bibliography entry: {k}")
+    for k in sorted(bibkeys - cited - letter_keys):
         notes.append(f"bibliography entry never cited: {k}")
+    if letter_keys - cited:
+        notes.append(f"cited only in the cover letter: {', '.join(sorted(letter_keys - cited))}")
 
     # ---- 4 (cont.): a qualitative claim of the fact lists is guarded by an assertion ----
     fact_files = sorted((ASSETS / "facts").glob("*.md"))
