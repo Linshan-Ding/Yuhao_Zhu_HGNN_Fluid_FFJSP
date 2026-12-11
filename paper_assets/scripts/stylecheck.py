@@ -252,7 +252,8 @@ HYPHEN_OK = {"state-of-the-art", "end-to-end", "out-of-distribution", "out-of-th
              "one-to-one", "one-to-many", "many-to-one", "many-to-many", "peer-to-peer", "first-in-first-out",
              "first-come-first-served", "learning-to-rank", "learning-to-optimize", "in-the-loop",
              "nearest-neighbor-based", "hard-to-solve", "editor-in-chief", "proof-of-concept", "rule-of-thumb",
-             "trade-off", "worst-case", "best-of-n"}
+             "trade-off", "worst-case", "best-of-n",
+             "make-to-order", "make-to-stock", "assemble-to-order", "engineer-to-order"}
 PREFIX_SOLID = {"nonlinear", "nonconvex", "nontrivial", "nonnegative", "nonzero", "nonstationary",
                 "nondeterministic", "nonuniform", "nonempty", "preprocessing", "preprocess", "subproblem",
                 "subproblems", "subset", "subsequence", "subgraph", "suboptimal", "subspace", "subtask", "subtasks",

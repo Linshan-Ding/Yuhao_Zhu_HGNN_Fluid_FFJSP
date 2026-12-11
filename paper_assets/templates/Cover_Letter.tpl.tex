@@ -1,0 +1,46 @@
+% Cover letter -- generated from submission.yaml (manuscript repository) by paper_assets/scripts/make_submission.py.
+% Do not edit by hand: the sentences, the declarations and the signatory live in submission.yaml, the numbers in
+% macros/results.tex and the cited works in refs.bib.
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\pagestyle{empty}
+\newcommand{\journalname}[1]{\emph{#1}}   % a journal title, not emphasis
+\newcommand{\missing}[1]{\textcolor{red}{[#1]}}   % a fact still empty in submission.yaml
+% the numbers of the letter are those of the manuscript: compiled from the repository root (Overleaf, latexmk) or in
+% submission/ (make_submission.py)
+\IfFileExists{macros/results.tex}{\input{macros/results}}{\input{../macros/results}}
+
+\begin{document}
+
+<<date>>
+
+Dear <<editor>>,
+
+We submit the manuscript entitled ``<<title>>'' for consideration as a <<article_type>> in \journalname{<<journal>>}.
+
+<<summary>>
+
+<<fit>>
+
+<<declarations>>
+
+<<reviewers>>Thank you for considering our manuscript. Please contact me if any further information is required.
+
+\begin{minipage}{\linewidth}
+Yours sincerely,
+
+\vspace{1.6em}
+{\raggedright
+<<signatory_block>>\par}
+\end{minipage}\par
+<<references>>
+\end{document}
