@@ -19,6 +19,28 @@
 \definecolor{oipurple}{RGB}{204,121,167}  \definecolor{oisky}{RGB}{86,180,233}
 \definecolor{oiyellow}{RGB}{240,228,66}   \definecolor{oigray}{RGB}{110,110,110}
 
+% ---------- 示意图角色配色(2026-12 重绘):每个角色三档,I 描边与标题字、M 图元填充、T 区块底色 ----------
+% 低饱和科研配色,按角色着色而不按方法着色;数据图仍用上面的 Okabe-Ito 方法色,两套互不混用。
+\definecolor{shopI}{HTML}{2F5F8A} \definecolor{shopM}{HTML}{82B0D2} \definecolor{shopT}{HTML}{EAF2F9}   % 车间、问题、环境
+\definecolor{postI}{HTML}{5B4D9A} \definecolor{postM}{HTML}{BEB8DC} \definecolor{postT}{HTML}{F1EFF8}   % 后验与情景
+\definecolor{pairI}{HTML}{1F7A74} \definecolor{pairM}{HTML}{8ECFC9} \definecolor{pairT}{HTML}{E7F5F3}   % 配对闭环仿真
+\definecolor{learnI}{HTML}{A65A16}\definecolor{learnM}{HTML}{FFBE7A}\definecolor{learnT}{HTML}{FFF3E4}  % 学习校准、网络、训练、决策
+\definecolor{alertI}{HTML}{B93E35}\definecolor{alertM}{HTML}{FA7F6F}\definecolor{alertT}{HTML}{FDEAE7}  % 迟交、移除、不可选
+\definecolor{okI}{HTML}{2E7431}   \definecolor{okM}{HTML}{A6D49F}   \definecolor{okT}{HTML}{EBF6E9}     % 按期完成、可用
+\definecolor{sandI}{HTML}{7A6A5F} \definecolor{sandM}{HTML}{E7DAD2} \definecolor{sandT}{HTML}{F8F4F1}   % 车间地面、中性底
+\definecolor{txtK}{HTML}{222222}  \definecolor{lineK}{HTML}{454B52} \definecolor{noteK}{HTML}{646B73}   % 文字、主流线、注释
+\definecolor{edgeK}{HTML}{C5CBD3} \definecolor{paperK}{HTML}{F6F7F9}
+\colorlet{neuI}{lineK}\colorlet{neuM}{edgeK}\colorlet{neuT}{paperK}   % 中性角色 neu(参考动作、通用节点)                                     % 面板描边与底色
+
+% ---------- 图元中性色(scifig-glyphs.tex 与图标共用)
+\definecolor{gInk}{HTML}{4F5A65}    % outline of machines and devices
+\definecolor{gBody}{HTML}{E8ECF0}   % machine body, bin
+\definecolor{gGlass}{HTML}{DCEAF5}  % machine window
+\definecolor{gPanel}{HTML}{3D4853}  % screens, wheels
+\definecolor{gPlinth}{HTML}{7D8893} % plinths, stands, ribs
+\definecolor{gTray}{HTML}{F0F2F4}   % buffer tray
+\definecolor{gOff}{HTML}{B8C0C8}    % status lamp off
+
 % ---------- 内嵌小数据轴时的统一外观 ----------
 \pgfplotsset{scifig/.style={
   width=\figwidth, height=\figheight,
@@ -51,6 +73,23 @@
   grouptab/.style={fill=oigray!15, draw=oigray, line width=0.4pt, font=\scriptsize\itshape,
                    inner sep=1.5pt, anchor=west},
   note/.style={font=\scriptsize, text=oigray}}
+
+% ---------- 角色样式(2026-12 重绘):#1 取角色名 shop/post/pair/learn/alert/ok/sand ----------
+\tikzset{
+  rpanel/.style={draw=#1M, fill=#1T, rounded corners=2.5pt, line width=0.55pt},            % 角色区块
+  rtitle/.style={font=\scriptsize\bfseries, text=#1I, inner sep=0pt, anchor=west},           % 区块标题(粗体,角色深色)
+  rcard/.style={draw=#1I, fill=white, rounded corners=2pt, line width=0.55pt},               % 区块里的白卡片
+  rnode/.style={draw=#1I, fill=white, rounded corners=1.5pt, line width=0.55pt, font=\scriptsize,
+                align=center, inner sep=1.4pt},                                              % 普通节点
+  rkey/.style={draw=#1I, fill=#1T, rounded corners=1.5pt, line width=0.9pt, font=\scriptsize,
+               align=center, inner sep=1.4pt},                                               % 创新模块
+  rbadge/.style={circle, fill=#1I, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=3.4mm},
+  rchip/.style={draw=#1I, fill=#1T, rounded corners=1pt, line width=0.45pt, font=\scriptsize, inner sep=1pt},
+  flow/.style={-{Stealth[length=1.8mm, width=1.35mm]}, line width=0.75pt, draw=lineK},       % 主流
+  flowthin/.style={-{Stealth[length=1.3mm, width=1mm]}, line width=0.45pt, draw=lineK},      % 支流
+  loopback/.style={-{Stealth[length=1.6mm, width=1.2mm]}, line width=0.55pt, draw=noteK, dashed},  % 反馈、观测
+  tag/.style={font=\scriptsize, fill=white, inner sep=0.9pt, rounded corners=1pt},          % 白底线标签
+  ntext/.style={font=\scriptsize, text=noteK, inner sep=0.3pt}}                              % 注释文字
 
 % ---------- 图元库:自绘矢量图元(6–8mm,单色线条 + 一点配色,黑白可辨) ----------
 % 用法: \tikz[baseline=-0.6ex]\pic{machine};  放在节点文字里,或 \pic at (x,y) {job};

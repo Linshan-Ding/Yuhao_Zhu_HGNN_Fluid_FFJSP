@@ -34,7 +34,8 @@ for py in sorted(HERE.glob("plot_*.py")):
     if stale([py, *shared], pdf):
         run([sys.executable, py.name], py.name)
 for tex in sorted(HERE.glob("fig-*.tex")):
-    if stale([tex, HERE / "scifig-preamble.tex", HERE / "scifig-icons.tex"], tex.with_suffix(".pdf")):
+    if stale([tex, HERE / "scifig-preamble.tex", HERE / "scifig-icons.tex", HERE / "scifig-glyphs.tex"],
+             tex.with_suffix(".pdf")):
         run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", tex.name], tex.name)
 for pdf in sorted(HERE.glob("fig-*.pdf")):
     run([sys.executable, "figcheck.py"] + (["--allow-open"] if pdf.name in OPEN_FRAME_OK else []) + [pdf.name],

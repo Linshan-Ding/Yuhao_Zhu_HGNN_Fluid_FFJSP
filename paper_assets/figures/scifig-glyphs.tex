@@ -1,0 +1,112 @@
+% figures/scifig-glyphs.tex -- drawn glyphs of the illustrated schematics (redesign of 2026-12), \input after
+% scifig-preamble (role palette) and scifig-icons. Every glyph is a TikZ pic centred at its origin, sized in mm,
+% in the flat colours of the role palette, without shadows or gradients. One entity keeps one glyph in every
+% figure: the three products (gprodA cube, gprodB cylinder, gprodC hexagonal bar), the machine (gmachine), the
+% buffer tray, the order ticket, the scheduler workstation, the clock, the delivery truck, the bin, the status
+% badges and the arrival markers. Glyph details are closed fills wherever possible, so the collision check
+% (figcheck.py) reads a glyph as a few small shapes and not as loose strokes.
+% Usage: \pic at (x,y) {gmachine={$m_{21}$}{okM}{gPanel}};   \pic[scale=0.6] at (x,y) {gprodA};
+
+% ---------- shades of the three products (face colours of the solids)
+\definecolor{prodAtop}{HTML}{CBE0F0}\definecolor{prodAside}{HTML}{6593BA}
+\definecolor{prodBtop}{HTML}{FFE2C2}
+\definecolor{prodCtop}{HTML}{CDEDE9}\definecolor{prodCside}{HTML}{66B3AB}
+
+\tikzset{
+  % ---- products: three solids, one colour family each (cube = shop blue, cylinder = apricot, bar = mint)
+  pics/gprodA/.style={code={%
+    \begin{scope}[line width=0.3pt, line join=round]
+      \filldraw[draw=shopI, fill=prodAtop] (0,1.7mm) -- (1.5mm,0.85mm) -- (0,0) -- (-1.5mm,0.85mm) -- cycle;
+      \filldraw[draw=shopI, fill=shopM] (-1.5mm,0.85mm) -- (0,0) -- (0,-1.7mm) -- (-1.5mm,-0.85mm) -- cycle;
+      \filldraw[draw=shopI, fill=prodAside] (0,0) -- (1.5mm,0.85mm) -- (1.5mm,-0.85mm) -- (0,-1.7mm) -- cycle;
+    \end{scope}}},
+  pics/gprodB/.style={code={%
+    \begin{scope}[line width=0.3pt, line join=round]
+      \filldraw[draw=learnI, fill=learnM] (-1.45mm,1.05mm) -- (-1.45mm,-1.1mm)
+        arc[start angle=180, end angle=360, x radius=1.45mm, y radius=0.55mm] -- (1.45mm,1.05mm) -- cycle;
+      \filldraw[draw=learnI, fill=prodBtop] (0,1.05mm) ellipse[x radius=1.45mm, y radius=0.55mm];
+    \end{scope}}},
+  pics/gprodC/.style={code={%
+    \begin{scope}[line width=0.3pt, line join=round]
+      \filldraw[draw=pairI, fill=prodCside] (-1.6mm,0.8mm) -- (-0.8mm,0.26mm) -- (-0.8mm,-1.49mm) -- (-1.6mm,-0.95mm) -- cycle;
+      \filldraw[draw=pairI, fill=pairM] (-0.8mm,0.26mm) -- (0.8mm,0.26mm) -- (0.8mm,-1.49mm) -- (-0.8mm,-1.49mm) -- cycle;
+      \filldraw[draw=pairI, fill=prodCside] (0.8mm,0.26mm) -- (1.6mm,0.8mm) -- (1.6mm,-0.95mm) -- (0.8mm,-1.49mm) -- cycle;
+      \filldraw[draw=pairI, fill=prodCtop] (1.6mm,0.8mm) -- (0.8mm,1.34mm) -- (-0.8mm,1.34mm) -- (-1.6mm,0.8mm)
+        -- (-0.8mm,0.26mm) -- (0.8mm,0.26mm) -- cycle;
+    \end{scope}}},
+  % ---- machine: plinth, body, window (left, holds the product in process), screen and name plate (right),
+  %      status lamp; #1 name, #2 lamp colour (okM idle, gOff busy), #3 progress bar on the screen (gPanel = none)
+  pics/gmachine/.style n args={3}{code={%
+    \fill[gPlinth, rounded corners=0.4mm] (-6mm,-4.2mm) rectangle (6mm,-3.3mm);
+    \filldraw[draw=gInk, fill=gBody, line width=0.4pt, rounded corners=0.8mm] (-5.8mm,-3.3mm) rectangle (5.8mm,3.1mm);
+    \filldraw[draw=gInk, fill=gGlass, line width=0.3pt, rounded corners=0.5mm] (-5mm,-2.5mm) rectangle (0mm,2.3mm);
+    \fill[gPanel, rounded corners=0.3mm] (0.8mm,0.8mm) rectangle (5mm,2.3mm);
+    \fill[#3] (1.2mm,1.3mm) rectangle (3.8mm,1.8mm);
+    \fill[gInk] (4.3mm,3.1mm) rectangle (4.6mm,3.7mm);
+    \filldraw[draw=gInk, line width=0.25pt, fill=#2] (4.45mm,4.15mm) circle (0.5mm);
+    \node[font=\scriptsize, text=txtK, inner sep=0pt, anchor=base] at (2.9mm,-1.95mm) {#1};}},
+  % ---- buffer tray of height #1 mm (waiting workpieces are placed by the caller)
+  pics/gbuffer/.style={code={%
+    \filldraw[draw=gInk, fill=gTray, line width=0.4pt, rounded corners=0.7mm] (-3mm,{-#1*0.5mm}) rectangle (3mm,{#1*0.5mm});
+    \fill[gPlinth] (-3mm,{#1*0.5mm-0.55mm}) rectangle (3mm,{#1*0.5mm});}},
+  % ---- order ticket: paper with a folded corner, product glyph #2, text #3, width #1 mm, height 8 mm
+  pics/gticket/.style n args={3}{code={%
+    \filldraw[draw=shopI, fill=white, line width=0.45pt, line join=round]
+      ({-#1*0.5mm},4mm) -- ({(#1*0.5-1.8)*1mm},4mm) -- ({#1*0.5mm},2.2mm) -- ({#1*0.5mm},-4mm) -- ({-#1*0.5mm},-4mm) -- cycle;
+    \fill[shopM] ({(#1*0.5-1.8)*1mm},4mm) -- ({(#1*0.5-1.8)*1mm},2.2mm) -- ({#1*0.5mm},2.2mm) -- cycle;
+    \fill[shopT] ({(-#1*0.5+0.45)*1mm},-3.55mm) rectangle ({(-#1*0.5+5.4)*1mm},3.55mm);
+    \pic at ({(-#1*0.5+2.9)*1mm},0) {#2};
+    \foreach \x/\w in {0/0.25,0.45/0.12,0.75/0.3,1.2/0.12,1.5/0.2,1.85/0.12}
+      \fill[gPlinth] ({(#1*0.5-3.1+\x)*1mm},-3.2mm) rectangle ({(#1*0.5-3.1+\x+\w)*1mm},-1.4mm);
+    \node[font=\scriptsize, text=txtK, anchor=west, align=left, inner sep=0pt] at ({(-#1*0.5+6.3)*1mm},0) {#3};}},
+  % ---- future order: dashed ticket with a question mark, width #1 mm, text #2
+  pics/gghost/.style n args={2}{code={%
+    \filldraw[draw=noteK, fill=white, line width=0.45pt, dashed, line join=round]
+      ({-#1*0.5mm},4mm) -- ({(#1*0.5-1.8)*1mm},4mm) -- ({#1*0.5mm},2.2mm) -- ({#1*0.5mm},-4mm) -- ({-#1*0.5mm},-4mm) -- cycle;
+    \fill[paperK] ({(-#1*0.5+0.45)*1mm},-3.55mm) rectangle ({(-#1*0.5+5.4)*1mm},3.55mm);
+    \node[font=\small\bfseries, text=noteK, inner sep=0pt] at ({(-#1*0.5+2.9)*1mm},0) {?};
+    \node[font=\scriptsize, text=noteK, anchor=west, align=left, inner sep=0pt] at ({(-#1*0.5+6.3)*1mm},0) {#2};}},
+  % ---- scheduler workstation: screen with a small Gantt chart and the current time, stand
+  pics/gmonitor/.style={code={%
+    \fill[gPlinth, rounded corners=0.2mm] (-2.4mm,-5.2mm) rectangle (2.4mm,-4.6mm);
+    \fill[gPlinth] (-0.6mm,-4.6mm) rectangle (0.6mm,-3.7mm);
+    \filldraw[draw=gInk, fill=gPanel, line width=0.4pt, rounded corners=0.8mm] (-6.2mm,-3.7mm) rectangle (6.2mm,4.1mm);
+    \fill[white, rounded corners=0.4mm] (-5.4mm,-2.9mm) rectangle (5.4mm,3.3mm);
+    \fill[shopM]  (-4.6mm,1.8mm) rectangle (-1.3mm,2.6mm);  \fill[learnM] (-0.9mm,1.8mm) rectangle (2.4mm,2.6mm);
+    \fill[pairM]  (-3.8mm,-0.1mm) rectangle (0.5mm,0.7mm);  \fill[shopM]  (0.9mm,-0.1mm) rectangle (4.6mm,0.7mm);
+    \fill[learnM] (-4.6mm,-2mm) rectangle (-2.2mm,-1.2mm);  \fill[pairM]  (-1.8mm,-2mm) rectangle (3.4mm,-1.2mm);
+    \fill[alertI] (0.95mm,-2.7mm) rectangle (1.2mm,3.1mm);}},
+  % ---- clock (decision epoch, current time)
+  pics/gclock/.style={code={%
+    \filldraw[draw=gInk, fill=white, line width=0.45pt] (0,0) circle (2mm);
+    \foreach \a in {0,90,180,270} \fill[gInk] (\a:1.5mm) circle (0.2mm);
+    \draw[gInk, line width=0.55pt, line cap=round] (0,0) -- (0,1.25mm) (0,0) -- (0.9mm,-0.4mm);}},
+  % ---- delivery truck (finished order shipped)
+  pics/gtruck/.style={code={%
+    \filldraw[draw=shopI, fill=shopT, line width=0.4pt, rounded corners=0.4mm] (-6mm,-2mm) rectangle (1.4mm,3.4mm);
+    \filldraw[draw=shopI, fill=shopM, line width=0.4pt, line join=round]
+      (1.4mm,-2mm) -- (1.4mm,1.9mm) -- (3.9mm,1.9mm) -- (5.6mm,0mm) -- (5.6mm,-2mm) -- cycle;
+    \fill[white] (2mm,0.2mm) -- (2mm,1.35mm) -- (3.65mm,1.35mm) -- (4.6mm,0.2mm) -- cycle;
+    \foreach \x in {-4,3.3} {\fill[gPanel] (\x mm,-2.55mm) circle (0.95mm); \fill[white] (\x mm,-2.55mm) circle (0.35mm);}}},
+  % ---- bin (removed orders)
+  pics/gbin/.style={code={%
+    \filldraw[draw=gInk, fill=gBody, line width=0.4pt, line join=round]
+      (-2mm,1.6mm) -- (-1.6mm,-2.8mm) -- (1.6mm,-2.8mm) -- (2mm,1.6mm) -- cycle;
+    \fill[gInk, rounded corners=0.2mm] (-2.5mm,1.75mm) rectangle (2.5mm,2.35mm);
+    \fill[gInk] (-0.7mm,2.35mm) rectangle (0.7mm,2.8mm);
+    \foreach \x in {-0.85,0,0.85} \fill[gPlinth] ({(\x-0.18)*1mm},-2.2mm) rectangle ({(\x+0.18)*1mm},1mm);}},
+  % ---- status badges: on time (check), not fulfilled (cross), not eligible (no-entry sign)
+  pics/gok/.style={code={%
+    \fill[okI] (0,0) circle (1.25mm);
+    \draw[white, line width=0.55pt, line cap=round, line join=round] (-0.6mm,0.02mm) -- (-0.15mm,-0.45mm) -- (0.65mm,0.5mm);}},
+  pics/gno/.style={code={%
+    \fill[alertI] (0,0) circle (1.25mm);
+    \draw[white, line width=0.55pt, line cap=round] (-0.48mm,-0.48mm) -- (0.48mm,0.48mm) (-0.48mm,0.48mm) -- (0.48mm,-0.48mm);}},
+  pics/gban/.style={code={%
+    \filldraw[draw=alertI, fill=white, line width=0.6pt] (0,0) circle (1.25mm);
+    \fill[alertI, rotate=45] (-1.1mm,-0.2mm) rectangle (1.1mm,0.2mm);}},
+  % ---- arrival markers on a time axis: arrived (filled in the colours of its product) and future (grey)
+  pics/garr/.style 2 args={code={%   #1 fill, #2 outline (the product colours of the order)
+    \filldraw[draw=#2, fill=#1, line width=0.35pt, line join=round] (-0.9mm,1.6mm) -- (0.9mm,1.6mm) -- (0,0) -- cycle;}},
+  pics/gfuture/.style={code={%
+    \filldraw[draw=noteK, fill=paperK, line width=0.35pt, line join=round] (-0.9mm,1.6mm) -- (0.9mm,1.6mm) -- (0,0) -- cycle;}}}

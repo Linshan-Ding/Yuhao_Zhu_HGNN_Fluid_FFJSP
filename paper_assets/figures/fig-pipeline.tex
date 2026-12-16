@@ -1,49 +1,116 @@
-% Fig. pipeline: training of PPR-AC (Section 4.5, Algorithm 1). Row A = episodes on the training instance and the
-% experience graph, row B = prefitting on the corpus, the parameter update and the checkpoint selection, row C =
-% generated instances and the paired-return advantage. The tall loss node collects the five terms of the loss; the
-% feedback lanes above row A and below row C return the parameters to the two episode generators. Icon mode.
-% v1 topology -> v2 labels and feedback lanes -> v3 icons; figcheck after each.
+% Fig. pipeline: training of PPR-AC, Section 4.5 and Algorithm 1 (redesign of 2026-12).
+% Left = stage 1, prefitting on the corpus D of measured decisions (750 AdamW steps on L_pop), which gives theta_0.
+% Panel = stage 2, one online batch, repeated 125 times: row A the 12 episodes on the training instance I_0 and the
+% experience graph with the best schedule W; row C the reference run and two sampled episodes on a generated
+% instance I_b and the paired-return advantage; middle the corpus samples of L_pop. The five weighted terms of the
+% loss sit where their sources enter; eight AdamW updates return theta to both episode generators along the dashed
+% lanes. Right = checkpoint selection on the 18 calibration instances, which retains theta*.
+% Colours: data and instances in shop blue, training in amber, paired advantage in teal, selection in green.
+% v1 cards, blocks and flows -> v2 texts and labels -> v3 glyphs; figcheck after each.
 \documentclass[border=1pt]{standalone}
 \input{scifig-preamble}
 \input{scifig-icons}
+\input{scifig-glyphs}
 \begin{document}
-\begin{tikzpicture}[
+\begin{tikzpicture}[x=1mm, y=1mm,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  cell/.style={block, text width=19mm, minimum height=12mm},
-  keycell/.style={keyblock, text width=19mm, minimum height=12mm},
-  datacell/.style={block, text width=19mm, minimum height=12mm, fill=oigreen!15, rounded corners=0pt}]
-\setlength{\colw}{27.5mm}\setlength{\rowh}{20mm}
-% ---- row A: training instance
-\node[datacell] (i0)    at (0,0)        {\icInst\\Training\\instance $I_0$};
-\node[cell]     (epA)   at (1\colw,0)   {\icBranch\\Episodes from\\$\pi_b$ and $\mathcal W$};
-\node[keycell]  (graph) at (2\colw,0)   {\icGraph\\Experience\\graph, $\mathcal W$};
-% ---- row B: corpus, prefitting, update and selection
-\node[datacell] (corp)  at (0,-\rowh)       {\icData\\Corpus of\\measured decisions};
-\node[cell]     (pre)   at (1\colw,-\rowh)  {\icNet\\Prefitting\\on $\mathcal L_{\mathrm{pop}}$};
-\node[cell]     (upd)   at (4\colw,-\rowh)  {\icUpdate\\Eight AdamW\\updates};
-\node[datacell] (sel)   at (5\colw,-\rowh)  {\icValid\\Selection on\\calibration set};
-% ---- row C: generated instances
-\node[datacell] (ib)    at (0,-2\rowh)      {\icInst\\Generated\\instance $I_b$};
-\node[cell]     (epC)   at (1\colw,-2\rowh) {\icAction\\Reference run,\\two sampled};
-\node[keycell]  (adv)   at (2\colw,-2\rowh) {\icDiff\\Paired\\advantage};
-% ---- the loss, one tall node over the three rows
-\node[cell, minimum height=52mm, text width=17mm] (loss) at (3\colw,-\rowh) {\icLoss\\Weighted\\loss of\\five terms};
-% ---- flows
-\draw[main] (i0) -- (epA);
-\draw[main] (epA) -- (graph);
-\draw[main] (graph.east) -- node[lbl, above=2mm] {guide} (graph.east -| loss.west);
-\draw[main] (corp) -- (pre);
-\draw[main] (pre.east) -- node[lbl, above=2mm] {corpus $\mathcal D$, prefitting term} (pre.east -| loss.west);
-\draw[main] (ib) -- (epC);
-\draw[main] (epC) -- (adv);
-\draw[main] (adv.east) -- node[lbl, above=2mm] {paired} (adv.east -| loss.west);
-\draw[main] (loss.east |- upd.west) -- (upd.west);
-\draw[main] (upd) -- node[lbl, above=2mm] {$\theta$} (sel);
-\draw[main] (pre) -- node[lbl, right=0.8mm] {$\theta_0$} (epA);
-\draw[main] (pre) -- node[lbl, right=0.8mm] {$\theta_0$} (epC);
-% ---- feedback: parameters return to the episode generators through the lanes above row A and below row C
-\draw[feedback] (upd.north) |- node[lbl, pos=0.75] {next batch with $\theta$, 125 batches in total} (1\colw,11mm) -- (epA.north);
-\draw[feedback] (upd.south) |- (1\colw,-2\rowh-11mm) -- (epC.south);
-\node[font=\scriptsize, anchor=north] at ([yshift=-1.5mm]sel.south) {retained $\theta^\ast$};
+  head/.style={font=\scriptsize\bfseries, text=#1I, anchor=west, inner sep=0pt},
+  txt/.style={font=\scriptsize, text=txtK, inner sep=0.3pt},
+  blk/.style={draw=#1I, fill=white, rounded corners=1.5pt, line width=0.55pt},
+  wlab/.style={font=\scriptsize, text=noteK, inner sep=0.3pt}]
+\newcommand{\card}[3]{%   white card with a tinted header band, top-left corner at the scope origin
+  \fill[white, rounded corners=2pt] (0,0) rectangle (#1,-#2);
+  \begin{scope}\clip[rounded corners=2pt] (0,0) rectangle (#1,-#2);\fill[#3T] (0,0) rectangle (#1,-5);\end{scope}
+  \draw[#3M, line width=0.6pt, rounded corners=2pt] (0,0) rectangle (#1,-#2);}
+% ================================================================ cards, blocks and flows
+\begin{scope}[shift={(0,0)}]     \card{26}{60}{learn} \end{scope}       % stage 1, prefitting
+\draw[rpanel=learn] (30.5,0) rectangle (127,-60);                       % stage 2, one online batch
+\begin{scope}[shift={(130.5,0)}] \card{31.5}{60}{ok} \end{scope}        % checkpoint selection
+\draw[blk=shop] (33,-9.5) rectangle (59,-25.5);                         % episodes on I_0
+\draw[blk=shop] (33,-38.5) rectangle (59,-54.5);                        % episodes on I_b
+\draw[rkey=learn] (62.5,-9.5) rectangle (86,-20.5);                     % experience graph, best schedule W
+\draw[rkey=pair] (62.5,-43) rectangle (86,-53);                         % paired-return advantage
+\draw[blk=learn] (89.5,-9.5) rectangle (108,-54.5);                     % weighted loss
+\draw[blk=learn] (111,-23.5) rectangle (123.5,-38.5);                   % eight AdamW updates
+% stage 1 -> stage 2: theta_0 to both episode generators, corpus samples to L_pop
+\draw[flow] (26,-15.5) -- (33,-15.5);
+\draw[flow] (26,-46) -- (33,-46);
+\draw[flow] (26,-32) -- (89.5,-32);
+% sources -> loss terms
+\draw[flow] (59,-15.5) -- (62.5,-15.5);
+\draw[flow] (86,-15.5) -- (89.5,-15.5);
+\draw[flow] (59,-22.5) -- (89.5,-22.5);
+\draw[flow] (59,-41) -- (89.5,-41);
+\draw[flow] (59,-48) -- (62.5,-48);
+\draw[flow] (86,-48) -- (89.5,-48);
+% loss -> updates -> next batch and selection
+\draw[flow] (108,-31) -- (111,-31);
+\draw[loopback, rounded corners=1pt] (117.25,-23.5) -- (117.25,-6.5) -- (46,-6.5) -- (46,-9.5);
+\draw[loopback, rounded corners=1pt] (117.25,-38.5) -- (117.25,-57.5) -- (46,-57.5) -- (46,-54.5);
+\draw[flow] (123.5,-31) -- (130.5,-31);
+% ================================================================ texts and labels
+% ---- stage 1
+\node[rbadge=learn] at (3,-2.5) {1};
+\node[head=learn] at (5.9,-2.5) {Prefitting};
+\node[txt, anchor=west] at (1.8,-8.2) {\icData\ corpus $\mathcal D$};
+\node[txt, anchor=north west, align=left] at (1.8,-10.4) {measured decisions\\on 108 generated\\instances};
+\node[txt, anchor=north west, align=left] at (1.8,-33.6) {\icUpdate\ 750 AdamW\\steps on $\mathcal L_{\mathrm{pop}}$};
+\node[ntext, anchor=north west, align=left] at (1.8,-40.6) {shapes $\psi$; $\alpha$ and\\$\beta$ stay at their\\initial values};
+\node[wlab] at (28.25,-13.7) {$\theta_0$};
+\node[wlab] at (28.25,-44.2) {$\theta_0$};
+\node[wlab] at (60,-30.2) {24 states per part of $\mathcal D$};
+% ---- stage 2
+\node[rbadge=learn] at (33.5,-2.9) {2};
+\node[head=learn] at (36.4,-2.9) {Online training, 125 batches};
+\node[txt, anchor=west] at (35,-12) {\icInst\ 12 episodes on $I_0$};
+\node[txt, anchor=west] at (35,-19.8) {8 sampled from $\pi_b$,};
+\node[txt, anchor=west] at (35,-22.7) {2 off $\mathcal W$, 2 greedy};
+\node[txt, anchor=west] at (35,-41) {\icInst\ generated $I_b$};
+\node[txt, anchor=west] at (35,-48.8) {reference run of $a^0$,};
+\node[txt, anchor=west] at (35,-51.7) {two sampled episodes};
+\node[txt, anchor=west] at (64.3,-13) {\icGraph\ experience graph};
+\node[txt, anchor=west] at (64.3,-17.4) {\icBest\ best schedule $\mathcal W$};
+\node[txt] at (74.25,-45.6) {\icDiff\ paired advantage};
+\node[txt] at (74.25,-50) {$(G_\pi-G_{\mathrm{ref}})/\sqrt N$};
+\node[txt] at (98.75,-11.9) {\icLoss\ \textbf{Loss} $\mathcal L$};
+\node[txt] at (98.75,-15.5) {$0.40\,\mathcal L_{\mathrm{guide}}$};
+\node[txt] at (98.75,-22.5) {$0.30\,\mathcal L_{\mathrm{PPO}}{}^{\mathrm{fix}}$};
+\node[txt] at (98.75,-32) {$\mathcal L_{\mathrm{pop}}$};
+\node[txt] at (98.75,-41) {$0.40\,\mathcal L_{\mathrm{PPO}}{}^{\mathrm{gen}}$};
+\node[txt] at (98.75,-48) {$0.45\,\mathcal L_{\mathrm{paired}}$};
+\foreach \y in {-19,-27.25,-36.5,-44.5} \node[wlab] at (98.75,\y) {$+$};
+\node[txt, align=center] at (117.25,-31) {\icUpdate\\eight\\AdamW\\updates};
+\node[tag, text=noteK] at (82,-6.5) {$\theta$ for the next batch};
+\node[tag, text=noteK] at (82,-57.5) {$\theta$};
+% ---- selection
+\node[head=ok] at (132.3,-2.5) {\icValid\ Selection of $\theta^\ast$};
+\node[txt, anchor=north west, align=left] at (132.3,-27.4) {after 12, 300, \dots,\\1,500 episodes:\\greedy schedules\\on 18 calibration\\instances, best\\mean retained};
+\node[ntext, anchor=west] at (132.3,-52.6) {$\theta^\ast$ is used in tests};
+% ================================================================ glyphs
+% ---- corpus: a table of measured decisions (header, rows of states and actions)
+\fill[shopM, rounded corners=0.5pt] (2.2,-20.4) rectangle (23.8,-21.9);
+\foreach \r in {0,...,3} \fill[\ifodd\r shopT\else white\fi] (2.2,{-21.9-1.6*\r}) rectangle (23.8,{-23.5-1.6*\r});
+\foreach \r in {0,...,3} {
+  \pgfmathsetmacro{\w}{{6.5,9.2,4.8,7.6}[\r]}
+  \fill[shopM] (13.4,{-22.35-1.6*\r}) rectangle ({13.4+\w},{-23.05-1.6*\r});}
+\draw[shopI, line width=0.4pt, rounded corners=0.5pt] (2.2,-20.4) rectangle (23.8,-28.3);
+\draw[edgeK, line width=0.3pt] (7.8,-21.9) -- (7.8,-28.3) (12.8,-21.9) -- (12.8,-28.3);
+% ---- episodes on I_0: 8 sampled from pi_b, 2 off the best schedule W, 2 greedy
+\foreach \i in {0,...,11} {
+  \ifnum\i<8 \filldraw[draw=learnI, fill=learnM, line width=0.3pt, rounded corners=0.3pt] ({35+1.85*\i},-14.3) rectangle ({36.45+1.85*\i},-17.3);
+  \else\ifnum\i<10 \filldraw[draw=learnI, fill=learnI, line width=0.3pt, rounded corners=0.3pt] ({35+1.85*\i},-14.3) rectangle ({36.45+1.85*\i},-17.3);
+  \else \filldraw[draw=gInk, fill=gOff, line width=0.3pt, rounded corners=0.3pt] ({35+1.85*\i},-14.3) rectangle ({36.45+1.85*\i},-17.3);\fi\fi}
+% ---- episodes on I_b: the reference run that always takes a^0, two sampled episodes
+\filldraw[draw=gInk, fill=gOff, line width=0.3pt, rounded corners=0.3pt] (35,-43.2) rectangle (36.45,-46.2);
+\foreach \i in {1,2} \filldraw[draw=learnI, fill=learnM, line width=0.3pt, rounded corners=0.3pt] ({35+1.85*\i},-43.2) rectangle ({36.45+1.85*\i},-46.2);
+% ---- selection: calibration mean of the six checkpoints, the best one is retained
+\draw[lineK, line width=0.4pt] (133,-8) -- (133,-21.5) -- (160.5,-21.5);
+\draw[okM, line width=0.6pt] plot coordinates {(135.5,-20) (140.1,-16.5) (144.7,-14.8) (149.3,-12.4) (153.9,-13.6) (158.5,-13.2)};
+\foreach \x/\y in {135.5/-20,140.1/-16.5,144.7/-14.8,153.9/-13.6,158.5/-13.2}
+  \filldraw[draw=okI, fill=okM, line width=0.35pt] (\x,\y) circle (0.6);
+\filldraw[draw=okI, fill=okI, line width=0.35pt] (149.3,-12.4) circle (0.7);
+\draw[okI, line width=0.45pt] (149.3,-12.4) circle (1.3);
+\node[txt, text=okI] at (149.3,-8.9) {$\theta^\ast$};
+\node[ntext] at (146.75,-23.5) {checkpoints};
 \end{tikzpicture}
 \end{document}

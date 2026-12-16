@@ -1,49 +1,102 @@
-% Fig. network: the confidence-calibrated actor-critic of Section 4.4 and Appendix C.1 (icon mode).
-% Row A = per-action path (features -> embedding -> self-attention -> transition block -> residual preference psi),
-% row B = state path (pooling -> heads of alpha and beta) and the logit with the policy, row C = critic.
-% Edge labels give the widths; the group tab gives the parameter count of Section 4.4.
-% v1 topology -> v2 widths, groups -> v3 icons; figcheck after each.
+% Fig. network: the actor-critic of the learned calibration, Section 4.4 and Appendix C.1 (redesign of 2026-12).
+% Left = the feature vectors f_a of the legal actions (28 of the state and the action in shop blue, 9 scores in
+% teal). Panel = the trainable network: row A per-action path (embedding -> self-attention -> transition block ->
+% residual preference psi over five atoms; stacked modules act on every action), row B state path (mean and max
+% pooling -> sigmoid heads of alpha and beta), row C critic. Right = the logit of Eq. (logit), the policy and the
+% critic term of the PPO losses. The paired statistics and the planner score enter the logit directly (teal path
+% along the top). Edge labels give the widths of the layers.
+% v1 cards, modules and flows -> v2 texts and widths -> v3 glyphs; figcheck after each.
 \documentclass[border=1pt]{standalone}
 \input{scifig-preamble}
 \input{scifig-icons}
+\input{scifig-glyphs}
 \begin{document}
-\begin{tikzpicture}[
+\begin{tikzpicture}[x=1mm, y=1mm,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  cell/.style={block, text width=19mm, minimum height=12mm},
-  keycell/.style={keyblock, text width=19mm, minimum height=12mm},
-  datacell/.style={block, text width=19mm, minimum height=12mm, fill=oigreen!15, rounded corners=0pt}]
-\setlength{\colw}{27.5mm}\setlength{\rowh}{19.5mm}
-% ---- row A: per-action path
-\node[datacell] (feat)  at (0,0)        {\icFeat\\Features $f_a$\\of each action};
-\node[cell]     (emb)   at (1\colw,0)   {\icEncoder\\Embedding,\\LN and GELU};
-\node[cell]     (attn)  at (2\colw,0)   {\icAttn\\Self-attention,\\four heads};
-\node[cell]     (trans) at (3\colw,0)   {\icEncoder\\Transition\\block};
-\node[cell]     (psi)   at (4\colw,0)   {\icNet\\Preference\\and five atoms};
-% ---- row B: state path, logit and policy
-\node[cell]     (pool)  at (1\colw,-\rowh)  {Mean and\\max pooling};
-\node[cell]     (heads) at (2\colw,-\rowh)  {\icCalib\\Heads of\\$\alpha$ and $\beta$};
-\node[keycell]  (logit) at (4\colw,-\rowh)  {Logit $z_\theta(a)$\\gain, residual\\and priors};
-\node[datacell] (pol)   at (5\colw,-\rowh)  {\icAction\\$\pi_b$ in training,\\arg max in use};
-% ---- row C: critic
-\node[cell]     (critic) at (2\colw,-2\rowh) {\icCritic\\Critic $V_\theta$};
-\node[cell]     (loss)   at (4\colw,-2\rowh) {\icLoss\\Critic term of\\the PPO losses};
-% ---- flows with widths
-\draw[main] (feat) -- node[lbl, above=2mm, pos=0.72] {37} (emb);
-\draw[main] (emb) -- node[lbl, above=2mm] {64} (attn);
-\draw[main] (attn) -- node[lbl, above=2mm] {64} (trans);
-\draw[main] (trans) -- node[lbl, above=2mm] {64} (psi);
-\draw[main] (emb) -- node[lbl, right=0.8mm] {$h_a$} (pool);
-\draw[main] (pool) -- node[lbl, above=2mm] {$\xi$} (heads);
-\draw[main] (heads) -- node[lbl, above=2mm] {$\alpha,\beta\in(0,1)$} (logit);
-\draw[main] (psi) -- node[lbl, right=0.8mm] {$\psi(a)$} (logit);
-\draw[main] (logit) -- (pol);
-\draw[main] (pool.south) |- (critic.west);
-\draw[main] (critic) -- node[lbl, above=2mm] {$V_\theta(\mathcal H_t)$} (loss);
-\draw[feedback] (feat.south) |- node[lbl, pos=0.75] {$\hat\mu(a)$, $\hat\ell(a)$, $\sigma(a)$ and $\mathbf 1[a=a^0]$ enter the logit directly} ([yshift=-3.2mm]logit.south) -- (logit.south);
-% ---- group: the trainable network
-\begin{scope}[on background layer]
-  \node[group, fit=(emb)(psi)(pool)(critic), inner sep=2.2mm] (g) {};
-\end{scope}
-\node[grouptab] at ([yshift=-0.2mm]g.south west) [anchor=north west] {attention actor--critic, 52,905 parameters};
+  head/.style={font=\scriptsize\bfseries, text=#1I, anchor=west, inner sep=0pt},
+  txt/.style={font=\scriptsize, text=txtK, inner sep=0.3pt},
+  mod/.style={draw=learnI, fill=white, rounded corners=1.5pt, line width=0.55pt},
+  shadow/.style={draw=learnM, fill=white, rounded corners=1.5pt, line width=0.45pt},
+  wlab/.style={font=\scriptsize, text=noteK, inner sep=0.3pt}]
+\newcommand{\card}[3]{%   white card with a tinted header band, top-left corner at the scope origin
+  \fill[white, rounded corners=2pt] (0,0) rectangle (#1,-#2);
+  \begin{scope}\clip[rounded corners=2pt] (0,0) rectangle (#1,-#2);\fill[#3T] (0,0) rectangle (#1,-5);\end{scope}
+  \draw[#3M, line width=0.6pt, rounded corners=2pt] (0,0) rectangle (#1,-#2);}
+% ================================================================ cards, modules and flows
+\begin{scope}[shift={(0,0)}] \card{23}{58.2}{shop} \end{scope}           % features of the legal actions
+\draw[rpanel=learn] (28.5,-6.5) rectangle (117,-58.2);                  % trainable network
+% row A: per-action modules (a shadow copy marks that the module acts on every action)
+\foreach \x in {30,52.5,75,97.5} {
+  \draw[shadow] (\x+1,-16.2) rectangle (\x+18.5,-28.7);
+  \draw[mod] (\x,-15.2) rectangle (\x+17.5,-27.7);}
+% row B: state path; row C: critic
+\draw[mod] (30,-32.7) rectangle (47.5,-45.2);                           % pooling
+\draw[mod] (52.5,-32.7) rectangle (70,-45.2);                           % heads of alpha and beta
+\draw[mod] (52.5,-48.7) rectangle (70,-56.7);                           % critic
+% right column: logit, policy, critic term of the PPO losses
+\draw[rkey=learn] (120.5,-32.7) rectangle (140.5,-45.2);
+\draw[mod] (144,-32.7) rectangle (162,-45.2);
+\draw[mod] (120.5,-48.7) rectangle (140.5,-56.7);
+% flows
+\draw[flow] (23,-21.45) -- (30,-21.45);
+\foreach \x in {47.5,70,92.5} \draw[flow] (\x,-21.45) -- (\x+5,-21.45);
+\draw[flowthin, rounded corners=1pt] (38.75,-15.2) -- (38.75,-13.2) -- (83.75,-13.2) -- (83.75,-15.2);   % to the transition block
+\draw[flow] (38.75,-28.7) -- (38.75,-32.7);
+\draw[flow] (47.5,-38.95) -- (52.5,-38.95);
+\draw[flow, rounded corners=1pt] (38.75,-45.2) |- (52.5,-52.7);
+\draw[flow, rounded corners=1pt] (106.25,-28.7) |- (120.5,-35.7);
+\draw[flow] (70,-41.7) -- (120.5,-41.7);
+\draw[flow] (140.5,-38.95) -- (144,-38.95);
+\draw[flow] (70,-52.7) -- (120.5,-52.7);
+\draw[flow, draw=pairI, rounded corners=1pt] (23,-11) -- (25.75,-11) -- (25.75,-2) -- (130.5,-2) -- (130.5,-32.7);
+% ================================================================ texts and widths
+% ---- features
+\node[head=shop] at (1.8,-2.5) {\icFeat\ Features $f_a$};
+\node[ntext, anchor=west, align=left] at (1.8,-20.9) {one vector per\\legal action};
+\node[txt, anchor=north west, align=left] at (4.3,-26.6) {28 of the state\\and the action};
+\node[txt, anchor=north west, align=left] at (4.3,-34) {9 scores: five\\price profiles,\\$\sigma$, $\hat\mu$, $\hat\ell$, $\mathbf 1[a{=}a^0]$};
+\node[ntext, anchor=west] at (1.8,-50.5) {$|\mathcal A_t|\times37$ inputs};
+% ---- network
+\node[head=learn] at (30,-9) {\icNet\ Attention actor--critic $\theta$, 52,905 parameters};
+\node[tag, text=noteK] at (61.25,-13.2) {$h_a$ and $h_a$ minus mean};
+\node[txt, align=center] at (38.75,-21.45) {\icEncoder\\Embedding,\\LN and GELU};
+\node[txt, align=center] at (61.25,-21.45) {\icAttn\\Self-attention,\\four heads};
+\node[txt, align=center] at (83.75,-22.9) {Transition\\block};
+\node[txt, align=center] at (106.25,-19.1) {Preference\\over five atoms};
+\node[txt, align=center] at (38.75,-39.9) {Mean and max\\pooling};
+\node[txt, align=center] at (61.25,-38.95) {\icCalib\\Heads of\\$\alpha$ and $\beta$};
+\node[txt] at (61.25,-52.7) {\icCritic\ Critic $V_\theta$};
+\node[txt, align=center] at (130.5,-38.95) {\textbf{Logit} $z_\theta(a)$:\\gain, residual\\and priors};
+\node[txt, align=center] at (153,-38.95) {\icAction\\$\pi_b$ in training,\\$\arg\max$ in use};
+\node[txt, align=center] at (130.5,-52.7) {\icLoss\ critic term of\\the PPO losses};
+% ---- widths and signals on the edges
+\node[wlab] at (25.75,-19.3) {37};
+\foreach \x in {50.5,73,95.5} \node[wlab] at (\x,-19.6) {64};
+\node[wlab, anchor=west] at (39.9,-30.7) {$h_a$};
+\node[wlab] at (50,-37.1) {$\xi$};
+\node[wlab] at (112.5,-33.85) {$\psi(a)$};
+\node[wlab] at (88,-39.85) {$\alpha,\beta\in(0,1)$};
+\node[wlab] at (95,-50.85) {$V_\theta(\mathcal H_t)$};
+\node[ntext, text=pairI] at (78,-4.4) {$\hat\mu(a)$, $\hat\ell(a)$, $\sigma(a)$ and $\mathbf 1[a=a^0]$ enter the logit directly};
+% ================================================================ glyphs
+% ---- feature vectors: one row per legal action, 28 cells of the state and the action, 9 scores
+\foreach \r in {0,...,3} {
+  \foreach \i in {0,...,36} {
+    \pgfmathtruncatemacro{\tone}{mod(\i*7+\r*11+3*\i*\r,5)}
+    \ifnum\i<28 \ifnum\tone<2 \def\cc{shopM!55}\else\def\cc{shopM}\fi
+    \else       \ifnum\tone<2 \def\cc{pairM!55}\else\def\cc{pairM}\fi\fi
+    \fill[\cc] ({2+0.513*\i},{-7.5-2*\r}) rectangle ({2.42+0.513*\i},{-8.9-2*\r});}}
+\fill[shopM] (2.1,-27.1) rectangle (3.5,-28.5);
+\fill[pairM] (2.1,-34.5) rectangle (3.5,-35.9);
+% ---- transition block: the three inputs are combined
+\filldraw[draw=learnI, fill=white, line width=0.45pt] (83.75,-18.2) circle (1.1);
+\draw[learnI, line width=0.5pt] (83.05,-18.2) -- (84.45,-18.2) (83.75,-17.5) -- (83.75,-18.9);
+% ---- preference: categorical distribution over the atoms -2,...,2
+\draw[lineK, line width=0.35pt] (101.6,-26.4) -- (110.9,-26.4);
+\foreach \h [count=\i from 0] in {0.9,1.7,2.6,2.0,1.1}
+  \filldraw[draw=learnI, fill=learnM, line width=0.3pt] ({102.05+1.9*\i},-26.4) rectangle ({103.15+1.9*\i},{-26.4+\h});
+% ---- pooling over the actions
+\filldraw[draw=learnI, fill=learnM, line width=0.35pt, line join=round]
+  (36.25,-34.1) -- (41.25,-34.1) -- (39.25,-35.7) -- (39.25,-36.5) -- (38.25,-36.5) -- (38.25,-35.7) -- cycle;
 \end{tikzpicture}
 \end{document}

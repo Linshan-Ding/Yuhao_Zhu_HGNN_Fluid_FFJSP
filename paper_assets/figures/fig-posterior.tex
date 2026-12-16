@@ -1,61 +1,154 @@
-% Fig. posterior: Bayesian posterior of the remaining order stream and the two scrambled Sobol scenario groups.
-% Left = input (public history and fitted priors), middle = mechanism (the four posterior components, Eqs. rate
-% and allowance of Section 4.2, and the quasi-random sampler), right = effect (two groups of eight scenarios, each a
-% stream of at most 12 future orders up to the horizon H). Icon mode (scifig-icons.tex).
-% v1 topology -> v2 labels, buses and group tabs -> v3 icons and the timeline; figcheck after each.
+% Fig. posterior: Bayesian posterior of the remaining order stream and the two scrambled Sobol scenario groups
+% (redesign of 2026-12). Left = inputs: the public history (arrival times with the span Y of the arrivals and the
+% silence Z since the last one, product counts, allowance ratios) and the fitted priors. Middle = the four posterior
+% components of Section 4.2, each with a glyph of its distribution: rate on a grid of 48 values, end of the stream
+% and remaining length, Dirichlet product mix on the simplex, allowance scale on 32 grid points. Right = two groups of
+% eight scenarios, one per scrambled Sobol point set, and one scenario with at most 12 future orders up to t+H.
+% Colours: history in shop blue, posterior and scenarios in violet, products in their colours of Fig. 1.
+% Glyph shapes (bars, points, arrivals) are illustrative.
+% v1 cards, panels and flows -> v2 titles, texts and formulas -> v3 glyphs; figcheck after each.
 \documentclass[border=1pt]{standalone}
 \input{scifig-preamble}
 \input{scifig-icons}
+\input{scifig-glyphs}
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  inbox/.style={block, fill=oigreen!15, rounded corners=0pt, text width=27mm, align=left, font=\scriptsize, inner sep=1.6pt},
-  comp/.style={block, fill=oipurple!10, text width=55mm, minimum height=8.6mm, align=left, font=\scriptsize, inner sep=1.6pt},
-  outbox/.style={block, fill=oigreen!15, rounded corners=0pt, text width=19mm, minimum height=9mm, font=\scriptsize, inner sep=1.6pt},
-  arr/.style={-{Stealth[length=1.8mm]}, line width=0.7pt},
-  bus/.style={line width=0.7pt},
-  arrival/.style={isosceles triangle, isosceles triangle apex angle=60, shape border rotate=-90, draw=oigreen!70!black,
-                  fill=oigreen!35, inner sep=0pt, minimum size=2.4mm, line width=0.5pt}]
-% ---------------- left: inputs
-\node[inbox] (hist) at (14.5,-5) {\icShop\ Public history $\mathcal H_t$\\$n$ arrived orders,\\gaps $Y$, silence $Z$,\\product counts $n_r$,\\allowance ratios};
-\node[inbox] (prior) at (14.5,-27) {\icPrior\ Priors fitted once\\on generated instances,\\fixed in training and test};
-% ---------------- middle: the four posterior components (box, title line and formula line as separate nodes)
-\newcommand{\comp}[4]{%
-  \node[comp] (#1) at (72,#2) {};
-  \node[font=\scriptsize, anchor=north west, inner sep=0pt] at ([shift={(1.6mm,-1.3mm)}]#1.north west) {#3};
-  \node[font=\scriptsize, anchor=south west, inner sep=0pt] at ([shift={(1.6mm,1.1mm)}]#1.south west) {#4};}
-\comp{rate}{0}{\icPost\ Arrival rate, grid of 48}{$\Pr(\lambda_k\mid\mathcal H_t)\propto w_k\,\lambda_k{}^{n-1}\exp\bigl(-\lambda_k(Y+Z)\bigr)$}
-\comp{end}{-10.5}{End of the stream and remaining length}{by Bayes' rule on the order-count prior}
-\comp{mix}{-21}{Product mix, Dirichlet posterior}{with mean $\hat\varpi_r=(n_r+c\,\bar\varpi_r)/(n+c)$}
-\comp{alw}{-31.5}{Allowance scale on 32 grid points}{$\Pr(\vartheta\mid\mathcal H_t)\propto q(\vartheta)\,\vartheta^{-n}$}
-% ---------------- sampler and outputs
-\node[block, text width=19mm, minimum height=13mm, font=\scriptsize] (sobol) at (119,-15.75) {\icSobol\\Two scrambled\\Sobol sequences};
-\node[outbox] (om1) at (149,-6.5)  {\icScen\\Group $\Omega_1$,\\8 scenarios};
-\node[outbox] (om2) at (149,-25) {\icScen\\Group $\Omega_2$,\\8 scenarios};
-% ---------------- flows: inputs to the components through a bus, components to the sampler through a bus
-\draw[bus] (hist.east) -| (38,-27);
-\draw[bus] (prior.east) -- (38,-27);
-\draw[bus] (38,0) -- (38,-31.5);
-\foreach \c in {rate, end, mix, alw} \draw[arr] (38,0 |- \c.west) -- (\c.west);
-\foreach \c in {rate, end, mix, alw} \draw[bus] (\c.east) -- (103.5,0 |- \c.east);
-\draw[bus] (103.5,0) -- (103.5,-31.5);
-\draw[arr] (103.5,-15.75) -- (sobol.west);
-\draw[arr] (sobol.east) -- ++(3mm,0) |- (om1.west);
-\draw[arr] (sobol.east) -- ++(3mm,0) |- (om2.west);
-\node[font=\scriptsize, align=center] at (149,-15.75) {independent\\estimates};
-% ---------------- one scenario: future orders up to the horizon
-\draw[annot, -{Stealth[length=1.6mm]}] (124,-41) -- (159,-41);
-\draw[annot, line width=0.6pt, black] (126,-39.6) -- (126,-42.4);
-\draw[annot, line width=0.6pt, black] (153,-39.6) -- (153,-42.4);
-\node[font=\scriptsize, anchor=north] at (126,-42.6) {$t$};
-\node[font=\scriptsize, anchor=north] at (153,-42.6) {$t+H$};
-\foreach \x in {131,136.5,145,150} \node[arrival] at (\x,-38.6) {};
-\node[font=\scriptsize, anchor=south west] at (124,-36.8) {scenario $\omega$: at most 12 future orders};
-% ---------------- groups
-\begin{scope}[on background layer]
-  \node[group, fit=(rate)(alw), inner sep=2.2mm] (g1) {};
-  \node[group, fit=(om1)(om2), inner sep=2.2mm] (g2) {};
-\end{scope}
-\node[grouptab] at ([yshift=-0.2mm]g1.south west) [anchor=north west] {posterior of the remaining order stream};
+  head/.style={font=\scriptsize\bfseries, text=#1I, anchor=west, inner sep=0pt},
+  txt/.style={font=\scriptsize, text=txtK, inner sep=0.3pt},
+  name/.style={font=\scriptsize\bfseries, text=postI, anchor=west, inner sep=0.3pt},
+  comp/.style={draw=postM, fill=white, rounded corners=1.5pt, line width=0.55pt},
+  bus/.style={draw=lineK, line width=0.6pt},
+  dim/.style={draw=noteK, line width=0.4pt}]
+\newcommand{\card}[3]{%   white card with a tinted header band, top-left corner at the scope origin
+  \fill[white, rounded corners=2pt] (0,0) rectangle (#1,-#2);
+  \begin{scope}\clip[rounded corners=2pt] (0,0) rectangle (#1,-#2);\fill[#3T] (0,0) rectangle (#1,-5);\end{scope}
+  \draw[#3M, line width=0.6pt, rounded corners=2pt] (0,0) rectangle (#1,-#2);}
+% ================================================================ cards, panels and flows
+\begin{scope}[shift={(0,0)}]   \card{36}{31}{shop} \end{scope}          % public history
+\begin{scope}[shift={(0,-34)}] \card{36}{19}{post} \end{scope}          % fitted priors
+\draw[rpanel=post] (39,0) rectangle (111,-53);                          % posterior components
+\draw[draw=edgeK, fill=paperK, rounded corners=2.5pt, line width=0.55pt] (114,0) rectangle (162,-53);   % scenarios
+\foreach \y in {-6,-17.5,-29,-40.5} \draw[comp] (41,\y) rectangle (109,\y-10);
+\draw[comp] (116,-7.8) rectangle (125,-16.8);                           % Sobol points of group 1
+\draw[comp] (116,-23.8) rectangle (125,-32.8);                          % Sobol points of group 2
+% inputs -> components -> Sobol point sets -> scenario streams
+\draw[bus] (36,-15.5) -- (37.6,-15.5);
+\draw[bus] (36,-43.5) -- (37.6,-43.5);
+\draw[bus] (37.6,-11) -- (37.6,-45.5);
+\foreach \y in {-11,-22.5,-34,-45.5} {
+  \draw[flow] (37.6,\y) -- (41,\y);
+  \draw[bus] (109,\y) -- (112.5,\y);}
+\draw[bus] (112.5,-11) -- (112.5,-45.5);
+\draw[flow] (112.5,-12.3) -- (116,-12.3);
+\draw[flow] (112.5,-28.3) -- (116,-28.3);
+\draw[flowthin] (125,-12.3) -- (127.2,-12.3);
+\draw[flowthin] (125,-28.3) -- (127.2,-28.3);
+% ================================================================ titles, texts and formulas
+% ---- public history
+\node[head=shop] at (2,-2.5) {\icHist\ Public history $\mathcal H_t$};
+\node[txt, anchor=west] at (2,-7.9) {$n$ arrived orders};
+\draw[flowthin] (2,-13.2) -- (34.4,-13.2);                              % time axis of the history
+\draw[alertI, line width=0.6pt] (27.5,-10.6) -- (27.5,-16.9);           % current time
+\node[txt, text=alertI, anchor=south] at (27.5,-10.4) {$t$};
+\draw[dim] (4.5,-16.2) -- (27.5,-16.2);                                 % span Y and silence Z
+\foreach \x in {4.5,19} \draw[dim] (\x,-15.5) -- (\x,-16.9);
+\node[tag] at (11.75,-16.2) {$Y$};
+\node[tag] at (23.25,-16.2) {$Z$};
+\foreach \x/\c in {6/$2$, 12/$2$, 18/$1$} \node[txt, anchor=west] at (\x,-21.2) {\c};
+\node[txt, anchor=west] at (21.2,-21.2) {counts $n_r$};
+\node[txt, anchor=west] at (2,-26.6) {\icDue\ allowance ratios};
+% ---- fitted priors
+\node[head=post] at (2,-36.5) {\icPrior\ Fitted priors};
+\node[txt, anchor=north west, align=left] at (2,-39.6) {fitted once on 720\\generated instances,\\fixed in training\\and test};
+% ---- posterior components: name and formula beside the glyph tile
+\node[head=post] at (41,-2.9) {\icPost\ Posterior of the remaining order stream};
+\node[name] at (57.5,-9.2)  {Arrival rate $\lambda_k$ on a grid of 48};
+\node[txt, anchor=west] at (57.5,-13.2) {$\Pr(\lambda_k\mid\mathcal H_t)\propto w_k\,\lambda_k{}^{n-1}\exp\bigl(-\lambda_k(Y+Z)\bigr)$};
+\node[name] at (57.5,-20.7) {End of the stream and remaining length};
+\node[txt, anchor=west] at (57.5,-24.7) {by Bayes' rule on the order-count prior};
+\node[name] at (57.5,-32.2) {Product mix, Dirichlet posterior};
+\node[txt, anchor=west] at (57.5,-36.2) {mean $\hat\varpi_r=(n_r+c\,\bar\varpi_r)/(n+c)$};
+\node[name] at (57.5,-43.7) {Allowance scale $\vartheta$ on 32 grid points};
+\node[txt, anchor=west] at (57.5,-47.7) {$\Pr(\vartheta\mid\mathcal H_t)\propto q(\vartheta)\,\vartheta^{-n}$};
+% ---- scenario groups
+\node[head=post] at (116,-2.9) {\icSobol\ Two scrambled Sobol sequences};
+\node[txt, anchor=west] at (127.6,-6.3) {$\Omega_1$: 8 scenarios};
+\node[ntext] at (139,-19.6) {independent estimates};
+\node[txt, anchor=west] at (127.6,-22.3) {$\Omega_2$: 8 scenarios};
+\node[txt, anchor=west] at (116.3,-37) {\icScen\ scenario $\omega$: at most 12 future orders};
+\draw[flowthin] (117.5,-44.6) -- (160.5,-44.6);                          % time axis of one scenario
+\draw[alertI, line width=0.6pt] (119.6,-42.6) -- (119.6,-46.2);
+\node[txt, text=alertI, anchor=north] at (119.6,-46.4) {$t$};
+\draw[lineK, line width=0.6pt] (152.5,-43.6) -- (152.5,-45.6);
+\node[txt, anchor=north] at (152.5,-46.4) {$t+H$};
+\node[ntext, anchor=west] at (116.3,-50.6) {each: interarrival, product, due date};
+% ================================================================ glyphs
+% ---- history: arrivals in the colours of their products, product counts
+\foreach \x/\f/\o in {4.5/shopM/shopI, 8.5/learnM/learnI, 11.6/shopM/shopI, 15.4/pairM/pairI, 19/learnM/learnI}
+  \pic at (\x,-13.2) {garr={\f}{\o}};
+\foreach \x/\p in {4.1/gprodA, 10.1/gprodB, 16.1/gprodC} \pic[scale=0.62] at (\x,-21.2) {\p};
+% ---- prior: a broad dashed density
+\draw[lineK, line width=0.4pt] (25.2,-50) -- (34.2,-50);
+\draw[postI, line width=0.6pt, densely dashed] plot[smooth] coordinates
+  {(25.4,-49.5) (27.4,-47.4) (29.6,-43.4) (31.8,-46) (34,-49.3)};
+% ---- glyph tiles of the four posterior components
+\foreach \y in {-6,-17.5,-29,-40.5} \fill[postT, rounded corners=1pt] (42.2,\y-1.2) rectangle (55.8,\y-8.8);
+% rate: posterior bars on the grid, prior weights dashed
+\draw[lineK, line width=0.4pt] (43,-13.8) -- (55,-13.8);
+\foreach \h [count=\i from 0] in {0.4,1.2,2.5,3.9,5.0,5.5,5.2,4.3,3.2,2.1,1.2,0.5}
+  \filldraw[draw=postI, fill=postM, line width=0.3pt] ({43.3+0.98*\i},-13.8) rectangle ({44.02+0.98*\i},{-13.8+\h});
+\draw[noteK, line width=0.55pt, densely dashed] plot[smooth] coordinates
+  {(43.3,-11.9) (46,-10.7) (49,-10.1) (52,-10.5) (54.8,-11.7)};
+% end of the stream (red stem) and remaining length (violet stems)
+\draw[lineK, line width=0.4pt] (43,-25.3) -- (55,-25.3);
+\draw[alertI, line width=0.5pt] (44,-25.3) -- (44,-21.7);
+\filldraw[draw=alertI, fill=alertM, line width=0.3pt] (44,-21.7) circle (0.42);
+\foreach \h [count=\i from 0] in {2.2,3.4,4.3,4.6,4.1,3.2,2.2,1.3} {
+  \draw[postI, line width=0.45pt] ({46.6+1.1*\i},-25.3) -- ({46.6+1.1*\i},{-25.3+\h});
+  \filldraw[draw=postI, fill=postM, line width=0.3pt] ({46.6+1.1*\i},{-25.3+\h}) circle (0.36);}
+% product mix: posterior draws on the simplex of the three products
+\filldraw[draw=noteK, fill=white, line width=0.4pt, line join=round] (44.6,-37.1) -- (53.4,-37.1) -- (49,-30.9) -- cycle;
+\foreach \dx/\dy in {-0.7/0.3,0.5/0.5,0.2/-0.6,-0.4/-0.4,0.8/-0.2,-0.9/-0.5,0.1/0.9,-0.2/0.4,0.6/-0.7,-0.6/0.7}
+  \fill[postI] ({49+\dx},{-35+\dy}) circle (0.2);
+\foreach \x/\y/\f/\o in {44.6/-37.1/shopM/shopI, 53.4/-37.1/learnM/learnI, 49/-30.9/pairM/pairI}
+  \filldraw[draw=\o, fill=\f, line width=0.3pt] (\x,\y) circle (0.55);
+% allowance scale: posterior on 32 points of the compatible interval
+\fill[white] (45.4,-48.3) rectangle (53.4,-42.1);
+\draw[gOff, line width=0.4pt] (43,-48.3) -- (45.4,-48.3) (53.4,-48.3) -- (55,-48.3);
+\draw[lineK, line width=0.4pt] (45.4,-48.3) -- (53.4,-48.3);
+\filldraw[draw=postI, fill=postM, line width=0.45pt] (45.4,-48.3) -- (45.4,-42.7)
+  .. controls (47.6,-44.6) and (50.2,-46) .. (53.4,-46.7) -- (53.4,-48.3) -- cycle;
+\foreach \j in {0,...,31} \draw[postI, line width=0.25pt] ({45.4+\j*8/31},-48.3) -- ({45.4+\j*8/31},-48.85);
+\draw[noteK, line width=0.35pt, densely dashed] (45.4,-48.3) -- (45.4,-42.1) (53.4,-48.3) -- (53.4,-42.1);
+% ---- scrambled Sobol points (group 1 dark, group 2 light)
+\foreach \x/\y in {120.03/-13.72,119.08/-9.93,118.12/-15.62,117.17/-11.82,123.83/-12.77,122.88/-8.97,121.92/-14.68,120.98/-10.88}
+  \fill[postI] (\x,\y) circle (0.38);
+\foreach \x/\y in {122.88/-26.88,123.83/-30.68,120.98/-24.98,121.92/-28.77,119.08/-27.82,120.03/-31.62,117.17/-25.93,118.12/-29.73}
+  \filldraw[draw=postI, fill=postM, line width=0.3pt] (\x,\y) circle (0.38);
+% ---- scenario streams of the two groups: one row per Sobol point, arrivals as ticks from t to t+H
+\fill[postT] (127.8,-24.35) rectangle (153,-25.25);                       % row of the scenario omega
+\foreach \y in {-8.8,-9.8,...,-15.8,-24.8,-25.8,...,-31.8} \draw[edgeK, line width=0.3pt] (127.8,\y) -- (153,\y);
+\foreach \y in {-8.3,-24.3} {
+  \draw[alertI, line width=0.5pt] (127.8,\y) -- (127.8,\y-8.2);
+  \draw[noteK, line width=0.35pt, densely dashed] (153,\y) -- (153,\y-8.2);}
+\foreach \x/\y in {131.6/-8.8,136.4/-8.8,141.7/-8.8,150.0/-8.8,135.4/-9.8,137.0/-9.8,140.0/-9.8,148.4/-9.8,152.4/-9.8,
+    129.6/-10.8,132.6/-10.8,130.0/-11.8,133.4/-11.8,136.9/-11.8,138.4/-11.8,140.5/-11.8,142.8/-11.8,150.3/-11.8,
+    129.7/-12.8,135.0/-12.8,136.9/-12.8,140.7/-12.8,142.5/-12.8,144.0/-12.8,150.5/-12.8,129.9/-13.8,141.1/-13.8,
+    147.5/-13.8,149.8/-13.8,137.1/-14.8,140.5/-14.8,144.7/-14.8,146.7/-14.8,132.1/-15.8,141.8/-15.8,148.7/-15.8,151.0/-15.8}
+  \draw[postI, line width=0.6pt] (\x,\y+0.36) -- (\x,\y-0.36);
+\foreach \x/\y in {131.1/-25.8,136.5/-25.8,145.8/-25.8,148.1/-25.8,132.2/-26.8,136.3/-26.8,138.1/-26.8,139.7/-26.8,
+    142.3/-26.8,147.1/-26.8,149.3/-26.8,152.5/-26.8,133.8/-27.8,136.3/-28.8,139.0/-28.8,129.5/-29.8,135.0/-29.8,
+    141.5/-29.8,143.4/-29.8,147.8/-29.8,151.3/-29.8,129.9/-30.8,133.2/-30.8,139.9/-30.8,131.7/-31.8,134.1/-31.8,
+    135.8/-31.8,144.1/-31.8,147.1/-31.8}
+  \draw[postI!55!postM, line width=0.6pt] (\x,\y+0.36) -- (\x,\y-0.36);
+\foreach \x in {130.2,133.0,136.9,139.6,143.8,147.1,150.4}                 % the scenario omega shown below
+  \draw[postI, line width=0.9pt] (\x,-24.44) -- (\x,-25.16);
+\node[txt, text=postI, anchor=west] at (154,-24.8) {$\omega$};
+% ---- one scenario: future orders with their products up to t+H; a later order is not retained
+\foreach \x/\p in {122.73/gprodA, 126.39/gprodC, 131.48/gprodB, 135.01/gprodA, 140.49/gprodA, 144.8/gprodB, 149.11/gprodC} {
+  \pic at (\x,-44.6) {garr={postM}{postI}};
+  \pic[scale=0.55] at (\x,-40.7) {\p};}
+\pic at (156.6,-44.6) {gfuture};
 \end{tikzpicture}
 \end{document}

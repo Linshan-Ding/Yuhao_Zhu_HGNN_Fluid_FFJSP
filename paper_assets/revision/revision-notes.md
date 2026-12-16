@@ -455,3 +455,49 @@ with Section 4.5 on the source of alpha and beta; the small-panel statements nam
 - stylecheck.py accepts make-to-order, make-to-stock, assemble-to-order and engineer-to-order as fixed phrases.
 - The letter compiles in submission/ (make_submission.py) and from the repository root (Overleaf, latexmk with or
   without -outdir=submission); the three builds give the same text.
+
+# Round 10 (2026-12-16): method schematics
+
+Request of the authors: give Fig. 1 richer and more pictorial elements than the other schematics, because it shows the
+problem, and rebuild its layout; restructure the layout of Figs. 2 to 6 in a scientific palette and style, and add drawn
+elements and icons in moderation for readability.
+
+- Style: a role palette in scifig-preamble.tex (shop blue, posterior violet, paired evaluation teal, learning orange,
+  alert red, outcome green, neutral grey; a dark, a middle and a light shade each) and shared styles for panels, cards,
+  key blocks, badges, chips, flows and loops. A new glyph library, scifig-glyphs.tex, draws the products A, B and C (cube,
+  cylinder, hexagonal bar), machines with a status lamp and a progress bar, buffers, order tickets, arrival marks, a
+  monitor, a clock, a truck, a bin and a no-entry sign. The product shapes and the role colours mean the same in every
+  schematic. The icons of scifig-icons.tex take the role colours; the data figures are unchanged.
+- Fig. 1 (problem, 63 mm high): the order stream as tickets (product and due date) with their arrival marks on a time
+  axis and a future order; the scheduler at a workstation, which observes H_t and dispatches the waiting order s to the
+  idle eligible machine m_21; three stages with buffers and eligible parallel machines, busy and idle, and a no-entry
+  sign on m_22, which is not eligible for the product of s; the three outcomes (on time, late, removed) with their
+  conditions and a ring chart of the fulfillment rate eta; a legend row. The caption names the no-entry sign and the
+  removal of a waiting order that can no longer meet its due date.
+- Fig. 2 (framework, 70 mm): the three zones of round 8 in the new palette with redrawn glyphs; caption unchanged.
+- Fig. 3 (posterior, 54 mm): the public history as a time axis with arrivals in product colours, the statistics Y and Z
+  and the product counts; the fitted priors; four rows of the posterior (arrival rate on a grid of 48 with its density
+  formula, end of the stream, Dirichlet product mix, allowance scale on 32 grid points), each with a small plot; the two
+  scrambled Sobol groups as raster plots of eight scenarios each, and one scenario omega enlarged with its future orders
+  up to the horizon. Caption unchanged.
+- Fig. 4 (paired evaluation, 48 mm): the state at epoch t (one busy and one idle machine, two waiting orders); the
+  branches of a^0, a^1 and a^2 with the shared future arrivals of omega, decision points, the merge of equal public
+  states and the counts G of orders on time; the paired differences of a^1 in all 16 scenarios as tiles, with the group
+  means 0.75 and 0.25, the paired mean 0.50 and the conservative value 0.25. The caption says how the two statistics are
+  formed from the tiles and that the counts and differences are illustrative.
+- Fig. 5 (actor-critic, 59 mm): the feature matrix (28 state and action features, 9 scores) and three rows: the
+  per-action path (embedding, self-attention, transition block, preference over five atoms), the state path (pooling,
+  heads of alpha and beta) and the critic; edge labels give the layer widths, and the paired statistics and the planner
+  score reach the logit along the top. The caption names the rows and the path along the top.
+- Fig. 6 (training pipeline, 61 mm): stage 1 (prefitting on the corpus), stage 2 (125 online batches: 12 episodes on
+  I_0 with the experience graph and the best schedule, the generated instance with a reference run and two sampled
+  episodes, the weighted loss whose five terms sit at the height of their inputs, eight AdamW updates and the dashed
+  loop to the next batch) and the checkpoint selection on 18 calibration instances. The caption names the dashed loop.
+- figcheck: every schematic 0 FAIL and 0 note. One overlap that figcheck cannot see, because the line was drawn before
+  the text, was found by eye and fixed: in Fig. 4 a bracket crossed the two counts G. The tiles of Fig. 4, whose digits
+  PyMuPDF merged into one text line, are written column by column, so each digit is checked on its own.
+- Float placement: Fig. 4 grew by 5 mm and Fig. 6 first went two pages after its citation, behind Algorithm 1. Its source
+  now follows that of Fig. 5, so both are queued together; Figs. 5 and 6 share a page, as in round 9, and Fig. 6 stands one
+  page before its first citation. Every other main-text float keeps its page of round 9.
+- Checks: build_all.py all figures 0 FAIL; latexmk 40 pages without overfull, underfull or undefined warnings; check.py
+  (venue eswa) all checks passed.

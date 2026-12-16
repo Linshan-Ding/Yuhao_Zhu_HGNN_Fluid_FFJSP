@@ -1,67 +1,140 @@
-% Fig. problem: online order fulfillment in a dynamic flexible flow shop (icon mode, scifig-icons.tex).
-% Left = input (arriving orders, the future ones unobserved), middle = the system (stages in series with parallel
-% eligible machines and a decision epoch at stage 2), right = effect (an order counts only if its last operation
-% ends by its due date, and the fulfillment rate). Three stages and seven machines are illustrative.
-% v1 topology (cards, stage boxes, machines, main flow) -> v2 labels and group tabs -> v3 icons; figcheck after each.
+% Fig. problem: online order fulfillment in a dynamic flexible flow shop (illustrated mode, redesign of 2026-12).
+% Grid of five panels: left = the order stream (tickets of arrived orders, a future order, arrival times on a time
+% axis); top = the scheduler at a decision epoch and the objective; bottom = the flexible flow shop (three stages in
+% series, a buffer and eligible parallel machines per stage) and the outcome of every order (on time, late, removed).
+% Glyphs from scifig-glyphs.tex: products, machines, buffers, tickets, workstation, truck, clock, bin, badges.
+% The decision epoch: m21 is idle and eligible for the waiting order s, m22 is idle but not eligible for its
+% product, all other machines are busy. Three stages, seven machines and three products are illustrative.
+% v1 panels, zones, machines, buffers, tickets and main flows -> v2 titles, labels, time axis, observation and
+% dispatch, removal, legend -> v3 products, badges, highlights, workstation, outcome glyphs; figcheck after each.
 \documentclass[border=1pt]{standalone}
 \input{scifig-preamble}
 \input{scifig-icons}
+\input{scifig-glyphs}
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  card/.style={draw, rounded corners=1pt, fill=oiblue!8, line width=0.5pt, text width=29mm, minimum height=6.2mm,
-               inner sep=1.4pt, align=left, font=\scriptsize},
-  future/.style={card, dashed, fill=white, draw=oigray},
-  stage/.style={draw=oigray, fill=oigray!6, rounded corners=2pt, line width=0.5pt, minimum width=21mm, minimum height=35mm},
-  mach/.style={draw, fill=white, rounded corners=1pt, line width=0.5pt, minimum width=15mm, minimum height=6.2mm,
-               inner sep=1pt, font=\scriptsize},
-  idle/.style={mach, draw=oigreen!70!black, line width=0.9pt, fill=oigreen!12},
-  noelig/.style={mach, dashed, draw=oigray, text=oigray},
-  outc/.style={draw, rounded corners=1pt, line width=0.5pt, text width=27mm, minimum height=6.6mm, inner sep=1.4pt,
-               align=left, font=\scriptsize},
-  arr/.style={-{Stealth[length=1.8mm]}, line width=0.7pt}]
-% ---------------- left: order stream
-\node[card]   (o1) at (16,-6)  {\icOrder\ Order 1: $r_1$, $a_1$, $d_1$};
-\node[card]   (o2) at (16,-14) {\icOrder\ Order 2: $r_2$, $a_2$, $d_2$};
-\node[card]   (o3) at (16,-22) {\icOrder\ Order 3: $r_3$, $a_3$, $d_3$};
-\node[future] (o4) at (16,-31.5) {\icOrder\ Future orders, not yet\\observed, $N$ unknown};
-% ---------------- middle: three stages with parallel machines
-\node[stage] (st1) at (56,-18.5) {};
-\node[stage] (st2) at (84,-18.5) {};
-\node[stage] (st3) at (112,-18.5) {};
-\foreach \s/\j in {st1/1, st2/2, st3/3}
-  \node[font=\scriptsize, anchor=north] at ([yshift=-0.8mm]\s.north) {Stage \j};
-\node[mach]   (m11) at (56,-15) {\icMachine\ $m_{11}$};
-\node[mach]   (m12) at (56,-26) {\icMachine\ $m_{12}$};
-\node[idle]   (m21) at (84,-11.5) {\icMachine\ $m_{21}$};
-\node[noelig] (m22) at (84,-20.5) {\icMachine\ $m_{22}$};
-\node[mach]   (m23) at (84,-29.5) {\icMachine\ $m_{23}$};
-\node[mach]   (m31) at (112,-15) {\icMachine\ $m_{31}$};
-\node[mach]   (m32) at (112,-26) {\icMachine\ $m_{32}$};
-% ---------------- right: fulfillment
-\node[outc, fill=oigreen!12]     (ok)   at (145,-8)  {\icYes\ On time, $C_s\le d_s$};
-\node[outc, fill=oivermilion!10] (late) at (145,-18) {\icNo\ Late or removed};
-\node[outc, fill=white, align=center, minimum height=9mm] (eta) at (145,-29.5)
-     {Fulfillment rate\\$\eta={}$on-time orders$/N$};
-% ---------------- main flow: arrivals, stage to stage through unlimited buffers, completions
-\foreach \o in {o1, o2, o3} \draw[line width=0.7pt] (\o.east) -| (36,-18.5);
-\draw[arr] (36,-18.5) -- (st1.west |- 0,-18.5);
-\draw[arr] (st1.east |- 0,-18.5) -- (st2.west |- 0,-18.5);
-\draw[arr] (st2.east |- 0,-18.5) -- (st3.west |- 0,-18.5);
-\draw[arr] (st3.east |- ok.west) -- (ok.west);
-\draw[arr] (st3.east |- late.west) -- (late.west);
-% ---------------- decision epoch at stage 2
-\node[block, fill=oiorange!18, text width=84mm, minimum height=7mm, font=\scriptsize] (dec) at (84,-45.5)
-     {\icClock\ Decision epoch $t$: machine $m_{21}$ is idle while an eligible order waits,\\and the scheduler either dispatches an order $(s,m)$ or waits};
-\draw[feedback] (dec.north) -- (st2.south);
-% ---------------- groups with their tabs above
-\begin{scope}[on background layer]
-  \node[group, fit=(o1)(o4), inner sep=2.2mm] (g1) {};
-  \node[group, fit=(st1)(st3), inner sep=2.2mm] (g2) {};
-  \node[group, fit=(ok)(eta), inner sep=2.2mm] (g3) {};
+  zone/.style={fill=sandT, rounded corners=2pt},
+  bus/.style={draw=lineK!60, line width=0.45pt},
+  stub/.style={draw=lineK!60, line width=0.45pt, -{Stealth[length=1.1mm, width=0.9mm]}}]
+% ================================================================ v1: panels, stage zones, machines, buffers, tickets
+\draw[rpanel=shop] (0,0) rectangle (33,-62);                                   % order stream
+\draw[rpanel=learn] (36.5,0) rectangle (126.5,-11.5);                          % scheduler
+\draw[rpanel=ok] (129.5,0) rectangle (162,-11.5);                              % objective
+\draw[draw=sandM, fill=white, rounded corners=2.5pt, line width=0.55pt] (36.5,-17.5) rectangle (126.5,-62);   % shop
+\draw[draw=edgeK, fill=paperK, rounded corners=2.5pt, line width=0.55pt] (129.5,-17.5) rectangle (162,-62);  % outcomes
+\foreach \z in {38.3, 67.7, 97.1} \fill[zone] (\z,-22.5) rectangle (\z+27.6,-56.5);
+% buffers (unlimited), one per stage, in front of its machines
+\foreach \z in {38.3, 67.7, 97.1} \pic at (\z+4.4,-40.5) {gbuffer=21};
+% machines: name, lamp (okM idle, gOff busy), progress bar on the screen (busy)
+\pic at (55.7,-35.5)  {gmachine={$m_{11}$}{gOff}{pairM}};
+\pic at (55.7,-45.5)  {gmachine={$m_{12}$}{gOff}{pairM}};
+\pic at (85.1,-30.5)  {gmachine={$m_{21}$}{okM}{gPanel}};
+\pic at (85.1,-40.5)  {gmachine={$m_{22}$}{okM}{gPanel}};
+\pic at (85.1,-50.5)  {gmachine={$m_{23}$}{gOff}{pairM}};
+\pic at (114.5,-35.5) {gmachine={$m_{31}$}{gOff}{pairM}};
+\pic at (114.5,-45.5) {gmachine={$m_{32}$}{gOff}{pairM}};
+% tickets of arrived orders and a future order
+\pic at (16.5,-10.5) {gticket={29}{gprodA}{\textbf{Order 1}\\due $d_1$}};
+\pic at (16.5,-20)   {gticket={29}{gprodB}{\textbf{Order 2}\\due $d_2$}};
+\pic at (16.5,-33.5) {gticket={29}{gprodC}{\textbf{Order $n$}\\due $d_n$}};
+\pic at (16.5,-43)   {gghost={29}{future orders,\\$N$ unknown}};
+% ---------------------------------------------------------------- main flows
+% release of arrived orders into the buffer of stage 1
+\foreach \y in {-10.5,-20,-33.5} \draw[lineK, line width=0.6pt] (31,\y) -- (34.6,\y);
+\draw[lineK, line width=0.6pt] (34.6,-10.5) -- (34.6,-40.5);
+\draw[flow, line width=0.6pt] (34.6,-40.5) -- (39.7,-40.5);
+% each stage: buffer -> bus -> eligible machines -> bus -> next stage
+\foreach \z/\rows in {38.3/{-35.5,-45.5}, 67.7/{-30.5,-40.5,-50.5}, 97.1/{-35.5,-45.5}} {
+  \draw[bus] (\z+7.4,-40.5) -- (\z+9.4,-40.5);
+  \foreach \y in \rows {
+    \draw[stub] (\z+9.4,\y) -- (\z+11.6,\y);
+    \draw[bus] (\z+23.2,\y) -- (\z+25.4,\y);}}
+\draw[bus] (47.7,-35.5) -- (47.7,-45.5);  \draw[bus] (63.7,-35.5) -- (63.7,-45.5);
+\draw[bus] (77.1,-30.5) -- (77.1,-50.5);  \draw[bus] (93.1,-30.5) -- (93.1,-50.5);
+\draw[bus] (106.5,-35.5) -- (106.5,-45.5); \draw[bus] (122.5,-35.5) -- (122.5,-45.5);
+\draw[flow, line width=0.6pt] (63.7,-40.5) -- (69.1,-40.5);
+\draw[flow, line width=0.6pt] (93.1,-40.5) -- (98.5,-40.5);
+% completed orders leave stage 3 on time or late
+\draw[lineK, line width=0.6pt] (122.5,-40.5) -- (125.6,-40.5);
+\draw[lineK, line width=0.6pt] (125.6,-33) -- (125.6,-43.5);
+\draw[flow, line width=0.6pt] (125.6,-33) -- (130.6,-33);
+\draw[flow, line width=0.6pt] (125.6,-43.5) -- (133.6,-43.5);
+% ================================================================ v2: titles, labels, time axis, observation, dispatch,
+% removal and legend
+\node[rtitle=shop] at (2.2,-3.2) {\icOrder\ Order stream};
+\node[rtitle=sand] at (38.3,-20.3) {\icShop\ Flexible flow shop};
+\node[rtitle=ok] at (131.5,-20.3) {\icOutcome\ Order outcomes};
+\foreach \z/\j in {38.3/1, 67.7/2, 97.1/3}
+  \node[font=\scriptsize\bfseries, text=sandI, anchor=west, inner sep=0pt] at (\z+1.4,-25.2) {Stage \j};
+\node[font=\scriptsize, text=txtK, inner sep=0pt] at (16.5,-26.7) {$\vdots$};
+% arrival times: arrived orders up to now t, future arrivals unknown
+\draw[flowthin, draw=noteK] (2.5,-53.5) -- (31,-53.5);
+\fill[alertI] (19.35,-50.3) rectangle (19.65,-55);
+\foreach \x/\l in {4/{$a_1$}, 8/{$a_2$}, 15.8/{$a_n$}}
+  \node[font=\scriptsize, inner sep=0pt, anchor=base] at (\x,-57.6) {\l};
+\node[font=\scriptsize, text=noteK, inner sep=0pt, anchor=base] at (11.9,-57.6) {$\cdots$};
+\node[font=\scriptsize, text=alertI, inner sep=0pt, anchor=base] at (19.5,-57.6) {$t$};
+\node[ntext, anchor=base] at (25.6,-57.6) {future};
+% scheduler at the decision epoch, and its two actions
+\node[rtitle=learn] at (52,-3.7) {Scheduler at decision epoch $t$};
+\node[font=\scriptsize, text=txtK, anchor=west, inner sep=0pt] at (52,-7.9) {a machine is idle, an eligible order waits};
+\node[rchip=learn, fill=white, anchor=west] at (100.5,-3.6) {\icAction\ dispatch $(s,m)$};
+\node[rchip=learn, fill=white, anchor=west] at (100.5,-8.1) {\icWait\ wait};
+\node[font=\scriptsize, text=noteK, inner sep=0pt] at (97.3,-5.85) {or};
+% observation of the public history and the chosen dispatch
+\draw[loopback] (118,-17.5) -- (118,-11.5);
+\node[tag, anchor=east, text=noteK] at (117.2,-14.5) {observes $\mathcal H_t$};
+\draw[-{Stealth[length=1.8mm, width=1.35mm]}, line width=0.8pt, draw=learnI] (84,-11.5) -- (84,-27.4);
+\node[tag, anchor=west, text=learnI] at (84.8,-14.5) {$(s,m_{21})$};
+% objective
+\node[rtitle=ok] at (139.4,-3.7) {Fulfillment rate $\eta$};
+\node[font=\scriptsize, text=txtK, anchor=west, inner sep=0pt] at (139.4,-7.9) {${}={}$on-time orders$/N$};
+% outcomes of an order
+\node[font=\scriptsize, anchor=west, align=left, inner sep=0pt] at (142.3,-33) {on time\\$C_s\le d_s$};
+\node[font=\scriptsize, anchor=west, align=left, inner sep=0pt] at (142.3,-43.5) {late\\$C_s>d_s$};
+\node[font=\scriptsize, anchor=west, align=left, inner sep=0pt] at (142.3,-54.2) {removed when\\$t+\underline P_{r_sj_s}>d_s$};
+\node[ntext, anchor=west] at (131.5,-59.6) {only on-time orders count};
+% a waiting order that can no longer meet its due date is removed from its buffer
+\draw[-{Stealth[length=1.5mm, width=1.1mm]}, line width=0.55pt, draw=alertI, densely dashed]
+  (101.5,-51) -- (101.5,-54.2) -- (133.7,-54.2);
+% legend of the machine states and the buffers
+\begin{scope}[shift={(39.3,-59.6)}]
+  \filldraw[draw=gInk, line width=0.25pt, fill=okM] (0.5,0) circle (0.5);
+  \node[font=\scriptsize, anchor=west, inner sep=0pt] at (1.6,0) {idle};
+  \filldraw[draw=gInk, line width=0.25pt, fill=gOff] (9.3,0) circle (0.5);
+  \node[font=\scriptsize, anchor=west, inner sep=0pt] at (10.4,0) {busy};
+  \pic[scale=0.8] at (19.3,0) {gban};
+  \node[font=\scriptsize, anchor=west, inner sep=0pt] at (20.8,0) {not eligible for the product $r_s$ of $s$};
+  \node[font=\scriptsize, anchor=west, inner sep=0pt, text=noteK] at (63.5,0) {buffers unlimited};
 \end{scope}
-\node[grouptab, anchor=south west] at ([yshift=0.2mm]g1.north west) {arriving orders};
-\node[grouptab, anchor=south west] at ([yshift=0.2mm]g2.north west) {flexible flow shop with eligible parallel machines};
-\node[grouptab, anchor=south west] at ([yshift=0.2mm]g3.north west) {whole-order fulfillment};
+% ================================================================ v3: products, badges, highlights, glyphs
+% products in process (busy machines) and waiting in the buffers
+\foreach \x/\y/\p in {53.2/-35.6/gprodB, 53.2/-45.6/gprodA, 82.6/-50.6/gprodC, 112/-35.6/gprodA, 112/-45.6/gprodB}
+  \pic at (\x,\y) {\p};
+\foreach \x/\y/\p in {42.7/-47.6/gprodC, 42.7/-43.6/gprodA, 72.1/-47.6/gprodB, 101.5/-47.6/gprodC}
+  \pic at (\x,\y) {\p};
+\pic at (82.6,-40.6) {gban};                                                   % m22 is not eligible for the product of s
+% the waiting order s and its route to the idle eligible machine m21
+\draw[learnI, line width=0.5pt, densely dashed, rounded corners=0.8pt] (69.7,-50.1) rectangle (74.5,-45.1);
+\node[font=\scriptsize, text=learnI, inner sep=0pt] at (72.1,-42.9) {$s$};
+\draw[learnI, line width=0.75pt, -{Stealth[length=1.2mm, width=1mm]}] (75.1,-40.5) -- (77.1,-40.5) -- (77.1,-30.5) -- (79.3,-30.5);
+% arrival markers in the colours of the products of the tickets, future arrivals in grey
+\pic at (4,-53.5) {garr={shopM}{shopI}};
+\pic at (8,-53.5) {garr={learnM}{learnI}};
+\pic at (15.8,-53.5) {garr={pairM}{pairI}};
+\pic at (23.5,-53.5) {gfuture}; \pic at (27.5,-53.5) {gfuture};
+% scheduler workstation, objective, outcome glyphs
+\pic[scale=0.92] at (44,-5.75) {gmonitor};
+\begin{scope}[shift={(134.4,-5.75)}]
+  \fill[okM] (90:3.3) arc[start angle=90, end angle=-162, radius=3.3] -- (-162:1.9) arc[start angle=-162, end angle=90, radius=1.9] -- cycle;
+  \fill[alertM] (-162:3.3) arc[start angle=-162, end angle=-216, radius=3.3] -- (-216:1.9) arc[start angle=-216, end angle=-162, radius=1.9] -- cycle;
+  \fill[gOff] (-216:3.3) arc[start angle=-216, end angle=-270, radius=3.3] -- (-270:1.9) arc[start angle=-270, end angle=-216, radius=1.9] -- cycle;
+  \fill[white] (0,0) circle (1.85);
+  \node[font=\scriptsize, inner sep=0pt] at (0,0) {$\eta$};
+\end{scope}
+\pic[scale=0.85] at (135.8,-33) {gtruck};  \pic at (133.85,-32.4) {gok};
+\pic at (135.8,-43.5) {gclock};             \pic at (137.5,-45.1) {gno};
+\pic at (135.8,-54.2) {gbin};
 \end{tikzpicture}
 \end{document}

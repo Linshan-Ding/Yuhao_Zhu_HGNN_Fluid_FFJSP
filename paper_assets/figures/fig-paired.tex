@@ -1,56 +1,116 @@
-% Fig. paired: paired closed-loop evaluation of three first actions on one posterior scenario.
-% Left = input (decision epoch with a reference assignment and two challengers), middle = mechanism
-% (common future arrivals, causal continuation, state merging), right = output (exact differences and the
-% two group statistics). The integers are illustrative. Icon mode (scifig-icons.tex).
+% Fig. paired: paired closed-loop evaluation of three first actions in one posterior scenario (redesign of 2026-12).
+% Left = the decision epoch (machine m1 busy, m2 idle, two orders waiting) and the queried first actions, the
+% reference a0 of the planner and two challengers. Middle = the three branches in one scenario omega: the shared
+% future arrivals of omega (violet), decisions of the causal continuation policy pi_c, branch a2 merging into the
+% reference branch at the same public state. Right = the exact differences Delta_omega and, for a1, the differences
+% in the 16 scenarios of the two groups with the group means, the paired mean and the conservative value.
+% Colours as in Fig. 2: a0 grey, a1 teal solid, a2 teal dashed, groups Omega_1 dark and Omega_2 light violet.
+% The counts and differences are illustrative.
+% v1 cards, panel, lanes and flows -> v2 titles, texts and formulas -> v3 glyphs; figcheck after each.
 \documentclass[border=1pt]{standalone}
 \input{scifig-preamble}
 \input{scifig-icons}
+\input{scifig-glyphs}
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  start/.style={circle, draw, fill=white, line width=0.6pt, inner sep=0pt, minimum size=2.6mm},
-  merge/.style={circle, draw, fill=oiyellow!45, line width=0.6pt, inner sep=0pt, minimum size=3mm},
+  head/.style={font=\scriptsize\bfseries, text=#1I, anchor=west, inner sep=0pt},
+  txt/.style={font=\scriptsize, text=txtK, inner sep=0.3pt},
   lane/.style={line width=0.9pt},
-  arr/.style={-{Stealth[length=1.8mm]}, line width=0.6pt},
-  arrival/.style={isosceles triangle, isosceles triangle apex angle=60, shape border rotate=-90, draw=oigreen!70!black,
-                  fill=oigreen!35, inner sep=0pt, minimum size=2.4mm, line width=0.5pt},
-  outbox/.style={block, text width=36mm, minimum height=7mm, fill=white}]
-% ---------------- left: decision epoch
-\node[block, text width=23mm, minimum height=31mm, fill=oisky!10, anchor=north west] (epoch) at (0,13) {};
-\node[font=\footnotesize, anchor=north] at ([yshift=-1mm]epoch.north) {\icClock\ Decision epoch $t$};
-\node[font=\scriptsize, anchor=west] at (2.5,4) {\icMachine\ $m_1$ busy};
-\node[font=\scriptsize, anchor=west] at (2.5,-4) {\icMachine\ $m_2$ idle};
-\node[font=\scriptsize, anchor=west, align=left] at (2.5,-12) {\icOrder\ two orders\\\phantom{\icOrder\ }waiting};
-% ---------------- middle: one posterior scenario
-\def\xs{34}\def\xe{94}\def\xm{67}
-\node[font=\scriptsize, anchor=west] at (\xs-1,13.5) {future arrivals of scenario $\omega\in\Omega_1\cup\Omega_2$, shared by all branches};
-\foreach \x in {46,58,81} {
-  \draw[annot, densely dotted] (\x,7.5) -- (\x,-21);
-  \node[arrival] at (\x,8.6) {};
-}
-\node[start] (s0) at (\xs,0) {};
-\node[start] (s1) at (\xs,-9) {};
-\node[start] (s2) at (\xs,-18) {};
-\node[font=\footnotesize, anchor=south] at ([yshift=0.4mm]s0.north) {$a^0$};
-\node[font=\footnotesize, anchor=south] at ([yshift=0.4mm]s1.north) {$a^1$};
-\node[font=\footnotesize, anchor=south] at ([yshift=0.4mm]s2.north) {$a^2$};
-\draw[arr] (epoch.east |- s0) -- (s0);
-\draw[arr] (epoch.east |- s1) -- (s1);
-\draw[arr] (epoch.east |- s2) -- (s2);
-\node[merge] (mg) at (\xm,0) {};
-\draw[lane, oiblue] (s0) -- (mg) -- (\xe,0);
-\draw[lane, oivermilion] (s1) -- (\xe,-9);
-\draw[lane, oipurple] (s2) -- (\xm,-18) -- (mg);
-\node[lbl, anchor=north west] at (\xm+1.5,-12) {\icMerge\ same public state, merged};
-\node[lbl] at (52,-4.6) {causal continuation $\pi_c$};
-\node[font=\scriptsize, anchor=west, fill=white, inner sep=1pt] (g0) at (\xe+1,0) {$G(a^0,\omega)=17$};
-\node[font=\scriptsize, anchor=west, fill=white, inner sep=1pt] (g1) at (\xe+1,-9) {$G(a^1,\omega)=18$};
-\draw[annot, -{Stealth[length=1.6mm]}] (\xs,-24) -- (\xe,-24) node[font=\scriptsize, text=black, anchor=west] {time};
-% ---------------- right: exact differences and group statistics
-\draw[annot, line width=0.6pt, black] (114,1.5) -- (115.5,1.5) -- (115.5,-10.5) -- (114,-10.5);
-\node[outbox, anchor=west] (d) at (124,-4.5) {\icDiff\ Exact differences\\$\Delta_\omega(a^1)=+1$, $\Delta_\omega(a^2)=0$};
-\draw[arr] (115.5,-4.5) -- (d.west);
-\node[outbox, anchor=north] (s) at ([yshift=-5mm]d.south) {\icStats\ Group means $\bar\Delta_1,\bar\Delta_2$\\$\hat\mu(a)=(\bar\Delta_1+\bar\Delta_2)/2$\\$\hat\ell(a)=\min(\bar\Delta_1,\bar\Delta_2)$};
-\draw[arr] (d) -- (s);
+  start/.style={circle, draw=gInk, fill=white, line width=0.5pt, inner sep=0pt, minimum size=2.1mm},
+  merge/.style={circle, draw=pairI, fill=learnM, line width=0.5pt, inner sep=0pt, minimum size=2.5mm}]
+\newcommand{\card}[3]{%   white card with a tinted header band, top-left corner at the scope origin
+  \fill[white, rounded corners=2pt] (0,0) rectangle (#1,-#2);
+  \begin{scope}\clip[rounded corners=2pt] (0,0) rectangle (#1,-#2);\fill[#3T] (0,0) rectangle (#1,-5);\end{scope}
+  \draw[#3M, line width=0.6pt, rounded corners=2pt] (0,0) rectangle (#1,-#2);}
+% ================================================================ cards, panel, lanes and flows
+\begin{scope}[shift={(0,0)}]   \card{30}{47}{shop} \end{scope}          % decision epoch
+\draw[draw=edgeK, fill=paperK, rounded corners=2.5pt, line width=0.55pt] (33,0) rectangle (112,-47);  % one scenario
+\begin{scope}[shift={(115,0)}] \card{47}{47}{pair} \end{scope}          % exact differences and statistics
+% decision epoch -> three first actions
+\draw[flow] (30,-23) -- (38.95,-23);
+\draw[lineK, line width=0.6pt] (35.4,-15.5) -- (35.4,-30.5);
+\draw[flowthin] (35.4,-15.5) -- (38.95,-15.5);
+\draw[flowthin] (35.4,-30.5) -- (38.95,-30.5);
+% three branches: a1 runs on, a2 reaches the public state of a0 and is merged
+\foreach \x in {52,64,85} {                                              % shared future arrivals of omega
+  \draw[postM, densely dotted, line width=0.55pt] (\x,-11.4) -- (\x,-36.4);
+  \pic at (\x,-11.2) {garr={postM}{postI}};}
+\node[start] (s1) at (40,-15.5) {};
+\node[start] (s0) at (40,-23) {};
+\node[start] (s2) at (40,-30.5) {};
+\node[merge] (mg) at (72,-23) {};
+\draw[lane, pairI, -{Stealth[length=1.5mm]}] (s1) -- (91,-15.5);
+\draw[lane, lineK] (s0) -- (mg);
+\draw[lane, lineK, -{Stealth[length=1.5mm]}] (mg) -- (91,-23);
+\draw[lane, pairI, densely dashed, rounded corners=1.5pt] (s2) -- (72,-30.5) -- (mg);
+% outcomes -> differences
+\draw[lineK, line width=0.45pt] (109,-15.5) -- (110,-15.5) -- (110,-23) -- (109,-23);
+\draw[flow] (110,-19.25) -- (116.3,-19.25);
+% ================================================================ titles, texts and formulas
+% ---- decision epoch
+\node[head=shop] at (2,-2.5) {\icClock\ Decision epoch $t$};
+\node[txt, anchor=west] at (13.8,-11.8) {$m_1$ busy};
+\node[txt, anchor=west] at (13.8,-21.3) {$m_2$ idle};
+\node[txt, anchor=west, align=left] at (10,-31.5) {two orders\\waiting};
+\node[txt, anchor=west] at (2,-39.8) {\icPlanner\ reference $a^0$};
+\node[txt, anchor=west] at (2,-43.6) {\icRank\ challengers $a^1,a^2$};
+% ---- branches in one scenario
+\node[head=pair] at (35,-2.9) {\icBranch\ Closed-loop branches in scenario $\omega\in\Omega_1\cup\Omega_2$};
+\node[ntext, anchor=west] at (38.6,-7.3) {future arrivals of $\omega$, shared by all branches};
+\node[txt, anchor=south] at (40,-13.3) {$a^1$};
+\node[txt, anchor=south] at (40,-20.8) {$a^0$};
+\node[txt, anchor=south] at (40,-28.3) {$a^2$};
+\node[tag, text=noteK] at (57.5,-19.25) {causal continuation $\pi_c$};
+\node[tag, text=noteK, anchor=west, align=left] at (74,-28) {\icMerge\ same public state:\\merged, tail simulated once};
+\node[ntext, anchor=west] at (92.2,-12.6) {on-time orders};
+\node[txt, anchor=west] at (92.2,-15.5) {$G(a^1,\omega){=}18$};
+\node[txt, anchor=west] at (92.2,-23) {$G(a^0,\omega){=}17$};
+\draw[flowthin] (40,-37) -- (95,-37);
+\node[txt, anchor=north] at (40,-37.8) {$t$};
+\node[ntext, anchor=north east] at (95,-37.8) {until all orders of $\omega$ are resolved};
+\node[ntext, anchor=west] at (42.4,-43.6) {decision of $\pi_c$};
+\node[ntext, anchor=west] at (65.4,-43.6) {arrival in $\omega$};
+\node[ntext, anchor=west] at (89.4,-43.6) {merge};
+% ---- exact differences and group statistics
+\node[head=pair] at (117,-2.5) {\icDiff\ Exact paired differences};
+\node[txt, anchor=west] at (117,-8.3) {$\Delta_\omega(a)=G(a,\omega)-G(a^0,\omega)$};
+\node[ntext, anchor=west] at (117,-12.1) {an exact integer for given $\omega$ and $\pi_c$};
+\node[txt, anchor=west] at (117.2,-19.25) {in $\omega$: $\Delta_\omega(a^1)=+1$, $\Delta_\omega(a^2)=0$};
+\node[ntext, anchor=west] at (117,-24.4) {$\Delta_\omega(a^1)$ in 16 scenarios, $\omega$ boxed};
+\node[txt, text=postI, anchor=west] at (117.2,-28.5) {$\Omega_1$};
+\node[txt, text=postI, anchor=west] at (117.2,-32.7) {$\Omega_2$};
+% tiles of the two groups (teal = 1, white = 0, coral = -1); the values are set column by column, so that the
+% text extraction of figcheck reads every value as a label of its own
+\foreach \u/\w [count=\i from 0] in {1/1,1/0,0/0,1/1,1/0,0/1,1/0,1/-1} {
+  \foreach \v/\y in {\u/-26.8,\w/-31} {
+    \ifnum\v=1 \filldraw[draw=pairM, fill=pairT, line width=0.4pt] ({122.4+3.3*\i},\y) rectangle ({125.35+3.3*\i},\y-3.4);
+    \else\ifnum\v=0 \filldraw[draw=edgeK, fill=white, line width=0.4pt] ({122.4+3.3*\i},\y) rectangle ({125.35+3.3*\i},\y-3.4);
+    \else \filldraw[draw=alertM, fill=alertT, line width=0.4pt] ({122.4+3.3*\i},\y) rectangle ({125.35+3.3*\i},\y-3.4);\fi\fi
+    \ifnum\v=1 \node[txt, text=pairI] at ({123.875+3.3*\i},\y-1.7) {$1$};
+    \else\ifnum\v=0 \node[txt, text=noteK] at ({123.875+3.3*\i},\y-1.7) {$0$};
+    \else \node[txt, text=alertI] at ({123.875+3.3*\i},\y-1.7) {$-1$};\fi\fi}}
+\draw[postI, line width=0.9pt] (122.4,-31) rectangle (125.35,-34.4);      % the scenario omega of the middle panel
+\node[txt, text=postI, anchor=west] at (149.4,-28.5) {$\bar\Delta_1=0.75$};
+\node[txt, text=postI, anchor=west] at (149.4,-32.7) {$\bar\Delta_2=0.25$};
+\node[txt, anchor=west] at (117,-37.6) {$\hat\mu=(\bar\Delta_1+\bar\Delta_2)/2$, $\hat\ell=\min(\bar\Delta_1,\bar\Delta_2)$};
+\node[txt, anchor=west] at (117,-41.2) {paired mean $\hat\mu(a^1)=0.50$};
+\node[txt, anchor=west] at (117,-44.6) {conservative value $\hat\ell(a^1)=0.25$};
+% ================================================================ glyphs
+% ---- decision epoch: m1 busy with a product in process, m2 idle, two orders waiting in the buffer
+\pic[scale=0.62] at (8.2,-11.8) {gmachine={}{gOff}{pairM}};
+\pic[scale=0.42] at (6.65,-11.86) {gprodC};
+\pic[scale=0.62] at (8.2,-21.3) {gmachine={}{okM}{gPanel}};
+\pic at (5.2,-31.5) {gbuffer=9};
+\pic[scale=0.8] at (5.2,-29.4) {gprodA};
+\pic[scale=0.8] at (5.2,-33.6) {gprodB};
+% ---- decisions of the continuation policy on the three branches (the tail after the merge is shared)
+\foreach \x in {46.5,58.5,71,78.5,87.6} \filldraw[draw=pairI, fill=white, line width=0.45pt] (\x,-15.5) circle (0.55);
+\foreach \x in {47.5,58,66.5,78.5,87.6} \filldraw[draw=lineK, fill=white, line width=0.45pt] (\x,-23) circle (0.55);
+\foreach \x in {46,57.5,66.5}       \filldraw[draw=pairI, fill=white, line width=0.45pt] (\x,-30.5) circle (0.55);
+% ---- legend of the branch panel
+\filldraw[draw=lineK, fill=white, line width=0.45pt] (40.9,-43.6) circle (0.55);
+\pic at (63.9,-44.4) {garr={postM}{postI}};
+\node[merge] at (87.9,-43.6) {};
 \end{tikzpicture}
 \end{document}

@@ -35,6 +35,10 @@ w/o PE also simulates less. "Fulfillment rate" replaces "on-time rate". As built
 layouts with the main panel instances of the same conditions instead of showing the independent panel, which appears in
 the four-panel table, in the evidence ladder (Fig. 10 and its table) and in Appendix F.
 
+Changes of 2026-12-16 (round 10): the six method schematics (Figs. 1 to 6) redrawn at the authors' request with a role
+palette and drawn glyphs; Fig. 1 is the most pictorial. Captions of Figs. 1, 4, 5 and 6 follow the new drawings.
+Sections, data figures and tables unchanged.
+
 ## Sections
 1. Introduction
 2. Literature review
@@ -86,7 +90,8 @@ F. Paired statistics on all panels
 - Declaration of generative AI and AI-assisted technologies in the writing process
 
 ## Figures, tables and algorithms
-- Schematics (TikZ, icon mode; Fig. 2 in illustrated mode): Fig. 1 problem illustration, Fig. 2 framework, Fig. 3
+- Schematics (TikZ, role palette, icons with drawn glyphs; Fig. 1 the most pictorial): Fig. 1 problem illustration,
+  Fig. 2 framework, Fig. 3
   posterior and scenario groups, Fig. 4 paired evaluation and branch merging, Fig. 5 actor-critic architecture,
   Fig. 6 training pipeline
 - Data figures (matplotlib): Fig. 7 paired differences and win/tie/loss counts, Fig. 8 per-instance comparison,
