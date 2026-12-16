@@ -701,7 +701,8 @@ every number names what is compared with what.
 - Alternative with the word "scheduling" for retrieval (16 words): "Dynamic flexible flow shop scheduling for on-time
   order fulfillment: Bayesian paired scenario simulation with learned calibration".
 - Third option: keep the title of round 9.
-- Abstract (249 words by the counter of check.py; no limitation phrase and no term that only the body defines):
+- Abstract (247 words by the counter of check.py; no limitation phrase and no term that only the body defines; a
+  copy of the manuscript with this title and abstract compiles to 39 pages without warnings):
 
   Dynamic flexible flow shops must assign machines before future orders are known. Near or above capacity, each
   assignment determines which orders are fulfilled by their due dates. Dispatching rules and deep reinforcement
@@ -711,20 +712,21 @@ every number names what is compared with what.
   states yields exact paired differences in on-time orders under a continuation policy. An actor--critic trained by
   proximal policy optimization calibrates the weight of these differences in each state. On \NShops{} instances from
   four test sets, the method outperformed all \NExternal{} external methods in mean fulfillment rate, and an
-  independent replication reproduced its advantage over rollout and the rules. On the main test set, it exceeded the
-  strongest rule or DRL scheduler by \LadAbsTotalMain{} percentage points (pp) at \TpdOursMain{}~ms per decision.
-  Closed-loop rollout of known orders and posterior scenarios accounted for \LadAbsRollMain{} and \LadAbsPostMain{}~pp
-  of this advantage, and the learned calibration for \LadAbsCalMain{}~pp, statistically indistinguishable from zero.
-  Its untrained version outperformed every external method on this test set and retained its advantage over rollout
-  and the rules when demand departed from the prior through bursts, a skewed product mix, overload, drift or extreme
-  due dates. These results attribute on-time performance under uncertain demand mainly to closed-loop simulation of
-  posterior scenarios, with learning as a state-dependent calibration.
+  independent replication confirmed its advantage over rollout and the rules. On the main test set, it exceeded the
+  strongest rule or DRL scheduler by \LadAbsTotalMain{} percentage points (pp) at \TpdOursMain{}~ms per decision. Of
+  this advantage, closed-loop rollout of known orders contributed \LadAbsRollMain{}~pp, posterior scenarios
+  \LadAbsPostMain{}~pp and the learned calibration \LadAbsCalMain{}~pp, statistically indistinguishable from zero.
+  Without training, the method outperformed every external method on this test set and retained its advantage over
+  rollout and the rules when demand departed from the prior through bursts, a skewed product mix, overload, drift or
+  extreme due dates. These results attribute on-time performance under uncertain demand mainly to closed-loop
+  simulation of posterior scenarios, with learning as a state-dependent calibration.
 
 - Differences from the abstract of round 9: two short opening sentences replace "an order counts only if"; "This study
   proposes" replaces "Here we propose" (the decision of 2026-12-05 on the order of a Nature summary keeps its order of
   moves); the headline number is the exact advantage over the strongest rule or DRL scheduler, 10.45 pp, instead of
-  "over 10"; the decomposition is a full sentence; "advantage", "retained" and "statistically indistinguishable from
-  zero" follow the body; the closing sentence states what the results attribute instead of a metaphor.
+  "over 10"; the decomposition names each contribution with its own number; "advantage", "retained" and
+  "statistically indistinguishable from zero" follow the body; the closing sentence states what the results attribute
+  instead of a metaphor.
 - If the title is confirmed, these follow: the title and short title of main.tex, the name of the approach in
   Section 1 (two places), the heading of Section 4, the caption of Fig. 2 and the first paragraph of Section 6,
   outline.md, the README of the manuscript repository, and submission.yaml with the title page and the cover letter.
