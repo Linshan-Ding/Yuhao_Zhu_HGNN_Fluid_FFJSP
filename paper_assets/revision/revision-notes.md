@@ -526,3 +526,13 @@ elements and icons in moderation for readability.
 - Checks: latexmk 40 pages without overfull, underfull or undefined warnings, float map unchanged, check.py (venue eswa,
   with the submission package) all checks passed. A clean build with pdflatex, bibtex, pdflatex and pdflatex, the
   sequence of journal systems, gives the same pages as latexmk.
+
+# Section 5.9 as one paragraph (2026-12-16)
+
+- Request of the authors: restructure the content of Section 5.9 (Managerial insights) as one paragraph.
+- The five numbered items become one paragraph whose sentence order carries the structure: load and order selection, the
+  share of the gain available without training and the untrained version as a starting point, the simulation budget and
+  the time per decision, the choice of a fallback by due dates, and demand departing from the prior. Claims and numbers
+  (macros) are unchanged; the opening sentence still names Sections 5.2 to 5.8 as the source.
+- Checks: latexmk 40 pages without overfull, underfull or undefined warnings, float map unchanged, check.py (venue eswa,
+  with the submission package) all checks passed.
