@@ -4,7 +4,7 @@ Rows: due date factor kappa (blocks) and orders per instance; columns: load rho.
 (factor 'cell'; instance means over the training seeds for learned methods), cells mapped to their levels by the
 instance index.
 (a) Mean fulfillment rate of PPR-AC.
-(b) Lead of PPR-AC over the strongest dispatching rule or DRL scheduler of the condition, in percentage points; the
+(b) Advantage of PPR-AC over the strongest dispatching rule or DRL scheduler of the condition, in percentage points; the
     second line names that method.
 (c) PPR-AC minus PSL, in percentage points, on a diverging scale centred at 0 (0: equal condition means).
 Colour scales are ramps of Okabe-Ito colours (grey, vermilion, blue-white-vermilion); text switches to white on dark
@@ -54,7 +54,7 @@ lead_max = np.ceil(grid("lead").max() / 5) * 5
 psl_max = np.ceil(np.abs(grid("vs_psl")).max() * 5) / 5
 PANELS = [("ours", "PPR-AC fulfillment rate (%)", ramp("#F4F4F4", OI["gray"]), Normalize(lo, hi),
            lambda v: f"{v:.1f}", np.arange(lo, hi + 1e-9, 10)),
-          ("lead", "Lead over best rule or DRL (pp)", ramp("#FFFFFF", OI["vermilion"]), Normalize(0, lead_max),
+          ("lead", "Advantage over rule or DRL (pp)", ramp("#FFFFFF", OI["vermilion"]), Normalize(0, lead_max),
            lambda v: signed(v), np.arange(0, lead_max + 1e-9, 5)),
           ("vs_psl", r"PPR-AC $-$ PSL (pp)", ramp(OI["blue"], "#FFFFFF", OI["vermilion"]), Normalize(-psl_max, psl_max),
            lambda v: signed(v, 2), np.linspace(-psl_max, psl_max, 5))]

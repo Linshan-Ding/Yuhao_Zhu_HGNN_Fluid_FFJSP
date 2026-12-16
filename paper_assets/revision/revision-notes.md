@@ -536,3 +536,172 @@ elements and icons in moderation for readability.
   (macros) are unchanged; the opening sentence still names Sections 5.2 to 5.8 as the source.
 - Checks: latexmk 40 pages without overfull, underfull or undefined warnings, float map unchanged, check.py (venue eswa,
   with the submission package) all checks passed.
+
+# Round 11 (2026-12-16): academic register and defensive writing; title and abstract proposed
+
+Request of the authors: (1) think through how titles and abstracts of top journals of this kind are built, restructure
+the title and the abstract and submit them for confirmation; (2) replace colloquial wording with the vocabulary of SCI
+papers; (3) fix other problems on the way, and detect and fix defensive writing. Items 2 and 3 are applied; item 1 is a
+proposal at the end of this section and is not applied.
+
+## Method
+
+- Polishing mode of the skill paper-polish: facts, numbers, citations and the strength of every claim stay as they
+  were, nothing is added, and every change names its rule. The full list is round11-changes.csv (195 changes with file,
+  line before the change, original, revised, rule and reason).
+- By file: highlights 3, Section 1 14, Section 2 5, Section 3 10, Section 4 30, Section 5 75, Section 6 13, Appendix B
+  8, C 20, D 10, E 2, F 5. By rule (a change can carry two): register, item 30, 160; term decisions 27; tense 17;
+  clarity, grammar and consistency 11; generic verbs, item 24, 5; defensive writing and hedges, item 17, 5.
+- The title, the abstract, the declarations, the generated author block and the submission package are unchanged.
+
+## Term decisions
+
+- A comparison in favor of a method is its "advantage over" the other one; "lead", "led", "kept its lead" and
+  "trail(ed)" become "advantage", "outperformed", "retained its advantage" and "was lower by" or "below the optimum".
+  The reinforcement-learning term "paired-return advantage" keeps its meaning in Section 4.5 and Appendix C.
+- A difference whose interval includes zero is "statistically indistinguishable from zero". Section 5.1 defines the
+  phrase once, and it replaces "not separated from zero" in the body (nine uses).
+- "interarrival time" for "gap" between arrivals (the "gap to the CP-SAT optimum" stays), "interval without arrivals"
+  for "silence", "proportion" or "fraction" for "share", "perturbation" for "jitter", "alternative" and "leading
+  action" for "rival" and "leader" in the reference planner, "decomposition" for "evidence ladder", and "a win/tie/loss
+  record of W/T/L" for "the instances split W/T/L".
+- Verbs: "required" for "took" (time), "attained" for "achieved", "reports", "indicates", "lists", "yields" or
+  "contains" for "gives", "holds", "carries" and "collects", "is executed" or "was performed" for "runs" and "ran",
+  "weights ... by" for "weighs ... by". Clauses with ", so" become "and ... therefore" or open with "Because".
+- Results of Section 5 are reported in the past tense; what a figure or table shows and what a method does stay in the
+  present. American spelling: "center", "centered".
+- "panel" stays in the body (about 130 uses in text, tables and figure labels); the abstract says "test set".
+
+## Defensive writing (item 17)
+
+The machine check reported none before or after. Reading found five places.
+
+- Section 5.5, second paragraph: the excuse "which were not available on the second machine" is removed; the sentence
+  now reads "PPR-AC and the DRL schedulers, which require the trained parameters of the formal study, were not
+  evaluated on this panel."
+- Section 5.5, last paragraph: the scope caveat "A direct test of PPR-AC on this panel remains open." is removed.
+- Section 5.1: "every claim of superiority refers to the 11 external methods" becomes "superiority is assessed against
+  the 11 external methods".
+- Section 5.5: "stand-in" becomes "proxy". Section 1: two uses of "may" for a possibility become "can".
+- Migration record: both statements removed from Section 5.5 were already in Section 6, in the limitations paragraph
+  ("it evaluated the untrained version instead of PPR-AC, whose trained parameters were not available on the second
+  machine") and in the first direction of further research. Nothing was moved, and no pointer to Section 6 was added.
+- Kept as legitimate disclosure: the earlier role of PSL among the 12 registered comparisons (Section 5.1), "a decision
+  rule rather than a significance test", the paragraph on the evaluations after the formal study, the statement that
+  the ablation without paired evaluation also simulates less, "These budgets differ, but they do not account for the
+  advantage", which the next sentence supports with numbers, the registration statement of Section 5.5, the timing
+  caveats of Appendix C.5 and the scoped statement "None of the reviewed studies reports".
+
+## Other fixes
+
+- Section 5.9 said that demand departing from the fitted model "lowers the service level of every method without
+  overturning their order". Section 5.5 and Table 8 show that the loose allowance raised every method and the skewed
+  mix raised the rules. The sentences now read: "Demand that departs from the fitted model changes the service level of
+  every method, but the untrained version retained its advantage over KOR and the rules under each departure. Bursty
+  arrivals and overload reduced the fulfillment rate of all methods by several percentage points, and that of KOR,
+  which uses no prior, by at least as much as that of the untrained version."
+- Section 5.5: "the three simulating planners fared worse than every rule" could be read as lower rates. The sentence
+  states what assertion A43 checks: "the change of the three simulating planners was less favorable than that of every
+  rule".
+- Section 5.8: the factor of 5 between PPR-AC and PSL on the new layouts stood behind the maximum of 71.7 s, but it is
+  the ratio of the means (27.3 s and 5.0 s); the sentence is reordered.
+- Section 2.2: the sentence "A policy trained on a few instances must therefore anticipate demand from state features
+  alone." repeated the third paragraph of Section 1 and is deleted.
+- Sections 5.2 and 5.3: where the sentence already gives the direction ("exceeded KOR by"), the unsigned macros DAbsKOR
+  and DAbsIndKOR replace the signed ones.
+- Tables: "Proportion of" in six rows of Table C.1 (features.csv), "perturbation", "interarrival time" and "proportion"
+  in Table A.1 (notation.csv), "alternatives" in Table E.1 and "Product proportions" in Table 8 (make_tables.py). 762
+  macros, all assertions hold, and macros/results.tex is unchanged.
+- Fig. 13: the colour bar of panel (b) reads "Advantage over rule or DRL (pp)" (plot_conditions.py). "Advantage over
+  best rule or DRL (pp)" nearly touched the panel tag (c) and was shortened; figcheck 0 FAIL and 0 note on all figures.
+
+## Before and after
+
+Counts over the highlights, Sections 1 to 6 and Appendices B to F (words 19,717 before and 19,879 after):
+
+| Item | Before | After | What remains |
+|---|---|---|---|
+| clause with ", so" | 28 | 0 | |
+| lead, leads, led, leading | 29 | 9 | 3 in the abstract (pending), 6 times "leading action" |
+| gap(s) | 11 | 3 | "gap to the CP-SAT optimum" |
+| share(s) | 19 | 11 | the verb "share" only |
+| rival(s) | 8 | 0 | |
+| not separated from zero | 6 | 1 | abstract (pending) |
+| statistically indistinguishable | 0 | 9 | |
+| took, takes (time) | 11 | 0 | |
+| kept, keeps | 7 | 1 | abstract (pending) |
+| trail(s), trailed | 6 | 0 | |
+| jitter, silence | 7 | 0 | |
+| may, might and other hedges | 3 | 1 | a comment line of main.tex |
+| generic verbs of item 24 | 11 | 3 | "utilization", the keyword Ensure of the algorithm, "demonstration steps" |
+
+stylecheck (method name PPR-AC, display style cited) passes before and after. Sentence-length CV per file before and
+after: Section 1 0.54 and 0.54, Section 2 0.50 and 0.50, Section 3 0.52 and 0.53, Section 4 0.44 and 0.44, Section 5
+0.43 and 0.43, Section 6 0.49 and 0.52, Appendix B 0.56 and 0.56, C 0.47 and 0.47, D 0.54 and 0.56, E 0.56 and 0.56.
+
+## For the authors
+
+- The deletion in Section 2.2 and the correction in Section 5.9 change what a sentence says; both are listed above.
+- The sentence that defines "statistically indistinguishable from zero" in Section 5.1 is the only added sentence.
+- "several percentage points" in Section 5.9 stays without a number, because no macro gives the unsigned range.
+- The acronym EDD is defined in the text and used only as a label in tables and figures; check.py notes it.
+- The cover letter repeats sentences of the abstract ("counts only if", "kept its lead"). It follows the title and the
+  abstract once the authors confirm them.
+
+## Layout and checks
+
+- 40 pages as before. Every main-text float keeps its page. The main text grew by about a third of a page, so some
+  citations moved: Figs. 3, 8 and 11 are now cited on their own page, Figs. 12 and 13 on the page before them, and
+  Table 8 stands at the top of the page on which Section 5.5 begins, one page before the paragraph that cites it. Every
+  figure is on the page of its citation or the next one.
+- Appendix: Table C.1 moved from page 29 to 30 and Table C.2 from 30 to 31. Tables E.1 and E.2 now share page 35, the
+  page after their citation, while the heading of Appendix F already stands on page 34. A float barrier before
+  Appendix F was tried in a copy: it leaves more than a fifth of page 34 empty, and the decision of 2026-12-05 keeps
+  barriers out of the appendices, so the source is unchanged. check.py notes the two tables as it already notes
+  Table A.1.
+- Checks: make_tables.py 762 macros, all assertions hold; build_all.py all figures up to date, 0 FAIL; latexmk 40 pages
+  without overfull, underfull or undefined warnings; check.py (venue eswa, with the submission package) all checks
+  passed; stylecheck all checks passed.
+
+## Title and abstract: proposal awaiting the authors' confirmation (not applied)
+
+Logic used. A title in this field names the new method, the problem and the objective in about 15 words without an
+abbreviation, and its first words carry the contribution with the strongest evidence. An abstract of at most 250 words
+moves from the problem to the gap, the proposal, the mechanism, the evidence with numbers and the implication, and
+every number names what is compared with what.
+
+- Title, recommended (16 words): "Bayesian paired scenario simulation with learned calibration for on-time order
+  fulfillment in dynamic flexible flow shops". Reason: the current title opens with "Learning-calibrated", but the
+  learned calibration contributed 0.23 pp, statistically indistinguishable from zero, whereas the simulation steps
+  contributed 10.22 of the 10.45 pp. The new order puts the simulation first, keeps the learning element and breaks
+  the chain of four modifiers.
+- Alternative with the word "scheduling" for retrieval (16 words): "Dynamic flexible flow shop scheduling for on-time
+  order fulfillment: Bayesian paired scenario simulation with learned calibration".
+- Third option: keep the title of round 9.
+- Abstract (249 words by the counter of check.py; no limitation phrase and no term that only the body defines):
+
+  Dynamic flexible flow shops must assign machines before future orders are known. Near or above capacity, each
+  assignment determines which orders are fulfilled by their due dates. Dispatching rules and deep reinforcement
+  learning (DRL) schedulers react to the current state, and rollout planners simulate only known orders. This study
+  proposes Bayesian paired scenario simulation with learned calibration. A posterior of the order stream generates
+  scenarios on which candidate assignments are simulated in closed loop, and merging branches that reach identical
+  states yields exact paired differences in on-time orders under a continuation policy. An actor--critic trained by
+  proximal policy optimization calibrates the weight of these differences in each state. On \NShops{} instances from
+  four test sets, the method outperformed all \NExternal{} external methods in mean fulfillment rate, and an
+  independent replication reproduced its advantage over rollout and the rules. On the main test set, it exceeded the
+  strongest rule or DRL scheduler by \LadAbsTotalMain{} percentage points (pp) at \TpdOursMain{}~ms per decision.
+  Closed-loop rollout of known orders and posterior scenarios accounted for \LadAbsRollMain{} and \LadAbsPostMain{}~pp
+  of this advantage, and the learned calibration for \LadAbsCalMain{}~pp, statistically indistinguishable from zero.
+  Its untrained version outperformed every external method on this test set and retained its advantage over rollout
+  and the rules when demand departed from the prior through bursts, a skewed product mix, overload, drift or extreme
+  due dates. These results attribute on-time performance under uncertain demand mainly to closed-loop simulation of
+  posterior scenarios, with learning as a state-dependent calibration.
+
+- Differences from the abstract of round 9: two short opening sentences replace "an order counts only if"; "This study
+  proposes" replaces "Here we propose" (the decision of 2026-12-05 on the order of a Nature summary keeps its order of
+  moves); the headline number is the exact advantage over the strongest rule or DRL scheduler, 10.45 pp, instead of
+  "over 10"; the decomposition is a full sentence; "advantage", "retained" and "statistically indistinguishable from
+  zero" follow the body; the closing sentence states what the results attribute instead of a metaphor.
+- If the title is confirmed, these follow: the title and short title of main.tex, the name of the approach in
+  Section 1 (two places), the heading of Section 4, the caption of Fig. 2 and the first paragraph of Section 6,
+  outline.md, the README of the manuscript repository, and submission.yaml with the title page and the cover letter.

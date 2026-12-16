@@ -845,7 +845,7 @@ BASELINES = [
     ("DAN", "As HGNN, with separate attention for operation and machine relations and competition edges between the eligible machines of an operation \\citep{wang2024dual}"),
     ("SA-GRL", "HGNN with a gated contention correction, pretraining on SPT demonstrations (10 rounds of 2,000 steps, learning rate $10^{-3}$) and preference learning on paired scenarios with 2 to 8 future orders (weight 0.1, KL weight 0.01, 20\\% of the steps)"),
     ("KOR", "For each legal action, three greedy experts (urgency, workload and capacity) schedule the arrived orders without new arrivals. The score is 0.75 times the best and 0.25 times the median expert result, with machine prices from the dual of the fluid relaxation"),
-    ("PSL", "Prior score of Eq.~\\eqref{eq:app-psl} from a beam search of width 12 and depth 4 over the arrived orders, a greedy estimate on 32 posterior scenarios and a beam estimate on 8 further scenarios. The leading action and up to two conflicting rivals are simulated on 8 scenarios in two groups of 4, with at most 6 future orders and continuation beam width 4 and depth 3. A rival replaces the leading action when both group means favor it by at least 0.25 orders"),
+    ("PSL", "Prior score of Eq.~\\eqref{eq:app-psl} from a beam search of width 12 and depth 4 over the arrived orders, a greedy estimate on 32 posterior scenarios and a beam estimate on 8 further scenarios. The leading action and up to two conflicting alternatives are simulated on 8 scenarios in two groups of 4, with at most 6 future orders and continuation beam width 4 and depth 3. An alternative replaces the leading action when both group means favor it by at least 0.25 orders"),
 ]
 assert {b for b, _ in BASELINES} == {METHODS[k][0] for k in PREREG_EXTERNAL}, "every external method and PSL have a settings row"
 write(APP / "tab-app-baselines.tex", tabular("l>{\\raggedright\\arraybackslash}p{145mm}", "Method & Settings",
@@ -1304,7 +1304,7 @@ SHIFT_LABEL = {"control": "Control", "burst": "Bursty arrivals", "skew": "Skewed
                "drift": "Load drift", "allowance": "Allowance"}
 SHIFT_WHAT = {"control": ("None: Poisson arrivals,", "uniform mix"),          # (value row, interval row)
               "burst": ("Markov-modulated arrivals,", f"dispersion {idc:.1f}"),
-              "skew": ("Product shares", macros['ShiftSkewShares']),
+              "skew": ("Product proportions", macros['ShiftSkewShares']),
               "load": (f"Load {e1cfg['load_rho']:.1f}", ""),
               "drift": (f"Load {macros['ShiftDriftFirst']}, then {macros['ShiftDriftSecond']}", ""),
               "allowance": (f"Allowance {e1cfg['blocks'][0]['allowance']:.1f} or {e1cfg['blocks'][1]['allowance']:.1f}", "")}

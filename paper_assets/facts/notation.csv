@@ -15,7 +15,7 @@ d_s,due date of order s,problem
 r_s,product of order s,problem
 j_s,current stage of order s,problem
 C_s,completion time of order s,problem
-\eta,fulfillment rate (share of orders on time),problem
+\eta,fulfillment rate (proportion of orders on time),problem
 \underline P_{rj},optimistic remaining route time from stage j,problem
 v_s,selection variable of the offline model,problem
 S_{sj},start time of operation (s j) in the offline model,problem
@@ -27,7 +27,7 @@ L^\star,fluid workload per order,problem
 \rho,offered load,problem
 \lambda,arrival rate,problem
 \kappa,due date factor,problem
-u_s,due date jitter,problem
+u_s,due date perturbation,problem
 \pi,scheduling policy,problem
 \mathcal H_t,public history at epoch t,method
 t,time of a decision epoch,method
@@ -45,11 +45,11 @@ w_k,prior weight of rate grid point,method
 \bar\varpi_r,prior product mix,method
 c,Dirichlet concentration,method
 \vartheta,due date allowance scale,method
-\delta,half width of the allowance jitter,method
+\delta,half width of the allowance perturbation,method
 U_s,uniform variate of the allowance model,method
 q,prior density of the allowance scale,method
 H,scenario horizon,method
-\bar g,smoothed mean time between arrivals,method
+\bar g,smoothed mean interarrival time,method
 T_{\mathrm{ref}},mean optimistic route time,method
 \Omega_1,first scenario group,method
 \Omega_2,second scenario group,method
