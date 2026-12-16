@@ -512,3 +512,16 @@ elements and icons in moderation for readability.
   unchanged (414 words).
 - Checks: latexmk 40 pages without overfull, underfull or undefined warnings, every float on the page of the previous
   build; check.py (venue eswa, with the submission package) all checks passed.
+
+# Algorithm layout (2026-12-16)
+
+- Request of the authors: vertical lines for the loops of the pseudocode.
+- main.tex loads algpseudocodex instead of algpseudocode, with noEnd=false, indLines=true, spaceRequire=false,
+  italicComments=false and commentColor=black, and draws the lines at 0.4 pt in 70 % black. The source of Algorithm 1 is
+  unchanged. A line runs from below the opening statement of a block to just above its end statement, under the first
+  letter of the opening keyword: the function DECIDE, the loops over omega, while, i, b and u, and the conditions of
+  lines 12, 41 and 43 (the condition of line 2 has its body on the same line and needs none). The lines are placed with
+  TikZ marks, so they stay continuous next to the taller lines 29 and 36.
+- Checks: latexmk 40 pages without overfull, underfull or undefined warnings, float map unchanged, check.py (venue eswa,
+  with the submission package) all checks passed. A clean build with pdflatex, bibtex, pdflatex and pdflatex, the
+  sequence of journal systems, gives the same pages as latexmk.
