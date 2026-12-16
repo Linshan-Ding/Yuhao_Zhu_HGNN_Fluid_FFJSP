@@ -70,7 +70,7 @@
 - (05-experiments.tex) The simulating methods pay for their lead at decision time (Table~ ).
 - (05-experiments.tex) To compare the methods on identical states, all methods were also timed on the same \NLatStates{} public states of the m
 - (05-experiments.tex) Fig.~ (c) reports the time per decision recorded in the test runs at load  , the load of the longer streams.
-- (05-experiments.tex) Five observations from Sections~ to  translate the results into guidance for production planning.
+- (05-experiments.tex) The results of Sections~ to~ translate into guidance for production planning.
 - (06-conclusions.tex) This paper formulated the online scheduling of a flexible flow shop, in which orders arrive over time and count only whe
 - (06-conclusions.tex) On \NMain{} test instances, PPR-AC achieved a mean fulfillment rate of \EtaOursShort\% and met the success criterion aga
 - (06-conclusions.tex) This study has several limitations.
