@@ -501,3 +501,14 @@ elements and icons in moderation for readability.
   page before its first citation. Every other main-text float keeps its page of round 9.
 - Checks: build_all.py all figures 0 FAIL; latexmk 40 pages without overfull, underfull or undefined warnings; check.py
   (venue eswa) all checks passed.
+
+# Author order (2026-12-16)
+
+- submission.yaml: the entries of Tao Zou and Lei Yue are swapped, so the list ends with Tao Zou and Lei Yue, both
+  corresponding authors with the affiliations a and b. make_submission.py rewrote the author block and the CRediT
+  statement of the manuscript and the title page (author list, contact lines and biographies in the new order).
+- Cover letter: signatory: Lei Yue keeps the signature unchanged; with the field empty, the letter would be signed by the
+  first corresponding author, now Tao Zou. The letter is dated 16 December 2026, the day it was generated; its body is
+  unchanged (414 words).
+- Checks: latexmk 40 pages without overfull, underfull or undefined warnings, every float on the page of the previous
+  build; check.py (venue eswa, with the submission package) all checks passed.
