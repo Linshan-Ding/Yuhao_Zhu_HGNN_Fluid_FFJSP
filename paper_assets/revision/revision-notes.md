@@ -515,7 +515,8 @@ elements and icons in moderation for readability.
 
 # Algorithm layout (2026-12-16)
 
-- Request of the authors: vertical lines for the loops of the pseudocode.
+- Request of the authors: vertical lines for the loops of the pseudocode. Asked afterwards, they chose to keep the
+  lines on every block rather than on the loops alone.
 - main.tex loads algpseudocodex instead of algpseudocode, with noEnd=false, indLines=true, spaceRequire=false,
   italicComments=false and commentColor=black, and draws the lines at 0.4 pt in 70 % black. The source of Algorithm 1 is
   unchanged. A line runs from below the opening statement of a block to just above its end statement, under the first
