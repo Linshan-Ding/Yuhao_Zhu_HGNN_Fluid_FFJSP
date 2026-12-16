@@ -685,6 +685,11 @@ after: Section 1 0.54 and 0.54, Section 2 0.50 and 0.50, Section 3 0.52 and 0.53
   stay out. Elsevier asks for a declaration of competing interest with every submission and, where generative AI was
   used in the writing process, for a statement of it in the manuscript before the references; the authors were told.
 - The cover letter still repeats the competing interest statement from submission.yaml.
+- Confirmed by the authors on 2026-12-16, after the title and the abstract were applied: the two declarations stay
+  commented out. outline.md now lists the three back-matter sections of the manuscript, and check.py (venue eswa,
+  with the submission package) passes all checks. The text of both declarations stays in submission.yaml, so removing
+  the comment signs restores them. The cover letter keeps the competing interest statement, and no file of the
+  submission package states the use of AI tools.
 
 ## Title and abstract: proposed, confirmed by the authors and applied
 
@@ -759,5 +764,5 @@ e35ebb2).
   highlights (already in the terms of this round), and the three blocks the authors commented out in Overleaf.
 - Checks: latexmk 39 pages without overfull, underfull or undefined warnings; float map identical to the build after
   the merge; abstract 247/250 words, title 16 words, highlights and keywords within their limits; stylecheck all checks
-  passed; check.py (venue eswa, with the submission package) reports only the back-matter difference described under
-  the merge above.
+  passed; check.py (venue eswa, with the submission package) reported only the back-matter difference described under
+  the merge above, and passes since the authors' confirmation recorded there.

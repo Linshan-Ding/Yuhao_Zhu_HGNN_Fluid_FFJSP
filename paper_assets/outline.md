@@ -44,8 +44,9 @@ simulation with learned calibration for on-time order fulfillment in dynamic fle
 title of round 9 and puts the simulation before the learned calibration. Section 4 carries the new name of the approach,
 as do the short title, Section 1, the caption of Fig. 2 and Section 6. The abstract is rebuilt in the order problem,
 gap, proposal, mechanism, evidence and implication. Subsections, figures and tables unchanged. The back-matter list
-below is the one of 2026-12-09; the authors commented out two declarations in Overleaf on this day, and the list
-follows once they confirm that choice (see revision/decisions.md).
+below follows the authors' Overleaf update of this day, which they confirmed: the declaration of competing interest and
+the declaration of generative AI and AI-assisted technologies in the writing process are commented out in
+sections/07-declarations.tex (see revision/decisions.md).
 
 ## Sections
 1. Introduction
@@ -92,10 +93,11 @@ F. Paired statistics on all panels
 
 ## Back matter
 - CRediT authorship contribution statement
-- Declaration of competing interest
 - Data availability
 - Acknowledgments
-- Declaration of generative AI and AI-assisted technologies in the writing process
+
+Commented out by the authors on 2026-12-16, with the text kept in submission.yaml: the declaration of competing
+interest, and the declaration of generative AI and AI-assisted technologies in the writing process.
 
 ## Figures, tables and algorithms
 - Schematics (TikZ, role palette, icons with drawn glyphs; Fig. 1 the most pictorial): Fig. 1 problem illustration,
