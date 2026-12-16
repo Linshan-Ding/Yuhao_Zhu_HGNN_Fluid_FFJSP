@@ -3,7 +3,7 @@
 - (01-introduction.tex) Make-to-order manufacturers release an order to production only after the customer has placed it and quote a due date at
 - (01-introduction.tex) Three properties complicate this decision.
 - (01-introduction.tex) Existing approaches address only part of this problem.
-- (01-introduction.tex) This paper proposes learning-calibrated Bayesian paired scenario simulation, which integrates a probabilistic model of t
+- (01-introduction.tex) This paper proposes Bayesian paired scenario simulation with learned calibration, which integrates a probabilistic model
 - (02-literature.tex) Flexible or hybrid flow shops route every job through the same sequence of stages with parallel machines at each stage, 
 - (02-literature.tex) Two characteristics of the present problem have received less attention.
 - (02-literature.tex) DRL schedulers learn a policy that maps the shop state to a dispatching decision.

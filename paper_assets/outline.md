@@ -39,6 +39,14 @@ Changes of 2026-12-16 (round 10): the six method schematics (Figs. 1 to 6) redra
 palette and drawn glyphs; Fig. 1 is the most pictorial. Captions of Figs. 1, 4, 5 and 6 follow the new drawings.
 Sections, data figures and tables unchanged.
 
+Changes of 2026-12-16 (round 11, title and abstract confirmed by the authors): title "Bayesian paired scenario
+simulation with learned calibration for on-time order fulfillment in dynamic flexible flow shops", which replaces the
+title of round 9 and puts the simulation before the learned calibration. Section 4 carries the new name of the approach,
+as do the short title, Section 1, the caption of Fig. 2 and Section 6. The abstract is rebuilt in the order problem,
+gap, proposal, mechanism, evidence and implication. Subsections, figures and tables unchanged. The back-matter list
+below is the one of 2026-12-09; the authors commented out two declarations in Overleaf on this day, and the list
+follows once they confirm that choice (see revision/decisions.md).
+
 ## Sections
 1. Introduction
 2. Literature review
@@ -48,7 +56,7 @@ Sections, data figures and tables unchanged.
 3. Problem formulation
    3.1 Problem description
    3.2 Mathematical model
-4. Learning-calibrated Bayesian paired scenario simulation
+4. Bayesian paired scenario simulation with learned calibration
    4.1 Decision process
    4.2 Posterior model of the order stream
    4.3 Paired evaluation of candidate assignments

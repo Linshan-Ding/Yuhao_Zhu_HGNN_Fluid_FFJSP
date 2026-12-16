@@ -537,12 +537,12 @@ elements and icons in moderation for readability.
 - Checks: latexmk 40 pages without overfull, underfull or undefined warnings, float map unchanged, check.py (venue eswa,
   with the submission package) all checks passed.
 
-# Round 11 (2026-12-16): academic register and defensive writing; title and abstract proposed
+# Round 11 (2026-12-16): academic register and defensive writing; title and abstract confirmed and applied
 
 Request of the authors: (1) think through how titles and abstracts of top journals of this kind are built, restructure
 the title and the abstract and submit them for confirmation; (2) replace colloquial wording with the vocabulary of SCI
-papers; (3) fix other problems on the way, and detect and fix defensive writing. Items 2 and 3 are applied; item 1 is a
-proposal at the end of this section and is not applied.
+papers; (3) fix other problems on the way, and detect and fix defensive writing. Items 2 and 3 were applied first.
+Item 1 was proposed, confirmed by the authors on the same day and then applied (last subsection).
 
 ## Method
 
@@ -649,8 +649,8 @@ after: Section 1 0.54 and 0.54, Section 2 0.50 and 0.50, Section 3 0.52 and 0.53
 - The sentence that defines "statistically indistinguishable from zero" in Section 5.1 is the only added sentence.
 - "several percentage points" in Section 5.9 stays without a number, because no macro gives the unsigned range.
 - The acronym EDD is defined in the text and used only as a label in tables and figures; check.py notes it.
-- The cover letter repeats sentences of the abstract ("counts only if", "kept its lead"). It follows the title and the
-  abstract once the authors confirm them.
+- The cover letter repeated sentences of the old abstract ("counts only if", "kept its lead"). It now follows the
+  confirmed title and abstract (last subsection).
 
 ## Layout and checks
 
@@ -686,7 +686,7 @@ after: Section 1 0.54 and 0.54, Section 2 0.50 and 0.50, Section 3 0.52 and 0.53
   used in the writing process, for a statement of it in the manuscript before the references; the authors were told.
 - The cover letter still repeats the competing interest statement from submission.yaml.
 
-## Title and abstract: proposal awaiting the authors' confirmation (not applied)
+## Title and abstract: proposed, confirmed by the authors and applied
 
 Logic used. A title in this field names the new method, the problem and the objective in about 15 words without an
 abbreviation, and its first words carry the contribution with the strongest evidence. An abstract of at most 250 words
@@ -727,6 +727,37 @@ every number names what is compared with what.
   "over 10"; the decomposition names each contribution with its own number; "advantage", "retained" and
   "statistically indistinguishable from zero" follow the body; the closing sentence states what the results attribute
   instead of a metaphor.
-- If the title is confirmed, these follow: the title and short title of main.tex, the name of the approach in
+- Announced to follow from the title: the title and short title of main.tex, the name of the approach in
   Section 1 (two places), the heading of Section 4, the caption of Fig. 2 and the first paragraph of Section 6,
   outline.md, the README of the manuscript repository, and submission.yaml with the title page and the cover letter.
+
+Applied on 2026-12-16 after the authors chose the recommended title and the abstract above (manuscript commit
+e35ebb2).
+
+- main.tex: the title, the short title "Bayesian paired scenario simulation with learned calibration" and the abstract,
+  which equals the text above character for character.
+- The name of the approach changes in five places and nothing else changes in these sentences: Section 1 (the sentence
+  that states the proposal and the road map), the heading of Section 4, the caption of Fig. 2 and the first paragraph
+  of Section 6. The road map and the running head carry the new name as well.
+- outline.md: the heading of Section 4 and a change note. Its back-matter list is unchanged (see the merge above).
+  README of the manuscript repository: the title.
+- submission.yaml: the title and the sentences of the cover letter that repeated the old abstract. The letter states
+  the same facts as before.
+
+  | Field | Before | After |
+  |---|---|---|
+  | problem | "Make-to-order shops commit capacity ..., but an order counts only if completed by its due date. ... decides which orders are delivered on time." | the two opening sentences of the new abstract |
+  | idea | "learning-calibrated Bayesian paired scenario simulation" | "Bayesian paired scenario simulation with learned calibration" |
+  | third component | "calibrates in each state how far these differences are trusted" | "calibrates the weight of these differences in each state" |
+  | result | "in four test sets", "achieved a higher mean fulfillment rate", "exceeded every dispatching rule and deep reinforcement learning scheduler by more than" the floor of 10 | "from four test sets", "attained a higher mean fulfillment rate", "exceeded the strongest dispatching rule or deep reinforcement learning scheduler by" the exact 10.45 |
+  | fit, third sentence | "simulating posterior futures in pairs and learning only how far to trust them" | "simulating posterior scenarios in pairs and learning only the weight assigned to the simulated differences" |
+  | significance | "Even untrained, the method kept its lead ..., so a shop can start without training and add the learned calibration once local data justify it." | "Without training, the method retained its advantage .... A shop can therefore begin with the untrained version and add the learned calibration once local data justify it." |
+
+  Title page and cover letter were regenerated by make_submission.py: 4 and 2 pages as before, letter body 404 words
+  (414 before). The macro DRuleDRLFloor is no longer used by any text; make_tables.py still writes it.
+- Not changed: the keywords (the optional "Dynamic flexible flow shop scheduling" was offered and not requested), the
+  highlights (already in the terms of this round), and the three blocks the authors commented out in Overleaf.
+- Checks: latexmk 39 pages without overfull, underfull or undefined warnings; float map identical to the build after
+  the merge; abstract 247/250 words, title 16 words, highlights and keywords within their limits; stylecheck all checks
+  passed; check.py (venue eswa, with the submission package) reports only the back-matter difference described under
+  the merge above.
