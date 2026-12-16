@@ -586,6 +586,10 @@ The machine check reported none before or after. Reading found five places.
 - Migration record: both statements removed from Section 5.5 were already in Section 6, in the limitations paragraph
   ("it evaluated the untrained version instead of PPR-AC, whose trained parameters were not available on the second
   machine") and in the first direction of further research. Nothing was moved, and no pointer to Section 6 was added.
+  The authors have since commented out the limitations paragraph (see the merge below). The compiled text still says
+  in Section 5.5 that PPR-AC and the DRL schedulers were not evaluated on the prior-departure panel, and the first
+  direction of further research still names the evaluation of PPR-AC itself under such demand; the reason, the
+  parameters missing on the second machine, is now only in the commented paragraph.
 - Kept as legitimate disclosure: the earlier role of PSL among the 12 registered comparisons (Section 5.1), "a decision
   rule rather than a significance test", the paragraph on the evaluations after the formal study, the statement that
   the ablation without paired evaluation also simulates less, "These budgets differ, but they do not account for the
@@ -659,9 +663,28 @@ after: Section 1 0.54 and 0.54, Section 2 0.50 and 0.50, Section 3 0.52 and 0.53
   Appendix F was tried in a copy: it leaves more than a fifth of page 34 empty, and the decision of 2026-12-05 keeps
   barriers out of the appendices, so the source is unchanged. check.py notes the two tables as it already notes
   Table A.1.
-- Checks: make_tables.py 762 macros, all assertions hold; build_all.py all figures up to date, 0 FAIL; latexmk 40 pages
-  without overfull, underfull or undefined warnings; check.py (venue eswa, with the submission package) all checks
-  passed; stylecheck all checks passed.
+- Checks before the merge below: make_tables.py 762 macros, all assertions hold; build_all.py all figures up to date,
+  0 FAIL; latexmk 40 pages without overfull, underfull or undefined warnings; check.py (venue eswa, with the
+  submission package) all checks passed; stylecheck all checks passed.
+
+## Merge of the authors' Overleaf update
+
+- While this round was in work, the authors pushed "Updates from Overleaf" to the main branch of the manuscript
+  repository (commit 5cbb7f1). It comments out three blocks: the limitations paragraph of Section 6, and in the back
+  matter the declaration of competing interest and the declaration of generative AI and AI-assisted technologies in
+  the writing process.
+- The round was merged with that commit, not pushed over it. All three blocks stay commented out as the authors left
+  them. The limitations paragraph had been edited by the register pass on the same line; the merge keeps it commented
+  out with the new wording inside, so that it reads like the rest of the text if the authors restore it.
+- After the merge: 39 pages without overfull, underfull or undefined warnings. Every main-text float keeps its page.
+  In the appendix Table C.1 is on page 29, C.2 on 30, E.1 on 34 with its citation, E.2 and F.1 on 35, F.2 and F.3 on
+  36, F.4 and F.5 on 37; check.py now notes only Table E.2 and Table A.1 behind the heading of the next appendix.
+- check.py (venue eswa, with the submission package) reports one problem after the merge: the back matter carries
+  three sections (CRediT, data availability, acknowledgments), while outline.md lists five. Which declarations the
+  paper carries is the authors' decision, so outline.md is left as it is until they confirm that the two declarations
+  stay out. Elsevier asks for a declaration of competing interest with every submission and, where generative AI was
+  used in the writing process, for a statement of it in the manuscript before the references; the authors were told.
+- The cover letter still repeats the competing interest statement from submission.yaml.
 
 ## Title and abstract: proposal awaiting the authors' confirmation (not applied)
 

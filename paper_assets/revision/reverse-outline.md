@@ -73,7 +73,6 @@
 - (05-experiments.tex) The results of Sections~ to~ translate into guidance for production planning.
 - (06-conclusions.tex) This paper formulated the online scheduling of a flexible flow shop, in which orders arrive over time and are counted as
 - (06-conclusions.tex) On \NMain{} test instances, PPR-AC attained a mean fulfillment rate of \EtaOursShort\% and met the success criterion aga
-- (06-conclusions.tex) This study has several limitations.
 - (06-conclusions.tex) Three directions merit further research.
 - (b-properties.tex) Fix a decision epoch  , a scenario   and the query set  .
 - (b-properties.tex) [Exact paired differences]
