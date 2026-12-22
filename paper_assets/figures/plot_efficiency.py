@@ -2,7 +2,7 @@
 the number of orders.
 
 (a) Main-panel mean fulfillment rate (ranking.csv) against the median decision time over the same 180 public states
-    of the main panel (latency.csv, the samples of all seeds pooled); PPR-AC w/o LC from the supplementary ablation,
+    of the main panel (latency.csv, the samples of all seeds pooled); PPR from the supplementary ablation,
     timed later on the same states (fixed-head-ablation/published: ranking.csv and latency_samples.csv).
 (b) Decision times of every method on those states (latency_samples.csv, all seeds and the five repeats pooled):
     box from the 25th to the 75th percentile with the median, whiskers from the 5th to the 95th percentile;
@@ -25,7 +25,7 @@ from scifig_style import save, use_scifig
 
 W, H = 160.5, 56                       # mm; with the 0.5 mm save margins the PDF stays within 162 mm
 use_scifig(W, H)
-SHORT = {"mean_return_ppo": "w/o DD", "no_posterior_ppo": "w/o PE", FIXED: "w/o LC"}     # variant names in tight spots
+SHORT = {"mean_return_ppo": "w/o DD", "no_posterior_ppo": "w/o PE", FIXED: "PPR"}     # variant names in tight spots
 LOAD, ORDERS = 1.3, [24, 48, 96, 128, 192]
 TIME_LIM = (0.05, 3000)
 BACK = dict(boxstyle="square,pad=0.15", fc="white", ec="none")      # label backing that masks the grid

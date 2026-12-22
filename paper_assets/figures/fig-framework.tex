@@ -1,12 +1,9 @@
-% Fig. framework: PPR-AC at one decision epoch, the overview of Section 4 (illustrated mode, redesign of 2026-12).
-% Three zones: the shop at epoch t (environment, the glyphs of Fig. 1), the Bayesian paired scenario simulation with
-% steps 1-4 and the learned calibration with the training of theta and step 5. Steps 1 (query set) and 2 (posterior
-% scenarios) are stacked in the first column and feed step 3 (paired simulation), a card over both rows, by straight
-% arrows; step 4 (exact differences) spans both rows as well, and its statistics enter step 5. Step 6, the action, sits
-% on the lane below the zones and closes the loop back to the shop. Colours by role: shop blue, posterior violet,
-% paired simulation teal, learned calibration amber. Height about 70 mm, so that Figs. 2 and 3 share a page.
-% Glyph numbers (on-time counts, bars) are illustrative.
-% v1 zones, cards and flows -> v2 headers, labels and the action lane -> v3 glyphs; figcheck after each.
+% Fig. framework: PPR-AC at one decision epoch, the overview of Section 4 (redesign of 2026-12-22).
+% One flow from left to right: the shop, (1) candidate assignments and (2) posterior scenarios, (3) the closed-loop
+% simulation of every candidate on the shared scenarios, (4) the paired differences, (5) their learned calibration and
+% (6) the action, which returns to the shop. The simulation takes the centre and most of the area, because it carries
+% the result; the calibration is one card. Training, formulas and network details are left to the text and Appendix C.
+% Colours by role: shop blue, posterior violet, simulation and action teal, learning orange. Numbers are illustrative.
 \documentclass[border=1pt]{standalone}
 \input{scifig-preamble}
 \input{scifig-icons}
@@ -14,187 +11,134 @@
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  head/.style={font=\scriptsize\bfseries, text=#1I, anchor=west, inner sep=0pt},
-  txt/.style={font=\scriptsize, text=txtK, inner sep=0.3pt},
-  chip/.style={draw=#1I, fill=#1T, rounded corners=1pt, line width=0.45pt, minimum width=4.4mm, minimum height=3.4mm,
-               inner sep=0pt, font=\scriptsize},
-  thin/.style={-{Stealth[length=1.2mm, width=1mm]}, line width=0.45pt, draw=lineK},
-  lane/.style={line width=0.9pt},
-  start/.style={circle, draw=gInk, fill=white, line width=0.5pt, inner sep=0pt, minimum size=2.1mm},
-  merge/.style={circle, draw=pairI, fill=learnM, line width=0.5pt, inner sep=0pt, minimum size=2.5mm}]
-% a white card with a tinted header band, top-left corner at the scope origin: #1 width, #2 height, #3 role
-\newcommand{\card}[3]{%
+  head/.style={font=\footnotesize\bfseries, text=#1I, anchor=west, inner sep=0pt},
+  txt/.style={font=\footnotesize, text=txtK, inner sep=0.3pt},
+  sml/.style={font=\scriptsize, text=noteK, inner sep=0.3pt},
+  bdg/.style={circle, fill=#1I, text=white, font=\footnotesize\bfseries, inner sep=0pt, minimum size=4mm},
+  lane/.style={line width=1.1pt},
+  chip/.style={draw=#1I, fill=#1T, rounded corners=1pt, line width=0.5pt, minimum width=5.4mm, minimum height=4.6mm,
+               inner sep=0pt, font=\footnotesize}]
+\newcommand{\card}[4]{%   white card with a tinted header: #1 width, #2 height, #3 role, #4 line width
   \fill[white, rounded corners=2pt] (0,0) rectangle (#1,-#2);
-  \begin{scope}\clip[rounded corners=2pt] (0,0) rectangle (#1,-#2);\fill[#3T] (0,0) rectangle (#1,-5);\end{scope}
-  \draw[#3M, line width=0.6pt, rounded corners=2pt] (0,0) rectangle (#1,-#2);}
-% ================================================================ v1: zones, cards and flows
-\draw[rpanel=shop] (0,0) rectangle (22,-63.4);
-\draw[draw=edgeK, fill=paperK, rounded corners=2.5pt, line width=0.55pt] (24.5,0) rectangle (125.1,-63.4);
-\draw[rpanel=learn] (127.6,0) rectangle (161.1,-63.4);
-\begin{scope}[shift={(26.3,-5.6)}]  \card{30}{26}{pair}  \end{scope}   % 1 query set
-\begin{scope}[shift={(26.3,-35.6)}] \card{30}{26}{post}  \end{scope}   % 2 posterior scenarios
-\begin{scope}[shift={(60.8,-5.6)}]  \card{31}{56}{pair}  \end{scope}   % 3 paired simulation
-\begin{scope}[shift={(96.3,-5.6)}]  \card{27}{56}{pair}  \end{scope}   % 4 exact differences
-\begin{scope}[shift={(129.4,-5.6)}] \card{29.9}{26}{learn} \end{scope} % training of theta
-\begin{scope}[shift={(129.4,-35.6)}]\card{29.9}{26}{learn} \end{scope} % 5 actor-critic
-\draw[flow] (22,-18.6) -- (26.3,-18.6);
-\draw[flow] (22,-48.6) -- (26.3,-48.6);
-\draw[flow] (56.3,-18.6) -- (60.8,-18.6);
-\draw[flow] (56.3,-48.6) -- (60.8,-48.6);
-\draw[flow] (91.8,-41.6) -- (96.3,-41.6);
-\draw[flow] (123.3,-48.6) -- (129.4,-48.6);
-\draw[flow] (144.35,-31.6) -- (144.35,-35.6);
-% ================================================================ v2: titles, headers, texts and the action lane
-\node[head=shop] at (1.6,-2.8) {Shop at epoch $t$};
-\node[head=pair] at (26.3,-2.8) {Bayesian paired scenario simulation};
-\node[head=learn] at (129.4,-2.8) {Learned calibration};
-\node[txt, align=center] at (11,-24.6) {legal actions $\mathcal A_t$:\\dispatch $(s,m)$\\or wait};
-\node[txt, align=center] at (11,-53.6) {public history\\of arrivals in $\mathcal H_t$};
-% ---- 1 query set
-\begin{scope}[shift={(26.3,-5.6)}]
-  \node[rbadge=pair] at (3,-2.5) {1};
-  \node[head=pair] at (5.9,-2.5) {\icRank\ Query set $\mathcal Q_t$};
-  \node[txt, anchor=west] at (1.4,-8.8) {\icPlanner\ planner PSL: $a^0$};
-  \node[txt, anchor=west] at (1.4,-12.5) {\icRank\ four rankings: $a^1$--$a^4$};
-  \node[chip=neu] at (3.6,-17.6) {$a^0$};
-  \foreach \i/\x in {1/9.3, 2/14.6, 3/19.9, 4/25.2} \node[chip=pair] at (\x,-17.6) {$a^{\i}$};
-  \node[ntext] at (15,-22.6) {at most five actions};
+  \begin{scope}\clip[rounded corners=2pt] (0,0) rectangle (#1,-#2);\fill[#3T] (0,0) rectangle (#1,-6.2);\end{scope}
+  \draw[#3I!70, line width=#4, rounded corners=2pt] (0,0) rectangle (#1,-#2);}
+% ================================================================ cards and flows
+\begin{scope}[shift={(0,0)}]        \card{26}{57}{shop}{0.6pt}    \end{scope}
+\begin{scope}[shift={(30.4,0)}]     \card{33}{27}{pair}{0.6pt}    \end{scope}
+\begin{scope}[shift={(30.4,-30)}]   \card{33}{27}{post}{0.6pt}    \end{scope}
+\foreach \d in {2.6,1.3} \filldraw[draw=pairI!45, fill=white, line width=0.5pt, rounded corners=2pt]
+  (67.8+\d,-\d) rectangle (121.6+\d,-54.4-\d);              % the other scenarios behind the one in front
+\begin{scope}[shift={(67.8,0)}]     \card{53.8}{54.4}{pair}{0.9pt}  \end{scope}
+\begin{scope}[shift={(128.8,0)}]    \card{32.2}{27}{pair}{0.6pt}  \end{scope}
+\begin{scope}[shift={(128.8,-30)}]  \card{32.2}{27}{learn}{0.6pt} \end{scope}
+\draw[flow] (26,-13.5) -- (30.4,-13.5);
+\draw[flow] (26,-43.5) -- (30.4,-43.5);
+\draw[flow] (63.4,-13.5) -- (67.8,-13.5);
+\draw[flow] (63.4,-43.5) -- (67.8,-43.5);
+\draw[flow] (124.2,-13.5) -- (128.8,-13.5);
+\draw[flow] (144.9,-27) -- (144.9,-30);
+% ---- action and the loop back to the shop
+\node[draw=pairI, fill=pairT, rounded corners=2.5pt, line width=0.7pt, inner sep=1.5pt, font=\footnotesize, text=txtK] (act) at (96,-62.2)
+  {\hspace*{5mm}\icAction\ Best action: dispatch or wait};
+\node[bdg=pair] at ([xshift=3mm]act.west) {6};
+\draw[flow] (144.9,-57) |- (act.east);
+\draw[loopback, line width=0.7pt] (act.west) -| node[tag, pos=0.3, text=noteK] {next arrival or completion} (13,-57);
+% ================================================================ shop at epoch t
+\node[head=shop] at (2,-3.1) {\icShop\ Shop at epoch $t$};
+\fill[sandT, rounded corners=1.5pt] (1.3,-8.2) rectangle (24.7,-26.2);
+\foreach \x/\y/\p in {5.2/-12.9/gprodB, 5.2/-21.3/gprodA, 13/-21.3/gprodC, 20.8/-12.9/gprodA, 20.8/-21.3/gprodB} {
+  \pic[scale=0.58] at (\x,\y) {gmachine={}{gOff}{shopM}};
+  \pic[scale=0.55] at (\x-1.45,\y-0.06) {\p};}
+\pic[scale=0.58] at (13,-12.9) {gmachine={}{okM}{gPanel}};
+\draw[pairI, line width=0.7pt, densely dashed, rounded corners=1pt] (9,-16) rectangle (17,-9.1);
+\node[txt, text=pairI] at (13,-29.3) {idle machine};
+\foreach \x/\f/\d in {3.3/shopM/shopI, 6.9/prodBM/prodBI, 10.5/prodCM/prodCI, 14.1/shopM/shopI}
+  \pic[scale=1.15] at (\x,-43.5) {garr={\f}{\d}};
+\pic[scale=1.15] at (19.9,-43.5) {gfuture}; \pic[scale=1.15] at (23,-43.5) {gfuture};
+\draw[line width=0.6pt, draw=noteK] (1.6,-43.5) -- (24.6,-43.5);
+\draw[alertI, line width=1pt] (17,-39.8) -- (17,-45.6);
+\node[txt, text=alertI] at (17,-48) {$t$};
+\node[txt] at (8.7,-38.4) {arrived};
+\node[sml] at (21.6,-38.6) {?};
+\node[txt] at (13,-53) {order history};
+% ================================================================ 1 candidate assignments: order -> idle machine, or wait
+\begin{scope}[shift={(30.4,0)}]
+  \node[bdg=pair] at (3.4,-3.1) {1};
+  \node[head=pair] at (6.6,-3.1) {Candidates};
+  \foreach \x/\s/\p/\r in {6.6/0/gprodA/neu, 19.7/1/gprodB/pair} {
+    \node[chip=\r] at (\x,-10.6) {$a^{\s}$};
+    \pic[scale=0.95] at (\x-3.6,-18.4) {\p};
+    \draw[flowthin] (\x-1.6,-18.4) -- (\x+0.2,-18.4);
+    \pic[scale=0.5] at (\x+3.5,-18.4) {gmachine={}{okM}{gPanel}};}
+  \node[chip=pair] at (29.4,-10.6) {$a^4$};
+  \node[txt] at (24.6,-10.6) {$\cdots$};
+  \node[inner sep=0pt, font=\normalsize] at (29.6,-18.2) {\icWait};
+  \node[sml] at (6.6,-24) {reference};
+  \node[sml] at (24.4,-24) {challengers};
 \end{scope}
-% ---- 2 posterior scenarios
-\begin{scope}[shift={(26.3,-35.6)}]
-  \node[rbadge=post] at (3,-2.5) {2};
-  \node[head=post] at (5.9,-2.5) {\icPost\ Posterior scenarios};
-  \node[ntext, anchor=west] at (1.2,-8.4) {prior};
-  \node[txt, align=center] at (7.6,-20.2) {rate, length,\\mix, allowance};
-  \node[txt, anchor=west] at (17.3,-8.8) {$\Omega_1$};
-  \node[txt, anchor=west] at (17.3,-14.6) {$\Omega_2$};
-  \node[txt, align=center] at (23.4,-20.2) {$2\times8$\\scenarios};
+% ================================================================ 2 posterior scenarios
+\begin{scope}[shift={(30.4,-30)}]
+  \node[bdg=post] at (3.4,-3.1) {2};
+  \node[head=post] at (6.6,-3.1) {Posterior scenarios};
+  \draw[noteK, line width=0.5pt] (1.4,-19) -- (13,-19);
+  \draw[noteK, densely dashed, line width=0.6pt, domain=1.6:12.8, samples=40] plot (\x, {-19+3.6*exp(-((\x-6.6)^2)/14)});
+  \fill[postM!75, domain=5.2:11.4, samples=40] plot (\x, {-19+9.2*exp(-((\x-8.3)^2)/2.6)}) -- cycle;
+  \draw[postI, line width=0.9pt, domain=5.2:11.4, samples=40] plot (\x, {-19+9.2*exp(-((\x-8.3)^2)/2.6)});
+  \draw[flowthin, line width=0.6pt] (13.4,-14.4) -- (16.2,-14.4);
+  \foreach \y/\a/\b/\c in {-9.8/19.6/23.4/29.6, -13/18.6/25/28, -16.2/21/24/30, -19.4/19/26.4/29} {
+    \draw[postM, line width=0.6pt] (17.2,\y) -- (31.6,\y);
+    \foreach \q in {\a,\b,\c} \pic[scale=0.95] at (\q,\y) {garr={postM}{postI}};}
+  \node[sml] at (7.2,-24) {order stream};
+  \node[sml] at (24.4,-24) {16 futures};
 \end{scope}
-% ---- 3 paired simulation
-\begin{scope}[shift={(60.8,-5.6)}]
-  \node[rbadge=pair] at (3,-2.5) {3};
-  \node[head=pair] at (5.9,-2.5) {\icBranch\ Paired simulation};
-  \node[txt, anchor=west] at (1.4,-8.4) {scenario $\omega$};
-  \node[txt, anchor=east] at (4.6,-13) {$a^1$};
-  \node[txt, anchor=east] at (4.6,-18.5) {$a^0$};
-  \node[txt, anchor=east] at (4.6,-24) {$a^2$};
-  \node[txt] at (15.5,-29.6) {on-time orders $G(a,\omega)$};
-  \node[txt, anchor=west] at (6.6,-33.2) {$G(a^1,\omega)=18$};
-  \node[txt, anchor=west] at (6.6,-36.5) {$G(a^0,\omega)=17$};
-  \node[txt, anchor=west] at (6.6,-39.8) {$G(a^2,\omega)=17$};
-  \node[txt, align=center] at (15.5,-47.6) {closed loop under $\pi_c$\\on each scenario\\$\omega\in\Omega_1\cup\Omega_2$};
+% ================================================================ 3 closed-loop simulation
+\begin{scope}[shift={(67.8,0)}]
+  \node[bdg=pair] at (3.4,-3.1) {3};
+  \node[head=pair] at (6.6,-3.1) {\icBranch\ Closed-loop simulation};
+  \node[txt, text=postI, anchor=west] at (2,-10) {same scenario};
+  \foreach \x/\e in {24/-46.4, 30.6/-33.4, 37/-33.4} {      % the merged branch meets no further arrival of its own
+    \draw[postI!70, densely dashed, line width=0.6pt] (\x,-11.6) -- (\x,\e);
+    \pic[scale=1.4] at (\x,-11.6) {garr={postM}{postI}};}
+  \foreach \y/\s/\r in {-18/1/pair, -29/0/neu, -40/2/pair} \node[chip=\r] (c\s) at (5,\y) {$a^{\s}$};
+  \node[circle, draw=pairI, fill=pairM, line width=0.8pt, inner sep=0pt, minimum size=3.2mm] (mg) at (27.5,-29) {};
+  \draw[lane, pairI, -{Stealth[length=2.1mm]}] (c1) -- (41.6,-18);
+  \draw[lane, lineK] (c0) -- (mg);
+  \draw[lane, lineK, -{Stealth[length=2.1mm]}] (mg) -- (41.6,-29);
+  \draw[lane, pairI, densely dashed, rounded corners=2pt] (c2) -- (27.5,-40) -- (mg);
+  \foreach \x/\y/\c in {14/-18/pairI, 20/-18/pairI, 33.8/-18/pairI, 12.5/-29/lineK, 19/-29/lineK, 33.8/-29/lineK, 13.5/-40/pairI, 20/-40/pairI}
+    \filldraw[draw=\c, fill=white, line width=0.6pt] (\x,\y) circle (0.8);
+  \node[txt, text=pairI, anchor=west, align=left] at (29.2,-39.2) {same state:\\merged};
+  \node[txt] at (47.4,-10) {on time};
+  \foreach \y/\g in {-18/18, -29/17, -40/17} {
+    \pic[scale=1.35] at (45,\y) {gok};
+    \node[font=\normalsize\bfseries, text=txtK, inner sep=0pt] at (49.9,\y) {\g};}
+  \node[txt] at (26.9,-50.6) {simulated to the end of every scenario};
 \end{scope}
-% ---- 4 exact differences
-\begin{scope}[shift={(96.3,-5.6)}]
-  \node[rbadge=pair] at (3,-2.5) {4};
-  \node[head=pair] at (5.9,-2.5) {Exact differences};
-  \node[txt, anchor=west] at (1.4,-8.8) {\icDiff\ $\Delta_\omega(a)={}$};
-  \node[txt, anchor=west] at (2.4,-12.4) {$G(a,\omega)-G(a^0,\omega)$};
-  \node[txt] at (6.7,-29.4) {$a^1$};
-  \node[txt] at (13.5,-29.4) {$a^2$};
-  \node[txt] at (20.3,-29.4) {$a^3$};
-  \node[txt, anchor=west] at (4.6,-33.4) {$\bar\Delta_1$};
-  \node[txt, anchor=west] at (15.4,-33.4) {$\bar\Delta_2$};
-  \node[txt, anchor=west] at (1.4,-40.4) {$\hat\mu=(\bar\Delta_1+\bar\Delta_2)/2$};
-  \node[ntext, anchor=west] at (1.4,-43.5) {paired mean};
-  \node[txt, anchor=west] at (1.4,-48) {$\hat\ell=\min(\bar\Delta_1,\bar\Delta_2)$};
-  \node[ntext, anchor=west] at (1.4,-51.1) {conservative};
+% ================================================================ 4 paired differences: group means per challenger
+\begin{scope}[shift={(128.8,0)}]
+  \node[bdg=pair] at (3.4,-3.1) {4};
+  \node[head=pair] at (6.6,-3.1) {Paired differences};
+  \draw[noteK, line width=0.5pt] (2,-16.6) -- (30.2,-16.6);
+  \foreach \cx/\s/\u/\v in {6/1/6.6/4.8, 12.8/2/1.4/-1.4, 19.6/3/-2/-3.4, 26.4/4/2.6/1.2} {
+    \fill[pairI] (\cx-2.1,-16.6) rectangle (\cx-0.15,-16.6+\u);
+    \fill[pairM] (\cx+0.15,-16.6) rectangle (\cx+2.1,-16.6+\v);
+    \node[txt] at (\cx,-23.2) {$a^{\s}$};}
 \end{scope}
-% ---- training of theta
-\begin{scope}[shift={(129.4,-5.6)}]
-  \node[head=learn] at (1.6,-2.5) {\icUpdate\ Training of $\theta$};
-  \node[txt, anchor=west] at (1.6,-8.6)  {\icData\ prefitting on a corpus};
-  \node[txt, anchor=west] at (1.6,-12)   {\icInst\ generated instances};
-  \node[txt, anchor=west] at (1.6,-15.4) {\icDiff\ PPO, paired advantage};
-  \node[txt, anchor=west] at (1.6,-18.8) {\icBest\ guide toward $\mathcal W$};
-  \node[txt, anchor=west] at (1.6,-22.2) {\icValid\ checkpoint selection};
-\end{scope}
-\node[tag, anchor=west] at (145,-33.6) {$\theta$};
-% ---- 5 actor-critic
-\begin{scope}[shift={(129.4,-35.6)}]
-  \node[rbadge=learn] at (3,-2.5) {5};
-  \node[head=learn] at (5.9,-2.5) {\icNet\ Actor--critic};
-  \node[txt] at (3.3,-18.6) {$f_a$};
-  \node[txt, anchor=west] at (17.4,-9.7) {\icCalib\ $\alpha,\beta$};
-  \node[txt, anchor=west] at (17.4,-14.7) {$\psi(a)$, $V_\theta$};
-  \node[txt, align=center] at (15,-22.6) {how far to trust $\hat\mu$ and $\hat\ell$\\in each state};
-\end{scope}
-% ---- 6 action, and the loop back to the shop
-\node[draw=learnI, fill=learnT, rounded corners=2.5pt, line width=0.6pt, inner sep=1.2pt, font=\scriptsize] (act) at (84,-67.4)
-  {\hspace*{4.4mm}\icAction\ $\arg\max_a z_\theta(a)$: dispatch $(s,m)$ or wait};
-\node[rbadge=learn] at ([xshift=2.6mm]act.west) {6};
-\draw[flow] (144.35,-61.6) |- (act.east);
-\node[tag, anchor=west] at (145,-64.4) {$z_\theta(a)$};
-\draw[loopback] (act.west) -| node[tag, pos=0.32, text=noteK] {next arrival or completion} (11,-63.4);
-% ================================================================ v3: glyphs
-% ---- the shop: three stages with two machines each (glyphs of Fig. 1); the idle machine of stage 2 is the decision site
-\fill[sandT, rounded corners=1.5pt] (1.4,-5.6) rectangle (20.6,-17.6);
-\foreach \x/\y/\p in {4.6/-9.2/gprodB, 4.6/-14.6/gprodA, 11/-14.6/gprodC, 17.4/-9.2/gprodA, 17.4/-14.6/gprodB} {
-  \pic[scale=0.45] at (\x,\y) {gmachine={}{gOff}{pairM}};
-  \pic[scale=0.42] at (\x-1.125,\y-0.045) {\p};}
-\pic[scale=0.45] at (11,-9.2) {gmachine={}{okM}{gPanel}};
-\draw[learnI, line width=0.5pt, densely dashed, rounded corners=1pt] (7.75,-11.4) rectangle (14.25,-6.4);
-% ---- order arrivals up to now t, future arrivals unknown
-\node[ntext, anchor=west] at (1.6,-39.4) {order arrivals};
-\draw[flowthin, draw=noteK] (1.6,-44) -- (20.8,-44);
-\foreach \x/\f/\d in {3.4/shopM/shopI, 6.2/learnM/learnI, 9/pairM/pairI, 11.8/shopM/shopI}
-  \pic[scale=0.85] at (\x,-44) {garr={\f}{\d}};
-\fill[alertI] (14.45,-41.2) rectangle (14.75,-45.6);
-\node[txt, text=alertI] at (14.6,-47.4) {$t$};
-\pic[scale=0.85] at (17.1,-44) {gfuture}; \pic[scale=0.85] at (19.3,-44) {gfuture};
-\pic[scale=0.9] at (2.9,-59.6) {gok};  \node[txt, anchor=west] at (4.3,-59.6) {on time};
-\pic[scale=0.9] at (14.2,-59.6) {gno}; \node[txt, anchor=west] at (15.6,-59.6) {late};
-% ---- 2 prior and posterior, Sobol sequences, two groups of scenario streams
-\begin{scope}[shift={(26.3,-35.6)}]
-  \draw[noteK, line width=0.4pt] (1.6,-16.2) -- (14,-16.2);
-  \draw[noteK, densely dashed, line width=0.5pt, domain=1.6:14, samples=40] plot (\x, {-16.2+3.2*exp(-((\x-7.4)^2)/16)});
-  \fill[postM!70, domain=6.4:12, samples=40] plot (\x, {-16.2+6.6*exp(-((\x-9.2)^2)/2.6)}) -- cycle;
-  \draw[postI, line width=0.7pt, domain=6.4:12, samples=40] plot (\x, {-16.2+6.6*exp(-((\x-9.2)^2)/2.6)});
-  \draw[lineK, line width=0.45pt] (14.3,-11.7) -- (15.6,-11.7) (15.6,-8.8) -- (15.6,-14.6);
-  \draw[thin] (15.6,-8.8) -- (17.1,-8.8);
-  \draw[thin] (15.6,-14.6) -- (17.1,-14.6);
-  \foreach \y/\a/\b in {-7.6/23.4/27.2, -8.8/22.2/26.4, -10/24.3/28.2, -13.4/22.8/26.8, -14.6/24/28.4, -15.8/22.4/25.8} {
-    \draw[postM, line width=0.4pt] (21,\y) -- (29.2,\y);
-    \fill[postI] (\a-0.45,\y+0.75) -- (\a+0.45,\y+0.75) -- (\a,\y) -- cycle;
-    \fill[postI] (\b-0.45,\y+0.75) -- (\b+0.45,\y+0.75) -- (\b,\y) -- cycle;}
-\end{scope}
-% ---- 3 closed-loop branches on one scenario: a^1, a^0 and a^2, which reaches the state of a^0 and is merged
-\begin{scope}[shift={(60.8,-5.6)}]
-  \foreach \x in {17.5,22.5,27.5} {
-    \draw[postM, densely dotted, line width=0.5pt] (\x,-10.1) -- (\x,-26.2);
-    \pic[scale=0.9] at (\x,-9.6) {garr={postM}{postI}};}
-  \node[start] (s1) at (6.4,-13) {};
-  \node[start] (s0) at (6.4,-18.5) {};
-  \node[start] (s2) at (6.4,-24) {};
-  \node[merge] (mg) at (20,-18.5) {};
-  \draw[lane, pairI, -{Stealth[length=1.5mm]}] (s1) -- (29.6,-13);
-  \draw[lane, lineK] (s0) -- (mg);
-  \draw[lane, lineK, -{Stealth[length=1.5mm]}] (mg) -- (29.6,-18.5);
-  \draw[lane, pairI, densely dashed, rounded corners=1.5pt] (s2) -- (20,-24) -- (mg);
-  \node[tag] at (13,-18.5) {$\pi_c$};
-  \node[tag, text=noteK, anchor=west] at (21,-21.6) {merged};
-  \draw[pairI, line width=0.9pt] (3,-33.2) -- (5.6,-33.2);
-  \draw[lineK, line width=0.9pt] (3,-36.5) -- (5.6,-36.5);
-  \draw[pairI, densely dashed, line width=0.9pt] (3,-39.8) -- (5.6,-39.8);
-\end{scope}
-% ---- 4 group means of the differences for three challengers
-\begin{scope}[shift={(96.3,-5.6)}]
-  \node[ntext] at (13.5,-16.4) {group means};
-  \draw[noteK, line width=0.4pt] (2.4,-23.8) -- (24.6,-23.8);
-  \foreach \cx/\u/\v in {6.7/4.2/3.2, 13.5/1.0/-1.0, 20.3/-1.6/-2.8} {
-    \fill[postI] (\cx-1.9,-23.8) rectangle (\cx-0.15,-23.8+\u);
-    \fill[postM] (\cx+0.15,-23.8) rectangle (\cx+1.9,-23.8+\v);}
-  \fill[postI] (2.6,-34.1) rectangle (4,-32.7);
-  \fill[postM] (13.4,-34.1) rectangle (14.8,-32.7);
-\end{scope}
-% ---- 5 attention network: features of an action, hidden units, outputs
-\begin{scope}[shift={(129.4,-35.6)}]
-  \foreach \i/\c in {0/pairM, 1/pairM, 2/shopM, 3/shopM} \fill[\c] (2.4,-7.5-2.5*\i) rectangle (4.2,-9.3-2.5*\i);
-  \foreach \i in {0,...,3} \foreach \j in {0,...,3} \draw[gInk!45, line width=0.25pt] (4.4,-8.4-2.5*\i) -- (11.2,-8.4-2.5*\j);
-  \foreach \j in {0,...,3} \fill[learnI] (11.8,-8.4-2.5*\j) circle (0.6);
-  \node[font=\scriptsize, inner sep=0pt] at (7.8,-18.6) {\icAttn};
-  \draw[thin] (12.8,-9.7) -- (17,-9.7);
-  \draw[thin] (12.8,-14.7) -- (17,-14.7);
+% ================================================================ 5 learned calibration
+\begin{scope}[shift={(128.8,-30)}]
+  \node[bdg=learn] at (3.4,-3.1) {5};
+  \node[head=learn] at (6.6,-3.1) {Calibration};
+  \begin{scope}[shift={(1.2,0)}]
+  \foreach \i in {0,1,2} \foreach \j in {0,...,3} \draw[gInk!45, line width=0.3pt] (3.4,-10.4-3.4*\i) -- (9.4,-8.7-3.4*\j);
+  \foreach \j in {0,...,3} \foreach \k in {0,1} \draw[gInk!45, line width=0.3pt] (9.4,-8.7-3.4*\j) -- (15.4,-11.6-4.6*\k);
+  \foreach \i in {0,1,2} \fill[pairI] (3.4,-10.4-3.4*\i) circle (0.95);
+  \foreach \j in {0,...,3} \fill[learnM] (9.4,-8.7-3.4*\j) circle (0.95);
+  \foreach \k in {0,1} \fill[learnI] (15.4,-11.6-4.6*\k) circle (0.95);
+  \foreach \k/\p in {0/25.2, 1/21.6} {
+    \draw[learnM, line width=1.5pt, line cap=round] (19.2,-11.6-4.6*\k) -- (27.2,-11.6-4.6*\k);
+    \filldraw[draw=learnI, fill=white, line width=0.9pt] (\p,-11.6-4.6*\k) circle (1.1);}
+  \end{scope}
+  \node[txt] at (16.1,-23.6) {learned weights};
 \end{scope}
 \end{tikzpicture}
 \end{document}

@@ -20,11 +20,12 @@
 \definecolor{oiyellow}{RGB}{240,228,66}   \definecolor{oigray}{RGB}{110,110,110}
 
 % ---------- 示意图角色配色(2026-12 重绘):每个角色三档,I 描边与标题字、M 图元填充、T 区块底色 ----------
-% 低饱和科研配色,按角色着色而不按方法着色;数据图仍用上面的 Okabe-Ito 方法色,两套互不混用。
+% 同一颜色在示意图与数据图中只有一个含义(2026-12-22,与 paperdata.py 的 ROLE 同值):青 = 配对仿真与本方法,
+% 紫 = 后验与情景,橙 = 学习,蓝 = 车间,对比方法 = 蓝灰与灰阶。上面的 Okabe-Ito 色只供旧样式使用。
 \definecolor{shopI}{HTML}{2F5F8A} \definecolor{shopM}{HTML}{82B0D2} \definecolor{shopT}{HTML}{EAF2F9}   % 车间、问题、环境
-\definecolor{postI}{HTML}{5B4D9A} \definecolor{postM}{HTML}{BEB8DC} \definecolor{postT}{HTML}{F1EFF8}   % 后验与情景
-\definecolor{pairI}{HTML}{1F7A74} \definecolor{pairM}{HTML}{8ECFC9} \definecolor{pairT}{HTML}{E7F5F3}   % 配对闭环仿真
-\definecolor{learnI}{HTML}{A65A16}\definecolor{learnM}{HTML}{FFBE7A}\definecolor{learnT}{HTML}{FFF3E4}  % 学习校准、网络、训练、决策
+\definecolor{postI}{HTML}{6A58AE} \definecolor{postM}{HTML}{BEB8DC} \definecolor{postT}{HTML}{F1EFF8}   % 后验与情景
+\definecolor{pairI}{HTML}{007D6B} \definecolor{pairM}{HTML}{8ECFC9} \definecolor{pairT}{HTML}{E7F5F3}   % 配对闭环仿真
+\definecolor{learnI}{HTML}{B05A10}\definecolor{learnM}{HTML}{F6B27A}\definecolor{learnT}{HTML}{FFF3E4}  % 学习校准、网络、训练、决策
 \definecolor{alertI}{HTML}{B93E35}\definecolor{alertM}{HTML}{FA7F6F}\definecolor{alertT}{HTML}{FDEAE7}  % 迟交、移除、不可选
 \definecolor{okI}{HTML}{2E7431}   \definecolor{okM}{HTML}{A6D49F}   \definecolor{okT}{HTML}{EBF6E9}     % 按期完成、可用
 \definecolor{sandI}{HTML}{7A6A5F} \definecolor{sandM}{HTML}{E7DAD2} \definecolor{sandT}{HTML}{F8F4F1}   % 车间地面、中性底

@@ -3,7 +3,7 @@
 - (01-introduction.tex) Make-to-order manufacturers release an order to production only after the customer has placed it and quote a due date at
 - (01-introduction.tex) Three properties complicate this decision.
 - (01-introduction.tex) Existing approaches address only part of this problem.
-- (01-introduction.tex) This paper proposes Bayesian paired scenario simulation with learned calibration, which integrates a probabilistic model
+- (01-introduction.tex) This paper proposes the paired simulation of Bayesian demand scenarios with a learned calibration.
 - (02-literature.tex) Flexible or hybrid flow shops route every job through the same sequence of stages with parallel machines at each stage, 
 - (02-literature.tex) Two characteristics of the present problem have received less attention.
 - (02-literature.tex) DRL schedulers learn a policy that maps the shop state to a dispatching decision.
@@ -51,16 +51,16 @@
 - (05-experiments.tex) The independent panel replicates the comparison with the planners and the rules.
 - (05-experiments.tex) Across the four panels, PPR-AC attained a higher mean than every external method (Table~ ).
 - (05-experiments.tex) Table~ and Fig.~ decompose the advantage of PPR-AC over the strongest rule or DRL scheduler of each panel into four step
-- (05-experiments.tex) The two later steps were smaller and less consistent (Fig.~ a).
+- (05-experiments.tex) The two later steps were smaller and less consistent (Fig.~ ).
 - (05-experiments.tex) The calibration nevertheless altered the schedules.
 - (05-experiments.tex) PSL is the version with the narrowest simulation.
 - (05-experiments.tex) Table~ lists the versions together with the two ablations.
 - (05-experiments.tex) The untrained version alone accounts for most of the advantage over the external methods.
 - (05-experiments.tex) The posterior of Section~ assumes exponential interarrival times at a constant rate, a product mix close to its prior, a
 - (05-experiments.tex) The design, the methods, the primary comparison and its criterion were registered in the code repository before any inst
-- (05-experiments.tex) PPR-AC w/o LC met the registered criterion in all \ShiftPrimaryN{} comparisons (Table~ ).
+- (05-experiments.tex) PPR met the registered criterion in all \ShiftPrimaryN{} comparisons (Table~ ).
 - (05-experiments.tex) The departures changed the level of every method considerably more than the differences between the simulating methods (
-- (05-experiments.tex) Within the framework, PPR-AC w/o LC with its wider query was statistically indistinguishable from PSL (Fig.~ b).
+- (05-experiments.tex) Within the framework, PPR with its wider query was statistically indistinguishable from PSL (Fig.~ b).
 - (05-experiments.tex) The fulfillment rate of every method declined with the load and increased with the due date factor (Fig.~ ).
 - (05-experiments.tex) Fig.~ resolves the main panel into its \NCells{} conditions.
 - (05-experiments.tex) Against PSL, PPR-AC had a higher mean in \NCondHigher{} conditions, the same in \NCondTied{} and a lower one in \NCondLo
@@ -71,7 +71,7 @@
 - (05-experiments.tex) To compare the methods on identical states, all methods were also timed on the same \NLatStates{} public states of the m
 - (05-experiments.tex) Fig.~ (c) reports the time per decision recorded in the test runs at load  , the load of the longer streams.
 - (05-experiments.tex) The results of Sections~ to~ translate into guidance for production planning.
-- (06-conclusions.tex) This paper formulated the online scheduling of a flexible flow shop, in which orders arrive over time and are counted as
+- (06-conclusions.tex) This paper formulated the online scheduling of a flexible flow shop with stochastic order arrivals and whole-order due d
 - (06-conclusions.tex) On \NMain{} test instances, PPR-AC attained a mean fulfillment rate of \EtaOursShort\% and met the success criterion aga
 - (06-conclusions.tex) Three directions merit further research.
 - (b-properties.tex) Fix a decision epoch  , a scenario   and the query set  .
@@ -103,7 +103,7 @@ Let   be the number of arrived orders that are unresolved at   and   the number 
 - (d-instances.tex) Model~ is solved on an integer time axis.
 - (d-instances.tex) PPR-AC resulted from a development process on instances of the same generator.
 - (d-instances.tex) After the selection, a written specification fixed the formal study.
-- (d-instances.tex) After the formal study, a supplementary study evaluated PPR-AC w/o LC on the four test panels and, together with the thr
+- (d-instances.tex) After the formal study, a supplementary study evaluated PPR on the four test panels and, together with the three retaine
 - (d-instances.tex) After the formal study, PSL and KOR were evaluated on the independent panel together with the three rules, and the six u
 - (e-baselines.tex) Table~ lists the settings of the baselines.
 - (f-statistics.tex) Tables~ and~ compare PPR-AC with every other method on each panel, and Table~ closes with the seven methods of the indep

@@ -1,6 +1,6 @@
 """Fig. generalization: new layouts and the distance to the optimum on small instances.
 
-(a) Mean fulfillment rate of every method, PPR-AC w/o LC of the supplementary ablation included, on the 10 main
+(a) Mean fulfillment rate of every method, PPR of the supplementary ablation included, on the 10 main
     panel instances with the same order count, load and due date factors as the new layouts (48 orders, rho = 1.3,
     kappa = 1.5 and 2.0; case_means.csv, hollow) and on the new layouts (8 instances with five or seven stages, six
     products and three machines per stage, ranking.csv, filled); rows sorted by the new-layout mean.

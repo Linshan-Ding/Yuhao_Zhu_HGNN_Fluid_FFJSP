@@ -48,6 +48,11 @@ below follows the authors' Overleaf update of this day, which they confirmed: th
 the declaration of generative AI and AI-assisted technologies in the writing process are commented out in
 sections/07-declarations.tex (see revision/decisions.md).
 
+Changes of 2026-12-22 (round 12, restructuring plan confirmed by the authors): title "Dynamic flexible flow shop scheduling
+for on-time order fulfillment by paired simulation of Bayesian demand scenarios"; Section 4 carries the short title. The
+version without learned calibration is named PPR. Main text from 15 to 10 figures (see the list below once step 3 is done),
+Algorithm 1 is limited to the decision procedure, and the training loop moves to Appendix C.
+
 ## Sections
 1. Introduction
 2. Literature review
@@ -57,7 +62,7 @@ sections/07-declarations.tex (see revision/decisions.md).
 3. Problem formulation
    3.1 Problem description
    3.2 Mathematical model
-4. Bayesian paired scenario simulation with learned calibration
+4. Paired simulation of Bayesian demand scenarios
    4.1 Decision process
    4.2 Posterior model of the order stream
    4.3 Paired evaluation of candidate assignments

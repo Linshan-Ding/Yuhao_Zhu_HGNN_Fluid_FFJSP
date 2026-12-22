@@ -48,11 +48,11 @@ def paper_root() -> Path:
 
 PAPER = paper_root()
 
-# key: (name in the paper, macro stem, family). PSL and PPR-AC w/o LC are versions of the framework with a fixed rule,
+# key: (name in the paper, macro stem, family). PSL and PPR are versions of the framework with a fixed rule,
 # w/o DD and w/o PE ablations of PPR-AC; claims of superiority refer to the external methods (decisions.md, round 9).
 METHODS = {
     "paired_ppo": ("PPR-AC", "Ours", "Proposed"),
-    "fixed_posterior_head": ("PPR-AC w/o LC", "NoLC", "Version"),
+    "fixed_posterior_head": ("PPR", "NoLC", "Version"),
     "six_arrival": ("PSL", "PSL", "Version"),
     "mean_return_ppo": ("PPR-AC w/o DD", "NoDD", "Ablation"),
     "no_posterior_ppo": ("PPR-AC w/o PE", "NoPE", "Ablation"),
@@ -69,11 +69,11 @@ METHODS = {
     "full": ("SA-GRL", "SAGRL", "DRL"),
 }
 OURS = "paired_ppo"
-FIXED = "fixed_posterior_head"          # PPR-AC w/o LC: the decision rule of the untrained network (Proposition B.1)
+FIXED = "fixed_posterior_head"          # PPR: the decision rule of the untrained network (Proposition B.1)
 RULES = [k for k, v in METHODS.items() if v[2] == "Rule"]
 DRL = [k for k, v in METHODS.items() if v[2] == "DRL"]
 PLANNERS = [k for k, v in METHODS.items() if v[2] == "Planner"]           # KOR, the external lookahead planner
-VERSIONS = [k for k, v in METHODS.items() if v[2] == "Version"]          # w/o LC and PSL: the framework with a fixed rule
+VERSIONS = [k for k, v in METHODS.items() if v[2] == "Version"]          # PPR and PSL: the framework with a fixed rule
 ABLATIONS = [k for k, v in METHODS.items() if v[2] == "Ablation"]        # w/o DD and w/o PE, trained like PPR-AC
 VARIANTS = VERSIONS + ABLATIONS
 TRAINED_VARIANTS = ABLATIONS                                             # the variants with a training run (Fig. training)
@@ -607,7 +607,7 @@ DRL_TRAIN = "1,500 episodes on the training instance, final parameters"
 METHOD_ROWS = [
     ("Proposed", "PPR-AC", "Paired simulation of up to five actions on 16 posterior scenarios, learned calibration",
      "Prefitting on 108 generated instances, 1,500 episodes on the training instance and 125 generated instances, selection on 18 calibration instances"),
-    ("Fixed-rule versions", "PPR-AC w/o LC", "As PPR-AC, with $\\alpha$, $\\beta$ and $\\psi$ at their initial values", "None"),
+    ("Fixed-rule versions", "PPR", "As PPR-AC, with $\\alpha$, $\\beta$ and $\\psi$ at their initial values", "None"),
     ("", "PSL", "Paired simulation of up to three actions on eight posterior scenarios, fixed switching rule", "None"),
     ("Ablations", "PPR-AC w/o DD", "As PPR-AC, with the conservative value replaced by the paired mean", "As PPR-AC"),
     ("", "PPR-AC w/o PE", "As PPR-AC, without the paired simulation of its query set", "As PPR-AC"),
@@ -630,7 +630,7 @@ write(PAPER / "tables" / "tab-methods.tex", tabular(
 
 # versions and ablations: what each removes, how much it simulates per decision and what that costs on two panels.
 # Every version and ablation computes the prior score and the reference assignment of PSL, which simulates at most
-# three actions on eight scenarios; PPR-AC, w/o LC and w/o DD add the query set, at most five actions on 16 scenarios.
+# three actions on eight scenarios; PPR-AC, PPR and w/o DD add the query set, at most five actions on 16 scenarios.
 QUERY = f"$\\le${actor['queried_actions']}$\\times$16\\,+\\,PSL"
 assert actor["queried_actions"] == 5
 arow = []
@@ -682,7 +682,7 @@ for p in PANELS:
     sub = eff[(eff.tier == p) & (eff.main == OURS)].copy()
     sub["eta_other"] = [eta(p, k) for k in sub.other]
     blocks[p] = effect_rows(sub.sort_values("eta_other", ascending=False), PANEL_LABEL[p], int(macros["N" + PANELS[p]]))
-# the independent panel: PPR-AC against the six other methods evaluated there (E2; its row against w/o LC is published)
+# the independent panel: PPR-AC against the six other methods evaluated there (E2; its row against PPR is published)
 _e2 = e2all[e2all.main == OURS].copy()
 assert len(_e2) == 6 and _e2.set_index("other").loc[FIXED, "exact"] == ieff[ieff.main == OURS].exact.iloc[0]
 _e2["eta_other"] = [e2rank.loc[k, "mean_eta"] for k in _e2.other]
@@ -869,9 +869,9 @@ define("PriorGridPoints", prior["grid"].size)
 
 # ------------------------------------------------------------------ round 9: evidence ladder, untrained version, E2, budgets
 # docs/paired-paper/revision (scripts/paper_decomposition.py): the ladder strongest rule or DRL scheduler -> KOR -> PSL ->
-# w/o LC -> PPR-AC on every panel, the untrained version against every external method, PPR-AC runs whose decisions
-# equal those of w/o LC, and the time per decision of the formal test runs. docs/paired-paper/independent-planners (E2):
-# PSL, KOR and the three rules on the independent panel, next to the published rows of PPR-AC and w/o LC.
+# PPR -> PPR-AC on every panel, the untrained version against every external method, PPR-AC runs whose decisions
+# equal those of PPR, and the time per decision of the formal test runs. docs/paired-paper/independent-planners (E2):
+# PSL, KOR and the three rules on the independent panel, next to the published rows of PPR-AC and PPR.
 lad = pd.read_csv(REV / "ladder.csv")
 ueff = pd.read_csv(REV / "untrained_effects.csv")
 ident = pd.read_csv(REV / "identical.csv")
@@ -896,7 +896,7 @@ for p, pstem in LAD_PANEL.items():
         define(f"LadAbs{sstem}{pstem}", f"{100 * abs(r.delta):.2f}")
         define(f"LadCI{sstem}{pstem}", ci(r.ci_low, r.ci_high))
         define(f"LadWTL{sstem}{pstem}", f"{int(r.wins)}/{int(r.ties)}/{int(r.losses)}")
-    # the calibration step is the published comparison of PPR-AC with w/o LC
+    # the calibration step is the published comparison of PPR-AC with PPR
     ref = ie if p == "independent" else effect(p, FIXED)
     assert rows_p.loc["calibration", "exact"] == ref.exact and abs(rows_p.loc["calibration", "ci_low"] - ref.ci_low) < 1e-12
     # the total is the published comparison of PPR-AC with the strongest rule or DRL scheduler
@@ -905,6 +905,10 @@ for p, pstem in LAD_PANEL.items():
     steps = [Fraction(rows_p.loc[k, "exact"]) for k in ("rollout", "posterior", "query", "calibration")]
     assert sum(steps) == Fraction(rows_p.loc["total", "exact"]), f"A30: the steps add up to the total on {p}"
     assert steps[0] == max(steps) and steps[0] > 2 * max(steps[1:]), f"A30: the closed-loop rollout is the largest step on {p}"
+    # what the framework adds without policy training: the first three steps, that is PPR minus the strongest rule or DRL scheduler
+    untrained = float(100 * sum(steps[:3]))
+    assert abs(untrained - 100 * (rows_p.loc["query", "eta_upper"] - rows_p.loc["rollout", "eta_lower"])) < 1e-9, p
+    define(f"LadAbsUntrained{pstem}", f"{abs(untrained):.2f}")
 assert lad[(lad.panel != "independent") & (lad.label == "rollout")].lower.isin(RULES + DRL).all()
 assert lad[(lad.panel == "independent") & (lad.label == "rollout")].lower.iloc[0] in RULES, \
     "A30: on the independent panel, where no DRL scheduler was evaluated, the ladder starts from the best rule"
@@ -915,7 +919,7 @@ LAD_HEAD = {"main": "Main", "independent": "Indep.", "long": "Longer", "layout":
 LAD_HEAD2 = {"main": "panel", "independent": "panel", "long": "streams", "layout": "layouts", "small": "instances"}
 LAD_ROWS = [("rollout", "+ Closed-loop rollout", "KOR"),
             ("posterior", "+ Posterior future orders", "PSL"),
-            ("query", "+ Wider paired query", "PPR-AC w/o LC"),
+            ("query", "+ Wider paired query", "PPR"),
             ("calibration", "+ Learned calibration", "PPR-AC")]
 LAD_QUALIFIER = {"rollout": "\\quad of the arrived orders", "posterior": "\\quad simulated in pairs",
                  "query": "\\quad with the fixed rule", "calibration": ""}   # second line of the step, interval row
@@ -1273,7 +1277,7 @@ assert all(primary_met) and len(primary_met) == 4, "A34: the registered primary 
 # A35: within the framework the wider query is not separated from PSL, pooled or in any condition
 assert all(psl_c[c].ci_low < 0 < psl_c[c].ci_high for c in SHIFT) and \
     e1eff.loc[("departure", "six_arrival")].ci_low < 0 < e1eff.loc[("departure", "six_arrival")].ci_high, \
-    "A35: w/o LC and PSL are not separated on any tier of E1"
+    "A35: PPR and PSL are not separated on any tier of E1"
 # A36: in every departure condition the interval against KOR and against each rule lies above zero
 assert all(kor_c[c].ci_low > 0 for c in DEPART) and all(e1ceff.loc[(c, k)].ci_low > 0 for c in DEPART for k in RULES), \
     "A36: the lead over KOR and the rules holds in each departure condition"
@@ -1294,7 +1298,7 @@ _seven = list(e2rank.index)
 assert sorted(_seven, key=lambda k: -e2rank.loc[k, "mean_eta"]) == sorted(_seven, key=lambda k: -eta("main", k)), \
     "A41: the independent panel repeats the order of the main panel"
 # A39: KOR, which uses no prior, loses at least as much under bursts and the higher load as the untrained version
-assert all(chg("legal_rollout", c) <= chg(FIXED, c) for c in ("burst", "load")), "A39: KOR loses as much as w/o LC"
+assert all(chg("legal_rollout", c) <= chg(FIXED, c) for c in ("burst", "load")), "A39: KOR loses as much as PPR"
 # A38: the skewed mix helps the rules and barely moves the three simulation planners, so the lead over the rules narrows
 assert all(chg(m, "skew") > 2 for m in RULES) and all(abs(chg(m, "skew")) < 1.1 for m in SIM) and \
     rule_min["skew"].delta < rule_min["control"].delta, "A38: skew narrows the lead over the rules"

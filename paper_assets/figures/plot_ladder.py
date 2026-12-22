@@ -1,113 +1,103 @@
-"""Fig. ladder: what each element of the framework adds, on every panel, and the two ablations of PPR-AC.
+"""Fig. ladder: how the advantage over the strongest rule or DRL scheduler builds up, step by step, on every panel.
 
-(a) Mean difference in fulfillment rate of each step of the evidence ladder (docs/paired-paper/revision/ladder.csv,
-    scripts/paper_decomposition.py): strongest rule or DRL scheduler of the panel -> KOR (closed-loop rollout of the
-    arrived orders) -> PSL (posterior future orders, paired) -> PPR-AC w/o LC (wider paired query, fixed rule) ->
-    PPR-AC (learned calibration), upper method minus lower method in percentage points with the 95% stratified
-    bootstrap interval; below the rule, PPR-AC minus each ablation (paired_effects.csv of the supplementary
-    ablation). One marker per panel: main panel, independent panel (ladder only; its first step starts from the
-    strongest rule, as no DRL scheduler was evaluated there), longer streams, new layouts and small instances.
-    Colour: the method that the row adds or removes, as in every figure.
-(b) Main panel instances on which the upper method of a row is better than, equal to or worse than the lower one
-    (wins, ties and losses of the same files); the numbers are the counts.
-The data drawn are written to data/fig-ladder.csv.
+Each bar is one step of docs/paired-paper/revision/ladder.csv (scripts/paper_decomposition.py), drawn from the level that
+the steps before it have reached: strongest rule or DRL scheduler of the panel (zero) -> KOR (closed-loop rollout of the
+arrived orders) -> PSL (posterior future orders, paired) -> PPR (wider paired query, fixed rule) -> PPR-AC (learned
+calibration). The line in each bar is the 95% stratified bootstrap interval of the step.
+(a) Main panel, with the method and the mean fulfillment rate that each step reaches.
+(b) The other four panels on one common scale; the number is the total advantage of PPR-AC. On the independent panel no
+    DRL scheduler was evaluated, so its zero is the strongest rule.
+Colour: the element that the step adds, in the role palette of the schematics. The ablations of PPR-AC are in Table
+ablation. The data drawn are written to data/fig-ladder.csv.
 """
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
-from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
-from matplotlib.transforms import blended_transform_factory
 
-from paperdata import CODE, METHODS_ALL as METHODS, effects_all, panel_label, write_data
-from scifig_style import OI, save, use_scifig
+from paperdata import CODE, METHODS_ALL as METHODS, ROLE, write_data
+from scifig_style import save, use_scifig
 
-W, H = 160.5, 66                       # mm; with the 0.5 mm save margins the PDF stays within 162 mm
+W, H = 160.5, 58.0                     # mm; with the 0.5 mm save margins the PDF stays within 162 mm
 use_scifig(W, H)
-# row: (label, step of ladder.csv or ablated method, method whose colour the row takes)
-ROWS = [("+ Closed-loop rollout", "rollout", "legal_rollout"),
-        ("+ Posterior future orders", "posterior", "six_arrival"),
-        ("+ Wider paired query", "query", "fixed_posterior_head"),
-        ("+ Learned calibration", "calibration", "paired_ppo"),
-        ("$-$ Paired query (w/o PE)", "no_posterior_ppo", "no_posterior_ppo"),
-        ("$-$ Discount (w/o DD)", "mean_return_ppo", "mean_return_ppo")]
-# panel: (legend label, marker, filled, offset within the row)
-PANELS = {"main": ("Main", "o", True, -0.30), "independent": ("Independent", "o", False, -0.15),
-          "long": ("Longer", "s", True, 0.0), "layout": ("Layouts", "^", True, 0.15), "small": ("Small", "D", True, 0.30)}
-
+KEYS = ["rollout", "posterior", "query", "calibration"]
+COLOR = dict(zip(KEYS, [ROLE["sim"], ROLE["post"], ROLE["sim2"], ROLE["learn"]]))
+STEP = ["Closed-loop\nrollout", "Posterior\nscenarios", "Wider paired\nquery", "Learned\ncalibration"]
+INK, NOTE = ROLE["ink"], ROLE["note"]
 lad = pd.read_csv(CODE / "docs" / "paired-paper" / "revision" / "ladder.csv")
-lad = lad[lad.label != "total"].rename(columns={"label": "key"})
-abl = effects_all()
-abl = abl[(abl.main == "paired_ppo") & abl.other.isin(["no_posterior_ppo", "mean_return_ppo"])].rename(
-    columns={"tier": "panel"}).assign(key=lambda d: d.other, upper="paired_ppo", lower=lambda d: d.other)
-data = pd.concat([lad, abl], ignore_index=True)[["panel", "key", "upper", "lower", "delta", "ci_low", "ci_high", "wins",
-                                                 "ties", "losses", "cases"]]
-data["row"] = data.key.map({key: i for i, (_, key, _) in enumerate(ROWS)})
-assert data.row.notna().all() and len(data) == 4 * 5 + 2 * 4
-data["y"] = data.row + data.panel.map({p: v[3] for p, v in PANELS.items()})
-for c in ("delta", "ci_low", "ci_high"):
-    data[f"{c}_pp"] = 100 * data[c]
+WHITE = dict(facecolor="white", edgecolor="none", pad=0.4)      # keeps grid lines out of the value labels
+drawn = []
+
+
+def name(key: str) -> str:
+    return METHODS[key][0]
+
+
+def waterfall(ax, panel: str, width: float):
+    """Draw the four steps of a panel; return its rows, the (low, high, top of the interval) of each bar and the total."""
+    p = lad[lad.panel == panel].set_index("label")
+    level, bars = 0.0, []
+    for i, k in enumerate(KEYS):
+        r = p.loc[k]
+        step, lo, hi = 100 * r.delta, level + 100 * r.ci_low, level + 100 * r.ci_high
+        new = level + step
+        ax.bar(i, step, bottom=level, width=width, color=COLOR[k], lw=0, zorder=3)
+        if abs(step) < 0.12:           # a step of almost zero keeps a visible trace
+            ax.plot([i - width / 2, i + width / 2], [level, level], color=COLOR[k], lw=1.6, solid_capstyle="butt", zorder=3)
+        ax.plot([i, i], [lo, hi], color=INK, lw=0.7, zorder=4, solid_capstyle="butt")
+        if i < 3:
+            ax.plot([i + width / 2, i + 1 - width / 2], [new, new], color="#8A9099", lw=0.5, zorder=2)
+        drawn.append(dict(panel=panel, step=k, lower=name(r.lower), upper=name(r.upper), bar_from=level, bar_to=new, delta_pp=step,
+                          ci_low_pp=100 * r.ci_low, ci_high_pp=100 * r.ci_high, eta_upper_pct=100 * r.eta_upper,
+                          wins=int(r.wins), ties=int(r.ties), losses=int(r.losses), cases=int(r.cases)))
+        bars.append((level, new, max(hi, new)))
+        level = new
+    total = 100 * p.loc["total"].delta
+    assert abs(total - level) < 1e-6, (panel, total, level)
+    return p, bars, total
+
 
 fig = plt.figure()
-BOTTOM, HEIGHT = 9.5, 45.5
-ax = fig.add_axes([33.0 / W, BOTTOM / H, 66.0 / W, HEIGHT / H])
-bx = fig.add_axes([105.0 / W, BOTTOM / H, 41.0 / W, HEIGHT / H], sharey=ax)
+B, T = 12.0, 52.0
+ax = fig.add_axes([11.5 / W, B / H, 73.0 / W, (T - B) / H])
+p, bars, total = waterfall(ax, "main", 0.66)
+for i, k in enumerate(KEYS):
+    ax.text(i, bars[i][2] + 0.4, f"+{100 * p.loc[k].delta:.2f}", ha="center", va="bottom", fontsize=8, color=INK, bbox=WHITE)
+    ax.text(i, -0.215, f"{name(p.loc[k].upper)} {100 * p.loc[k].eta_upper:.2f}%", transform=ax.get_xaxis_transform(),
+            ha="center", va="top", fontsize=7.2, color=NOTE)
+ax.set_xlim(-0.55, 3.55)
+ax.set_ylim(0, 14.4)
+ax.set_yticks([0, 2, 4, 6, 8, 10, 12])
+ax.set_xticks(range(4), STEP, linespacing=0.95)
+ax.tick_params(axis="x", length=0, pad=3)
+ax.grid(axis="x", visible=False)
+ax.set_ylabel("Advantage over the strongest\nrule or DRL scheduler (pp)", labelpad=2)
+for x0, x1, text in ((-0.33, 2.33, f"no policy training  +{sum(100 * p.loc[k].delta for k in KEYS[:3]):.2f} pp"),
+                     (2.67, 3.33, "learned")):
+    ax.plot([x0, x0, x1, x1], [12.5, 12.75, 12.75, 12.5], color=INK, lw=0.6)
+    ax.text((x0 + x1) / 2, 13.0, text, ha="center", va="bottom", fontsize=7.6, color=INK)
+base = p.loc["rollout"]
+ax.text(3.45, 0.35, f"zero = {name(base.lower)}, {100 * base.eta_lower:.2f}%", ha="right", va="bottom", fontsize=7.2, color=NOTE)
+fig.text(1.0 / W, (T + 1.4) / H, f"(a) Main panel, {int(base.cases)} instances", ha="left", va="bottom")
 
-# (a) step differences with their intervals, one marker per panel
-ax.axvline(0, color="black", lw=0.6, ls="--", zorder=1)
-for _, r in data.iterrows():
-    color = METHODS[dict((key, m) for _, key, m in ROWS)[r.key]][2]
-    _, marker, filled, _ = PANELS[r.panel]
-    ax.plot([r.ci_low_pp, r.ci_high_pp], [r.y, r.y], color=color, lw=0.9, solid_capstyle="butt", zorder=2)
-    ax.plot(r.delta_pp, r.y, marker=marker, mfc=color if filled else "white", mec=color, mew=0.8, ms=3.4, ls="none",
-            zorder=3)
-for i in range(1, len(ROWS)):
-    ax.axhline(i - 0.5, color="#D0D0D0" if i != 4 else "#808080", lw=0.5 if i != 4 else 0.7, zorder=0)
-ax.set_ylim(len(ROWS) - 0.5, -0.5)
-ax.set_yticks(range(len(ROWS)), [label for label, _, _ in ROWS])
-ax.tick_params(axis="y", length=0)
-ax.grid(axis="y", visible=False)
-lo, hi = data.ci_low_pp.min(), data.ci_high_pp.max()
-assert -4 < lo and hi < 20, (lo, hi)
-ax.set_xlim(-4, 20)
-ax.set_xticks([0, 5, 10, 15])
-ax.set_xlabel(r"Upper $-$ lower method (pp)")
-handles = [Line2D([], [], marker=m, mfc="black" if f else "white", mec="black", mew=0.8, ms=3.4, ls="none", label=lab)
-           for lab, m, f, _ in PANELS.values()]
-top = (BOTTOM + HEIGHT) / H
-row = top + 5.2 / H                    # the legends sit in a row above the panel labels
-fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(4.0 / W, row), ncol=5, borderaxespad=0.1, handlelength=1.0,
-           handletextpad=0.3, columnspacing=0.9, frameon=False)
-
-# (b) wins, ties and losses of the upper method on the main panel
-main = data[data.panel == "main"].sort_values("row").reset_index(drop=True)
-OUTCOMES = [("wins", "Upper better", dict(color=OI["vermilion"])),
-            ("ties", "Equal", dict(color="white", hatch="//////", hatchcolor=OI["gray"])),
-            ("losses", "Upper worse", dict(color=OI["blue"], hatch="xxxx", hatchcolor="white"))]
-left = np.zeros(len(main))
-for col, _, style in OUTCOMES:
-    bx.barh(main.row, main[col].astype(float), left=left, height=0.62, edgecolor="white", lw=0.5, **style)
-    left += main[col].astype(float).to_numpy()
-cases = int(main.cases.iloc[0])
-assert (main.cases == cases).all()
-bx.set_xlim(0, cases)
-bx.set_xticks(np.linspace(0, cases, 4))
-bx.set_xlabel("Main panel instances")
-bx.tick_params(axis="y", length=0, labelleft=False)
-bx.grid(False)
-column = blended_transform_factory(bx.transAxes, bx.transData)
-for _, r in main.iterrows():
-    bx.text(1.04, r.row, f"{int(r.wins)}/{int(r.ties)}/{int(r.losses)}", transform=column, ha="left", va="center",
-            fontsize=7)
-fig.legend(handles=[Patch(facecolor=s["color"], edgecolor="white", hatch=s.get("hatch"), hatchcolor=s.get("hatchcolor"),
-                          label=lab) for _, lab, s in OUTCOMES],
-           loc="lower right", bbox_to_anchor=(1.0, row), ncol=3, borderaxespad=0.1, handlelength=1.5, handleheight=0.9,
-           handletextpad=0.4, columnspacing=0.8)
-
-panel_label(fig, ax, "a")
-panel_label(fig, bx, "b")
+X0, GAP, w = 97.0, 1.6, 14.35          # small multiples: left edge, gap and width in mm
+TITLE = {"independent": "Independent", "long": "Longer", "layout": "New layouts", "small": "Small"}
+first = None
+for j, (panel, title) in enumerate(TITLE.items()):
+    bx = fig.add_axes([(X0 + j * (w + GAP)) / W, B / H, w / W, (T - B) / H], sharey=first)
+    q, bars, total = waterfall(bx, panel, 0.72)
+    bx.set_xlim(-0.6, 3.6)
+    bx.set_xticks([])
+    bx.grid(axis="x", visible=False)
+    bx.text(3.42, max(b[2] for b in bars[2:]) + 0.7, f"+{total:.1f}", ha="right", va="bottom", fontsize=7.6, color=INK, bbox=WHITE)
+    base = q.loc["rollout"]
+    bx.text(0.5, 0.975, f"{title}\n({int(base.cases)})", transform=bx.transAxes, ha="center", va="top", fontsize=7.2, linespacing=1.0)
+    bx.text(0.5, -0.03, f"zero =\n{name(base.lower)}\n{100 * base.eta_lower:.2f}%", transform=bx.transAxes, ha="center", va="top",
+            fontsize=7, color=NOTE, linespacing=1.05)
+    if first is None:
+        first = bx
+        bx.set_ylim(0, 31)
+        bx.set_yticks([0, 5, 10, 15, 20, 25])
+    else:
+        bx.tick_params(labelleft=False)
+fig.text((X0 - 7.0) / W, (T + 1.4) / H, "(b) Other panels, same steps and colors", ha="left", va="bottom")
 save(fig, "fig-ladder")
-data["upper_name"] = [METHODS[k][0] for k in data.upper]
-data["lower_name"] = [METHODS[k][0] for k in data.lower]
-write_data("fig-ladder", data[["panel", "key", "row", "y", "upper", "upper_name", "lower", "lower_name", "delta_pp",
-                               "ci_low_pp", "ci_high_pp", "wins", "ties", "losses", "cases"]])
+write_data("fig-ladder", pd.DataFrame(drawn))

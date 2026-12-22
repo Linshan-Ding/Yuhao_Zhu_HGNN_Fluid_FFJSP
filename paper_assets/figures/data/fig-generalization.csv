@@ -1,7 +1,7 @@
 panel,method,name,row,main_same_conditions_pct,layout_pct,case,online_pct,optimum_pct,gap_pp,mean_gap_pp,y_drawn
 a,paired_ppo,PPR-AC,0,72.5,77.691,,,,,,
 a,mean_return_ppo,PPR-AC w/o DD,1,72.8472,77.3438,,,,,,
-a,fixed_posterior_head,PPR-AC w/o LC,2,73.3333,77.3438,,,,,,
+a,fixed_posterior_head,PPR,2,73.3333,77.3438,,,,,,
 a,no_posterior_ppo,PPR-AC w/o PE,3,72.0833,75.6076,,,,,,
 a,six_arrival,PSL,4,72.2917,75.2604,,,,,,
 a,legal_rollout,KOR,5,71.6667,71.6146,,,,,,

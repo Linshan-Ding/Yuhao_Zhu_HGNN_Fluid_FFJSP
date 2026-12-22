@@ -19,7 +19,7 @@
   stub/.style={draw=lineK!60, line width=0.45pt, -{Stealth[length=1.1mm, width=0.9mm]}}]
 % ================================================================ v1: panels, stage zones, machines, buffers, tickets
 \draw[rpanel=shop] (0,0) rectangle (33,-62);                                   % order stream
-\draw[rpanel=learn] (36.5,0) rectangle (126.5,-11.5);                          % scheduler
+\draw[rpanel=pair] (36.5,0) rectangle (126.5,-11.5);                          % scheduler
 \draw[rpanel=ok] (129.5,0) rectangle (162,-11.5);                              % objective
 \draw[draw=sandM, fill=white, rounded corners=2.5pt, line width=0.55pt] (36.5,-17.5) rectangle (126.5,-62);   % shop
 \draw[draw=edgeK, fill=paperK, rounded corners=2.5pt, line width=0.55pt] (129.5,-17.5) rectangle (162,-62);  % outcomes
@@ -27,13 +27,13 @@
 % buffers (unlimited), one per stage, in front of its machines
 \foreach \z in {38.3, 67.7, 97.1} \pic at (\z+4.4,-40.5) {gbuffer=21};
 % machines: name, lamp (okM idle, gOff busy), progress bar on the screen (busy)
-\pic at (55.7,-35.5)  {gmachine={$m_{11}$}{gOff}{pairM}};
-\pic at (55.7,-45.5)  {gmachine={$m_{12}$}{gOff}{pairM}};
+\pic at (55.7,-35.5)  {gmachine={$m_{11}$}{gOff}{shopM}};
+\pic at (55.7,-45.5)  {gmachine={$m_{12}$}{gOff}{shopM}};
 \pic at (85.1,-30.5)  {gmachine={$m_{21}$}{okM}{gPanel}};
 \pic at (85.1,-40.5)  {gmachine={$m_{22}$}{okM}{gPanel}};
-\pic at (85.1,-50.5)  {gmachine={$m_{23}$}{gOff}{pairM}};
-\pic at (114.5,-35.5) {gmachine={$m_{31}$}{gOff}{pairM}};
-\pic at (114.5,-45.5) {gmachine={$m_{32}$}{gOff}{pairM}};
+\pic at (85.1,-50.5)  {gmachine={$m_{23}$}{gOff}{shopM}};
+\pic at (114.5,-35.5) {gmachine={$m_{31}$}{gOff}{shopM}};
+\pic at (114.5,-45.5) {gmachine={$m_{32}$}{gOff}{shopM}};
 % tickets of arrived orders and a future order
 \pic at (16.5,-10.5) {gticket={29}{gprodA}{\textbf{Order 1}\\due $d_1$}};
 \pic at (16.5,-20)   {gticket={29}{gprodB}{\textbf{Order 2}\\due $d_2$}};
@@ -77,16 +77,16 @@
 \node[font=\scriptsize, text=alertI, inner sep=0pt, anchor=base] at (19.5,-57.6) {$t$};
 \node[ntext, anchor=base] at (25.6,-57.6) {future};
 % scheduler at the decision epoch, and its two actions
-\node[rtitle=learn] at (52,-3.7) {Scheduler at decision epoch $t$};
+\node[rtitle=pair] at (52,-3.7) {Scheduler at decision epoch $t$};
 \node[font=\scriptsize, text=txtK, anchor=west, inner sep=0pt] at (52,-7.9) {a machine is idle, an eligible order waits};
-\node[rchip=learn, fill=white, anchor=west] at (100.5,-3.6) {\icAction\ dispatch $(s,m)$};
-\node[rchip=learn, fill=white, anchor=west] at (100.5,-8.1) {\icWait\ wait};
+\node[rchip=pair, fill=white, anchor=west] at (100.5,-3.6) {\icAction\ dispatch $(s,m)$};
+\node[rchip=pair, fill=white, anchor=west] at (100.5,-8.1) {\icWait\ wait};
 \node[font=\scriptsize, text=noteK, inner sep=0pt] at (97.3,-5.85) {or};
 % observation of the public history and the chosen dispatch
 \draw[loopback] (118,-17.5) -- (118,-11.5);
 \node[tag, anchor=east, text=noteK] at (117.2,-14.5) {observes $\mathcal H_t$};
-\draw[-{Stealth[length=1.8mm, width=1.35mm]}, line width=0.8pt, draw=learnI] (84,-11.5) -- (84,-27.4);
-\node[tag, anchor=west, text=learnI] at (84.8,-14.5) {$(s,m_{21})$};
+\draw[-{Stealth[length=1.8mm, width=1.35mm]}, line width=0.8pt, draw=pairI] (84,-11.5) -- (84,-27.4);
+\node[tag, anchor=west, text=pairI] at (84.8,-14.5) {$(s,m_{21})$};
 % objective
 \node[rtitle=ok] at (139.4,-3.7) {Fulfillment rate $\eta$};
 \node[font=\scriptsize, text=txtK, anchor=west, inner sep=0pt] at (139.4,-7.9) {${}={}$on-time orders$/N$};
@@ -116,13 +116,13 @@
   \pic at (\x,\y) {\p};
 \pic at (82.6,-40.6) {gban};                                                   % m22 is not eligible for the product of s
 % the waiting order s and its route to the idle eligible machine m21
-\draw[learnI, line width=0.5pt, densely dashed, rounded corners=0.8pt] (69.7,-50.1) rectangle (74.5,-45.1);
-\node[font=\scriptsize, text=learnI, inner sep=0pt] at (72.1,-42.9) {$s$};
-\draw[learnI, line width=0.75pt, -{Stealth[length=1.2mm, width=1mm]}] (75.1,-40.5) -- (77.1,-40.5) -- (77.1,-30.5) -- (79.3,-30.5);
+\draw[pairI, line width=0.5pt, densely dashed, rounded corners=0.8pt] (69.7,-50.1) rectangle (74.5,-45.1);
+\node[font=\scriptsize, text=pairI, inner sep=0pt] at (72.1,-42.9) {$s$};
+\draw[pairI, line width=0.75pt, -{Stealth[length=1.2mm, width=1mm]}] (75.1,-40.5) -- (77.1,-40.5) -- (77.1,-30.5) -- (79.3,-30.5);
 % arrival markers in the colours of the products of the tickets, future arrivals in grey
 \pic at (4,-53.5) {garr={shopM}{shopI}};
-\pic at (8,-53.5) {garr={learnM}{learnI}};
-\pic at (15.8,-53.5) {garr={pairM}{pairI}};
+\pic at (8,-53.5) {garr={prodBM}{prodBI}};
+\pic at (15.8,-53.5) {garr={prodCM}{prodCI}};
 \pic at (23.5,-53.5) {gfuture}; \pic at (27.5,-53.5) {gfuture};
 % scheduler workstation, objective, outcome glyphs
 \pic[scale=0.92] at (44,-5.75) {gmonitor};

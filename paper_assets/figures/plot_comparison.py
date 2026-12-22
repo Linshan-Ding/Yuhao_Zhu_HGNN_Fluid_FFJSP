@@ -1,4 +1,4 @@
-"""Fig. comparison: PPR-AC against each of the other 15 methods on the main panel (90 instances), PPR-AC w/o LC
+"""Fig. comparison: PPR-AC against each of the other 15 methods on the main panel (90 instances), PPR
 (the untrained decision rule) from the supplementary ablation included.
 
 (a) Mean difference in fulfillment rate, PPR-AC minus the method, in percentage points, with the 95% stratified

@@ -2,9 +2,9 @@
 
 120 new instances of one shop (48 orders, three stages of two machines, three products): 20 drawn from the model the
 posterior assumes (control) and 20 for each of five departures, paired with the control instances by block and
-replicate. Six untrained methods, seed 0: PPR-AC w/o LC, PSL, KOR and the rules SPT-CR, SPT and EDD.
+replicate. Six untrained methods, seed 0: PPR, PSL, KOR and the rules SPT-CR, SPT and EDD.
 (a) Mean fulfillment rate of each method in each condition (condition_ranking.csv), in percent.
-(b) PPR-AC w/o LC minus PSL, minus KOR and minus the strongest rule of the condition (the rule with the smallest
+(b) PPR minus PSL, minus KOR and minus the strongest rule of the condition (the rule with the smallest
     difference), in percentage points with the 95% stratified bootstrap interval (condition_effects.csv); the last
     row is the pooled departure tier of 100 instances, the registered primary result (paired_effects.csv).
 The data drawn are written to data/fig-shift.csv.
@@ -68,7 +68,7 @@ assert 40 < lo and hi < 80, (lo, hi)
 ax.set_ylim(40, 80)
 ax.set_ylabel(r"Mean fulfillment rate $\bar\eta$ (%)")
 
-# (b) leads of PPR-AC w/o LC per condition and pooled
+# (b) leads of PPR per condition and pooled
 ROWS_B = list(COND) + ["departure"]
 SERIES = [("six_arrival", -0.2), ("legal_rollout", 0.0), ("rule", 0.2)]
 bx.axvline(0, color="black", lw=0.6, ls="--", zorder=1)
@@ -95,7 +95,7 @@ bhi = max(r["ci_high"] for r in rows if r["panel"] == "b")
 assert -2 < blo and bhi < 16, (blo, bhi)
 bx.set_xlim(-2, 16)
 bx.set_xticks([0, 5, 10, 15])
-bx.set_xlabel(r"PPR-AC w/o LC $-$ method (pp)")
+bx.set_xlabel(r"PPR $-$ method (pp)")
 
 # one legend for both panels: the six methods; in (b) the rule is the strongest of the condition
 handles = []

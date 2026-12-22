@@ -9,11 +9,12 @@
 
 % ---------- shades of the three products (face colours of the solids)
 \definecolor{prodAtop}{HTML}{CBE0F0}\definecolor{prodAside}{HTML}{6593BA}
-\definecolor{prodBtop}{HTML}{FFE2C2}
-\definecolor{prodCtop}{HTML}{CDEDE9}\definecolor{prodCside}{HTML}{66B3AB}
+% products B and C use hues of their own, because orange stands for learning and teal for the simulation
+\definecolor{prodBI}{HTML}{85691B}\definecolor{prodBM}{HTML}{E9D283}\definecolor{prodBtop}{HTML}{F7ECC2}
+\definecolor{prodCI}{HTML}{8A4766}\definecolor{prodCM}{HTML}{DDA9C0}\definecolor{prodCtop}{HTML}{F3DCE6}\definecolor{prodCside}{HTML}{C584A2}
 
 \tikzset{
-  % ---- products: three solids, one colour family each (cube = shop blue, cylinder = apricot, bar = mint)
+  % ---- products: three solids, one colour family each (cube = shop blue, cylinder = straw, bar = rose)
   pics/gprodA/.style={code={%
     \begin{scope}[line width=0.3pt, line join=round]
       \filldraw[draw=shopI, fill=prodAtop] (0,1.7mm) -- (1.5mm,0.85mm) -- (0,0) -- (-1.5mm,0.85mm) -- cycle;
@@ -22,16 +23,16 @@
     \end{scope}}},
   pics/gprodB/.style={code={%
     \begin{scope}[line width=0.3pt, line join=round]
-      \filldraw[draw=learnI, fill=learnM] (-1.45mm,1.05mm) -- (-1.45mm,-1.1mm)
+      \filldraw[draw=prodBI, fill=prodBM] (-1.45mm,1.05mm) -- (-1.45mm,-1.1mm)
         arc[start angle=180, end angle=360, x radius=1.45mm, y radius=0.55mm] -- (1.45mm,1.05mm) -- cycle;
-      \filldraw[draw=learnI, fill=prodBtop] (0,1.05mm) ellipse[x radius=1.45mm, y radius=0.55mm];
+      \filldraw[draw=prodBI, fill=prodBtop] (0,1.05mm) ellipse[x radius=1.45mm, y radius=0.55mm];
     \end{scope}}},
   pics/gprodC/.style={code={%
     \begin{scope}[line width=0.3pt, line join=round]
-      \filldraw[draw=pairI, fill=prodCside] (-1.6mm,0.8mm) -- (-0.8mm,0.26mm) -- (-0.8mm,-1.49mm) -- (-1.6mm,-0.95mm) -- cycle;
-      \filldraw[draw=pairI, fill=pairM] (-0.8mm,0.26mm) -- (0.8mm,0.26mm) -- (0.8mm,-1.49mm) -- (-0.8mm,-1.49mm) -- cycle;
-      \filldraw[draw=pairI, fill=prodCside] (0.8mm,0.26mm) -- (1.6mm,0.8mm) -- (1.6mm,-0.95mm) -- (0.8mm,-1.49mm) -- cycle;
-      \filldraw[draw=pairI, fill=prodCtop] (1.6mm,0.8mm) -- (0.8mm,1.34mm) -- (-0.8mm,1.34mm) -- (-1.6mm,0.8mm)
+      \filldraw[draw=prodCI, fill=prodCside] (-1.6mm,0.8mm) -- (-0.8mm,0.26mm) -- (-0.8mm,-1.49mm) -- (-1.6mm,-0.95mm) -- cycle;
+      \filldraw[draw=prodCI, fill=prodCM] (-0.8mm,0.26mm) -- (0.8mm,0.26mm) -- (0.8mm,-1.49mm) -- (-0.8mm,-1.49mm) -- cycle;
+      \filldraw[draw=prodCI, fill=prodCside] (0.8mm,0.26mm) -- (1.6mm,0.8mm) -- (1.6mm,-0.95mm) -- (0.8mm,-1.49mm) -- cycle;
+      \filldraw[draw=prodCI, fill=prodCtop] (1.6mm,0.8mm) -- (0.8mm,1.34mm) -- (-0.8mm,1.34mm) -- (-1.6mm,0.8mm)
         -- (-0.8mm,0.26mm) -- (0.8mm,0.26mm) -- cycle;
     \end{scope}}},
   % ---- machine: plinth, body, window (left, holds the product in process), screen and name plate (right),
@@ -72,9 +73,9 @@
     \fill[gPlinth] (-0.6mm,-4.6mm) rectangle (0.6mm,-3.7mm);
     \filldraw[draw=gInk, fill=gPanel, line width=0.4pt, rounded corners=0.8mm] (-6.2mm,-3.7mm) rectangle (6.2mm,4.1mm);
     \fill[white, rounded corners=0.4mm] (-5.4mm,-2.9mm) rectangle (5.4mm,3.3mm);
-    \fill[shopM]  (-4.6mm,1.8mm) rectangle (-1.3mm,2.6mm);  \fill[learnM] (-0.9mm,1.8mm) rectangle (2.4mm,2.6mm);
-    \fill[pairM]  (-3.8mm,-0.1mm) rectangle (0.5mm,0.7mm);  \fill[shopM]  (0.9mm,-0.1mm) rectangle (4.6mm,0.7mm);
-    \fill[learnM] (-4.6mm,-2mm) rectangle (-2.2mm,-1.2mm);  \fill[pairM]  (-1.8mm,-2mm) rectangle (3.4mm,-1.2mm);
+    \fill[shopM]  (-4.6mm,1.8mm) rectangle (-1.3mm,2.6mm);  \fill[prodBM] (-0.9mm,1.8mm) rectangle (2.4mm,2.6mm);
+    \fill[prodCM]  (-3.8mm,-0.1mm) rectangle (0.5mm,0.7mm);  \fill[shopM]  (0.9mm,-0.1mm) rectangle (4.6mm,0.7mm);
+    \fill[prodBM] (-4.6mm,-2mm) rectangle (-2.2mm,-1.2mm);  \fill[prodCM]  (-1.8mm,-2mm) rectangle (3.4mm,-1.2mm);
     \fill[alertI] (0.95mm,-2.7mm) rectangle (1.2mm,3.1mm);}},
   % ---- clock (decision epoch, current time)
   pics/gclock/.style={code={%
