@@ -442,7 +442,8 @@ define("EtaOursRhoHigh", pc(fr[1.6], 1))
 frule = factor(best_rule, "rho")
 define("EtaRuleRhoLow", pc(frule[1.0], 1))
 define("EtaRuleRhoHigh", pc(frule[1.6], 1))
-gap_rho = {lvl: 100 * (factor(OURS, "rho")[lvl] - max(factor(k, "rho")[lvl] for k in (best_rule, best_drl))) for lvl in (1.0, 1.3, 1.6)}
+# advantage over the strongest rule or DRL scheduler at a load, the edge cells of Fig. conditions b
+gap_rho = {lvl: 100 * (factor(OURS, "rho")[lvl] - max(factor(k, "rho")[lvl] for k in RULES + DRL)) for lvl in (1.0, 1.3, 1.6)}
 define("GapRhoLow", f"{gap_rho[1.0]:.1f}")
 define("GapRhoHigh", f"{gap_rho[1.6]:.1f}")
 
@@ -1057,7 +1058,7 @@ RES_ROWS = [
      f"{n_gen} generated instances per seed ({n_gen_exact} at a main panel condition)", "1,500 episodes per seed",
      f"Best of 6 checkpoints on {actor['calibration_shops']} calibration instances"),
     ("PPR-AC~w/o~PE", ["no_posterior_ppo"], f"{prior_meta['training_shops']:,} instances", "As above", "As above", "As above"),
-    ("PPR-AC~w/o~LC", [FIXED], f"{prior_meta['training_shops']:,} instances", "None", "None", "None"),
+    ("PPR", [FIXED], f"{prior_meta['training_shops']:,} instances", "None", "None", "None"),
     ("PSL", ["six_arrival"], f"{prior_meta['training_shops']:,} instances", "None", "None", "None"),
     ("KOR", ["legal_rollout"], "None", "None", "None", "None"),
     ("Rules", RULES, "None", "None", "None", "None"),

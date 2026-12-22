@@ -18,8 +18,8 @@ The data drawn are written to data/fig-training.csv.
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from paperdata import METHODS, RES, eta, left_edge, panel_label, write_data
-from scifig_style import MM, OI, save, use_scifig
+from paperdata import METHODS, RES, eta, left_edge, panel_label, write_data, ROLE
+from scifig_style import MM, save, use_scifig
 
 W, H = 160.5, 91                       # mm; with the 0.5 mm save margins the PDF stays within 162 mm
 use_scifig(W, H)
@@ -27,6 +27,7 @@ SMOOTH, DIAG_SMOOTH, LAST = 25, 5, 300
 DRL = [k for k, v in METHODS.items() if v[1] == "DRL"]
 LEARNED = [k for k, v in METHODS.items() if v[1] in ("Proposed", "Ablation", "DRL")]
 SHORT = {"mean_return_ppo": "w/o DD", "no_posterior_ppo": "w/o PE"}
+DRL_SHADE = [ROLE["drl"], "#8B939B", ROLE["drl"], "#8B939B", ROLE["drl"], "#8B939B", ROLE["drl"]]      # two greys help to follow the lines
 DRL_LS = ["-", "--", ":", "-.", (0, (5, 1.5, 1, 1.5, 1, 1.5)), (0, (6, 2)), (0, (1, 2.5))]
 ETA_LIM = (40, 85)
 
@@ -53,8 +54,8 @@ rows = []
 
 # (a) PPR-AC on the training instance
 ours = ep[ep.method == "paired_ppo"]
-ROLES = [("on_policy_ppo", "Sampled episodes", OI["vermilion"], "-", SMOOTH, "default"),
-         ("witness_replay", "Best schedule so far", OI["blue"], "--", 1, "steps-post"),
+ROLES = [("on_policy_ppo", "Sampled episodes", ROLE["sim"], "-", SMOOTH, "default"),
+         ("witness_replay", "Best schedule so far", ROLE["planner"], "--", 1, "steps-post"),
          ("greedy_after", "Greedy schedule", "black", ":", 1, "steps-post")]
 for role, label, color, ls, window, draw in ROLES:
     s = per_seed(ours[ours.role == role], "pct", "epoch", window)
@@ -72,8 +73,8 @@ ax.legend(loc="lower right", borderaxespad=0.5, handlelength=2.4, labelspacing=0
           facecolor="white", edgecolor="none", borderpad=0.3)
 
 # (b) PPR-AC optimization diagnostics
-DIAG = [("critic_loss", "Critic loss", OI["blue"], "-"), ("population_loss", r"Prefitting loss $\mathcal{L}_{\mathrm{pop}}$", OI["vermilion"], "--"),
-        ("entropy", "Policy entropy", OI["green"], ":")]
+DIAG = [("critic_loss", "Critic loss", ROLE["planner"], "-"), ("population_loss", r"Prefitting loss $\mathcal{L}_{\mathrm{pop}}$", ROLE["learn"], "--"),
+        ("entropy", "Policy entropy", ROLE["post"], ":")]
 SPAN = (70, 110)                                                  # batches spanned by the curve labels
 for (col, label, color, ls), above in zip(DIAG, (False, True, True)):
     s = per_seed(opt, col, "batch", DIAG_SMOOTH)
@@ -92,10 +93,10 @@ bx.set_ylabel("Loss or entropy")
 
 # (c) DRL schedulers on the training instance, labelled at the line ends
 ends = {}
-for k, ls in zip(DRL, DRL_LS):
+for k, ls, shade in zip(DRL, DRL_LS, DRL_SHADE):
     s = per_seed(ep[(ep.method == k) & (ep.role == "training")], "pct", "epoch", SMOOTH)
     mean = s.mean(axis=1)
-    cx.plot(s.index, mean, color=METHODS[k][2], ls=ls, lw=1.0, zorder=2)
+    cx.plot(s.index, mean, color=shade, ls=ls, lw=1.0, zorder=2)
     ends[k] = (s.index[-1], mean.iloc[-1])
     rows.append(pd.DataFrame({"panel": "c", "series": "training", "method": k, "x": s.index, "mean": mean,
                               "low": s.min(axis=1), "high": s.max(axis=1)}))
@@ -111,7 +112,7 @@ for k, y in zip(order, ys):
     x_end, y_end = ends[k]
     cx.annotate(METHODS[k][0], (x_end, y_end), xytext=(1.04, y), textcoords=("axes fraction", "data"), ha="left",
                 va="center", fontsize=7, annotation_clip=False,
-                arrowprops=dict(arrowstyle="-", color=METHODS[k][2], lw=0.5, shrinkA=0, shrinkB=1.5))
+                arrowprops=dict(arrowstyle="-", color=METHODS[k][2], lw=0.5, shrinkA=0, shrinkB=0, relpos=(0, 0.5)))
 cx.set_xlim(0, 1500)
 cx.set_xlabel("Training episode")
 cx.set_ylabel("Fulfillment rate on the\ntraining instance (%)")

@@ -766,3 +766,27 @@ e35ebb2).
   the merge; abstract 247/250 words, title 16 words, highlights and keywords within their limits; stylecheck all checks
   passed; check.py (venue eswa, with the submission package) reported only the back-matter difference described under
   the merge above, and passes since the authors' confirmation recorded there.
+
+## Round 12 (2026-12-22): restructuring of title, abstract, figures and wording
+
+Request of the authors: a restructuring plan for title, abstract, figures and wording without excessive polishing, confirmed
+as a whole; the redrawn Figs. 2, 4 and 7 were approved before the remaining steps. All 90 text changes with their reasons
+are in round12-changes.csv; the decisions are in decisions.md under 2026-12-22.
+
+- Front matter: new title, abstract (223 words), highlights and keywords; "PPR-AC w/o LC" is named PPR everywhere, including
+  the tables, facts/results.md and the README files.
+- Figures: 10 in the main text instead of 15, with one colour meaning in all of them. The old Figs. comparison and instances
+  are one figure (mean differences, sorted differences of every instance); the old Fig. factors became the pooled edges of
+  Fig. conditions; Fig. efficiency lost its box plots, whose percentiles stay in the text; Fig. posterior shows the four
+  components in a 2 x 2 grid without formulas. Figs. network, pipeline and training are now Figs. C.1 to C.3.
+- Changed definition: the macros GapRhoLow and GapRhoHigh use the strongest rule or DRL scheduler at the load, as the edges
+  of Fig. conditions (b), instead of the better of SPT-CR and PPO. GapRhoLow changes from 9.4 to 9.1 (SPT is the strongest at
+  the lowest load); GapRhoHigh stays 12.7. No other number of the text changed.
+- Algorithm 1 is the decision procedure (21 lines); the training loop is Algorithm C.1 (27 lines).
+- Text of the sections without floats and equations: Sections 1 to 6 have about 7,960 words (8,903 before). Section 2 grew by
+  the paragraph on common random numbers. Of the 396 sentences, 58 were reworded and 20 are new or merged; Sections 3 and 5.9
+  are unchanged. ", and ... therefore" fell from 12 to 4 places.
+- New references (4), each checked at the source: Glasserman and Yao 1992 (abstract), Bertsekas and Castanon 1999 (full text:
+  scenario approximation of the rollout with trainable weights), Chang, Givan and Chong 2000 (full text: the same sampled
+  arrivals for every action, offline continuation), Yadav et al. 2026 (full text).
+

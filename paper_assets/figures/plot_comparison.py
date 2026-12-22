@@ -1,81 +1,89 @@
-"""Fig. comparison: PPR-AC against each of the other 15 methods on the main panel (90 instances), PPR
-(the untrained decision rule) from the supplementary ablation included.
+"""Fig. comparison: PPR-AC against the 11 external methods and the two fixed-rule versions on the main panel (90 instances).
 
-(a) Mean difference in fulfillment rate, PPR-AC minus the method, in percentage points, with the 95% stratified
-    bootstrap interval (paired_effects.csv of the supplementary ablation, whose rows for the formal methods equal
-    those of the formal analysis: delta, ci_low, ci_high), one row per method, sorted by the difference; the column
-    at the right edge of the panel repeats the mean difference.
-(b) Instances on which PPR-AC is better than, equal to or worse than the method (paired_effects.csv: wins, ties,
-    losses, from the instance means over the training seeds), in the row order of (a); the numbers are the counts.
-The data drawn are written to data/fig-comparison.csv.
+(a) Mean difference in fulfillment rate, PPR-AC minus the method, in percentage points, with the 95% stratified bootstrap
+    interval (paired_effects.csv of the supplementary ablation, whose rows for the formal methods equal those of the
+    formal analysis). The methods are grouped by family; the ablations of PPR-AC are in Table ablation.
+(b) The same differences instance by instance, sorted by size, for the closest version (PSL), the closest external method
+    (KOR), the best rule and the best DRL scheduler (case_means.csv). The counts beside a name are the instances on which
+    PPR-AC is better, equal and worse, and every curve is checked against its mean and counts in (a).
+This figure merges the former Figs. comparison and instances (2026-12-22). The data drawn are written to
+data/fig-comparison.csv.
 """
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.patches import Patch
-from matplotlib.transforms import blended_transform_factory
 
-from paperdata import METHODS_ALL as METHODS, effects_all, panel_label, signed, write_data
-from scifig_style import OI, save, use_scifig
+from paperdata import FIXED, METHODS_ALL as METHODS, ROLE, best_of, case_means, effects_all, write_data
+from scifig_style import save, use_scifig
 
-W, H = 160.5, 62                       # mm; with the 0.5 mm save margins the PDF stays within 162 mm
+W, H = 160.5, 66.0                     # mm; with the 0.5 mm save margins the PDF stays within 162 mm
 use_scifig(W, H)
+INK, NOTE = ROLE["ink"], ROLE["note"]
 eff = effects_all()
-eff = eff[(eff.tier == "main") & (eff.main == "paired_ppo")].copy()
-for col in ("delta", "ci_low", "ci_high"):
-    eff[f"{col}_pp"] = 100 * eff[col]
-eff = eff.sort_values("delta_pp").reset_index(drop=True)          # row 0 (top): the closest competitor
-eff["name"] = [METHODS[k][0] for k in eff.other]
-eff["family"] = [METHODS[k][1] for k in eff.other]
-rows = np.arange(len(eff))
+eff = eff[(eff.tier == "main") & (eff.main == "paired_ppo")].set_index("other")
+rule, drl = best_of("Rule"), best_of("DRL")
+FAMILIES = [("fixed-rule versions", "Version"), ("rollout planner", "Planner"), ("dispatching rules", "Rule"), ("DRL schedulers", "DRL")]
 
 fig = plt.figure()
-BOTTOM, HEIGHT = 9.5, 47.5
-ax = fig.add_axes([20.5 / W, BOTTOM / H, 64.5 / W, HEIGHT / H])
-bx = fig.add_axes([89.5 / W, BOTTOM / H, 49 / W, HEIGHT / H], sharey=ax)
-
-# (a) forest plot
-ax.axvline(0, color="black", lw=0.6, ls="--", zorder=1)
-for i, r in eff.iterrows():
-    _, _, color, marker, _ = METHODS[r.other]
-    ax.plot([r.ci_low_pp, r.ci_high_pp], [i, i], color=color, lw=1.0, solid_capstyle="butt", zorder=2)
-    ax.plot(r.delta_pp, i, marker=marker, color=color, mec="white", mew=0.4, ms=4.0, ls="none", zorder=3)
-    ax.text(0.975, i, signed(r.delta_pp), transform=blended_transform_factory(ax.transAxes, ax.transData),
-            ha="right", va="center", fontsize=7)
-ax.set_ylim(len(eff) - 0.4, -0.6)
-ax.set_yticks(rows, eff.name)
-ax.tick_params(axis="y", length=0)
-ax.set_xlim(-1.5, 20.5)
+B, T = 9.5, 60.5
+ax = fig.add_axes([15.5 / W, B / H, 67.0 / W, (T - B) / H])
+y, ticks, out = 0.0, [], []
+for g, (label, family) in enumerate(FAMILIES):
+    if g:
+        ax.axhline(y - 0.3, color="#D5D9DE", lw=0.5, zorder=0)
+        y += 0.4
+    keys = sorted((k for k in eff.index if METHODS[k][1] == family), key=lambda k: eff.delta[k])
+    for i, k in enumerate(keys):
+        r, (name, _, color, marker, _) = eff.loc[k], METHODS[k]
+        ax.plot([100 * r.ci_low, 100 * r.ci_high], [y, y], color=color, lw=1.0, solid_capstyle="butt", zorder=2)
+        ax.plot(100 * r.delta, y, marker=marker, color=color, ms=4.2, mec="white", mew=0.4, ls="none", zorder=3)
+        ticks.append((y, name))
+        out.append(dict(panel="a", method=k, name=name, family=family, delta_pp=100 * r.delta, ci_low_pp=100 * r.ci_low,
+                        ci_high_pp=100 * r.ci_high, wins=int(r.wins), ties=int(r.ties), losses=int(r.losses), cases=int(r.cases)))
+        y += 1
+    right = family in ("Version", "Planner")
+    ax.text(17.0 if right else 0.6, y - 1 - (len(keys) - 1) / 2, label, ha="right" if right else "left", va="center",
+            fontsize=7.4, color=NOTE, style="italic", bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+assert len(ticks) == 13
+ax.axvline(0, color=INK, lw=0.6, zorder=1)
+ax.set_ylim(y - 0.4, -0.7)
+ax.set_xlim(-1.2, 17.6)
 ax.set_xticks([0, 5, 10, 15])
-ax.set_xlabel(r"PPR-AC $-$ method (pp)")
+ax.set_yticks([t[0] for t in ticks], [t[1] for t in ticks])
+ax.tick_params(axis="y", length=0)
 ax.grid(axis="y", visible=False)
+ax.set_xlabel(r"PPR-AC $-$ method, mean difference (pp)")
 
-# (b) wins, ties and losses out of the 90 instances
-OUTCOMES = [("wins", "PPR-AC better", dict(color=OI["vermilion"])),
-            ("ties", "Equal", dict(color="white", hatch="//////", hatchcolor=OI["gray"])),
-            ("losses", "PPR-AC worse", dict(color=OI["blue"], hatch="xxxx", hatchcolor="white"))]
-left = np.zeros(len(eff))
-for col, _, style in OUTCOMES:
-    bx.barh(rows, eff[col], left=left, height=0.64, edgecolor="white", lw=0.5, **style)
-    left += eff[col].to_numpy()
-cases = int(eff.cases.iloc[0])
-bx.set_xlim(0, cases)
-bx.set_xticks(np.linspace(0, cases, 4))
-bx.set_xlabel("Instances")
-bx.tick_params(axis="y", length=0, labelleft=False)
-bx.grid(False)
-column = blended_transform_factory(bx.transAxes, bx.transData)
-for i, r in eff.iterrows():
-    bx.text(1.03, i, f"{r.wins}/{r.ties}/{r.losses}", transform=column, ha="left", va="center", fontsize=7)
-
-handles = [Patch(facecolor=s["color"], edgecolor="white", hatch=s.get("hatch"), hatchcolor=s.get("hatchcolor"), label=lab)
-           for _, lab, s in OUTCOMES]
-top = (BOTTOM + HEIGHT) / H
-fig.legend(handles=handles, loc="lower right", bbox_to_anchor=(1.0, top), ncol=3, borderaxespad=0.1,
-           handlelength=1.5, handleheight=0.9, handletextpad=0.4, columnspacing=1.0)
-panel_label(fig, ax, "a")
-panel_label(fig, bx, "b")
+bx = fig.add_axes([96.0 / W, B / H, 64.0 / W, (T - B) / H])
+cm = case_means()
+wide = cm[cm.tier == "main"].pivot_table(index="case", columns="method", values="mean_eta") * 100
+n = len(wide)
+LINES = [(rule, "-", 1.2), (drl, (0, (4, 1.2)), 1.1), ("legal_rollout", "-", 1.5), ("six_arrival", "-", 1.5)]
+label = {}
+for k, ls, lw in LINES:
+    d = (wide["paired_ppo"] - wide[k]).sort_values(ascending=False)
+    v, r, color = d.to_numpy(), eff.loc[k], METHODS[k][2]
+    assert abs(v.mean() - 100 * r.delta) < 1e-6 and n == r.cases, k
+    assert ((v > 1e-9).sum(), (abs(v) <= 1e-9).sum(), (v < -1e-9).sum()) == (r.wins, r.ties, r.losses), k
+    bx.step(np.arange(1, n + 1), v, where="mid", color=color, ls=ls, lw=lw, zorder=3)
+    if METHODS[k][1] in ("Version", "Planner"):
+        bx.fill_between(np.arange(1, n + 1), 0, v, step="mid", color=color, alpha=0.12, lw=0)
+    label[k] = f"{METHODS[k][0]}  {r.wins}/{r.ties}/{r.losses}"
+    out += [dict(panel="b", method=k, name=METHODS[k][0], family=METHODS[k][1], rank=i + 1, case=c, delta_pp=x) for i, (c, x) in enumerate(d.items())]
+bx.axhline(0, color=INK, lw=0.6, zorder=2)
+bx.set_xlim(1, n)
+bx.set_xticks([1, 30, 60, 90])
+bx.set_ylim(-8.5, 35.5)
+bx.set_yticks([0, 10, 20, 30])
+bx.set_xlabel("Main panel instances, sorted by the difference")
+bx.set_ylabel(r"PPR-AC $-$ method (pp)", labelpad=1)
+bx.grid(axis="x", visible=False)
+kw = dict(fontsize=7.6, color=INK, ha="left", va="bottom", bbox=dict(facecolor="white", edgecolor="none", pad=0.4))
+bx.text(27, 21.2, f"{label[rule]} (solid)\n{label[drl]} (dashed)", linespacing=1.15, **kw)
+bx.text(32, 3.6, label["legal_rollout"], **kw)
+bx.annotate(label["six_arrival"], xy=(14, 1.0), xytext=(18, -6.4), fontsize=7.6, color=INK, ha="left", va="center",
+            arrowprops=dict(arrowstyle="-", lw=0.5, color=NOTE, shrinkA=1, shrinkB=1))
+fig.text(1.0 / W, (T + 1.4) / H, f"(a) Mean over {n} instances", ha="left", va="bottom")
+fig.text(87.5 / W, (T + 1.4) / H, "(b) Every instance, with wins/ties/losses of PPR-AC", ha="left", va="bottom")
 save(fig, "fig-comparison")
-write_data("fig-comparison", eff.assign(row=rows)[["row", "other", "name", "family", "delta_pp", "ci_low_pp",
-                                                   "ci_high_pp", "wins", "ties", "losses", "cases",
-                                                   "wilcoxon_p_unadjusted"]].rename(columns={"other": "method"}))
+write_data("fig-comparison", pd.DataFrame(out))

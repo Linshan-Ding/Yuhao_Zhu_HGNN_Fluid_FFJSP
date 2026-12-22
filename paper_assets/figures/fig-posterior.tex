@@ -6,6 +6,7 @@
 % eight scenarios, one per scrambled Sobol point set, and one scenario with at most 12 future orders up to t+H.
 % Colours: history in shop blue, posterior and scenarios in violet, products in their colours of Fig. 1.
 % Glyph shapes (bars, points, arrivals) are illustrative.
+% 2026-12-22: components in a 2 x 2 grid with larger glyphs, formulas left to the text, products in straw and rose.
 % v1 cards, panels and flows -> v2 titles, texts and formulas -> v3 glyphs; figcheck after each.
 \documentclass[border=1pt]{standalone}
 \input{scifig-preamble}
@@ -29,17 +30,16 @@
 \begin{scope}[shift={(0,-34)}] \card{36}{19}{post} \end{scope}          % fitted priors
 \draw[rpanel=post] (39,0) rectangle (111,-53);                          % posterior components
 \draw[draw=edgeK, fill=paperK, rounded corners=2.5pt, line width=0.55pt] (114,0) rectangle (162,-53);   % scenarios
-\foreach \y in {-6,-17.5,-29,-40.5} \draw[comp] (41,\y) rectangle (109,\y-10);
+\foreach \x in {41,76} \foreach \y in {-6.4,-29.4} \draw[comp] (\x,\y) rectangle (\x+33,\y-21.6);
 \draw[comp] (116,-7.8) rectangle (125,-16.8);                           % Sobol points of group 1
 \draw[comp] (116,-23.8) rectangle (125,-32.8);                          % Sobol points of group 2
 % inputs -> components -> Sobol point sets -> scenario streams
 \draw[bus] (36,-15.5) -- (37.6,-15.5);
 \draw[bus] (36,-43.5) -- (37.6,-43.5);
-\draw[bus] (37.6,-11) -- (37.6,-45.5);
-\foreach \y in {-11,-22.5,-34,-45.5} {
-  \draw[flow] (37.6,\y) -- (41,\y);
-  \draw[bus] (109,\y) -- (112.5,\y);}
-\draw[bus] (112.5,-11) -- (112.5,-45.5);
+\draw[bus] (37.6,-15.5) -- (37.6,-43.5);
+\draw[flow] (37.6,-26.5) -- (39,-26.5);
+\draw[bus] (111,-26.5) -- (112.5,-26.5);
+\draw[bus] (112.5,-12.3) -- (112.5,-28.3);
 \draw[flow] (112.5,-12.3) -- (116,-12.3);
 \draw[flow] (112.5,-28.3) -- (116,-28.3);
 \draw[flowthin] (125,-12.3) -- (127.2,-12.3);
@@ -60,21 +60,16 @@
 \node[txt, anchor=west] at (2,-26.6) {\icDue\ allowance ratios};
 % ---- fitted priors
 \node[head=post] at (2,-36.5) {\icPrior\ Fitted priors};
-\node[txt, anchor=north west, align=left] at (2,-39.6) {fitted once on 720\\generated instances,\\fixed in training\\and test};
+\node[txt, anchor=north west, align=left] at (2,-39.6) {720 generated\\instances};
 % ---- posterior components: name and formula beside the glyph tile
 \node[head=post] at (41,-2.9) {\icPost\ Posterior of the remaining order stream};
-\node[name] at (57.5,-9.2)  {Arrival rate $\lambda_k$ on a grid of 48};
-\node[txt, anchor=west] at (57.5,-13.2) {$\Pr(\lambda_k\mid\mathcal H_t)\propto w_k\,\lambda_k{}^{n-1}\exp\bigl(-\lambda_k(Y+Z)\bigr)$};
-\node[name] at (57.5,-20.7) {End of the stream and remaining length};
-\node[txt, anchor=west] at (57.5,-24.7) {by Bayes' rule on the order-count prior};
-\node[name] at (57.5,-32.2) {Product mix, Dirichlet posterior};
-\node[txt, anchor=west] at (57.5,-36.2) {mean $\hat\varpi_r=(n_r+c\,\bar\varpi_r)/(n+c)$};
-\node[name] at (57.5,-43.7) {Allowance scale $\vartheta$ on 32 grid points};
-\node[txt, anchor=west] at (57.5,-47.7) {$\Pr(\vartheta\mid\mathcal H_t)\propto q(\vartheta)\,\vartheta^{-n}$};
+\foreach \x/\y/\a/\b in {41/-6.4/Arrival rate/arrival times, 76/-6.4/End of the stream/time since the last arrival,
+    41/-29.4/Product mix/product counts, 76/-29.4/Due date allowance/allowance ratios} {
+  \node[name, anchor=base] at (\x+16.5,\y-16.6) {\a};
+  \node[txt, text=noteK, anchor=base] at (\x+16.5,\y-20) {from \b};}
 % ---- scenario groups
 \node[head=post] at (116,-2.9) {\icSobol\ Two scrambled Sobol sequences};
 \node[txt, anchor=west] at (127.6,-6.3) {$\Omega_1$: 8 scenarios};
-\node[ntext] at (139,-19.6) {independent estimates};
 \node[txt, anchor=west] at (127.6,-22.3) {$\Omega_2$: 8 scenarios};
 \node[txt, anchor=west] at (116.3,-37) {\icScen\ scenario $\omega$: at most 12 future orders};
 \draw[flowthin] (117.5,-44.6) -- (160.5,-44.6);                          % time axis of one scenario
@@ -82,10 +77,9 @@
 \node[txt, text=alertI, anchor=north] at (119.6,-46.4) {$t$};
 \draw[lineK, line width=0.6pt] (152.5,-43.6) -- (152.5,-45.6);
 \node[txt, anchor=north] at (152.5,-46.4) {$t+H$};
-\node[ntext, anchor=west] at (116.3,-50.6) {each: interarrival, product, due date};
 % ================================================================ glyphs
 % ---- history: arrivals in the colours of their products, product counts
-\foreach \x/\f/\o in {4.5/shopM/shopI, 8.5/learnM/learnI, 11.6/shopM/shopI, 15.4/pairM/pairI, 19/learnM/learnI}
+\foreach \x/\f/\o in {4.5/shopM/shopI, 8.5/prodBM/prodBI, 11.6/shopM/shopI, 15.4/prodCM/prodCI, 19/prodBM/prodBI}
   \pic at (\x,-13.2) {garr={\f}{\o}};
 \foreach \x/\p in {4.1/gprodA, 10.1/gprodB, 16.1/gprodC} \pic[scale=0.62] at (\x,-21.2) {\p};
 % ---- prior: a broad dashed density
@@ -93,13 +87,17 @@
 \draw[postI, line width=0.6pt, densely dashed] plot[smooth] coordinates
   {(25.4,-49.5) (27.4,-47.4) (29.6,-43.4) (31.8,-46) (34,-49.3)};
 % ---- glyph tiles of the four posterior components
-\foreach \y in {-6,-17.5,-29,-40.5} \fill[postT, rounded corners=1pt] (42.2,\y-1.2) rectangle (55.8,\y-8.8);
+\begin{scope}[shift={(46.96,-7.7)}, scale=1.55, shift={(-42.2,7.2)}]
+\fill[postT, rounded corners=1pt] (42.2,-7.2) rectangle (55.8,-14.8);
 % rate: posterior bars on the grid, prior weights dashed
 \draw[lineK, line width=0.4pt] (43,-13.8) -- (55,-13.8);
 \foreach \h [count=\i from 0] in {0.4,1.2,2.5,3.9,5.0,5.5,5.2,4.3,3.2,2.1,1.2,0.5}
   \filldraw[draw=postI, fill=postM, line width=0.3pt] ({43.3+0.98*\i},-13.8) rectangle ({44.02+0.98*\i},{-13.8+\h});
 \draw[noteK, line width=0.55pt, densely dashed] plot[smooth] coordinates
   {(43.3,-11.9) (46,-10.7) (49,-10.1) (52,-10.5) (54.8,-11.7)};
+\end{scope}
+\begin{scope}[shift={(81.96,-7.7)}, scale=1.55, shift={(-42.2,18.7)}]
+\fill[postT, rounded corners=1pt] (42.2,-18.7) rectangle (55.8,-26.3);
 % end of the stream (red stem) and remaining length (violet stems)
 \draw[lineK, line width=0.4pt] (43,-25.3) -- (55,-25.3);
 \draw[alertI, line width=0.5pt] (44,-25.3) -- (44,-21.7);
@@ -107,12 +105,18 @@
 \foreach \h [count=\i from 0] in {2.2,3.4,4.3,4.6,4.1,3.2,2.2,1.3} {
   \draw[postI, line width=0.45pt] ({46.6+1.1*\i},-25.3) -- ({46.6+1.1*\i},{-25.3+\h});
   \filldraw[draw=postI, fill=postM, line width=0.3pt] ({46.6+1.1*\i},{-25.3+\h}) circle (0.36);}
+\end{scope}
+\begin{scope}[shift={(46.96,-30.7)}, scale=1.55, shift={(-42.2,30.2)}]
+\fill[postT, rounded corners=1pt] (42.2,-30.2) rectangle (55.8,-37.8);
 % product mix: posterior draws on the simplex of the three products
 \filldraw[draw=noteK, fill=white, line width=0.4pt, line join=round] (44.6,-37.1) -- (53.4,-37.1) -- (49,-30.9) -- cycle;
 \foreach \dx/\dy in {-0.7/0.3,0.5/0.5,0.2/-0.6,-0.4/-0.4,0.8/-0.2,-0.9/-0.5,0.1/0.9,-0.2/0.4,0.6/-0.7,-0.6/0.7}
   \fill[postI] ({49+\dx},{-35+\dy}) circle (0.2);
-\foreach \x/\y/\f/\o in {44.6/-37.1/shopM/shopI, 53.4/-37.1/learnM/learnI, 49/-30.9/pairM/pairI}
+\foreach \x/\y/\f/\o in {44.6/-37.1/shopM/shopI, 53.4/-37.1/prodBM/prodBI, 49/-30.9/prodCM/prodCI}
   \filldraw[draw=\o, fill=\f, line width=0.3pt] (\x,\y) circle (0.55);
+\end{scope}
+\begin{scope}[shift={(81.96,-30.7)}, scale=1.55, shift={(-42.2,41.7)}]
+\fill[postT, rounded corners=1pt] (42.2,-41.7) rectangle (55.8,-49.3);
 % allowance scale: posterior on 32 points of the compatible interval
 \fill[white] (45.4,-48.3) rectangle (53.4,-42.1);
 \draw[gOff, line width=0.4pt] (43,-48.3) -- (45.4,-48.3) (53.4,-48.3) -- (55,-48.3);
@@ -121,6 +125,7 @@
   .. controls (47.6,-44.6) and (50.2,-46) .. (53.4,-46.7) -- (53.4,-48.3) -- cycle;
 \foreach \j in {0,...,31} \draw[postI, line width=0.25pt] ({45.4+\j*8/31},-48.3) -- ({45.4+\j*8/31},-48.85);
 \draw[noteK, line width=0.35pt, densely dashed] (45.4,-48.3) -- (45.4,-42.1) (53.4,-48.3) -- (53.4,-42.1);
+\end{scope}
 % ---- scrambled Sobol points (group 1 dark, group 2 light)
 \foreach \x/\y in {120.03/-13.72,119.08/-9.93,118.12/-15.62,117.17/-11.82,123.83/-12.77,122.88/-8.97,121.92/-14.68,120.98/-10.88}
   \fill[postI] (\x,\y) circle (0.38);

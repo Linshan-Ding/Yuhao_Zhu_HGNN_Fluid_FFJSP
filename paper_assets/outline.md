@@ -50,7 +50,10 @@ sections/07-declarations.tex (see revision/decisions.md).
 
 Changes of 2026-12-22 (round 12, restructuring plan confirmed by the authors): title "Dynamic flexible flow shop scheduling
 for on-time order fulfillment by paired simulation of Bayesian demand scenarios"; Section 4 carries the short title. The
-version without learned calibration is named PPR. Main text from 15 to 10 figures (see the list below once step 3 is done),
+version without learned calibration is named PPR. Main text from 15 to 10 figures: the per-instance
+comparison merges into Fig. 5, the instance factors become the edges of Fig. 9, the box plots of the decision times are
+dropped, and the network, the training pipeline and the training curves move to Appendix C. Section 2.3 gains one paragraph
+on common random numbers.
 Algorithm 1 is limited to the decision procedure, and the training loop moves to Appendix C.
 
 ## Sections
@@ -105,18 +108,14 @@ Commented out by the authors on 2026-12-16, with the text kept in submission.yam
 interest, and the declaration of generative AI and AI-assisted technologies in the writing process.
 
 ## Figures, tables and algorithms
-- Schematics (TikZ, role palette, icons with drawn glyphs; Fig. 1 the most pictorial): Fig. 1 problem illustration,
-  Fig. 2 framework, Fig. 3
-  posterior and scenario groups, Fig. 4 paired evaluation and branch merging, Fig. 5 actor-critic architecture,
-  Fig. 6 training pipeline
-- Data figures (matplotlib): Fig. 7 paired differences and win/tie/loss counts, Fig. 8 per-instance comparison,
-  Fig. 9 generalization to new layouts (against the matched main panel instances) and the gap to the optimum, Fig. 10 evidence
-  ladder of the versions and ablations on all panels, a new figure in 5.5 on the prior departures, then effects of
-  instance factors, results by condition, training dynamics, and decision time grouped by version (numbers one higher)
-- Main text: Table 1 positioning, Table 2 training instance, test panels, independent panel and prior-departure panel,
-  Table 3 compared methods (external methods; versions and ablations), Table 4 main panel, Table 5 four panels with
-  the gap to the optimum, Table 6 versions and ablations (with the simulation per decision), and new tables for the
-  evidence ladder, the prior departures and the computation, data and budgets of all methods
-- Main text: Algorithm 1 training procedure of PPR-AC (with the decision function)
-- Appendices: Table A.1 notation, Table C.1 features, Table C.2 hyperparameters, Table E.1 baseline settings, Table E.2
-  training cost, Tables F.1 and F.2 paired effects with Wilcoxon and sign tests
+- Schematics (TikZ, role palette, icons with drawn glyphs; Fig. 1 the most pictorial): Fig. 1 problem illustration, Fig. 2
+  framework, Fig. 3 posterior and scenario groups, Fig. 4 paired evaluation and branch merging
+- Data figures (matplotlib): Fig. 5 paired differences, mean and every instance, Fig. 6 generalization to new layouts and the
+  gap to the optimum, Fig. 7 decomposition of the advantage, Fig. 8 prior departures, Fig. 9 results by condition with
+  marginal means, Fig. 10 computational efficiency
+- Main text: Table 1 positioning, Table 2 instances, Table 3 compared methods, Table 4 main panel, Table 5 all panels, Table 6
+  decomposition, Table 7 versions and ablations, Table 8 prior departures, Table 9 data, budgets and decision time
+- Main text: Algorithm 1 decision procedure of PPR-AC
+- Appendices: Table A.1 notation, Table C.1 features, Table C.2 hyperparameters, Fig. C.1 network, Fig. C.2 training pipeline,
+  Fig. C.3 training dynamics, Algorithm C.1 training procedure, Table E.1 baseline settings, Table E.2 training cost, Tables F.1
+  to F.5 paired statistics
