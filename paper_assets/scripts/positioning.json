@@ -97,7 +97,7 @@
       "Yes",
       "On-time order fulfillment",
       "Assignment or wait",
-      "Posterior scenarios, paired closed-loop simulation",
+      "Counterfactual simulation on posterior scenarios",
       "PPO with paired-return advantage; none for the untrained version"
     ]
   ],

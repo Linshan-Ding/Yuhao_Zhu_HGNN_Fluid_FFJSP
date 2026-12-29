@@ -3,13 +3,14 @@
 - (01-introduction.tex) Make-to-order manufacturers release an order to production only after the customer has placed it and quote a due date at
 - (01-introduction.tex) Three properties complicate this decision.
 - (01-introduction.tex) Existing approaches address only part of this problem.
-- (01-introduction.tex) This paper proposes the paired simulation of Bayesian demand scenarios with a learned calibration.
+- (01-introduction.tex) This paper proposes learning-calibrated Bayesian counterfactual simulation for the online scheduling of dynamic flexible
 - (02-literature.tex) Flexible or hybrid flow shops route every job through the same sequence of stages with parallel machines at each stage, 
 - (02-literature.tex) Two characteristics of the present problem have received less attention.
 - (02-literature.tex) DRL schedulers learn a policy that maps the shop state to a dispatching decision.
 - (02-literature.tex) Training signals have also been extended beyond scalar rewards.
 - (02-literature.tex) Rollout algorithms evaluate each first decision by simulating a base heuristic to the end and select the decision with t
 - (02-literature.tex) Comparing alternatives on common random numbers is an established technique of stochastic simulation.
+- (02-literature.tex) The outcome that an alternative action would have had under identical exogenous conditions is a counterfactual quantity.
 - (02-literature.tex) Learning and search have also been combined in other ways.
 - (02-literature.tex) Table~ contrasts this study with representative studies.
 - (03-problem.tex) The shop consists of   stages in series, and stage   comprises a set   of parallel machines (Fig.~ ).
@@ -26,7 +27,8 @@
 - (04-method.tex) A scenario   draws a rate, a stream length and an allowance scale, followed by up to 12 future orders, each with an inte
 - (04-method.tex) The reference planner is the posterior scenario lookahead PSL, the version of the framework with the narrowest simulatio
 - (04-method.tex) The query set   starts with   and adds up to four challengers, which are selected in turn from four rankings of the lega
-- (04-method.tex) Every queried action   is applied in every scenario  , and the system is then simulated until all orders of   are resolv
+- (04-method.tex) A scenario   fixes the future orders, and for fixed orders the transitions of Section~ are deterministic.
+- (04-method.tex) All subsequent decisions are made by a non-anticipative continuation policy   that observes only the orders revealed up 
 - (04-method.tex) All branches are subject to the same arrivals, and they often reach the same public state after a few decisions, for ins
 - (04-method.tex) The mean differences   and   over the eight scenarios of   and   yield the paired mean   and the conservative value   in
 - (04-method.tex) Each legal action   is described by a vector   of 37 features (Table~ ).
@@ -80,9 +82,9 @@ Let two branches of the same scenario reach the same public state after   and   
 - (b-properties.tex) Over random scenarios,  .
 - (b-properties.tex) A zero output layer yields   through the sigmoid.
 - (b-properties.tex) Proposition~ shows that the simulated gain alone defines a complete decision rule before any training.
-- (b-properties.tex) [Size of the paired evaluation]
+- (b-properties.tex) [Size of the counterfactual simulation]
  
-Let   be the number of arrived orders that are unresolved at   and   the number of mac
+Let   be the number of arrived orders that are unresolved at   and   the numbe
 - (b-properties.tex) A scenario contains at most   unresolved orders, each with at most   operations, and a branch therefore dispatches at mo
 - (b-properties.tex) The bound on the epochs of a branch is linear in the number of unresolved orders, and each epoch involves one beam searc
 - (c-implementation.tex) Table~ lists the 37 columns of the feature vector  .

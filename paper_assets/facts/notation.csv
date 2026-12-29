@@ -57,7 +57,7 @@ T_{\mathrm{ref}},mean optimistic route time,method
 a^0,reference assignment,method
 \sigma,reference planner score,method
 \mathcal Q_t,query set,method
-\pi_c,causal continuation policy,method
+\pi_c,non-anticipative continuation policy,method
 G,on-time orders of a closed-loop simulation,method
 \Delta_\omega,paired difference in scenario omega,method
 "\bar\Delta_1,\ \bar\Delta_2",mean paired differences over the two scenario groups,method

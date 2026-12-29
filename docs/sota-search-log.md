@@ -143,3 +143,51 @@ The count is the number of different works returned.
 - Read Li et al. (2021), Zhang et al. (2026) and Lai et al. (2026) before submission. They are the papers of the journal
   closest to this study, and a reviewer may ask how paired scenario simulation differs from tree search. Section 2.3 of the
   manuscript does not cite them.
+
+# Third search: the term "counterfactual" (2026-12-29)
+
+The title of round 14 names the method counterfactual simulation. This search grounds the term for Section 2.3 and Section
+4.3 of the manuscript, looks for work that already uses it for shop scheduling decisions and supplies six references. The
+works read or screened one by one are the last nine rows of [`sota-table.csv`](sota-table.csv), the six cited ones first.
+
+## Queries
+
+Each query is one pooled OpenAlex search without a filter on the journal. The count is the number of different works.
+
+| # | Search strings (pooled) | Field | Works | Titles read |
+|---|---|---|---|---|
+| 1 | counterfactual with scheduling, dispatching or rescheduling; with flow shop, job shop, manufacturing or production; with rollout, scenario simulation or lookahead | title | 83 | 83 |
+| 2 | "counterfactual simulation" with scheduling, dispatching or sequencing, and with shops, manufacturing or production; counterfactual with posterior, scheduling and arrivals or demand; with "common random numbers"; with rollout, scheduling and shops or orders; "counterfactual evaluation" and "counterfactual outcomes" with scheduling or dispatching; "counterfactual reasoning" and "structural causal model" with production or shop scheduling | title and abstract, from 2000 | 291 | first 200 |
+| 3 | counterfactual, restricted to the OpenAlex topic Scheduling and Optimization Algorithms (T10551) | title and abstract | 35 | 35 |
+| 4 | web search by title for the abstracts of two works without an open record | - | 2 works | one abstract found |
+
+## Outcome
+
+1. None of the titles read, and none of the abstracts shown by query 3, describes the simulation of candidate assignments on
+   scenarios drawn from a Bayesian posterior of the demand for an online shop scheduling decision. The manuscript makes no
+   claim of priority for the term.
+2. In scheduling, the word occurs in three other senses: explanations of solutions (Lerouge et al., 2023; Mehdiyev et al.,
+   2024), offline evaluation of dispatch policies on recorded decisions (Abdelbaky et al., 2027) and credit assignment in
+   multi-agent reinforcement learning after Foerster et al. (2018). Section 2.3 names all three.
+3. The definition follows Pearl (2009): the outcome of a unit under an action is a function of the exogenous variables, and
+   outcomes under different actions cannot be observed jointly. The three steps of Buesing et al. (2019) map onto the method:
+   inference of the scenario from the observations (posterior of the order stream), intervention (candidate assignment) and
+   simulation (closed loop to the end of the scenario).
+
+## Verification of the cited papers
+
+- Crossref record of each DOI and the arXiv record of Buesing et al.; OpenAlex reference resolution: all exact matches, none
+  retracted. The venue and the order of the authors of Buesing et al. (ICLR 2019) follow the OpenReview record as indexed by
+  Lacuna. The year is that of the volume: Abdelbaky et al. appeared online on 17 October 2026 in a volume dated 2027.
+- Read in the original: Pearl (2009, pp. 120-121, author's copy), Buesing et al. (2019, pp. 1-10, arXiv), Foerster et al. (2018,
+  pp. 1-5, arXiv). Read as full abstract in OpenAlex: Lerouge et al., Mehdiyev et al., Abdelbaky et al. The publisher's pages
+  of the last two answered with errors, so their full texts were not read.
+
+## For the authors
+
+- SSRN preprint 10.2139/ssrn.7583669 (Zhang, Ding, Wang and Zhang, 2026, counterfactual frontier guided rescheduling) is the
+  closest work by title. SSRN refuses automated access; only its abstract as quoted in search results was read. It estimates how
+  far a disturbance propagates and repairs the affected part of an existing schedule, with paired replay as an offline reference.
+  Read the full text in a browser before submission.
+- Mehdiyev et al. (2024) and Abdelbaky et al. (2027) are open access. Read them before submission, because the manuscript now
+  cites them.

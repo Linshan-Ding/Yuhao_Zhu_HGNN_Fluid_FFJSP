@@ -850,3 +850,45 @@ in the preamble. Tested with latexmk in one output directory and the job name ou
 main.tex in changing order, also starting from the failed state, with and without halt-on-error, from the root and from
 submission/. All succeeded with the text of the local PDFs; the files of the first version failed in the same test.
 make_submission.py compiles each file with a foreign auxiliary file in place, and check.py (item 28) asks for the line.
+
+## Round 14 (2026-12-29): title and name of the approach
+
+Request of the authors: a title with more novelty, appeal and academic weight. They chose the second of four proposals,
+"Learning-calibrated Bayesian counterfactual simulation for dynamic flexible flow shop scheduling". Method, experiments,
+numbers and figures stay as they are.
+
+Why the term needs a definition. The manuscript had not used "counterfactual" before, and a reader may expect causal inference
+from data. The term is therefore introduced in three places: the Introduction says what cannot be observed, Section 2.3 names
+the origin of the concept and its other uses in scheduling, and Section 4.3 states why it applies here. A scenario fixes the
+future orders, the outcomes of all candidate assignments are then determined for a given continuation policy, only one of them
+can be executed, and the simulation computes the others.
+
+| Place | Before | After |
+|---|---|---|
+| Title, short title, heading of Section 4 | paired simulation of Bayesian demand scenarios | learning-calibrated Bayesian counterfactual simulation |
+| Abstract | compares candidate assignments by paired simulation | defines the counterfactual question in one sentence; 247 words |
+| Keywords | Paired simulation | Counterfactual simulation; Reinforcement learning is new (six keywords) |
+| Highlight 2 | Paired simulation yields exact gains | Counterfactual simulation yields exact paired gains |
+| Section 2.3 | - | one paragraph on counterfactual outcomes with six new references |
+| Section 4.3, Appendix B | Paired evaluation | Counterfactual simulation; "paired evaluation" is now only the pair of statistics of Eq. (9) |
+| Sections 4.3 and Appendix A | causal continuation policy | non-anticipative continuation policy |
+| Tables 1, 3 and 7 | paired simulation | counterfactual simulation, or paired evaluation where the ablation w/o PE is meant |
+| Cover letter | compares the candidate assignments in pairs | simulates the counterfactual outcomes of the candidate assignments |
+
+Points a reviewer may raise:
+
+- "Learning-calibrated" leads the title although the learned calibration adds 0.23 pp, statistically indistinguishable from
+  zero. The abstract, highlight 3, Section 5.4 and Section 6 state this. The authors knew it when they chose the title.
+- Other work uses the word in another sense. Section 2.3 separates explanations, offline policy evaluation and credit
+  assignment from the online use here. The manuscript claims no priority for the term (docs/sota-search-log.md, third search).
+
+Typesetting: main.tex reads the section files with "\input{...}%". Without the percent sign the end of the line added a second
+space to the last line of every section file, and the last word of the Introduction stood alone on a line. make_upload.py found
+it, because the archive writes the files out and has no such space.
+
+Checks: latexmk without overfull, underfull or undefined warnings, 38 pages anonymized and 38 pages with the authors; every
+float of the main text stands on the page of its first citation or the next one, except Table 1 (two pages, as before);
+make_tables.py all assertions hold, macros/results.tex unchanged, only labels changed in four tables; check.py (venue caie,
+with the submission package) all checks passed; no author fact in the text, metadata, links and streams of the anonymized PDF; the
+compile test in the way of Overleaf (main.tex and the three submission files, two orders) without errors; make_upload.py: 19
+files, 46 references, same text as main.pdf.

@@ -60,6 +60,11 @@ Changes of 2026-12-29 (round 13, target journal Computers & Industrial Engineeri
 manuscript with a separate title page, references in APA style, highlights as a file of their own. Title, abstract,
 sections, figures and tables unchanged.
 
+Changes of 2026-12-29 (round 14, title confirmed by the authors): title "Learning-calibrated Bayesian counterfactual
+simulation for dynamic flexible flow shop scheduling"; Section 4 carries the short title, 4.3 is named Counterfactual
+simulation of candidate assignments and defines the term, and Appendix B is named Properties of the counterfactual
+simulation. Section 2.3 gains one paragraph on counterfactual outcomes. Figures, tables and numbers unchanged.
+
 ## Sections
 1. Introduction
 2. Literature review
@@ -69,10 +74,10 @@ sections, figures and tables unchanged.
 3. Problem formulation
    3.1 Problem description
    3.2 Mathematical model
-4. Paired simulation of Bayesian demand scenarios
+4. Learning-calibrated Bayesian counterfactual simulation
    4.1 Decision process
    4.2 Posterior model of the order stream
-   4.3 Paired evaluation of candidate assignments
+   4.3 Counterfactual simulation of candidate assignments
    4.4 Learned calibration with an actor--critic
    4.5 Training method
 5. Computational experiments
@@ -89,7 +94,7 @@ sections, figures and tables unchanged.
 
 ## Appendix
 A. Notation
-B. Properties of the paired evaluation
+B. Properties of the counterfactual simulation
 C. Implementation details
    C.1 Features and network
    C.2 Continuation policy and price profiles
@@ -116,7 +121,7 @@ interest, and the declaration of generative AI and AI-assisted technologies in t
 
 ## Figures, tables and algorithms
 - Schematics (TikZ, role palette, icons with drawn glyphs; Fig. 1 the most pictorial): Fig. 1 problem illustration, Fig. 2
-  framework, Fig. 3 posterior and scenario groups, Fig. 4 paired evaluation and branch merging
+  framework, Fig. 3 posterior and scenario groups, Fig. 4 counterfactual simulation and branch merging
 - Data figures (matplotlib): Fig. 5 paired differences, mean and every instance, Fig. 6 generalization to new layouts and the
   gap to the optimum, Fig. 7 decomposition of the advantage, Fig. 8 prior departures, Fig. 9 results by condition with
   marginal means, Fig. 10 computational efficiency

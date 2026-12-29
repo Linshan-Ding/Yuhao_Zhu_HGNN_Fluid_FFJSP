@@ -606,12 +606,12 @@ write(PAPER / "tables" / "tab-panels.tex", tabular(
 # compared methods: what each method uses at a decision and how it is trained (descriptive, no results)
 DRL_TRAIN = "1,500 episodes on the training instance, final parameters"
 METHOD_ROWS = [
-    ("Proposed", "PPR-AC", "Paired simulation of up to five actions on 16 posterior scenarios, learned calibration",
+    ("Proposed", "PPR-AC", "Counterfactual simulation of up to five actions on 16 posterior scenarios, learned calibration",
      "Prefitting on 108 generated instances, 1,500 episodes on the training instance and 125 generated instances, selection on 18 calibration instances"),
     ("Fixed-rule versions", "PPR", "As PPR-AC, with $\\alpha$, $\\beta$ and $\\psi$ at their initial values", "None"),
-    ("", "PSL", "Paired simulation of up to three actions on eight posterior scenarios, fixed switching rule", "None"),
+    ("", "PSL", "Counterfactual simulation of up to three actions on eight posterior scenarios, fixed switching rule", "None"),
     ("Ablations", "PPR-AC w/o DD", "As PPR-AC, with the conservative value replaced by the paired mean", "As PPR-AC"),
-    ("", "PPR-AC w/o PE", "As PPR-AC, without the paired simulation of its query set", "As PPR-AC"),
+    ("", "PPR-AC w/o PE", "As PPR-AC, without the paired evaluation of its query set", "As PPR-AC"),
     ("External planner", "KOR", "Rollout of the arrived orders by three greedy experts, no future arrivals", "None"),
     ("External rules", "SPT-CR, SPT, EDD", "Shortest processing time with ties in a critical-ratio list order, shortest processing time, earliest due date", "None"),
     ("External DRL", "PPO, A2C, DQN, DDQN", "Candidate network with pooled context (\\citealp{mnih2015dqn}, \\citeyear{mnih2016a2c}; \\citealp{schulman2017ppo,vanhasselt2016double})", DRL_TRAIN),
@@ -638,7 +638,7 @@ arow = []
 spec_rows = [(None, OURS, "None", QUERY),
              ("Fixed-rule versions of the framework", FIXED, "Learned calibration (prefitting and online training)", QUERY),
              (None, "six_arrival", "Learned calibration and wider query", "$\\le$3$\\times$8"),
-             ("Ablations of PPR-AC", "no_posterior_ppo", "Paired simulation of the query set", "PSL only"),
+             ("Ablations of PPR-AC", "no_posterior_ppo", "Paired evaluation of the query set", "PSL only"),
              (None, "mean_return_ppo", "Disagreement discount", QUERY)]
 for group, k, removed, query in spec_rows:
     name = METHODS[k][0]
