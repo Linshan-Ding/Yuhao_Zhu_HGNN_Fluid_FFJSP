@@ -157,11 +157,17 @@ if cfg.get("anonymous"):         # double-anonymized review: the reviewers' copy
                     statement("competing_interests", "") or "\\missing{competing interest statement}"),
                    ("Data availability", statement("data_availability", f"\\url{{{cfg.get('repository') or ''}}}")
                     or "\\missing{data availability statement}")]
+# Overleaf compiles every document of a project under the job name "output". Each of the three files below therefore finds
+# the auxiliary file of main.tex, whose TikZ commands it does not know, and stops without a PDF. None of them needs an
+# auxiliary file, so they empty it before \begin{document} reads it.
+OWN_AUX = r"""% Overleaf uses one auxiliary file for all documents of a project: empty it, main.tex leaves commands unknown here
+\makeatletter\immediate\openout\@mainaux\jobname.aux \immediate\closeout\@mainaux\makeatother"""
 page = r"""% Title page -- generated from submission.yaml (manuscript repository) by paper_assets/scripts/make_submission.py.
 % Do not edit by hand: every author fact lives in submission.yaml. The page carries what identifies the authors:
 % the by-line blocks, the biographies, the CRediT roles, the declaration of competing interest, the address of the
 % repository and the acknowledgments.
 \documentclass[12pt]{article}
+<<own_aux>>
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -191,7 +197,7 @@ page = r"""% Title page -- generated from submission.yaml (manuscript repository
 <<closing>>
 \end{document}
 """
-for k, v in {"title": esc(title), "blocks": "".join(blocks), "s": "s" if len(corr) > 1 else "",
+for k, v in {"own_aux": OWN_AUX, "title": esc(title), "blocks": "".join(blocks), "s": "s" if len(corr) > 1 else "",
              "bios": bios, "closing": "\n".join(f"\\section*{{{h}}}\n{t}\n" for h, t in closing)}.items():
     page = page.replace(f"<<{k}>>", v)
 out = PAPER / "submission"
@@ -231,6 +237,7 @@ highlights = [re.sub(r"\s+", " ", re.sub(r"\\([A-Za-z]+)(?:\{\})?", number, x)).
               for x in hl.group(1).split("\\item")[1:]]
 (out / "Highlights.tex").write_text(r"""% Highlights -- generated from the highlights of main.tex by paper_assets/scripts/make_submission.py. Do not edit by hand.
 \documentclass[12pt]{article}
+<<own_aux>>
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -250,7 +257,8 @@ highlights = [re.sub(r"\s+", " ", re.sub(r"\\([A-Za-z]+)(?:\{\})?", number, x)).
 \end{itemize}
 
 \end{document}
-""".replace("<<title>>", esc(title)).replace("<<items>>", "\n".join(f"\\item {x}" for x in highlights)), encoding="utf-8")
+""".replace("<<own_aux>>", OWN_AUX).replace("<<title>>", esc(title))
+    .replace("<<items>>", "\n".join(f"\\item {x}" for x in highlights)), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- cover letter
@@ -421,7 +429,8 @@ if cited:
 today = dt.date.today()
 date = cfg.get("date") or f"{today.day} {today:%B %Y}"
 letter = (Path(__file__).resolve().parents[1] / "templates" / "Cover_Letter.tpl.tex").read_text(encoding="utf-8")
-for k, v in {"date": "" if date == "none" else f"{esc(date)}\n\n", "editor": esc(cfg.get("editor") or "Editor"),
+for k, v in {"own_aux": OWN_AUX, "date": "" if date == "none" else f"{esc(date)}\n\n",
+             "editor": esc(cfg.get("editor") or "Editor"),
              "title": esc(title), "article_type": esc(cfg.get("article_type") or "research article"),
              "journal": esc(cfg["journal"]), "summary": summary, "fit": fit, "declarations": " ".join(letter_decl),
              "reviewers": reviewers, "signatory_block": signature, "references": refs}.items():
@@ -441,11 +450,14 @@ if missing:
     print("[NOTE] empty author facts (red on the title page): " + "; ".join(missing))
 if not args.no_pdf:
     for stem in ("Title_Page", "Highlights", "Cover_Letter"):
+        # the first run starts as on Overleaf after main.tex: with an auxiliary file that holds commands of another document
+        (out / f"{stem}.aux").write_text("\\savepicturepage{pgfid1}{1}\n", encoding="utf-8")
         for _ in range(2):
-            r = subprocess.run(["pdflatex", "-interaction=nonstopmode", f"{stem}.tex"], cwd=out, capture_output=True, text=True)
-        log = (out / f"{stem}.log").read_text(errors="replace")
-        if r.returncode != 0 or "\n!" in log:
-            sys.exit(f"[FAIL] {stem}.tex did not compile; see submission/{stem}.log")
+            r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", f"{stem}.tex"], cwd=out,
+                               capture_output=True, text=True)
+            log = (out / f"{stem}.log").read_text(errors="replace")
+            if r.returncode != 0 or "\n!" in log:
+                sys.exit(f"[FAIL] {stem}.tex did not compile; see submission/{stem}.log")
         pages = re.search(r"Output written on .*?\((\d+) page", log)
         print(f"[OK] submission/{stem}.pdf ({pages.group(1) if pages else '?'} pages)")
     for junk in out.iterdir():                         # submission/ holds the sources and their PDFs only

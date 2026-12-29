@@ -34,7 +34,7 @@ Checks (new checks are folded into the existing items; the numbering is shared w
      table has three data rows or fewer
  14-27, 30-33. prose style (see stylecheck.py; run on each section as it is drafted)
  28. the submission package (title page, highlights, cover letter) agrees with the manuscript; the letter cites
-     papers of the target journal only
+     papers of the target journal only; its files compile on Overleaf after main.tex
  29. an anonymized manuscript leaks no identity (switch, author block, reviewer's view), and the statements that it
      omits stand on the title page
 
@@ -641,6 +641,9 @@ elif args.submission is not None:
             txt = f.read_text(encoding="utf-8")
             if main_title and main_title.replace("\\", "") not in re.sub(r"\s+", " ", txt).replace("\\", ""):
                 problems.append(f"submission: {f.name} title differs from main.tex")
+            if "\\openout\\@mainaux\\jobname.aux" not in txt.split("\\begin{document}")[0]:
+                problems.append(f"submission: {f.name} does not empty the auxiliary file that main.tex leaves on Overleaf "
+                                "(run make_submission.py)")
         if hf in package:
             listed = re.search(r"\\begin\{itemize\}(.*?)\\end\{itemize\}", hf.read_text(encoding="utf-8"), re.S)
             shown = [visible(i) for i in re.split(r"\\item\b", listed.group(1))[1:]] if listed else []

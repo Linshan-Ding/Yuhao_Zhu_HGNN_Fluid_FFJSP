@@ -842,3 +842,11 @@ Checks: latexmk without overfull, underfull or undefined warnings, 37 pages anon
 floats stand on the pages of the authors' build except Table C.2, which moved one page closer to its citation; make_tables.py
 all assertions hold and only the citation in Table 3 changed; no author fact in the text, metadata, links and streams of the
 anonymized PDF; check.py (venue caie, with the submission package) all checks passed.
+
+Correction of the same day: the three files in submission/ did not compile on Overleaf after main.tex. Overleaf compiles every
+document of a project under the job name output, so each file read the auxiliary file of the manuscript, met its TikZ commands
+(\savepicturepage, \pgfsyspdfmark) and stopped after 100 errors without a PDF. The files need no auxiliary file and now empty it
+in the preamble. Tested with latexmk in one output directory and the job name output: 25 compiles of the three files and
+main.tex in changing order, also starting from the failed state, with and without halt-on-error, from the root and from
+submission/. All succeeded with the text of the local PDFs; the files of the first version failed in the same test.
+make_submission.py compiles each file with a foreign auxiliary file in place, and check.py (item 28) asks for the line.
