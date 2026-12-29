@@ -2,14 +2,20 @@
 % Do not edit by hand: the sentences, the declarations and the signatory live in submission.yaml, the numbers in
 % macros/results.tex and the cited works in refs.bib.
 \documentclass[12pt]{article}
-\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[a4paper,hmargin=2.5cm,vmargin=2.1cm]{geometry}   % body and signature on page 1, references on page 2
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{mathptmx}
 \usepackage{setspace}
-\setstretch{1.12}
+\setstretch{1.08}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\urlstyle{same}                                  % links break after a slash, inside a word only where a line would gape
+\def\UrlBigBreaks{\do\/}
+\mathchardef\UrlBigBreakPenalty=100
+\mathchardef\UrlBreakPenalty=1000
+\Urlmuskip=0mu
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.7em}
 \pagestyle{empty}
@@ -21,9 +27,7 @@
 
 \begin{document}
 
-<<date>>
-
-Dear <<editor>>,
+<<date>>Dear <<editor>>,
 
 We submit the manuscript entitled ``<<title>>'' for consideration as a <<article_type>> in \journalname{<<journal>>}.
 
@@ -38,7 +42,7 @@ We submit the manuscript entitled ``<<title>>'' for consideration as a <<article
 \begin{minipage}{\linewidth}
 Yours sincerely,
 
-\vspace{1.6em}
+\vspace{1.2em}
 {\raggedright
 <<signatory_block>>\par}
 \end{minipage}\par

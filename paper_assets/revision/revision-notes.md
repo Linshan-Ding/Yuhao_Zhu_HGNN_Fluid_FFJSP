@@ -790,3 +790,55 @@ are in round12-changes.csv; the decisions are in decisions.md under 2026-12-22.
   scenario approximation of the rollout with trainable weights), Chang, Givan and Chong 2000 (full text: the same sampled
   arrivals for every action, offline continuation), Yadav et al. 2026 (full text).
 
+## Round 13 (2026-12-29): target journal Computers & Industrial Engineering
+
+Request of the authors: submit to Computers & Industrial Engineering (C&IE) instead of ESWA and update the LaTeX repository.
+Title, abstract, highlights, results, figures and the text of the sections stay as they are, apart from the five places named
+below.
+
+Requirements of the journal. The pages of the guide refuse automated access, so the entries come from excerpts in search
+results on 2026-12-29. Read the guide in a browser before submission.
+
+| Requirement | Where | Manuscript |
+|---|---|---|
+| Double-anonymized review, title page with the author details as a separate file | [1] | main.tex in the version doubleblind; submission/Title_Page.tex |
+| Title page: affiliations, full postal address and e-mail of the corresponding author, competing interests, acknowledgments | [1] | on the title page, together with the CRediT roles and the address of the repository |
+| Abstract of at most 250 words | [1] | 223 words |
+| 1 to 7 keywords | [1] | 5 |
+| Highlights as a separate editable file, 3 to 5 items of at most 85 characters | [1] | submission/Highlights.tex, 5 items, the longest with 81 |
+| References in APA style | [1] | cas-apa7-names.bst, 40 references, each with a link |
+| Research data deposited and linked, or a reason why not | [1] | section Data availability, address on the title page |
+| No vertical rules in tables | [1] | none |
+| All LaTeX files in one folder, no subfolders | [2] | make_upload.py writes a flat archive |
+| Length, line numbers, content of the cover letter, suggested reviewers | not found | nothing changed for them |
+
+[1] Guide for authors, https://www.sciencedirect.com/journal/computers-and-industrial-engineering/publish/guide-for-authors
+[2] LaTeX instructions of Elsevier, https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions
+
+The state of the declarations is listed in the README of the manuscript repository.
+
+Changes:
+
+- main.tex: author block and author-specific back matter only in the version with the authors, so the anonymized version does
+  not read frontmatter-authors.tex; APA citations; links in the text font with controlled line breaks; the first keyword
+  breaks before "scheduling".
+- cas-apa7-names.bst replaces cas-model2-names.bst. refs.bib: proceedings published as serials (NeurIPS, PMLR, AAAI) are
+  entered as articles with volume and pages, as APA asks; editors and publishers added where a paper stands in a book;
+  arXiv and conference papers without pages as stand-alone works; OR-Tools as software.
+- Text: "(Tables F.1 and F.2)" in Section 5.3; two citations in Section 2.2 and Table 3 in the order of the years; "Luo
+  (2020) learns" in Section 2.2; the data statement of the anonymized version.
+- submission.yaml, make_submission.py: the authors' Overleaf edits of the author block, the title page and the letter are
+  reproduced; CRediT roles, competing interest and data availability on the title page; Highlights.tex; the letter without a
+  date, citations and references in APA style, its body and signature on one page and the references on the second.
+- Cover letter: the fit paragraph is new and cites six papers of C&IE (docs/sota-search-log.md, second search).
+- check.py: venue caie; item 28 also compares Highlights.tex with main.tex, asks for the statements on the title page and
+  lets the letter cite papers of the target journal only; item 29 compares the data statement with submission.yaml. Six
+  deliberate errors in copies of the repository were all reported.
+- make_upload.py (new): collects the files for Editorial Manager. It writes the anonymized source as one main.tex without
+  comments, compiles it, stops unless its text equals that of main.pdf, and searches every file for facts that identify the
+  authors.
+
+Checks: latexmk without overfull, underfull or undefined warnings, 37 pages anonymized and 38 pages with the authors; the
+floats stand on the pages of the authors' build except Table C.2, which moved one page closer to its citation; make_tables.py
+all assertions hold and only the citation in Table 3 changed; no author fact in the text, metadata, links and streams of the
+anonymized PDF; check.py (venue caie, with the submission package) all checks passed.

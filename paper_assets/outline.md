@@ -1,7 +1,7 @@
 # Outline
 
 status: confirmed (2026-12-09: outline v0.3, by the authors' approval of the round-9 restructuring plan); earlier: confirmed (2026-12-03, by the corresponding author: outline v0.2 in docs/paper-writing/title-abstract-outline.md, with the pending experiment subsections removed; revised 2026-12-05 at the author's request: no supplementary material, no page limit, appendices A to F in the manuscript, one merged algorithm, more method schematics and experiment figures)
-template: cas-sc (Elsevier CAS single column), target journal: Expert Systems with Applications (until round 8: Journal of Manufacturing Systems)
+template: cas-sc (Elsevier CAS single column), target journal: Computers & Industrial Engineering, double-anonymized review (rounds 9 to 12: Expert Systems with Applications; until round 8: Journal of Manufacturing Systems)
 reference manuscript: v1 of this paper (repository Yuhao_Zhu_FFJSP_Order_GNN_Fluid_model, commit 2efd274): class files, author block, back matter
 
 Changes against v0.2 (see revision/decisions.md):
@@ -56,6 +56,10 @@ dropped, and the network, the training pipeline and the training curves move to 
 on common random numbers.
 Algorithm 1 is limited to the decision procedure, and the training loop moves to Appendix C.
 
+Changes of 2026-12-29 (round 13, target journal Computers & Industrial Engineering, the authors' decision): double-anonymized
+manuscript with a separate title page, references in APA style, highlights as a file of their own. Title, abstract,
+sections, figures and tables unchanged.
+
 ## Sections
 1. Introduction
 2. Literature review
@@ -103,6 +107,9 @@ F. Paired statistics on all panels
 - CRediT authorship contribution statement
 - Data availability
 - Acknowledgments
+
+The anonymized version prints only the data availability, without the address of the repository. The title page carries that
+address, the CRediT roles, the declaration of competing interest and the acknowledgments.
 
 Commented out by the authors on 2026-12-16, with the text kept in submission.yaml: the declaration of competing
 interest, and the declaration of generative AI and AI-assisted technologies in the writing process.

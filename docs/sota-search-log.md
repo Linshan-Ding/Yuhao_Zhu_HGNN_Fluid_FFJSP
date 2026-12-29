@@ -82,3 +82,64 @@ The reason for each paper that was screened but not cited is in the note column 
 - Zhang J. et al. (2026, ESWA 299, 130243) combine a double DQN with Monte Carlo tree search, a second
   learning-plus-search hybrid for Section 2.
 - The manuscript does not cite the four papers of the letter. If it should, they belong in Section 2 and Table 1.
+
+# Second search for the cover letter: Computers & Industrial Engineering (2026-12-29)
+
+The authors changed the target journal to Computers & Industrial Engineering (C&IE) on 2026-12-29. The letter cites
+only papers of the target journal, so this search replaces the one above for the journal-fit paragraph
+(`submission.yaml`, `cover_letter.fit`). The four ESWA papers were cited in the letter until this day and have left
+`refs.bib`. The papers screened for C&IE are the last 15 rows of [`sota-table.csv`](sota-table.csv), the six cited ones
+first.
+
+All records come from live queries on 2026-12-29, none from memory. Repeat queries 1 to 4 shortly before submission.
+
+## Scope
+
+- Journal: C&IE, OpenAlex source S196821226 (ISSN 0360-8352).
+- Years: from 2019. Citations use the year of the volume from Crossref (published-print).
+- Sources: OpenAlex for search, Crossref and OpenAlex for bibliographic records, web search for the abstracts as quoted
+  on sciencedirect.com and ssrn.com. ScienceDirect and SSRN refuse automated access, so no full text was read.
+
+## Queries
+
+Each of the queries 1 to 4 is a set of search strings run as one pooled OpenAlex search in titles, abstracts and keywords.
+The count is the number of different works returned.
+
+| # | Search strings (pooled) | Years | Works |
+|---|---|---|---|
+| 1 | dynamic (flexible) job shop with reinforcement learning, deep Q-network or proximal policy optimization; hybrid, flexible or other flow shop with reinforcement learning; scheduling with new jobs or random arrivals, online or in real time; rollout, look-ahead or Monte Carlo tree search with scheduling or dispatching; approximate dynamic programming, stochastic lookahead or scenarios with scheduling under uncertainty; simulation or digital twin with reinforcement learning or dispatching rules; Bayesian with demand, arrivals or orders; tardiness, on-time or due dates in dynamic shops with learning | 2023 to 2027 | 81 |
+| 2 | simulation with rollout or look-ahead for scheduling; Monte Carlo with online or real-time dispatching; common random numbers, ranking and selection, optimal computing budget allocation; anticipatory, proactive or predictive scheduling with future or stochastic arrivals; order acceptance, delivery reliability, on-time delivery or service level with scheduling; stochastic programming with shop scenarios; sample average approximation with scheduling; posterior with learning | 2022 to 2027 | 25 |
+| 3 | rollout; Monte Carlo tree search; lookahead with simulation or stochastic; approximate dynamic programming; online scheduling with scenarios; scenario, real-time and job shop; simulation-based dispatching with digital twin or lookahead; order acceptance (each with scheduling) | from 2019 | 21 |
+| 4 | tree search with shop scheduling; beam search with reinforcement learning; inference-time search with reinforcement learning; look-ahead with shops or dispatching; simulation with reinforcement learning and rollout; Bayesian with arrivals, demand or uncertainty; future orders with forecast or prediction; stochastic programming with flow shops; due dates and on-time with dynamic scheduling | from 2019 | 8 |
+| 5 | web search by title for the abstract of each candidate, restricted to sciencedirect.com and ssrn.com where that gave a result | - | 6 papers |
+
+## Screening
+
+1. Titles of all hits. The 15 works closest to the two statements the paragraph needs were looked up one by one: learning-based
+   schedulers for dynamic flow shops and flexible job shops, and methods that use simulation, scenarios or lookahead for a
+   scheduling decision. They are the rows of the table. The hits hold further reinforcement learning schedulers for dynamic
+   shops, which were not looked up, because three examples suffice for the first sentence.
+2. Selection for the letter. First sentence: learning-based schedulers for dynamic hybrid flow shops and flexible job shops
+   whose abstract describes a decision taken from the current state (Kim et al., 2025; Yan et al., 2025; Ren et al., 2026,
+   which the manuscript cites already). Second sentence: every C&IE paper found that looks ahead before a scheduling
+   decision (Li et al., 2021; Lai et al., 2026; Zhang et al., 2026).
+3. Queries 2 to 4 returned no C&IE paper that compares the candidate decisions in pairs on shared scenarios or that draws
+   scenarios for a scheduling decision from a Bayesian posterior of the demand. The third sentence of the paragraph names
+   these two differences and makes no claim of priority.
+4. Stop: query 4 added no candidate that query 3 had not returned.
+
+## Verification of the cited papers
+
+- Crossref record of each DOI: title, authors, volume, article number and year of the volume. The entries of `refs.bib`
+  were written from these records.
+- OpenAlex reference resolution: six exact matches, none retracted, no Crossref update notice.
+- What the letter says about Kim et al., Yan et al., Ren et al., Lai et al. and Li et al. follows the abstract quoted in
+  search results. The abstract of Zhang et al. was not readable: the statement rests on its title and on the description
+  in a paper that cites it (a pre-trained reinforcement learning policy enhanced by Monte Carlo tree search, with early
+  stopping and an adjustable simulation budget).
+
+## For the authors
+
+- Read Li et al. (2021), Zhang et al. (2026) and Lai et al. (2026) before submission. They are the papers of the journal
+  closest to this study, and a reviewer may ask how paired scenario simulation differs from tree search. Section 2.3 of the
+  manuscript does not cite them.

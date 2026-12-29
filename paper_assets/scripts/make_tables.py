@@ -614,7 +614,7 @@ METHOD_ROWS = [
     ("", "PPR-AC w/o PE", "As PPR-AC, without the paired simulation of its query set", "As PPR-AC"),
     ("External planner", "KOR", "Rollout of the arrived orders by three greedy experts, no future arrivals", "None"),
     ("External rules", "SPT-CR, SPT, EDD", "Shortest processing time with ties in a critical-ratio list order, shortest processing time, earliest due date", "None"),
-    ("External DRL", "PPO, A2C, DQN, DDQN", "Candidate network with pooled context \\citep{schulman2017ppo,mnih2016a2c,mnih2015dqn,vanhasselt2016double}", DRL_TRAIN),
+    ("External DRL", "PPO, A2C, DQN, DDQN", "Candidate network with pooled context (\\citealp{mnih2015dqn}, \\citeyear{mnih2016a2c}; \\citealp{schulman2017ppo,vanhasselt2016double})", DRL_TRAIN),
     ("", "HGNN, DAN", "Heterogeneous graph attention \\citep{song2023flexible} and attention over operations and machines \\citep{wang2024dual}", DRL_TRAIN),
     ("", "SA-GRL", "Graph attention with a contention correction, paired scenarios used only in training", DRL_TRAIN + ", SPT demonstrations"),
 ]

@@ -33,8 +33,10 @@ Checks (new checks are folded into the existing items; the numbering is shared w
      experiments carry no third-level headings; the contribution list is three or four plain items; no
      table has three data rows or fewer
  14-27, 30-33. prose style (see stylecheck.py; run on each section as it is drafted)
- 28. the submission package (title page, cover letter) agrees with the manuscript
- 29. an anonymized manuscript leaks no identity (switch, author block, reviewer's view)
+ 28. the submission package (title page, highlights, cover letter) agrees with the manuscript; the letter cites
+     papers of the target journal only
+ 29. an anonymized manuscript leaks no identity (switch, author block, reviewer's view), and the statements that it
+     omits stand on the title page
 
 The working files of the writing process live in the code repository under paper_assets/ (outline.md,
 facts/*.md, facts/notation.csv, facts/glossary.csv, revision/); formats in the skill's
@@ -66,11 +68,12 @@ VENUE = {
     "elsevier":   dict(abstract=250, highlights=(3, 5, 85), keywords=(3, 8)),
     "rcim":       dict(abstract=250, highlights=(3, 5, 85), keywords=(3, 8)),
     "cii":        dict(abstract=250, highlights=(3, 5, 85), keywords=(3, 8)),    # Computers in Industry (double-anonymized)
-    # Expert Systems with Applications: provisional Elsevier limits until the authors confirm the journal's guide
-    "eswa":       dict(abstract=250, highlights=(3, 5, 85), keywords=(3, 8)),
+    "eswa":       dict(abstract=250, highlights=(3, 5, 85), keywords=(3, 8)),    # Expert Systems with Applications (rounds 9 to 12)
+    # Computers & Industrial Engineering (double-anonymized): guide for authors, sources in paper_assets/revision/revision-notes.md
+    "caie":       dict(abstract=250, highlights=(3, 5, 85), keywords=(1, 7), journal="Computers & Industrial Engineering"),
     "ieee-trans": dict(abstract=250, highlights=None, keywords=(3, 8)),
 }
-TARGET = "eswa"              # round 9: Expert Systems with Applications; IEEEtran sources switch to ieee-trans
+TARGET = "caie"              # round 13: Computers & Industrial Engineering; IEEEtran sources switch to ieee-trans
 
 # Titles in this field run 9-15 words; a longer one is a warning, not a failure.
 TITLE_WORDS = 18
@@ -93,7 +96,7 @@ ap.add_argument("--venue", default=None, choices=sorted(VENUE),
 ap.add_argument("--zh", type=Path, default=None,
                 help="a single Chinese blueprint .tex: run the style checks only")
 ap.add_argument("--submission", type=Path, default=None,
-                help="submission/ folder: check title page and cover letter against the manuscript")
+                help="submission/ folder: check title page, highlights and cover letter against the manuscript")
 ap.add_argument("--baseline", type=Path,
                 default=Path(__file__).resolve().parent / "style_baseline.json",
                 help="thresholds measured from published papers (style_baseline.py)")
@@ -624,19 +627,27 @@ elif args.submission is not None and not args.submission.is_dir():
     problems.append(f"submission: folder {args.submission} not found (run make_submission.py)")
 elif args.submission is not None:
     sub = args.submission.resolve()
-    tp, cl = sub / "Title_Page.tex", sub / "Cover_Letter.tex"
-    for f in (tp, cl):
+    tp, cl, hf = sub / "Title_Page.tex", sub / "Cover_Letter.tex", sub / "Highlights.tex"
+    package = [f for f in (tp, cl, hf) if f != hf or LIMITS["highlights"]]
+    for f in package:
         if not f.exists():
             problems.append(f"submission: {f.name} missing (run make_submission.py)")
     extra = sorted(p.name for p in sub.iterdir() if p.suffix not in {".tex", ".pdf"})
     if extra:
         problems.append(f"submission: stray files {extra} -- the folder holds only .tex and .pdf")
-    if tp.exists() and cl.exists():
+    if all(f.exists() for f in package):
         main_title = title_of(main)
-        for f in (tp, cl):
+        for f in package:
             txt = f.read_text(encoding="utf-8")
             if main_title and main_title.replace("\\", "") not in re.sub(r"\s+", " ", txt).replace("\\", ""):
                 problems.append(f"submission: {f.name} title differs from main.tex")
+        if hf in package:
+            listed = re.search(r"\\begin\{itemize\}(.*?)\\end\{itemize\}", hf.read_text(encoding="utf-8"), re.S)
+            shown = [visible(i) for i in re.split(r"\\item\b", listed.group(1))[1:]] if listed else []
+            printed = [visible(i) for i in re.split(r"\\item\b", environment("highlights") or "")[1:]]
+            # a number macro of main.tex stands as its value in the file
+            if len(shown) != len(printed) or any(re.sub(r"[\d.%]+", "#", a) != re.sub(r"[\d.%]+", "#", b) for a, b in zip(shown, printed)):
+                problems.append("submission: Highlights.tex differs from the highlights of main.tex (run make_submission.py)")
         m = re.search(r"Dear .*?,(.*?)Yours sincerely", cl.read_text(encoding="utf-8"), re.S)
         if m:
             words = len(re.findall(r"[A-Za-z]{2,}", prose_of(m.group(1))))
@@ -664,6 +675,22 @@ elif args.submission is not None:
                 for n in corr:
                     if not re.search(re.escape(n) + r"\$\^\{\*\}\$", tptxt):
                         problems.append(f"submission: corresponding author {n} not starred on Title_Page")
+                target = LIMITS.get("journal")
+                if target and cfg.get("journal") != target:
+                    problems.append(f"submission: submission.yaml names the journal {cfg.get('journal')}, the limits checked are those of {target}")
+                # the letter argues the fit with papers of the journal it goes to (the authors' request of 2026-12-11)
+                for k in sorted(letter_keys):
+                    entry = re.search(r"@\w+\{\s*" + re.escape(k) + r"\s*,(.*?)(?=^@|\Z)", bib, re.S | re.M)
+                    venue = re.search(r"\bjournal\s*=\s*\{(.*?)\}\s*,?\s*$", entry.group(1), re.M) if entry else None
+                    if (venue.group(1).replace("\\&", "&") if venue else "") != cfg.get("journal"):
+                        problems.append(f"submission: the letter cites {k} of {venue.group(1) if venue else 'no journal'}: papers of the target journal only")
+                if cfg.get("anonymous"):
+                    for head in ("CRediT authorship contribution statement", "Declaration of competing interest", "Data availability",
+                                 "Acknowledgments"):
+                        if f"\\section*{{{head}}}" not in tptxt:
+                            problems.append(f"submission: Title_Page lacks the section '{head}', which the anonymized manuscript omits")
+                    if cfg.get("repository") and cfg["repository"] not in tptxt:
+                        problems.append("submission: Title_Page does not give the address of the repository")
             except ImportError:
                 notes.append("submission: pyyaml not installed, author-order check skipped")
     # identity must live in submission.yaml only: templates carry no e-mail or ORCID literals
@@ -725,6 +752,9 @@ if not ZH and ya.exists():
         seen = reviewer_view(body)
         if not klass.startswith("cas-") and re.search(r"\\(?:author|ead)\s*[\[{]", seen):
             problems.append("anonymity: main.tex writes \\author or \\ead outside the anonymous switch")
+        said = re.sub(r"\s+", " ", str((ycfg.get("declarations") or {}).get("data_availability") or "")).split(" at {repository}")[0]
+        if said and "\\section*{Data availability}" in seen and said not in re.sub(r"\s+", " ", seen):
+            problems.append("anonymity: the data statement of the anonymized manuscript differs from submission.yaml (declarations.data_availability)")
         uncited = re.sub(r"\\cite\w*\*?(?:\[[^\]]*\])*\{[^}]*\}", "", seen)
         leaks = [
             (r"\\(?:paperrepo|papercredit|paperfunding)\b", "an identity macro is printed outside the \\else branch"),

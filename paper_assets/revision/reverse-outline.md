@@ -71,6 +71,7 @@
 - (06-conclusions.tex) This paper formulated the online scheduling of a flexible flow shop with stochastic order arrivals and whole-order due d
 - (06-conclusions.tex) On \NMain{} test instances, PPR-AC attained a mean fulfillment rate of \EtaOursShort\% and met the success criterion aga
 - (06-conclusions.tex) Three directions merit further research.
+- (07-declarations.tex) The source code, the test instances and the result files of this study, including the independent panel, the prior-depar
 - (b-properties.tex) Fix a decision epoch  , a scenario   and the query set  .
 - (b-properties.tex) [Exact paired differences]
  

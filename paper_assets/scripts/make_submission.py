@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Author block, back-matter statements, title page and cover letter from submission.yaml (manuscript repository).
+"""Author block, back-matter statements, title page, highlights and cover letter from submission.yaml (manuscript repository).
 
     python paper_assets/scripts/make_submission.py [--no-pdf]     # manuscript folder: PAPER_ROOT, else the sibling checkout
 
 Writes  <paper>/frontmatter-authors.tex      (\\input by main.tex: CAS \\author, \\affiliation, \\cortext, \\shortauthors,
                                               and the CRediT, funding, competing-interest, data and AI statements)
-        <paper>/submission/Title_Page.tex    (the title page in the layout of the authors' earlier submissions)
+        <paper>/submission/Title_Page.tex    (the title page in the layout of the authors' earlier submissions; with
+                                              anonymous: true it also carries the CRediT roles, the competing-interest
+                                              statement and the data statement with the repository address, which the
+                                              reviewers' copy omits)
+        <paper>/submission/Highlights.tex    (the highlights of main.tex as the separate file Elsevier asks for)
         <paper>/submission/Cover_Letter.tex  (paper_assets/templates/Cover_Letter.tpl.tex filled from the yaml)
-and compiles both PDFs with pdflatex; submission/ then holds these four files only. An author fact left empty in
+and compiles the three PDFs with pdflatex; submission/ then holds these six files only. An author fact left empty in
 submission.yaml is printed in red (\\missing{...}). The letter repeats the manuscript's declarations word for word,
-takes its numbers from macros/results.tex and its citations ({cite:key,...}) from refs.bib. All outputs are
-generated: edit submission.yaml.
+takes its numbers from macros/results.tex and its citations ({cite:key,...}) from refs.bib, printed in APA style (7th
+edition) like the reference list of the manuscript. All outputs are generated: edit submission.yaml.
 """
 from __future__ import annotations
 
@@ -125,14 +129,14 @@ def fact(a: dict, key: str, label: str) -> str:
 
 
 def aff_lines(t: str) -> str:
+    """One affiliation; the line breaks after the department, or after the field that break_after names in the yaml."""
     f = aff[t]
-    if f.get("institution"):
-        head = f"{esc(f['department'])},\\\\\n" if f.get("department") else ""   # an institution without a department: one line
-        rest = ", ".join(x for x in (esc(f["institution"]), esc(f.get("address", "")),
-                                    " ".join(x for x in (esc(f.get("city", "")), esc(f.get("postcode", ""))) if x),
-                                    esc(f.get("country", ""))) if x)
-        return head + rest + ".\\\\\n"
-    return ", ".join(x for x in (esc(f["department"]), esc(f.get("city", "")), esc(f.get("country", ""))) if x) + ".\\\\\n"
+    city = " ".join(x for x in (f.get("city"), f.get("postcode")) if x)
+    parts = [(k, esc(v)) for k, v in (("department", f.get("department")), ("institution", f.get("institution")),
+                                      ("address", f.get("address")), ("city", city), ("country", f.get("country"))) if v]
+    brk = f.get("break_after") or ("department" if f.get("institution") else "")
+    return "".join(v + (".\\\\\n" if i == len(parts) else ",\\\\\n" if k == brk else ", ")
+                   for i, (k, v) in enumerate(parts, 1))
 
 
 blocks = []
@@ -143,17 +147,20 @@ for a in authors:
     blocks.append("\\begin{minipage}{\\linewidth}\\centering\n"
                   f"{{\\bfseries {esc(a['name'])}{star}\\par}}\n"
                   + "".join(aff_lines(t) for t in a["affiliations"])
-                  + tel + f"E-mail: {email}\\quad ORCID: {fact(a, 'orcid', 'ORCID')}\\par\n"
+                  + tel + f"E-mail: {email}\\\\\nORCID: {fact(a, 'orcid', 'ORCID')}\\par\n"
                   "\\end{minipage}\\par\\vspace{0.9em}\n")
 bios = "".join(f"{{\\bfseries {esc(a['name'])}}} {fact(a, 'bio', 'biography')}\\par\n\\vspace{{0.6em}}\n" for a in authors)
-funding = cfg.get("funding") or []
-ack = ""
-if funding:
-    ack = ("\\section*{Acknowledgments}\nThis work was supported by "
-           + esc(", ".join(funding[:-1]) + (" and " if len(funding) > 1 else "") + funding[-1]) + ".\n")
+closing = [("Acknowledgments", funding_text)]
+if cfg.get("anonymous"):         # double-anonymized review: the reviewers' copy prints only the data statement, without the address
+    closing[:0] = [("CRediT authorship contribution statement", credit_text),
+                   ("Declaration of competing interest",
+                    statement("competing_interests", "") or "\\missing{competing interest statement}"),
+                   ("Data availability", statement("data_availability", f"\\url{{{cfg.get('repository') or ''}}}")
+                    or "\\missing{data availability statement}")]
 page = r"""% Title page -- generated from submission.yaml (manuscript repository) by paper_assets/scripts/make_submission.py.
 % Do not edit by hand: every author fact lives in submission.yaml. The page carries what identifies the authors:
-% the by-line blocks, the biographies and the acknowledgments.
+% the by-line blocks, the biographies, the CRediT roles, the declaration of competing interest, the address of the
+% repository and the acknowledgments.
 \documentclass[12pt]{article}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
@@ -162,7 +169,9 @@ page = r"""% Title page -- generated from submission.yaml (manuscript repository
 \usepackage{xcolor}
 \usepackage{setspace}
 \setstretch{1.12}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\urlstyle{same}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.5em}
 \pagestyle{empty}
@@ -179,18 +188,17 @@ page = r"""% Title page -- generated from submission.yaml (manuscript repository
 \end{center}
 \vspace{1.4em}
 <<bios>>
-<<ack>>
+<<closing>>
 \end{document}
 """
 for k, v in {"title": esc(title), "blocks": "".join(blocks), "s": "s" if len(corr) > 1 else "",
-             "bios": bios, "ack": ack}.items():
+             "bios": bios, "closing": "\n".join(f"\\section*{{{h}}}\n{t}\n" for h, t in closing)}.items():
     page = page.replace(f"<<{k}>>", v)
 out = PAPER / "submission"
 out.mkdir(exist_ok=True)
 (out / "Title_Page.tex").write_text(page, encoding="utf-8")
 
 
-# ---------------------------------------------------------------- cover letter
 def braced(text: str, start: int) -> tuple[str, int]:
     """The content of the brace group opening at text[start] == '{' and the index just after it."""
     depth, i = 0, start
@@ -205,7 +213,59 @@ def braced(text: str, start: int) -> tuple[str, int]:
     return text[start + 1:], len(text)
 
 
+# ---------------------------------------------------------------- highlights: a file of its own, without author names
+main_src = re.sub(r"(?<!\\)%.*", "", (PAPER / "main.tex").read_text(encoding="utf-8"))
+results = (PAPER / "macros" / "results.tex").read_text(encoding="utf-8")
+
+
+def number(m: re.Match) -> str:
+    """A macro of macros/results.tex as its value, so that the file compiles on its own; any other command stays."""
+    d = re.search(r"\\newcommand\{\\" + m.group(1) + r"\}\{", results)
+    return braced(results, d.end() - 1)[0] if d else m.group(0)
+
+
+hl = re.search(r"\\begin\{highlights\}(.*?)\\end\{highlights\}", main_src, re.S)
+if not hl:
+    sys.exit("[FAIL] main.tex has no highlights environment")
+highlights = [re.sub(r"\s+", " ", re.sub(r"\\([A-Za-z]+)(?:\{\})?", number, x)).strip()
+              for x in hl.group(1).split("\\item")[1:]]
+(out / "Highlights.tex").write_text(r"""% Highlights -- generated from the highlights of main.tex by paper_assets/scripts/make_submission.py. Do not edit by hand.
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+{\large\bfseries Highlights\par}
+\vspace{0.8em}
+<<title>>\par
+\begin{itemize}
+<<items>>
+\end{itemize}
+
+\end{document}
+""".replace("<<title>>", esc(title)).replace("<<items>>", "\n".join(f"\\item {x}" for x in highlights)), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- cover letter
 BIB = (PAPER / "refs.bib").read_text(encoding="utf-8")
+
+
+def sentence_case(title: str) -> str:
+    """Lower case outside braces except for the first letter and the letter after a colon, as the bibliography style does."""
+    out_, depth, keep = [], 0, True
+    for c in title:
+        depth += (c == "{") - (c == "}")
+        out_.append(c if depth or keep else c.lower())
+        if c.strip():
+            keep = c == ":"
+    return "".join(out_)
 
 
 def bib_entry(key: str) -> dict:
@@ -224,7 +284,8 @@ def bib_entry(key: str) -> dict:
         else:
             vm = re.compile(r"[^,}\s]*").match(BIB, i)
             val, i = vm.group(0), vm.end()
-        f[fm.group(1).lower()] = re.sub(r"\s+", " ", re.sub(r"(?<!\\)[{}]", "", val)).strip()
+        name = fm.group(1).lower()
+        f[name] = re.sub(r"\s+", " ", re.sub(r"(?<!\\)[{}]", "", sentence_case(val) if name == "title" else val)).strip()
         sep = re.compile(r"\s*,").match(BIB, i)
         if not sep:
             break
@@ -235,32 +296,49 @@ def bib_entry(key: str) -> dict:
     return f
 
 
-def surname(author: str) -> str:
+def name_parts(author: str) -> tuple[str, str]:
+    """Surname and given names of one author of a refs.bib entry."""
     author = author.strip()
-    return author.split(",")[0].strip() if "," in author else author.split()[-1]
+    if "," in author:
+        sur, given = author.split(",", 1)
+        return sur.strip(), given.strip()
+    return author.split()[-1], " ".join(author.split()[:-1])
 
 
 def cite_inline(e: dict) -> str:
-    people = [surname(a) for a in e["author"].split(" and ")]
-    who = people[0] if len(people) == 1 else (f"{people[0]} and {people[1]}" if len(people) == 2 else f"{people[0]} et al.")
-    return f"{who}, {e['year']}"
+    """APA in parentheses: Surname, 2025; Surname & Surname, 2025; Surname et al., 2025."""
+    people = [name_parts(a)[0] for a in e["author"].split(" and ")]
+    return (people[0] if len(people) == 1 else " \\& ".join(people) if len(people) == 2 else f"{people[0]} et al.") + f", {e['year']}"
 
 
 def initials(given: str) -> str:
-    """Elsevier initials: Paolo -> P., J. N. -> J.N., Zi-Qi -> Z.-Q."""
-    return "".join("-".join(p[0] + "." for p in part.split("-") if p) for part in given.split())
+    """APA initials: Paolo -> P., J. N. -> J. N., Zi-Qi -> Z.-Q."""
+    return "~".join("-".join(p[0] + "." for p in part.split("-") if p) for part in given.split())
 
 
-def harvard_ref(e: dict) -> str:
-    """Elsevier author-year style: Surname, I., Surname, I., Year. Title. Journal Volume, pages."""
-    names = []
-    for a in e["author"].split(" and "):
-        a = a.strip()
-        sur, given = ([x.strip() for x in a.split(",", 1)] if "," in a else (a.split()[-1], " ".join(a.split()[:-1])))
-        names.append(f"{sur}, {initials(given)}")
-    where = " ".join(x for x in (e.get("journal") or e.get("booktitle", ""), e.get("volume", "")) if x)
-    tail = ", ".join(x for x in (where, e.get("pages", "")) if x)
-    return f"{', '.join(names)}, {e['year']}. {e['title'].rstrip('.')}." + (f" {tail}." if tail else "")
+def order(e: dict) -> tuple:
+    """The order of the reference list: authors, then year."""
+    return [tuple(x.lower() for x in name_parts(a)) for a in e["author"].split(" and ")], e["year"]
+
+
+def apa_ref(e: dict) -> str:
+    """APA, 7th edition: Surname, I., & Surname, I. (Year). Title. Journal, volume(issue), pages. https://doi.org/..."""
+    names = [", ".join(x for x in (sur, initials(given)) if x) for sur, given in map(name_parts, e["author"].split(" and "))]
+    if len(names) > 20:
+        names = [", ".join(names[:19]) + ", \\dots{} " + names[-1]]
+    who = names[0] if len(names) == 1 else ", ".join(names[:-1]) + ", \\& " + names[-1]
+    pages = e.get("pages", "")
+    if e.get("journal"):
+        where = f"\\emph{{{e['journal']}}}"
+        if e.get("volume"):
+            where += f", \\emph{{{e['volume']}}}" + (f"({e['number']})" if e.get("number") else "")
+        if pages:
+            where += ", " + (pages if re.search(r"[-,+]", pages) else f"Article {pages}")
+    else:
+        where = (f"In \\emph{{{e.get('booktitle', '')}}}" + (f" (pp.~{pages})" if pages else "")
+                 + (f". {e['publisher']}" if e.get("publisher") else ""))
+    link = f"https://doi.org/{e['doi']}" if e.get("doi") else e.get("url", "")
+    return f"{who} ({e['year']}). {e['title'].rstrip('.')}. {where}." + (f" \\url{{{link}}}" if link else "")
 
 
 cl = cfg.get("cover_letter") or {}
@@ -275,7 +353,7 @@ def letter_text(text) -> str:
         if part == "{journal}":
             out_parts.append(journal)
         elif part.startswith("{cite:"):
-            entries = [bib_entry(k.strip()) for k in part[6:-1].split(",") if k.strip()]
+            entries = sorted((bib_entry(k.strip()) for k in part[6:-1].split(",") if k.strip()), key=order)
             cited.update((e["key"], e) for e in entries)
             out_parts.append("(" + "; ".join(cite_inline(e) for e in entries) + ")")
         else:
@@ -338,11 +416,12 @@ signature = (f"{esc(signer['name'])}\\\\[0.2em]\n"
                              else "\\missing{e-mail}") + "\n")
 refs = ""
 if cited:
-    order = sorted(cited.values(), key=lambda e: (surname(e["author"].split(" and ")[0]).lower(), e["year"]))
-    refs = "\\vspace{1.4em}\n{\\bfseries References}\\par\n\\small\n" + "".join(harvard_ref(e) + "\\par\n" for e in order)
+    refs = ("\\clearpage\n{\\bfseries References}\\par\n\\small\\raggedright\n"
+            + "".join(f"\\hangindent=2em {apa_ref(e)}\\par\n" for e in sorted(cited.values(), key=order)))
 today = dt.date.today()
+date = cfg.get("date") or f"{today.day} {today:%B %Y}"
 letter = (Path(__file__).resolve().parents[1] / "templates" / "Cover_Letter.tpl.tex").read_text(encoding="utf-8")
-for k, v in {"date": esc(cfg.get("date") or f"{today.day} {today:%B %Y}"), "editor": esc(cfg.get("editor") or "Editor"),
+for k, v in {"date": "" if date == "none" else f"{esc(date)}\n\n", "editor": esc(cfg.get("editor") or "Editor"),
              "title": esc(title), "article_type": esc(cfg.get("article_type") or "research article"),
              "journal": esc(cfg["journal"]), "summary": summary, "fit": fit, "declarations": " ".join(letter_decl),
              "reviewers": reviewers, "signatory_block": signature, "references": refs}.items():
@@ -353,15 +432,15 @@ if left:
 (out / "Cover_Letter.tex").write_text(letter, encoding="utf-8")
 body = re.search(r"Dear .*?,(.*?)Yours sincerely", letter, re.S).group(1)
 words = len(re.findall(r"[A-Za-z]{2,}", prose_of(body)))
-print(f"[OK] frontmatter-authors.tex, submission/Title_Page.tex and submission/Cover_Letter.tex written "
-      f"(letter body {words} words, signed by {signer['name']})")
+print(f"[OK] frontmatter-authors.tex and Title_Page.tex, Highlights.tex and Cover_Letter.tex in submission/ written "
+      f"({len(highlights)} highlights, letter body {words} words, signed by {signer['name']})")
 if not 300 <= words <= 420:
     print(f"[WARN] the letter body should hold 300-420 words to fit one page; shorten or extend cover_letter in "
           f"submission.yaml (check.py --submission fails above 420)")
 if missing:
     print("[NOTE] empty author facts (red on the title page): " + "; ".join(missing))
 if not args.no_pdf:
-    for stem in ("Title_Page", "Cover_Letter"):
+    for stem in ("Title_Page", "Highlights", "Cover_Letter"):
         for _ in range(2):
             r = subprocess.run(["pdflatex", "-interaction=nonstopmode", f"{stem}.tex"], cwd=out, capture_output=True, text=True)
         log = (out / f"{stem}.log").read_text(errors="replace")
@@ -369,6 +448,6 @@ if not args.no_pdf:
             sys.exit(f"[FAIL] {stem}.tex did not compile; see submission/{stem}.log")
         pages = re.search(r"Output written on .*?\((\d+) page", log)
         print(f"[OK] submission/{stem}.pdf ({pages.group(1) if pages else '?'} pages)")
-    for junk in out.iterdir():                         # submission/ holds the two sources and the two PDFs only
+    for junk in out.iterdir():                         # submission/ holds the sources and their PDFs only
         if junk.suffix not in {".tex", ".pdf"}:
             junk.unlink()
